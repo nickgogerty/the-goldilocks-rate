@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Goldilocks Rate — Why Currency Networks Converge on 2% Inflation</title>
+<meta name="description" content="Working paper: Protocol States, Medium Dimensions, and Agent-Based Flow Optimisation. 15 chapters, 60 interactive graphics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme/goldilocks-rate/style.css">
+<style>
+  /* GitHub Pages overrides — no WP header/footer needed */
+  body { background: var(--color-bg); }
+  .gh-header {
+    padding: var(--space-lg) 0;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  .gh-header .container {
+    max-width: var(--max-width);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .gh-header__title {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    text-decoration: none;
+    border: none;
+  }
+  .gh-header__title:hover { color: var(--color-accent); }
+  .gh-nav {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    display: flex;
+    gap: var(--space-lg);
+  }
+  .gh-nav a {
+    color: var(--color-ink-light);
+    border: none;
+    transition: color var(--transition);
+  }
+  .gh-nav a:hover { color: var(--color-accent); }
+
+  /* Graphics gallery */
+  .graphics-section { margin-top: var(--space-2xl); }
+  .graphics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--color-border);
+    margin: var(--space-lg) 0 var(--space-2xl);
+  }
+  .graphic-card {
+    background: var(--color-surface);
+    padding: var(--space-lg);
+    display: block;
+    border: none;
+    transition: background var(--transition);
+  }
+  .graphic-card:hover {
+    background: var(--color-bg-warm);
+    color: var(--color-ink);
+  }
+  .graphic-card__number {
+    font-family: var(--font-sans);
+    font-size: 0.67rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    letter-spacing: 0.08em;
+    margin-bottom: var(--space-xs);
+  }
+  .graphic-card__title {
+    font-size: 0.89rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    transition: color var(--transition);
+  }
+  .graphic-card:hover .graphic-card__title { color: var(--color-accent); }
+
+  /* Footer */
+  .gh-footer {
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-xl) 0;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    color: var(--color-ink-muted);
+    text-align: center;
+  }
+  .gh-footer a { color: var(--color-ink-muted); }
+  .gh-footer a:hover { color: var(--color-accent); }
+
+  @media (max-width: 768px) {
+    .gh-nav { display: none; }
+    .graphics-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="gh-header">
+  <div class="container">
+    <a href="./" class="gh-header__title">The Goldilocks Rate</a>
+    <nav class="gh-nav">
+      <a href="#abstract">Abstract</a>
+      <a href="#contents">Contents</a>
+      <a href="#graphics">Graphics</a>
+      <a href="https://github.com/nickgogerty/the-goldilocks-rate" target="_blank">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="hero-cover">
+  <div class="hero-cover__inner">
+    <div class="hero-cover__text">
+      <div class="hero__label">Working Paper — Expanded Edition</div>
+      <h1 class="hero__title">The Goldilocks Rate</h1>
+      <p class="hero__subtitle">Why Currency Networks Converge on 2% Inflation</p>
+      <p class="hero__meta">Protocol States, Medium Dimensions, and Agent-Based Flow Optimisation &middot; February 2026</p>
+      <div class="hero__equation">&pi;* &asymp; g + &epsilon;</div>
+      <a href="#graphics" class="hero__cta">Explore the graphics &rarr;</a>
+    </div>
+    <div class="hero-cover__image">
+      <img src="assets/book-cover.png" alt="The Goldilocks Rate — Book Cover" width="400" height="600" loading="eager">
+    </div>
+  </div>
+</div>
+
+<!-- Abstract -->
+<div class="container" id="abstract">
+  <div class="abstract">
+    <div class="abstract__label">Abstract</div>
+    <div class="abstract__text">
+      <strong>Bottom line:</strong> The 2% inflation target was plucked from thin air by a New Zealand finance minister in 1988. Yet 60+ countries now use it. We explain why it works using network theory. Currency exists in one of three states&mdash;asset, currency, or wasting consumable&mdash;determined by the inflation rate relative to real growth. Every currency has two separable traits: protocol (the informational unit) and medium (its physical expression). An agent-based simulation shows the flow-maximising inflation rate equals real productivity growth plus a small buffer: <em>&pi;* &asymp; g + &epsilon;</em>. For developed economies at <em>g &asymp; 2%</em>, this yields <em>&pi;* &asymp; 2&ndash;2.5%</em>.
+    </div>
+    <div class="abstract__meta">
+      JEL: E31, E52, D85, G12 &middot; 15 Chapters &middot; 60 Interactive Graphics
+    </div>
+  </div>
+</div>
+
+<!-- Contents -->
+<div class="container" id="contents">
+  <div class="section-label">Contents</div>
+</div>
+
+<div class="container container--wide">
+  <div class="parts-grid">
+    <div class="part-card">
+      <div class="part-card__number">Part I</div>
+      <div class="part-card__title">The Nature of Money</div>
+      <div class="part-card__desc">What economies are, why everything is a potential currency, the three states of a currency protocol, and the separability of protocol from medium.</div>
+      <div class="part-card__chapters">Chapters 1–4 &middot; 21 graphics</div>
+    </div>
+    <div class="part-card">
+      <div class="part-card__number">Part II</div>
+      <div class="part-card__title">The Dimensions of Currency</div>
+      <div class="part-card__desc">Ten dimensions that determine fitness, why zero intrinsic value is a feature not a flaw, and the electronic optimum.</div>
+      <div class="part-card__chapters">Chapters 5–6 &middot; 7 graphics</div>
+    </div>
+    <div class="part-card">
+      <div class="part-card__number">Part III</div>
+      <div class="part-card__title">When Protocols Die</div>
+      <div class="part-card__desc">Winner-take-most dynamics, hyperinflation case studies, the 27-year lifespan, and the dollarisation paradox.</div>
+      <div class="part-card__chapters">Chapters 7–10 &middot; 16 graphics</div>
+    </div>
+    <div class="part-card">
+      <div class="part-card__number">Part IV</div>
+      <div class="part-card__title">The Goldilocks Rate</div>
+      <div class="part-card__desc">How a TV interview became global policy, the mathematics of stability, and why 2% wins.</div>
+      <div class="part-card__chapters">Chapters 11–13 &middot; 11 graphics</div>
+    </div>
+    <div class="part-card">
+      <div class="part-card__number">Part V</div>
+      <div class="part-card__title">Implications and Futures</div>
+      <div class="part-card__desc">The end of monetary experimentation, stablecoin growth, CBDCs, and three scenarios for what comes after.</div>
+      <div class="part-card__chapters">Chapters 14–15 &middot; 5 graphics</div>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Graphics Gallery -->
+<div class="container container--wide graphics-section" id="graphics">
+  <div class="section-label">60 Interactive Graphics</div>
+  <div class="graphics-grid">
+    <a class="graphic-card" href="assets/graphics/01_atomic_transaction.html" target="_blank">
+      <div class="graphic-card__number">Fig 1.1</div>
+      <div class="graphic-card__title">The Atomic Transaction</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/02_transaction_to_flow.html" target="_blank">
+      <div class="graphic-card__number">Fig 1.2</div>
+      <div class="graphic-card__title">Transaction to Flow</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/03_gdp_understates_flow.html" target="_blank">
+      <div class="graphic-card__number">Fig 1.3</div>
+      <div class="graphic-card__title">GDP Understates Flow</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/04_velocity_of_money.html" target="_blank">
+      <div class="graphic-card__number">Fig 1.4</div>
+      <div class="graphic-card__title">Velocity of Money</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/05_four_conditions.html" target="_blank">
+      <div class="graphic-card__number">Fig 2.1</div>
+      <div class="graphic-card__title">Four Conditions</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/06_coerced_flow_spectrum.html" target="_blank">
+      <div class="graphic-card__number">Fig 2.2</div>
+      <div class="graphic-card__title">Coerced Flow Spectrum</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/07_debt_not_barter.html" target="_blank">
+      <div class="graphic-card__number">Fig 2.3</div>
+      <div class="graphic-card__title">Debt, Not Barter</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/08_currency_timeline.html" target="_blank">
+      <div class="graphic-card__number">Fig 2.4</div>
+      <div class="graphic-card__title">Currency Timeline</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/09_cowrie_network.html" target="_blank">
+      <div class="graphic-card__number">Fig 2.5</div>
+      <div class="graphic-card__title">Cowrie Network</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/10_debasement_cycle.html" target="_blank">
+      <div class="graphic-card__number">Fig 3.1</div>
+      <div class="graphic-card__title">Debasement Cycle</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/11_electronic_optimum.html" target="_blank">
+      <div class="graphic-card__number">Fig 3.2</div>
+      <div class="graphic-card__title">Electronic Optimum</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/12_three_states.html" target="_blank">
+      <div class="graphic-card__number">Fig 3.3</div>
+      <div class="graphic-card__title">Three States</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/13_gold_standard_deflation.html" target="_blank">
+      <div class="graphic-card__number">Fig 3.4</div>
+      <div class="graphic-card__title">Gold Standard Deflation</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/14_japan_lost_decades.html" target="_blank">
+      <div class="graphic-card__number">Fig 3.5</div>
+      <div class="graphic-card__title">Japan's Lost Decades</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/15_bitcoin_asset_state.html" target="_blank">
+      <div class="graphic-card__number">Fig 3.6</div>
+      <div class="graphic-card__title">Bitcoin Asset State</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/16_state_transition_map.html" target="_blank">
+      <div class="graphic-card__number">Fig 3.7</div>
+      <div class="graphic-card__title">State Transition Map</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/17_protocol_vs_medium.html" target="_blank">
+      <div class="graphic-card__number">Fig 4.1</div>
+      <div class="graphic-card__title">Protocol vs Medium</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/18_same_medium_diff_protocols.html" target="_blank">
+      <div class="graphic-card__number">Fig 4.2</div>
+      <div class="graphic-card__title">Same Medium, Different Protocols</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/19_british_pound_timeline.html" target="_blank">
+      <div class="graphic-card__number">Fig 4.3</div>
+      <div class="graphic-card__title">British Pound Timeline</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/20_media_scorecard.html" target="_blank">
+      <div class="graphic-card__number">Fig 4.4</div>
+      <div class="graphic-card__title">Media Scorecard</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/21_constraint_chain.html" target="_blank">
+      <div class="graphic-card__number">Fig 4.5</div>
+      <div class="graphic-card__title">Constraint Chain</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/22_ten_dimensions.html" target="_blank">
+      <div class="graphic-card__number">Fig 5.1</div>
+      <div class="graphic-card__title">Ten Dimensions</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/23_full_heatmap.html" target="_blank">
+      <div class="graphic-card__number">Fig 5.2</div>
+      <div class="graphic-card__title">Full Heatmap</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/24_fitness_over_time.html" target="_blank">
+      <div class="graphic-card__number">Fig 5.3</div>
+      <div class="graphic-card__title">Fitness Over Time</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/25_electronic_optimum_radar.html" target="_blank">
+      <div class="graphic-card__number">Fig 5.4</div>
+      <div class="graphic-card__title">Electronic Optimum Radar</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/26_inverse_law.html" target="_blank">
+      <div class="graphic-card__number">Fig 6.1</div>
+      <div class="graphic-card__title">Inverse Law</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/27_greshams_law.html" target="_blank">
+      <div class="graphic-card__number">Fig 6.2</div>
+      <div class="graphic-card__title">Gresham's Law</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/28_dollar_paradox.html" target="_blank">
+      <div class="graphic-card__number">Fig 6.3</div>
+      <div class="graphic-card__title">Dollar Paradox</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/29_winner_take_most.html" target="_blank">
+      <div class="graphic-card__number">Fig 7.1</div>
+      <div class="graphic-card__title">Winner Take Most</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/30_value_per_node.html" target="_blank">
+      <div class="graphic-card__number">Fig 7.2</div>
+      <div class="graphic-card__title">Value Per Node</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/31_network_flywheel.html" target="_blank">
+      <div class="graphic-card__number">Fig 7.3</div>
+      <div class="graphic-card__title">Network Flywheel</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/32_five_step_pattern.html" target="_blank">
+      <div class="graphic-card__number">Fig 7.4</div>
+      <div class="graphic-card__title">Five-Step Pattern</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/33_weimar.html" target="_blank">
+      <div class="graphic-card__number">Fig 8.1</div>
+      <div class="graphic-card__title">Weimar</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/34_zimbabwe.html" target="_blank">
+      <div class="graphic-card__number">Fig 8.2</div>
+      <div class="graphic-card__title">Zimbabwe</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/35_venezuela.html" target="_blank">
+      <div class="graphic-card__number">Fig 8.3</div>
+      <div class="graphic-card__title">Venezuela</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/36_hungary.html" target="_blank">
+      <div class="graphic-card__number">Fig 8.4</div>
+      <div class="graphic-card__title">Hungary</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/37_five_cases_table.html" target="_blank">
+      <div class="graphic-card__number">Fig 8.5</div>
+      <div class="graphic-card__title">Five Cases Table</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/38_lifespan_histogram.html" target="_blank">
+      <div class="graphic-card__number">Fig 9.1</div>
+      <div class="graphic-card__title">Lifespan Histogram</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/39_how_protocols_die.html" target="_blank">
+      <div class="graphic-card__number">Fig 9.2</div>
+      <div class="graphic-card__title">How Protocols Die</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/40_survival_curve.html" target="_blank">
+      <div class="graphic-card__number">Fig 9.3</div>
+      <div class="graphic-card__title">Survival Curve</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/41_survivors.html" target="_blank">
+      <div class="graphic-card__number">Fig 9.4</div>
+      <div class="graphic-card__title">Survivors</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/42_three_paths.html" target="_blank">
+      <div class="graphic-card__number">Fig 10.1</div>
+      <div class="graphic-card__title">Three Paths</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/43_dollarised_world.html" target="_blank">
+      <div class="graphic-card__number">Fig 10.2</div>
+      <div class="graphic-card__title">Dollarised World</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/44_dollarisation_paradox.html" target="_blank">
+      <div class="graphic-card__number">Fig 10.3</div>
+      <div class="graphic-card__title">Dollarisation Paradox</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/45_how_2pct_global.html" target="_blank">
+      <div class="graphic-card__number">Fig 11.1</div>
+      <div class="graphic-card__title">How 2% Went Global</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/46_global_targets.html" target="_blank">
+      <div class="graphic-card__number">Fig 11.2</div>
+      <div class="graphic-card__title">Global Targets</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/47_three_arguments.html" target="_blank">
+      <div class="graphic-card__number">Fig 11.3</div>
+      <div class="graphic-card__title">Three Arguments</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/48_network_equation.html" target="_blank">
+      <div class="graphic-card__number">Fig 12.1</div>
+      <div class="graphic-card__title">Network Equation</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/49_flow_curve.html" target="_blank">
+      <div class="graphic-card__number">Fig 12.2</div>
+      <div class="graphic-card__title">Flow Curve</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/50_agent_simulation.html" target="_blank">
+      <div class="graphic-card__number">Fig 12.3</div>
+      <div class="graphic-card__title">Agent Simulation</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/51_asymmetry.html" target="_blank">
+      <div class="graphic-card__number">Fig 12.4</div>
+      <div class="graphic-card__title">Asymmetry</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/52_deflationary_spiral.html" target="_blank">
+      <div class="graphic-card__number">Fig 13.1</div>
+      <div class="graphic-card__title">Deflationary Spiral</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/53_regimes_vs_growth.html" target="_blank">
+      <div class="graphic-card__number">Fig 13.2</div>
+      <div class="graphic-card__title">Regimes vs Growth</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/54_holding_cost.html" target="_blank">
+      <div class="graphic-card__number">Fig 13.3</div>
+      <div class="graphic-card__title">Holding Cost</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/55_goldilocks_zone.html" target="_blank">
+      <div class="graphic-card__number">Fig 13.4</div>
+      <div class="graphic-card__title">Goldilocks Zone</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/56_grand_timeline.html" target="_blank">
+      <div class="graphic-card__number">Fig 13.5</div>
+      <div class="graphic-card__title">Grand Timeline</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/57_fixed_vs_adaptive.html" target="_blank">
+      <div class="graphic-card__number">Fig 14.1</div>
+      <div class="graphic-card__title">Fixed vs Adaptive</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/58_stablecoin_growth.html" target="_blank">
+      <div class="graphic-card__number">Fig 14.2</div>
+      <div class="graphic-card__title">Stablecoin Growth</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/59_three_scenarios.html" target="_blank">
+      <div class="graphic-card__number">Fig 15.1</div>
+      <div class="graphic-card__title">Three Scenarios</div>
+    </a>
+    <a class="graphic-card" href="assets/graphics/60_cbdc_status.html" target="_blank">
+      <div class="graphic-card__number">Fig 15.2</div>
+      <div class="graphic-card__title">CBDC Status</div>
+    </a>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="gh-footer">
+  <div class="container">
+    &copy; 2026 Network Economics &middot;
+    <a href="https://github.com/nickgogerty/the-goldilocks-rate">Source on GitHub</a> &middot;
+    JEL: E31, E52, D85, G12
+  </div>
+</footer>
+
+</body>
+</html>
