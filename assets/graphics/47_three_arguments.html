@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 11.3 — Three Arguments for Low Inflation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  /* Readability enhancements */
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 11.3 · Chapter 11</div>
+  <h1>Three Arguments for Low Inflation</h1>
+  <p class="subtitle">Traditional economics offers three separate justifications for targeting inflation above zero. This book argues they are all correct — but they are symptoms of a deeper principle: π* ≈ g + ε.</p>
+
+  <svg viewBox="0 0 700 430" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="430" fill="#fafaf8"/>
+
+    <!-- Argument 1: ZLB -->
+    <rect x="35" y="20" width="200" height="185" fill="#fafaf8" stroke="#3a5a8c" stroke-width="1.5" rx="5"/>
+    <rect x="35" y="20" width="200" height="32" fill="#3a5a8c" rx="5 5 0 0"/>
+    <text x="135" y="42" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="white">1. Zero Lower Bound</text>
+
+    <text x="50" y="72" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#3a5a8c">The argument:</text>
+    <text x="50" y="90" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Interest rates can't go much</text>
+    <text x="50" y="104" font-family="IBM Plex Sans" font-size="11.5" fill="#555">below zero. If inflation is 0%</text>
+    <text x="50" y="118" font-family="IBM Plex Sans" font-size="11.5" fill="#555">and recession hits, the central</text>
+    <text x="50" y="132" font-family="IBM Plex Sans" font-size="11.5" fill="#555">bank has no room to cut.</text>
+
+    <text x="50" y="156" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#3a5a8c">The buffer:</text>
+    <text x="50" y="172" font-family="IBM Plex Sans" font-size="11.5" fill="#555">2% inflation → real rate can</text>
+    <text x="50" y="186" font-family="IBM Plex Sans" font-size="11.5" fill="#555">go to −2% even at zero nominal.</text>
+
+    <!-- Argument 2: Measurement bias -->
+    <rect x="250" y="20" width="200" height="185" fill="#fafaf8" stroke="#c9a832" stroke-width="1.5" rx="5"/>
+    <rect x="250" y="20" width="200" height="32" fill="#c9a832" rx="5 5 0 0"/>
+    <text x="350" y="42" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="white">2. Measurement Bias</text>
+
+    <text x="265" y="72" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#c9a832">The argument:</text>
+    <text x="265" y="90" font-family="IBM Plex Sans" font-size="11.5" fill="#555">CPI overstates true inflation</text>
+    <text x="265" y="104" font-family="IBM Plex Sans" font-size="11.5" fill="#555">by ~0.5–1%. It misses quality</text>
+    <text x="265" y="118" font-family="IBM Plex Sans" font-size="11.5" fill="#555">improvements and substitution.</text>
+
+    <text x="265" y="146" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#c9a832">The buffer:</text>
+    <text x="265" y="162" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Targeting 2% measured inflation</text>
+    <text x="265" y="176" font-family="IBM Plex Sans" font-size="11.5" fill="#555">means true inflation ≈ 1–1.5%.</text>
+    <text x="265" y="190" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Targeting 0% risks true deflation.</text>
+
+    <!-- Argument 3: Wage rigidity -->
+    <rect x="465" y="20" width="200" height="185" fill="#fafaf8" stroke="#1a6b3a" stroke-width="1.5" rx="5"/>
+    <rect x="465" y="20" width="200" height="32" fill="#1a6b3a" rx="5 5 0 0"/>
+    <text x="565" y="42" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="white">3. Wage Rigidity</text>
+
+    <text x="480" y="72" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#1a6b3a">The argument:</text>
+    <text x="480" y="90" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Workers resist nominal pay</text>
+    <text x="480" y="104" font-family="IBM Plex Sans" font-size="11.5" fill="#555">cuts. At 0% inflation, firms</text>
+    <text x="480" y="118" font-family="IBM Plex Sans" font-size="11.5" fill="#555">can't adjust real wages down.</text>
+    <text x="480" y="132" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Result: unemployment rises.</text>
+
+    <text x="480" y="156" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#1a6b3a">The buffer:</text>
+    <text x="480" y="172" font-family="IBM Plex Sans" font-size="11.5" fill="#555">2% inflation lets real wages</text>
+    <text x="480" y="186" font-family="IBM Plex Sans" font-size="11.5" fill="#555">adjust without nominal cuts.</text>
+
+    <!-- Converging arrows to unifying principle -->
+    <line x1="135" y1="205" x2="350" y2="248" stroke="#1a1a2e" stroke-width="1"/>
+    <line x1="350" y1="205" x2="350" y2="248" stroke="#1a1a2e" stroke-width="1"/>
+    <line x1="565" y1="205" x2="350" y2="248" stroke="#1a1a2e" stroke-width="1"/>
+    <polygon points="344,248 356,248 350,256" fill="#1a1a2e"/>
+
+    <!-- Unifying principle box -->
+    <rect x="100" y="260" width="500" height="100" fill="#fafaf8" stroke="#E3120B" stroke-width="2" rx="6"/>
+    <text x="350" y="285" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#E3120B">The Unifying Principle</text>
+    <text x="350" y="308" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#555">All three arguments say the same thing in different language:</text>
+    <text x="350" y="330" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="600" fill="#E3120B">π* ≈ g + ε</text>
+    <text x="350" y="350" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Optimal inflation ≈ real growth rate + a small positive buffer</text>
+
+    <!-- Mapping -->
+    <line x1="100" y1="375" x2="600" y2="375" stroke="#e0e0e0" stroke-width="0.5"/>
+    <text x="115" y="398" font-family="IBM Plex Sans" font-size="11.5" fill="#3a5a8c" font-weight="500">ZLB buffer → ε provides policy space</text>
+    <text x="115" y="416" font-family="IBM Plex Sans" font-size="11.5" fill="#c9a832" font-weight="500">Measurement bias → ε corrects for CPI overstatement</text>
+    <text x="115" y="434" font-family="IBM Plex Sans" font-size="11.5" fill="#1a6b3a" font-weight="500">Wage rigidity → g + ε ensures real adjustment capacity</text>
+  </svg>
+
+  <p class="caption"><strong>Source:</strong> Boskin Commission (1996) for measurement bias, Akerlof et al. (1996) for wage rigidity, Summers (1991) for ZLB. These three arguments emerged independently in different subfields. This book shows they converge on the same equation: π* ≈ g + ε, where g is real growth and ε is a small positive buffer (~0.5–1%).</p>
+</div>
+</body>
+</html>

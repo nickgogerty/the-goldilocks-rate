@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 15.1 — Three Scenarios for g</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  /* Readability enhancements */
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 15.1 · Chapter 15</div>
+  <h1>Three Scenarios for g</h1>
+  <p class="subtitle">The Goldilocks rate depends on g (real growth). If g changes, π* changes with it. Three plausible futures — and their implications for optimal monetary policy.</p>
+
+  <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="440" fill="#fafaf8"/>
+
+    <!-- Fan chart showing three scenarios diverging from present -->
+    <text x="55" y="25" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Trend real GDP growth (g)</text>
+
+    <text x="42" y="70" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">5%</text>
+    <text x="42" y="120" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">3%</text>
+    <text x="42" y="170" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">2%</text>
+    <text x="42" y="220" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">1%</text>
+    <text x="42" y="270" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">0%</text>
+
+    <line x1="50" y1="68" x2="500" y2="68" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="118" x2="500" y2="118" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="168" x2="500" y2="168" stroke="#e2e2e2" stroke-width="0.6" stroke-dasharray="4,4"/>
+    <line x1="50" y1="218" x2="500" y2="218" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="268" x2="500" y2="268" stroke="#e2e2e2" stroke-width="0.6"/>
+
+    <line x1="50" y1="290" x2="500" y2="290" stroke="#1a1a2e" stroke-width="1"/>
+    <text x="55" y="308" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">2025</text>
+    <text x="200" y="308" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">2035</text>
+    <text x="350" y="308" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">2045</text>
+    <text x="480" y="308" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">2050</text>
+
+    <!-- Current: g ≈ 2% -->
+    <circle cx="55" cy="168" r="4" fill="#1a1a2e"/>
+
+    <!-- Scenario A: AI acceleration (green, up) -->
+    <path d="M 55,168 C 150,155 250,120 350,88 C 400,72 450,62 490,58"
+      fill="none" stroke="#1a6b3a" stroke-width="2.5"/>
+    <circle cx="490" cy="58" r="4" fill="#1a6b3a"/>
+
+    <!-- Scenario B: Baseline (grey, flat) -->
+    <path d="M 55,168 C 150,168 250,172 350,175 C 400,178 450,180 490,182"
+      fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+    <!-- Scenario C: Demographic decline (blue, down) -->
+    <path d="M 55,168 C 150,185 250,215 350,240 C 400,255 450,262 490,265"
+      fill="none" stroke="#3a5a8c" stroke-width="2.5"/>
+    <circle cx="490" cy="265" r="4" fill="#3a5a8c"/>
+
+    <!-- Scenario labels and details (right side) -->
+    <!-- A: AI acceleration -->
+    <rect x="510" y="30" width="175" height="85" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="1" rx="4"/>
+    <text x="520" y="50" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">A. AI acceleration</text>
+    <text x="520" y="68" font-family="IBM Plex Sans" font-size="11.5" fill="#555">g rises to 4–5%</text>
+    <text x="520" y="84" font-family="IBM Plex Sans" font-size="11.5" fill="#555">π* rises to 4–5%</text>
+    <text x="520" y="100" font-family="IBM Plex Sans" font-size="11.5" fill="#1a6b3a" font-weight="500">→ Higher target needed</text>
+    <text x="520" y="112" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">India-like dynamics for OECD</text>
+
+    <!-- B: Baseline -->
+    <rect x="510" y="135" width="175" height="70" fill="#f0f0ee" rx="4"/>
+    <text x="520" y="155" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#6b6b73">B. Muddling through</text>
+    <text x="520" y="173" font-family="IBM Plex Sans" font-size="11.5" fill="#555">g stays ~1.5–2%</text>
+    <text x="520" y="189" font-family="IBM Plex Sans" font-size="11.5" fill="#555">π* stays ~2%</text>
+    <text x="520" y="203" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Current regime is correct</text>
+
+    <!-- C: Demographic decline -->
+    <rect x="510" y="225" width="175" height="90" fill="#f0f2f8" stroke="#3a5a8c" stroke-width="1" rx="4"/>
+    <text x="520" y="245" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#3a5a8c">C. Demographic decline</text>
+    <text x="520" y="263" font-family="IBM Plex Sans" font-size="11.5" fill="#555">g falls to 0–1%</text>
+    <text x="520" y="279" font-family="IBM Plex Sans" font-size="11.5" fill="#555">π* falls to 0.5–1.5%</text>
+    <text x="520" y="295" font-family="IBM Plex Sans" font-size="11.5" fill="#3a5a8c" font-weight="500">→ Lower target needed</text>
+    <text x="520" y="311" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Japan-like dynamics for West</text>
+
+    <!-- Bottom insight -->
+    <line x1="30" y1="340" x2="680" y2="340" stroke="#e0e0e0" stroke-width="0.5"/>
+
+    <rect x="55" y="355" width="590" height="78" fill="none" stroke="#E3120B" stroke-width="1" rx="4"/>
+    <text x="350" y="378" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#E3120B">The critical implication</text>
+    <text x="350" y="400" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555">If g changes, π* must change with it. A 2% target is not sacred — it is correct</text>
+    <text x="350" y="418" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555"><tspan font-style="italic">only for economies growing at ~2%</tspan>. The equation π* ≈ g + ε adapts. The number does not.</text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> The Goldilocks rate is not "always 2%." It is "always g + ε." If AI accelerates growth to 4%, central banks should target ~4.5%. If demographics push growth to 0.5%, they should target ~1%. The equation is the invariant; the number is the variable. This is the most important policy implication of the book.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 13.3 — The Goldilocks Zone</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  /* Readability enhancements */
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 13.3 · Chapter 13</div>
+  <h1>The Goldilocks Zone</h1>
+  <p class="subtitle">The full argument of this book, compressed into a single diagram. The optimal inflation rate sits in a narrow band — and the tails are asymmetric. This is the map of every concept in the book, from protocol theory to network equations.</p>
+
+  <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="440" fill="#fafaf8"/>
+
+    <!-- Main number line -->
+    <line x1="40" y1="175" x2="660" y2="175" stroke="#1a1a2e" stroke-width="2"/>
+
+    <!-- Tick marks and labels -->
+    <line x1="80" y1="170" x2="80" y2="180" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="80" y="198" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">−4%</text>
+
+    <line x1="150" y1="170" x2="150" y2="180" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="150" y="198" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">−2%</text>
+
+    <line x1="220" y1="170" x2="220" y2="180" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="220" y="198" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">0%</text>
+
+    <line x1="290" y1="165" x2="290" y2="185" stroke="#1a6b3a" stroke-width="2"/>
+    <text x="290" y="198" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#1a6b3a">1%</text>
+
+    <line x1="360" y1="160" x2="360" y2="190" stroke="#E3120B" stroke-width="2.5"/>
+    <text x="360" y="205" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#E3120B">~2%</text>
+
+    <line x1="430" y1="165" x2="430" y2="185" stroke="#1a6b3a" stroke-width="2"/>
+    <text x="430" y="198" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#1a6b3a">3%</text>
+
+    <line x1="500" y1="170" x2="500" y2="180" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="500" y="198" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">5%</text>
+
+    <line x1="570" y1="170" x2="570" y2="180" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="570" y="198" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">10%</text>
+
+    <line x1="640" y1="170" x2="640" y2="180" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="640" y="198" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">50%+</text>
+
+    <!-- Goldilocks zone highlight -->
+    <rect x="280" y="140" width="160" height="70" fill="#1a6b3a" opacity="0.08" rx="4"/>
+    <rect x="280" y="140" width="160" height="70" fill="none" stroke="#1a6b3a" stroke-width="1.5" rx="4" stroke-dasharray="6,3"/>
+
+    <!-- Peak marker -->
+    <circle cx="360" cy="175" r="6" fill="#E3120B"/>
+    <line x1="360" y1="130" x2="360" y2="145" stroke="#E3120B" stroke-width="1"/>
+    <text x="360" y="125" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#E3120B">π* ≈ g + ε</text>
+
+    <!-- ZONE LABELS ABOVE -->
+    <!-- Deflation zone -->
+    <rect x="40" y="30" width="170" height="70" fill="#f0f2f8" rx="4"/>
+    <text x="125" y="50" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#3a5a8c">ASSET STATE</text>
+    <text x="125" y="68" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Money hoarded</text>
+    <text x="125" y="82" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Economy starved of flow</text>
+    <text x="125" y="96" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Japan 1991–2022</text>
+    <line x1="125" y1="100" x2="125" y2="170" stroke="#3a5a8c" stroke-width="0.8" stroke-dasharray="3,3"/>
+
+    <!-- Goldilocks zone label -->
+    <rect x="265" y="30" width="190" height="70" fill="#f0f5ee" rx="4"/>
+    <text x="360" y="50" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">GOLDILOCKS ZONE</text>
+    <text x="360" y="68" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Maximum network flow</text>
+    <text x="360" y="82" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Holding cost ≈ ε ≈ 0.5–1%</text>
+    <text x="360" y="96" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">US/EU/UK 1990–2020</text>
+
+    <!-- Wasting zone -->
+    <rect x="490" y="30" width="170" height="70" fill="#fdf2f0" rx="4"/>
+    <text x="575" y="50" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">WASTING STATE</text>
+    <text x="575" y="68" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Money loses value fast</text>
+    <text x="575" y="82" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Network participants flee</text>
+    <text x="575" y="96" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Argentina, Turkey, Venezuela</text>
+    <line x1="575" y1="100" x2="575" y2="170" stroke="#E3120B" stroke-width="0.8" stroke-dasharray="3,3"/>
+
+    <!-- BELOW: Asymmetry annotation -->
+    <text x="55" y="240" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#6b6b73" letter-spacing="0.04em">ASYMMETRIC DAMAGE</text>
+
+    <!-- Left tail: slow -->
+    <path d="M 80,260 L 280,260" fill="none" stroke="#3a5a8c" stroke-width="1.5"/>
+    <polygon points="80,255 80,265 65,260" fill="#3a5a8c"/>
+    <text x="180" y="280" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#3a5a8c">Gentle slope: years to decades</text>
+    <text x="180" y="295" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Chronic disease. Treatable.</text>
+
+    <!-- Right tail: fast -->
+    <path d="M 440,260 L 640,260" fill="none" stroke="#E3120B" stroke-width="2.5"/>
+    <polygon points="640,253 640,267 660,260" fill="#E3120B"/>
+    <text x="540" y="280" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#E3120B" font-weight="500">Steep cliff: months to protocol death</text>
+    <text x="540" y="295" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Acute emergency. Often fatal.</text>
+
+    <!-- Therefore ε > 0 -->
+    <rect x="200" y="315" width="300" height="32" fill="none" stroke="#E3120B" stroke-width="1" rx="3"/>
+    <text x="350" y="336" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" fill="#1a1a2e">Therefore ε > 0 : it is <tspan font-style="italic" fill="#E3120B">safer to lean slightly right</tspan>.</text>
+
+    <!-- The complete equation restated -->
+    <line x1="40" y1="365" x2="660" y2="365" stroke="#e0e0e0" stroke-width="0.5"/>
+    <rect x="100" y="380" width="500" height="50" fill="#1a1a2e" rx="5"/>
+    <text x="350" y="404" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="600" fill="white">π* ≈ g + ε</text>
+    <text x="350" y="422" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#aaa">For advanced economies: ~2% growth + ~0.5% buffer ≈ 2–2.5% optimal inflation</text>
+  </svg>
+
+  <p class="caption"><strong>This is the full argument of the book.</strong> Currency is a network protocol. Networks need flow to survive. Flow is maximised when inflation equals real growth plus a small positive buffer. Central banks found this rate by trial and error over 35 years. This book explains why it works: it is the rate at which money is neither an asset (too valuable to spend) nor a wasting resource (too costly to hold). It is just right.</p>
+</div>
+</body>
+</html>

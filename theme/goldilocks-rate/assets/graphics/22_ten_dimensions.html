@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 5.1 — The Ten Dimensions of Currency</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 40px 20px; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 24px; max-width: 620px; }
+  .caption { margin-top: 16px; font-size: 12px; color: #888; line-height: 1.6; border-top: 1px solid #e0e0e0; padding-top: 12px; }
+  .caption strong { color: #555; font-weight: 500; }
+  table { width: 100%; border-collapse: collapse; }
+  th { font-size: 10px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: #888; text-align: left; padding: 10px 10px; border-bottom: 2px solid #1a1a2e; }
+  td { font-size: 12px; padding: 11px 10px; border-bottom: 1px solid #ebebeb; vertical-align: top; line-height: 1.4; }
+  tr:last-child td { border-bottom: none; }
+  .dim-num { font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; font-weight: 600; color: #E3120B; }
+  .dim-name { font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; font-weight: 600; }
+  .type-m { color: #3a5a8c; font-size: 10px; font-weight: 500; letter-spacing: 0.03em; }
+  .type-p { color: #E3120B; font-size: 10px; font-weight: 500; letter-spacing: 0.03em; }
+  .highlight-row { background: #fdf8f5; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 5.1 · Chapter 5</div>
+  <h1>The Ten Dimensions of Currency</h1>
+  <p class="subtitle">Any currency — past, present, or future — can be fully described along these ten dimensions. Nine are properties of the medium. One is a property of the protocol. That one determines survival.</p>
+  
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 30px;">#</th>
+        <th style="width: 120px;">Dimension</th>
+        <th style="width: 50px;">Layer</th>
+        <th>Definition</th>
+        <th style="width: 130px;">Optimal state</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="dim-num">1</span></td>
+        <td><span class="dim-name">Divisibility</span></td>
+        <td><span class="type-m">MEDIUM</span></td>
+        <td>Can be split into arbitrarily small units without loss of value</td>
+        <td>Infinite (electronic achieves this)</td>
+      </tr>
+      <tr>
+        <td><span class="dim-num">2</span></td>
+        <td><span class="dim-name">Portability</span></td>
+        <td><span class="type-m">MEDIUM</span></td>
+        <td>Can be moved at low cost relative to value transferred</td>
+        <td>Near zero cost, instant (electronic)</td>
+      </tr>
+      <tr>
+        <td><span class="dim-num">3</span></td>
+        <td><span class="dim-name">Durability</span></td>
+        <td><span class="type-m">MEDIUM</span></td>
+        <td>Survives storage and use without physical degradation</td>
+        <td>Permanent (digital has no wear)</td>
+      </tr>
+      <tr>
+        <td><span class="dim-num">4</span></td>
+        <td><span class="dim-name">Uniformity</span></td>
+        <td><span class="type-m">MEDIUM</span></td>
+        <td>Each unit is interchangeable with every other unit (fungible)</td>
+        <td>Perfect fungibility</td>
+      </tr>
+      <tr>
+        <td><span class="dim-num">5</span></td>
+        <td><span class="dim-name">Verifiability</span></td>
+        <td><span class="type-m">MEDIUM</span></td>
+        <td>Authenticity can be confirmed quickly and cheaply</td>
+        <td>Instant cryptographic proof</td>
+      </tr>
+      <tr>
+        <td><span class="dim-num">6</span></td>
+        <td><span class="dim-name">Supply control</span></td>
+        <td><span class="type-m">MEDIUM</span></td>
+        <td>Counterfeiting and unauthorised creation is difficult or impossible</td>
+        <td>Cryptographically enforced</td>
+      </tr>
+      <tr>
+        <td><span class="dim-num">7</span></td>
+        <td><span class="dim-name">Network reach</span></td>
+        <td><span class="type-m">MEDIUM</span></td>
+        <td>Number of nodes that accept the token for transactions</td>
+        <td>Global, universal acceptance</td>
+      </tr>
+      <tr>
+        <td><span class="dim-num">8</span></td>
+        <td><span class="dim-name">Transaction speed</span></td>
+        <td><span class="type-m">MEDIUM</span></td>
+        <td>Time from initiation to finality of a transfer</td>
+        <td>Real-time settlement</td>
+      </tr>
+      <tr>
+        <td><span class="dim-num">9</span></td>
+        <td><span class="dim-name">Intrinsic value</span></td>
+        <td><span class="type-m">MEDIUM</span></td>
+        <td>Value of the token for non-monetary use (commodity value)</td>
+        <td>Near zero (Chapter 6)</td>
+      </tr>
+      <tr class="highlight-row">
+        <td><span class="dim-num">10</span></td>
+        <td><span class="dim-name">Value stability</span></td>
+        <td><span class="type-p">PROTOCOL</span></td>
+        <td>Purchasing power changes predictably over time at a known rate</td>
+        <td style="font-weight: 500; color: #E3120B;">π ≈ g + ε</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <svg viewBox="0 0 720 50" xmlns="http://www.w3.org/2000/svg">
+    <rect width="720" height="50" fill="#fafaf8"/>
+    <rect x="40" y="8" width="640" height="36" fill="none" stroke="#E3120B" stroke-width="1" rx="3" stroke-dasharray="4,3"/>
+    <text x="360" y="30" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" fill="#1a1a2e">Dimensions 1–9 are <tspan font-style="italic" fill="#3a5a8c">solved</tspan> by electronic media. Dimension 10 is the <tspan font-style="italic" fill="#E3120B">only open question</tspan>.</text>
+  </svg>
+  
+  <p class="caption"><strong>Key insight:</strong> The textbook "three functions of money" (store of value, medium of exchange, unit of account) collapse into these ten measurable dimensions. Nine describe physical fitness. The tenth — value stability — is entirely a protocol choice. It is also the only dimension that has killed currencies throughout history.</p>
+</div>
+</body>
+</html>

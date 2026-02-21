@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 4.4 — Media Evolution Scorecard</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
+  .container { max-width: 760px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 24px; max-width: 600px; }
+  .caption { margin-top: 16px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  /* Readability enhancements */
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 4.4 · Chapter 4</div>
+  <h1>Media Evolution Scorecard</h1>
+  <p class="subtitle">Each era's dominant medium scored higher than its predecessor on the dimensions that mattered most. The progression is not arbitrary — it is driven by dimensional superiority.</p>
+  
+  <svg viewBox="0 0 740 440" xmlns="http://www.w3.org/2000/svg">
+    <rect width="740" height="440" fill="#fafaf8"/>
+    
+    <!-- Column headers -->
+    <text x="115" y="25" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#6b6b73" letter-spacing="0.04em">MEDIUM</text>
+    <text x="220" y="25" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b6b73">DIVISIBILITY</text>
+    <text x="290" y="25" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b6b73">PORTABILITY</text>
+    <text x="360" y="25" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b6b73">DURABILITY</text>
+    <text x="430" y="25" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b6b73">UNIFORMITY</text>
+    <text x="500" y="25" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b6b73">VERIFIABILITY</text>
+    <text x="570" y="25" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b6b73">SUPPLY CTRL</text>
+    <text x="640" y="25" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b6b73">STABILITY</text>
+    <text x="710" y="25" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b6b73">TOTAL</text>
+    
+    <line x1="20" y1="35" x2="730" y2="35" stroke="#1a1a2e" stroke-width="1.5"/>
+    
+    <!-- Helper function: colour cells by score -->
+    <!-- 1: #f0e8e6, 2: #ebe0dc, 3: #e0ddd8, 4: #d0ddd0, 5: #b8d8b8 -->
+    
+    <!-- Row 1: Cattle -->
+    <text x="30" y="62" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a1a2e">Cattle</text>
+    <text x="30" y="76" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">~9000 BC</text>
+    
+    <rect x="195" y="48" width="50" height="34" fill="#f0e8e6" rx="2"/><text x="220" y="70" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">1</text>
+    <rect x="265" y="48" width="50" height="34" fill="#e0ddd8" rx="2"/><text x="290" y="70" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="335" y="48" width="50" height="34" fill="#ebe0dc" rx="2"/><text x="360" y="70" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">2</text>
+    <rect x="405" y="48" width="50" height="34" fill="#f0e8e6" rx="2"/><text x="430" y="70" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">1</text>
+    <rect x="475" y="48" width="50" height="34" fill="#d0ddd0" rx="2"/><text x="500" y="70" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="545" y="48" width="50" height="34" fill="#f0e8e6" rx="2"/><text x="570" y="70" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">1</text>
+    <rect x="615" y="48" width="50" height="34" fill="#f0f0ee" rx="2"/><text x="640" y="66" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">protocol</text><text x="640" y="76" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">dep.</text>
+    <text x="710" y="70" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#6b6b73">12</text>
+    
+    <line x1="20" y1="88" x2="730" y2="88" stroke="#e2e2e2" stroke-width="0.6"/>
+    
+    <!-- Row 2: Grain -->
+    <text x="30" y="112" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a1a2e">Grain</text>
+    <text x="30" y="126" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">~3000 BC</text>
+    
+    <rect x="195" y="98" width="50" height="34" fill="#e0ddd8" rx="2"/><text x="220" y="120" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="265" y="98" width="50" height="34" fill="#f0e8e6" rx="2"/><text x="290" y="120" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">1</text>
+    <rect x="335" y="98" width="50" height="34" fill="#ebe0dc" rx="2"/><text x="360" y="120" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">2</text>
+    <rect x="405" y="98" width="50" height="34" fill="#e0ddd8" rx="2"/><text x="430" y="120" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="475" y="98" width="50" height="34" fill="#e0ddd8" rx="2"/><text x="500" y="120" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="545" y="98" width="50" height="34" fill="#ebe0dc" rx="2"/><text x="570" y="120" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">2</text>
+    <rect x="615" y="98" width="50" height="34" fill="#f0f0ee" rx="2"/><text x="640" y="116" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">protocol</text><text x="640" y="126" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">dep.</text>
+    <text x="710" y="120" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#6b6b73">14</text>
+    
+    <line x1="20" y1="138" x2="730" y2="138" stroke="#e2e2e2" stroke-width="0.6"/>
+    
+    <!-- Row 3: Shells -->
+    <text x="30" y="162" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a1a2e">Shells</text>
+    <text x="30" y="176" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">~1200 BC</text>
+    
+    <rect x="195" y="148" width="50" height="34" fill="#ebe0dc" rx="2"/><text x="220" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">2</text>
+    <rect x="265" y="148" width="50" height="34" fill="#d0ddd0" rx="2"/><text x="290" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="335" y="148" width="50" height="34" fill="#b8d8b8" rx="2"/><text x="360" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">5</text>
+    <rect x="405" y="148" width="50" height="34" fill="#e0ddd8" rx="2"/><text x="430" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="475" y="148" width="50" height="34" fill="#e0ddd8" rx="2"/><text x="500" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="545" y="148" width="50" height="34" fill="#f0e8e6" rx="2"/><text x="570" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">1</text>
+    <rect x="615" y="148" width="50" height="34" fill="#f0f0ee" rx="2"/><text x="640" y="166" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">protocol</text><text x="640" y="176" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">dep.</text>
+    <text x="710" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#6b6b73">18</text>
+    
+    <line x1="20" y1="188" x2="730" y2="188" stroke="#e2e2e2" stroke-width="0.6"/>
+    
+    <!-- Row 4: Metal Coin -->
+    <text x="30" y="212" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a1a2e">Metal Coin</text>
+    <text x="30" y="226" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">~650 BC</text>
+    
+    <rect x="195" y="198" width="50" height="34" fill="#e0ddd8" rx="2"/><text x="220" y="220" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="265" y="198" width="50" height="34" fill="#ebe0dc" rx="2"/><text x="290" y="220" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">2</text>
+    <rect x="335" y="198" width="50" height="34" fill="#b8d8b8" rx="2"/><text x="360" y="220" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">5</text>
+    <rect x="405" y="198" width="50" height="34" fill="#d0ddd0" rx="2"/><text x="430" y="220" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="475" y="198" width="50" height="34" fill="#e0ddd8" rx="2"/><text x="500" y="220" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="545" y="198" width="50" height="34" fill="#ebe0dc" rx="2"/><text x="570" y="220" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">2</text>
+    <rect x="615" y="198" width="50" height="34" fill="#f0f0ee" rx="2"/><text x="640" y="216" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">protocol</text><text x="640" y="226" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">dep.</text>
+    <text x="710" y="220" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#6b6b73">19</text>
+    
+    <line x1="20" y1="238" x2="730" y2="238" stroke="#e2e2e2" stroke-width="0.6"/>
+    
+    <!-- Row 5: Paper -->
+    <text x="30" y="262" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a1a2e">Paper</text>
+    <text x="30" y="276" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">~1694</text>
+    
+    <rect x="195" y="248" width="50" height="34" fill="#d0ddd0" rx="2"/><text x="220" y="270" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="265" y="248" width="50" height="34" fill="#d0ddd0" rx="2"/><text x="290" y="270" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="335" y="248" width="50" height="34" fill="#e0ddd8" rx="2"/><text x="360" y="270" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="405" y="248" width="50" height="34" fill="#d0ddd0" rx="2"/><text x="430" y="270" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="475" y="248" width="50" height="34" fill="#e0ddd8" rx="2"/><text x="500" y="270" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="545" y="248" width="50" height="34" fill="#d0ddd0" rx="2"/><text x="570" y="270" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="615" y="248" width="50" height="34" fill="#f0f0ee" rx="2"/><text x="640" y="266" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">protocol</text><text x="640" y="276" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">dep.</text>
+    <text x="710" y="270" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#1a1a2e">22</text>
+    
+    <line x1="20" y1="288" x2="730" y2="288" stroke="#e2e2e2" stroke-width="0.6"/>
+    
+    <!-- Row 6: Electronic (highlighted) -->
+    <rect x="20" y="293" width="720" height="42" fill="#fdf8f5" rx="2"/>
+    <text x="30" y="312" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#E3120B">Electronic</text>
+    <text x="30" y="326" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">~1960s</text>
+    
+    <rect x="195" y="298" width="50" height="34" fill="#b8d8b8" rx="2"/><text x="220" y="320" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#1a6b3a">5</text>
+    <rect x="265" y="298" width="50" height="34" fill="#b8d8b8" rx="2"/><text x="290" y="320" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#1a6b3a">5</text>
+    <rect x="335" y="298" width="50" height="34" fill="#b8d8b8" rx="2"/><text x="360" y="320" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#1a6b3a">5</text>
+    <rect x="405" y="298" width="50" height="34" fill="#b8d8b8" rx="2"/><text x="430" y="320" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#1a6b3a">5</text>
+    <rect x="475" y="298" width="50" height="34" fill="#d0ddd0" rx="2"/><text x="500" y="320" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#1a6b3a">4</text>
+    <rect x="545" y="298" width="50" height="34" fill="#b8d8b8" rx="2"/><text x="570" y="320" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#1a6b3a">5</text>
+    <rect x="615" y="298" width="50" height="34" fill="#f0f0ee" rx="2"/><text x="640" y="316" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">protocol</text><text x="640" y="326" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">dep.</text>
+    <text x="710" y="320" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#E3120B">29</text>
+    
+    <line x1="20" y1="340" x2="730" y2="340" stroke="#1a1a2e" stroke-width="1"/>
+    
+    <!-- Scale -->
+    <text x="30" y="365" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Scale: 1 = poor → 5 = optimal</text>
+    
+    <rect x="170" y="355" width="16" height="12" fill="#f0e8e6" rx="1"/>
+    <text x="192" y="365" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1</text>
+    <rect x="210" y="355" width="16" height="12" fill="#ebe0dc" rx="1"/>
+    <text x="232" y="365" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">2</text>
+    <rect x="250" y="355" width="16" height="12" fill="#e0ddd8" rx="1"/>
+    <text x="272" y="365" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">3</text>
+    <rect x="290" y="355" width="16" height="12" fill="#d0ddd0" rx="1"/>
+    <text x="312" y="365" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">4</text>
+    <rect x="330" y="355" width="16" height="12" fill="#b8d8b8" rx="1"/>
+    <text x="352" y="365" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">5</text>
+    
+    <!-- Note about stability -->
+    <rect x="30" y="380" width="680" height="42" fill="none" stroke="#E3120B" stroke-width="1" rx="3" stroke-dasharray="4,3"/>
+    <text x="370" y="400" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" fill="#1a1a2e">Stability is "protocol-dependent" for every medium — because it depends on the</text>
+    <text x="370" y="416" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" fill="#E3120B">inflation rate, not the physical form. That is the book's central question.</text>
+  </svg>
+  
+  <p class="caption"><strong>Key insight:</strong> Totals climb monotonically: 12 → 14 → 18 → 19 → 22 → 29. Each transition improved dimensional fitness. But the "Stability" column reads "protocol-dependent" throughout — because the one dimension that determines survival is not a property of the medium at all.</p>
+</div>
+</body>
+</html>

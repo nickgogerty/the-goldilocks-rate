@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 1.5 — The Four Conditions for Flow</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 32px; max-width: 580px; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  /* Readability enhancements */
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 1.5 · Chapter 1</div>
+  <h1>The Four Conditions for Healthy Flow</h1>
+  <p class="subtitle">Not all transactions create real utility. Four conditions must hold. Remove any one and flow degrades — from genuine wealth creation into friction, fraud, or stagnation.</p>
+  
+  <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="440" fill="#fafaf8"/>
+    
+    <!-- Central flow arrow -->
+    <defs>
+      <marker id="flowArrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#E3120B"/>
+      </marker>
+    </defs>
+    
+    <!-- The four conditions as stacked layers -->
+    
+    <!-- Condition 1 -->
+    <rect x="55" y="30" width="590" height="80" fill="none" stroke="#1a1a2e" stroke-width="1" rx="3"/>
+    <rect x="55" y="30" width="6" height="80" fill="#1a1a2e" rx="3 0 0 3"/>
+    <text x="80" y="52" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="#1a1a2e">1. Willing participants</text>
+    <text x="80" y="70" font-family="IBM Plex Sans" font-size="11" fill="#666">Both parties enter voluntarily, with the ability to walk away.</text>
+    <text x="80" y="86" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Every transaction is proof of value creation for both sides.</text>
+    <text x="580" y="75" font-family="IBM Plex Sans" font-size="11.5" fill="#aaa" text-anchor="end">When violated →</text>
+    <text x="580" y="90" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#E3120B" text-anchor="end">coercion, extraction</text>
+    
+    <!-- Condition 2 -->
+    <rect x="55" y="120" width="590" height="80" fill="none" stroke="#1a1a2e" stroke-width="1" rx="3"/>
+    <rect x="55" y="120" width="6" height="80" fill="#555" rx="3 0 0 3"/>
+    <text x="80" y="142" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="#1a1a2e">2. Adequate information</text>
+    <text x="80" y="160" font-family="IBM Plex Sans" font-size="11" fill="#666">Both parties know what they're exchanging. No fraud, no hidden defects.</text>
+    <text x="80" y="176" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Asymmetric information destroys surplus by enabling adverse selection.</text>
+    <text x="580" y="165" font-family="IBM Plex Sans" font-size="11.5" fill="#aaa" text-anchor="end">When violated →</text>
+    <text x="580" y="180" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#E3120B" text-anchor="end">fraud, lemons problem</text>
+    
+    <!-- Condition 3 -->
+    <rect x="55" y="210" width="590" height="80" fill="none" stroke="#1a1a2e" stroke-width="1" rx="3"/>
+    <rect x="55" y="210" width="6" height="80" fill="#888" rx="3 0 0 3"/>
+    <text x="80" y="232" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="#1a1a2e">3. Low transaction costs</text>
+    <text x="80" y="250" font-family="IBM Plex Sans" font-size="11" fill="#666">Search, verification, and enforcement costs must be below the surplus.</text>
+    <text x="80" y="266" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">If the cost of trading exceeds the gain, the trade never happens.</text>
+    <text x="580" y="255" font-family="IBM Plex Sans" font-size="11.5" fill="#aaa" text-anchor="end">When violated →</text>
+    <text x="580" y="270" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#E3120B" text-anchor="end">friction, stagnation</text>
+    
+    <!-- Condition 4 -->
+    <rect x="55" y="300" width="590" height="80" fill="none" stroke="#E3120B" stroke-width="1.5" rx="3"/>
+    <rect x="55" y="300" width="6" height="80" fill="#E3120B" rx="3 0 0 3"/>
+    <text x="80" y="322" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="#E3120B">4. A stable medium of exchange</text>
+    <text x="80" y="340" font-family="IBM Plex Sans" font-size="11" fill="#666">A shared token that is trusted, divisible, and stable enough to hold between transactions.</text>
+    <text x="80" y="356" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">This is the condition this book is about. The protocol must be right.</text>
+    <text x="580" y="345" font-family="IBM Plex Sans" font-size="11.5" fill="#aaa" text-anchor="end">When violated →</text>
+    <text x="580" y="360" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#E3120B" text-anchor="end">hoarding or hyperinflation</text>
+    
+    <!-- Bottom annotation -->
+    <line x1="55" y1="400" x2="645" y2="400" stroke="#e0e0e0" stroke-width="0.5"/>
+    <text x="350" y="426" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-style="italic" fill="#1a1a2e">All four conditions are necessary. Condition 4 is necessary and <tspan font-weight="600" fill="#E3120B">sufficient</tspan> to unlock the others at scale.</text>
+  </svg>
+  
+  <p class="caption"><strong>Key insight:</strong> Currency (Condition 4) is the meta-condition. It enables trust between strangers, reduces search costs, prevents the barter problem, and scales voluntarism beyond the village. Get the currency wrong, and conditions 1–3 collapse with it.</p>
+</div>
+</body>
+</html>

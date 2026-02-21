@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 4.1 — Protocol ≠ Medium</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 600px; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  /* Readability enhancements */
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 4.1 · Chapter 4</div>
+  <h1>Protocol ≠ Medium</h1>
+  <p class="subtitle">Every currency has exactly two separable components. The protocol is the informational layer — "dollar," "euro." The medium is the physical or electronic substrate. They are independent. The USD runs on four media simultaneously.</p>
+  
+  <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="420" fill="#fafaf8"/>
+    
+    <!-- Protocol header -->
+    <rect x="250" y="25" width="200" height="45" fill="#1a1a2e" rx="4"/>
+    <text x="350" y="42" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" letter-spacing="0.06em">PROTOCOL LAYER</text>
+    <text x="350" y="60" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="18" font-weight="600" fill="white">US Dollar ($)</text>
+    
+    <!-- Connecting lines from protocol to media -->
+    <line x1="280" y1="70" x2="130" y2="115" stroke="#1a1a2e" stroke-width="1"/>
+    <line x1="320" y1="70" x2="280" y2="115" stroke="#1a1a2e" stroke-width="1"/>
+    <line x1="380" y1="70" x2="430" y2="115" stroke="#1a1a2e" stroke-width="1"/>
+    <line x1="420" y1="70" x2="580" y2="115" stroke="#1a1a2e" stroke-width="1"/>
+    
+    <!-- Four media boxes -->
+    <!-- Paper -->
+    <rect x="50" y="115" width="160" height="75" fill="none" stroke="#d4d4d0" stroke-width="1" rx="3"/>
+    <text x="130" y="138" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a1a2e">Paper Notes</text>
+    <text x="130" y="156" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">~$2.3 trillion</text>
+    <text x="130" y="175" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#aaa">Physical bills &amp; coins</text>
+    
+    <!-- Bank deposits -->
+    <rect x="200" y="115" width="160" height="75" fill="none" stroke="#1a1a2e" stroke-width="1.5" rx="3"/>
+    <text x="280" y="138" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a1a2e">Bank Deposits</text>
+    <text x="280" y="156" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#E3120B" font-weight="500">~$18 trillion</text>
+    <text x="280" y="175" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#aaa">Electronic ledger entries</text>
+    
+    <!-- Fed balances -->
+    <rect x="350" y="115" width="160" height="75" fill="none" stroke="#d4d4d0" stroke-width="1" rx="3"/>
+    <text x="430" y="138" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a1a2e">Fed Balances</text>
+    <text x="430" y="156" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">~$3 trillion</text>
+    <text x="430" y="175" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#aaa">Reserve balances</text>
+    
+    <!-- Stablecoins -->
+    <rect x="500" y="115" width="160" height="75" fill="none" stroke="#d4d4d0" stroke-width="1" rx="3"/>
+    <text x="580" y="138" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a1a2e">Stablecoins</text>
+    <text x="580" y="156" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">~$200 billion</text>
+    <text x="580" y="175" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#aaa">USDC, USDT on blockchain</text>
+    
+    <!-- Arrow down to key point -->
+    <line x1="350" y1="210" x2="350" y2="240" stroke="#E3120B" stroke-width="1.5"/>
+    <polygon points="344,240 356,240 350,248" fill="#E3120B"/>
+    
+    <!-- The insight box -->
+    <rect x="120" y="255" width="460" height="55" fill="#fafaf8" stroke="#E3120B" stroke-width="1.5" rx="4"/>
+    <text x="350" y="278" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" fill="#1a1a2e">Same protocol. Same inflation rate. Same purchasing power.</text>
+    <text x="350" y="298" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-style="italic" fill="#E3120B">The medium changed. The dollar didn't.</text>
+    
+    <!-- Second section: the converse -->
+    <line x1="60" y1="330" x2="640" y2="330" stroke="#e0e0e0" stroke-width="0.5"/>
+    
+    <text x="60" y="355" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#6b6b73" letter-spacing="0.05em">THE CONVERSE IS EQUALLY TRUE</text>
+    
+    <!-- Same medium (blockchain) different protocols -->
+    <rect x="60" y="365" width="110" height="40" fill="#f7931a" opacity="0.12" stroke="#f7931a" stroke-width="1" rx="3"/>
+    <text x="115" y="390" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#f7931a">Bitcoin</text>
+    
+    <rect x="185" y="365" width="110" height="40" fill="#627eea" opacity="0.12" stroke="#627eea" stroke-width="1" rx="3"/>
+    <text x="240" y="390" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#627eea">Ethereum</text>
+    
+    <rect x="310" y="365" width="110" height="40" fill="#2775ca" opacity="0.12" stroke="#2775ca" stroke-width="1" rx="3"/>
+    <text x="365" y="390" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#2775ca">USDC</text>
+    
+    <rect x="435" y="365" width="110" height="40" fill="#26a17b" opacity="0.12" stroke="#26a17b" stroke-width="1" rx="3"/>
+    <text x="490" y="390" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#26a17b">USDT</text>
+    
+    <text x="580" y="378" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Same medium</text>
+    <text x="580" y="393" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">(blockchain)</text>
+    <text x="580" y="408" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#E3120B">Different protocols</text>
+  </svg>
+  
+  <p class="caption"><strong>Key insight:</strong> Bitcoin and USDC run on the same technological substrate. One is permanently in the asset state; the other is in the currency state. The difference is entirely protocol-level: fixed supply vs. pegged supply. <em>The protocol determines the state; the medium is neutral.</em></p>
+</div>
+</body>
+</html>

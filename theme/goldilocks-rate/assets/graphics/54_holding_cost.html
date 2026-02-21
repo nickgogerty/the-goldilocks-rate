@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 13.2 — Real Holding Cost Comparison</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 40px 20px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 28px; max-width: 620px; }
+  .caption { margin-top: 20px; font-size: 12px; color: #888; line-height: 1.6; border-top: 1px solid #e0e0e0; padding-top: 12px; }
+  .caption strong { color: #555; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 13.2 · Chapter 13</div>
+  <h1>Real Holding Cost Comparison</h1>
+  <p class="subtitle">Holding cost = inflation − growth. It is the annual "tax" on holding cash instead of spending or investing it. At π* ≈ g + ε, the holding cost is barely positive — just enough to keep money flowing without triggering flight.</p>
+
+  <svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="380" fill="#fafaf8"/>
+
+    <!-- Three scenarios side by side -->
+    <!-- Scenario headers -->
+    <text x="140" y="35" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#3a5a8c">π = 0%</text>
+    <text x="350" y="35" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#1a6b3a">π = 2%</text>
+    <text x="560" y="35" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#c9a832">π = 4%</text>
+
+    <!-- Zero line for holding cost reference -->
+    <line x1="30" y1="170" x2="670" y2="170" stroke="#1a1a2e" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <text x="682" y="174" font-family="IBM Plex Sans" font-size="8" fill="#888">zero</text>
+
+    <!-- SCENARIO 1: π = 0% -->
+    <rect x="40" y="52" width="200" height="260" fill="#f0f2f8" stroke="#3a5a8c" stroke-width="1" rx="5"/>
+
+    <!-- Stacked bar: inflation 0%, growth 2% -->
+    <text x="80" y="80" font-family="IBM Plex Sans" font-size="10" fill="#888">Inflation:</text>
+    <rect x="145" y="70" width="2" height="12" fill="#3a5a8c" rx="1"/>
+    <text x="155" y="80" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#3a5a8c">0%</text>
+
+    <text x="80" y="102" font-family="IBM Plex Sans" font-size="10" fill="#888">Growth:</text>
+    <rect x="145" y="92" width="40" height="12" fill="#1a6b3a" opacity="0.4" rx="1"/>
+    <text x="190" y="102" font-family="IBM Plex Sans" font-size="11" fill="#1a6b3a">2%</text>
+
+    <line x1="60" y1="118" x2="220" y2="118" stroke="#e0e0e0" stroke-width="0.5"/>
+
+    <text x="80" y="140" font-family="IBM Plex Sans" font-size="10" fill="#888">Holding cost:</text>
+    <text x="140" y="160" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="28" font-weight="600" fill="#3a5a8c">−2%</text>
+
+    <!-- Bar extending downward (negative = reward) -->
+    <rect x="110" y="170" width="60" height="40" fill="#3a5a8c" opacity="0.2" rx="2"/>
+    <text x="140" y="228" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#3a5a8c" font-weight="500">Cash earns 2%/yr</text>
+
+    <text x="60" y="258" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B">Problem:</text>
+    <text x="60" y="275" font-family="IBM Plex Sans" font-size="10" fill="#555">Rational to hoard cash.</text>
+    <text x="60" y="290" font-family="IBM Plex Sans" font-size="10" fill="#555">Spending punished.</text>
+    <text x="60" y="305" font-family="IBM Plex Sans" font-size="10" fill="#E3120B">→ Asset state</text>
+
+    <!-- SCENARIO 2: π = 2% (Goldilocks) -->
+    <rect x="250" y="52" width="200" height="260" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="2" rx="5"/>
+
+    <text x="290" y="80" font-family="IBM Plex Sans" font-size="10" fill="#888">Inflation:</text>
+    <rect x="355" y="70" width="40" height="12" fill="#E3120B" opacity="0.3" rx="1"/>
+    <text x="400" y="80" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">2%</text>
+
+    <text x="290" y="102" font-family="IBM Plex Sans" font-size="10" fill="#888">Growth:</text>
+    <rect x="355" y="92" width="40" height="12" fill="#1a6b3a" opacity="0.4" rx="1"/>
+    <text x="400" y="102" font-family="IBM Plex Sans" font-size="11" fill="#1a6b3a">2%</text>
+
+    <line x1="270" y1="118" x2="430" y2="118" stroke="#e0e0e0" stroke-width="0.5"/>
+
+    <text x="290" y="140" font-family="IBM Plex Sans" font-size="10" fill="#888">Holding cost:</text>
+    <text x="350" y="160" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="28" font-weight="600" fill="#1a6b3a">~0%</text>
+
+    <!-- Tiny bar at zero -->
+    <rect x="320" y="168" width="60" height="4" fill="#1a6b3a" opacity="0.3" rx="1"/>
+    <text x="350" y="190" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#1a6b3a" font-weight="500">Nearly free to hold</text>
+
+    <text x="270" y="218" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#1a6b3a">Result:</text>
+    <text x="270" y="235" font-family="IBM Plex Sans" font-size="10" fill="#555">No incentive to hoard.</text>
+    <text x="270" y="250" font-family="IBM Plex Sans" font-size="10" fill="#555">No incentive to panic-spend.</text>
+    <text x="270" y="265" font-family="IBM Plex Sans" font-size="10" fill="#555">Rational to transact normally.</text>
+    <text x="270" y="283" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#1a6b3a">→ Maximum flow</text>
+
+    <!-- SCENARIO 3: π = 4% -->
+    <rect x="460" y="52" width="200" height="260" fill="#f5f0ea" stroke="#c9a832" stroke-width="1" rx="5"/>
+
+    <text x="500" y="80" font-family="IBM Plex Sans" font-size="10" fill="#888">Inflation:</text>
+    <rect x="565" y="70" width="60" height="12" fill="#E3120B" opacity="0.3" rx="1"/>
+    <text x="630" y="80" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">4%</text>
+
+    <text x="500" y="102" font-family="IBM Plex Sans" font-size="10" fill="#888">Growth:</text>
+    <rect x="565" y="92" width="40" height="12" fill="#1a6b3a" opacity="0.4" rx="1"/>
+    <text x="610" y="102" font-family="IBM Plex Sans" font-size="11" fill="#1a6b3a">2%</text>
+
+    <line x1="480" y1="118" x2="640" y2="118" stroke="#e0e0e0" stroke-width="0.5"/>
+
+    <text x="500" y="140" font-family="IBM Plex Sans" font-size="10" fill="#888">Holding cost:</text>
+    <text x="560" y="160" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="28" font-weight="600" fill="#c9a832">+2%</text>
+
+    <!-- Bar extending upward (positive = tax) -->
+    <rect x="530" y="130" width="60" height="40" fill="#c9a832" opacity="0.2" rx="2"/>
+    <text x="560" y="125" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#c9a832" font-weight="500">Cash taxed 2%/yr</text>
+
+    <text x="480" y="228" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B">Problem:</text>
+    <text x="480" y="245" font-family="IBM Plex Sans" font-size="10" fill="#555">Pressure to spend faster.</text>
+    <text x="480" y="260" font-family="IBM Plex Sans" font-size="10" fill="#555">Savings penalised.</text>
+    <text x="480" y="275" font-family="IBM Plex Sans" font-size="10" fill="#555">Beginning of wasting.</text>
+    <text x="480" y="293" font-family="IBM Plex Sans" font-size="10" fill="#c9a832">→ Mild wasting state</text>
+
+    <!-- Bottom -->
+    <line x1="30" y1="325" x2="670" y2="325" stroke="#e0e0e0" stroke-width="0.5"/>
+    <rect x="55" y="338" width="590" height="34" fill="none" stroke="#1a6b3a" stroke-width="1" rx="3"/>
+    <text x="350" y="357" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" fill="#1a1a2e">At π* ≈ g + ε, the holding cost ≈ ε ≈ 0.5–1%. <tspan font-style="italic" fill="#1a6b3a">Just enough friction to keep money moving.</tspan></text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> The Goldilocks rate produces a holding cost that is barely positive: not enough to notice, but enough to prevent hoarding. It is the monetary equivalent of a gentle current in a river — the water flows naturally, without anyone needing to push it.</p>
+</div>
+</body>
+</html>

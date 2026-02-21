@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 3.2 — The Gold Standard Deflation Problem</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 40px 20px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 28px; max-width: 600px; }
+  .caption { margin-top: 20px; font-size: 12px; color: #888; line-height: 1.6; border-top: 1px solid #e0e0e0; padding-top: 12px; }
+  .caption strong { color: #555; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 3.2 · Chapter 3</div>
+  <h1>The Gold Standard's Deflation Problem</h1>
+  <p class="subtitle">When economic output grows faster than the gold supply, each unit of currency buys more over time. Sounds great — until you realise it rewards hoarding and punishes investment. The currency drifts into the asset state.</p>
+  
+  <svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="380" fill="#fafaf8"/>
+    
+    <!-- Chart -->
+    <text x="55" y="22" font-family="IBM Plex Sans" font-size="10" fill="#888">Indexed: 1870 = 100</text>
+    
+    <!-- Y-axis -->
+    <text x="42" y="48" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">350</text>
+    <text x="42" y="108" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">280</text>
+    <text x="42" y="168" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">210</text>
+    <text x="42" y="228" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">140</text>
+    <text x="42" y="280" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">100</text>
+    
+    <!-- Gridlines -->
+    <line x1="50" y1="45" x2="660" y2="45" stroke="#ebebeb" stroke-width="0.5"/>
+    <line x1="50" y1="105" x2="660" y2="105" stroke="#ebebeb" stroke-width="0.5"/>
+    <line x1="50" y1="165" x2="660" y2="165" stroke="#ebebeb" stroke-width="0.5"/>
+    <line x1="50" y1="225" x2="660" y2="225" stroke="#ebebeb" stroke-width="0.5"/>
+    <line x1="50" y1="278" x2="660" y2="278" stroke="#ebebeb" stroke-width="0.5"/>
+    
+    <!-- X-axis -->
+    <text x="50" y="308" font-family="IBM Plex Sans" font-size="9" fill="#888">1870</text>
+    <text x="186" y="308" font-family="IBM Plex Sans" font-size="9" fill="#888">1880</text>
+    <text x="322" y="308" font-family="IBM Plex Sans" font-size="9" fill="#888">1890</text>
+    <text x="458" y="308" font-family="IBM Plex Sans" font-size="9" fill="#888">1900</text>
+    <text x="594" y="308" font-family="IBM Plex Sans" font-size="9" fill="#888">1910</text>
+    <text x="645" y="308" font-family="IBM Plex Sans" font-size="9" fill="#888">1914</text>
+    
+    <!-- The gap between lines = deflationary pressure -->
+    <!-- Fill the gap -->
+    <polygon points="50,278 118,265 186,248 254,232 322,215 390,195 458,170 526,148 594,125 645,110 645,248 594,250 526,255 458,258 390,261 322,264 254,268 186,272 118,275 50,278"
+      fill="#3a5a8c" opacity="0.08"/>
+    
+    <!-- Real GDP line (growing faster) -->
+    <polyline points="50,278 118,265 186,248 254,232 322,215 390,195 458,170 526,148 594,125 645,110"
+      fill="none" stroke="#1a1a2e" stroke-width="2"/>
+    
+    <!-- Gold supply line (growing slower) -->
+    <polyline points="50,278 118,275 186,272 254,268 322,264 390,261 458,258 526,255 594,250 645,248"
+      fill="none" stroke="#c9a832" stroke-width="2" stroke-dasharray="6,3"/>
+    
+    <!-- Gap annotation -->
+    <line x1="526" y1="148" x2="526" y2="255" stroke="#3a5a8c" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="540" y="195" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#3a5a8c">Gap =</text>
+    <text x="540" y="209" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#3a5a8c">deflationary</text>
+    <text x="540" y="223" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#3a5a8c">pressure</text>
+    
+    <!-- Labels on lines -->
+    <text x="660" y="107" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#1a1a2e">Real GDP</text>
+    <text x="660" y="120" font-family="IBM Plex Sans" font-size="9" fill="#888">(~2.5%/yr)</text>
+    
+    <text x="660" y="245" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#c9a832">Gold supply</text>
+    <text x="660" y="258" font-family="IBM Plex Sans" font-size="9" fill="#888">(~1.5%/yr)</text>
+    
+    <!-- Bottom explanation -->
+    <line x1="50" y1="325" x2="660" y2="325" stroke="#e0e0e0" stroke-width="0.5"/>
+    
+    <text x="55" y="348" font-family="Source Serif 4, Georgia" font-size="12" fill="#1a1a2e">The arithmetic is inescapable: if output grows at 2.5% and gold supply at 1.5%,</text>
+    <text x="55" y="366" font-family="Source Serif 4, Georgia" font-size="12" fill="#1a1a2e">prices must fall ~1% per year. Holding cash <tspan font-style="italic" fill="#3a5a8c">pays you</tspan>. Why invest?</text>
+  </svg>
+  
+  <p class="caption"><strong>Source:</strong> Stylised from Bordo (1999), historical gold production estimates, and Maddison GDP series. The classical gold standard era (1870–1914) saw persistent deflationary episodes, punctuated by panics in 1873, 1893, and 1907 — all driven by insufficient money supply growth relative to real output.</p>
+</div>
+</body>
+</html>

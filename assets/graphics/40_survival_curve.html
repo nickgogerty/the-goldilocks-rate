@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 9.3 — The Survival Curve</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  /* Readability enhancements */
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 9.3 · Chapter 9</div>
+  <h1>The Survival Curve</h1>
+  <p class="subtitle">A Kaplan-Meier style curve for 95 currencies. The steep early drop means the first 30 years are the most dangerous. If a currency survives past 50, it has a much higher chance of reaching 100+.</p>
+
+  <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="320" fill="#fafaf8"/>
+
+    <!-- Y-axis: Survival probability -->
+    <text x="15" y="145" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" transform="rotate(-90, 15, 145)" text-anchor="middle">Survival probability (%)</text>
+    <text x="42" y="52" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">100%</text>
+    <text x="42" y="102" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">75%</text>
+    <text x="42" y="152" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">50%</text>
+    <text x="42" y="202" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">25%</text>
+    <text x="42" y="252" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">0%</text>
+
+    <line x1="50" y1="50" x2="640" y2="50" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="100" x2="640" y2="100" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="150" x2="640" y2="150" stroke="#e2e2e2" stroke-width="0.6" stroke-dasharray="4,4"/>
+    <line x1="50" y1="200" x2="640" y2="200" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="250" x2="640" y2="250" stroke="#e2e2e2" stroke-width="0.6"/>
+
+    <!-- X-axis -->
+    <line x1="50" y1="250" x2="640" y2="250" stroke="#1a1a2e" stroke-width="1"/>
+    <text x="50" y="270" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">0</text>
+    <text x="108" y="270" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">10</text>
+    <text x="170" y="270" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">20</text>
+    <text x="228" y="270" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">30</text>
+    <text x="285" y="270" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">50</text>
+    <text x="370" y="270" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">75</text>
+    <text x="460" y="270" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">100</text>
+    <text x="550" y="270" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">200</text>
+    <text x="620" y="270" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">500+</text>
+    <text x="350" y="290" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Years since issuance →</text>
+
+    <!-- Shaded area under curve -->
+    <polygon points="50,50 108,82 170,118 228,150 285,178 370,198 460,215 550,228 620,238 640,240 640,250 50,250"
+      fill="#E3120B" opacity="0.06"/>
+
+    <!-- Step-function survival curve -->
+    <polyline points="50,50 50,50 108,50 108,82 170,82 170,118 228,118 228,150 285,150 285,178 370,178 370,198 460,198 460,215 550,215 550,228 620,228 620,238 640,238"
+      fill="none" stroke="#E3120B" stroke-width="2.5"/>
+
+    <!-- 50% line intersection -->
+    <line x1="50" y1="150" x2="228" y2="150" stroke="#E3120B" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <line x1="228" y1="150" x2="228" y2="250" stroke="#E3120B" stroke-width="0.8" stroke-dasharray="3,3"/>
+    <circle cx="228" cy="150" r="4" fill="#E3120B"/>
+    <text x="233" y="145" font-family="Source Serif 4, Georgia" font-size="11" font-weight="600" fill="#E3120B">Median: ~27 yrs</text>
+
+    <!-- Danger zone bracket -->
+    <rect x="50" y="38" width="178" height="8" fill="#E3120B" opacity="0.2" rx="2"/>
+    <text x="139" y="35" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B">DANGER ZONE: 57% die here</text>
+
+    <!-- Safe zone -->
+    <text x="460" y="210" font-family="IBM Plex Sans" font-size="10" fill="#1a6b3a" font-weight="500">SURVIVORS</text>
+    <text x="460" y="222" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Flattening curve = increasing</text>
+    <text x="460" y="234" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">conditional survival odds</text>
+
+    <!-- Bottom -->
+    <line x1="50" y1="303" x2="640" y2="303" stroke="#e0e0e0" stroke-width="0.5"/>
+    <text x="55" y="322" font-family="Source Serif 4, Georgia" font-size="12" fill="#1a1a2e">The curve flattens after ~50 years. <tspan font-style="italic" fill="#E3120B">Survival breeds survival</tspan>: institutional trust compounds.</text>
+  </svg>
+
+  <p class="caption"><strong>Source:</strong> Stylised Kaplan-Meier from 95-currency dataset. The curve's shape mirrors biological survival curves: high infant mortality, declining hazard rate with age. This suggests that currency "fitness" is not fixed at birth but accumulates through network effects, institutional learning, and trust.</p>
+</div>
+</body>
+</html>

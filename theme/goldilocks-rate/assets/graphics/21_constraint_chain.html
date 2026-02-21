@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 4.5 — The Constraint Chain</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 40px 20px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 28px; max-width: 600px; }
+  .caption { margin-top: 20px; font-size: 12px; color: #888; line-height: 1.6; border-top: 1px solid #e0e0e0; padding-top: 12px; }
+  .caption strong { color: #555; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 4.5 · Chapter 4</div>
+  <h1>The Constraint Chain</h1>
+  <p class="subtitle">Each medium dominated until it hit a binding constraint. That constraint drove adoption of the next medium. The chain is not random — each transition solves exactly one bottleneck, then reveals the next.</p>
+  
+  <svg viewBox="0 0 700 560" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="560" fill="#fafaf8"/>
+    
+    <!-- Vertical chain layout -->
+    
+    <!-- Node 1: Cattle -->
+    <rect x="50" y="15" width="180" height="56" fill="#fafaf8" stroke="#1a1a2e" stroke-width="1.5" rx="4"/>
+    <text x="140" y="38" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#1a1a2e">Cattle</text>
+    <text x="140" y="55" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#888">~9000 BC</text>
+    
+    <!-- Constraint arrow 1 -->
+    <line x1="140" y1="71" x2="140" y2="105" stroke="#E3120B" stroke-width="1.5"/>
+    <polygon points="134,105 146,105 140,113" fill="#E3120B"/>
+    <rect x="250" y="72" width="400" height="38" fill="#fdf2f0" rx="3"/>
+    <text x="260" y="88" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B">Binding constraint: INDIVISIBILITY</text>
+    <text x="260" y="102" font-family="IBM Plex Sans" font-size="10" fill="#888">Can't split a cow to buy bread. Minimum transaction size too large.</text>
+    
+    <!-- Node 2: Grain -->
+    <rect x="50" y="115" width="180" height="56" fill="#fafaf8" stroke="#1a1a2e" stroke-width="1.5" rx="4"/>
+    <text x="140" y="138" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#1a1a2e">Grain</text>
+    <text x="140" y="155" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#888">~3000 BC</text>
+    
+    <!-- Constraint arrow 2 -->
+    <line x1="140" y1="171" x2="140" y2="205" stroke="#E3120B" stroke-width="1.5"/>
+    <polygon points="134,205 146,205 140,213" fill="#E3120B"/>
+    <rect x="250" y="172" width="400" height="38" fill="#fdf2f0" rx="3"/>
+    <text x="260" y="188" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B">Binding constraint: DURABILITY + PORTABILITY</text>
+    <text x="260" y="202" font-family="IBM Plex Sans" font-size="10" fill="#888">Grain rots. Heavy per unit of value. Can't carry wealth across distances.</text>
+    
+    <!-- Node 3: Shells -->
+    <rect x="50" y="215" width="180" height="56" fill="#fafaf8" stroke="#1a1a2e" stroke-width="1.5" rx="4"/>
+    <text x="140" y="238" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#1a1a2e">Shells (Cowrie)</text>
+    <text x="140" y="255" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#888">~1200 BC</text>
+    
+    <!-- Constraint arrow 3 -->
+    <line x1="140" y1="271" x2="140" y2="305" stroke="#E3120B" stroke-width="1.5"/>
+    <polygon points="134,305 146,305 140,313" fill="#E3120B"/>
+    <rect x="250" y="272" width="400" height="38" fill="#fdf2f0" rx="3"/>
+    <text x="260" y="288" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B">Binding constraint: SUPPLY CONTROL</text>
+    <text x="260" y="302" font-family="IBM Plex Sans" font-size="10" fill="#888">Europeans flooded markets with imported shells → hyperinflation. No scarcity limit.</text>
+    
+    <!-- Node 4: Metal Coin -->
+    <rect x="50" y="315" width="180" height="56" fill="#fafaf8" stroke="#1a1a2e" stroke-width="1.5" rx="4"/>
+    <text x="140" y="338" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#1a1a2e">Metal Coin</text>
+    <text x="140" y="355" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#888">~650 BC</text>
+    
+    <!-- Constraint arrow 4 -->
+    <line x1="140" y1="371" x2="140" y2="405" stroke="#E3120B" stroke-width="1.5"/>
+    <polygon points="134,405 146,405 140,413" fill="#E3120B"/>
+    <rect x="250" y="372" width="400" height="38" fill="#fdf2f0" rx="3"/>
+    <text x="260" y="388" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B">Binding constraint: SCALE (portability at volume)</text>
+    <text x="260" y="402" font-family="IBM Plex Sans" font-size="10" fill="#888">A merchant's gold weighs too much for long-distance trade. Theft risk on roads.</text>
+    
+    <!-- Node 5: Paper -->
+    <rect x="50" y="415" width="180" height="56" fill="#fafaf8" stroke="#1a1a2e" stroke-width="1.5" rx="4"/>
+    <text x="140" y="438" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#1a1a2e">Paper</text>
+    <text x="140" y="455" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#888">~1694</text>
+    
+    <!-- Constraint arrow 5 -->
+    <line x1="140" y1="471" x2="140" y2="505" stroke="#E3120B" stroke-width="1.5"/>
+    <polygon points="134,505 146,505 140,513" fill="#E3120B"/>
+    <rect x="250" y="472" width="400" height="38" fill="#fdf2f0" rx="3"/>
+    <text x="260" y="488" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B">Binding constraint: SPEED + DIVISIBILITY at scale</text>
+    <text x="260" y="502" font-family="IBM Plex Sans" font-size="10" fill="#888">Can't split a £50 note into £0.003. Can't clear millions of transactions per second.</text>
+    
+    <!-- Node 6: Electronic (highlighted) -->
+    <rect x="50" y="515" width="180" height="40" fill="#1a1a2e" rx="4"/>
+    <text x="140" y="536" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="white">Electronic</text>
+    <text x="140" y="550" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">~1960s</text>
+    
+    <!-- Final constraint -->
+    <rect x="250" y="518" width="400" height="38" fill="#f0f5ee" rx="3" stroke="#1a6b3a" stroke-width="1"/>
+    <text x="260" y="534" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#1a6b3a">Remaining constraint: PROTOCOL DESIGN ONLY</text>
+    <text x="260" y="548" font-family="IBM Plex Sans" font-size="10" fill="#888">The medium is solved. Only question left: what inflation rate? → The Goldilocks Rate.</text>
+  </svg>
+  
+  <p class="caption"><strong>Key insight:</strong> The history of money is a constraint-relaxation chain. Each medium solved the previous bottleneck and revealed a new one. Electronic money solves all medium-level constraints simultaneously. The only remaining constraint is protocol-level: the inflation rate. That is the question this book answers.</p>
+</div>
+</body>
+</html>

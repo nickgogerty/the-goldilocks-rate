@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 1.4 — Velocity of Money</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 32px; max-width: 600px; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  /* Readability enhancements */
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 1.4 · Chapter 1</div>
+  <h1>Velocity Is Not Constant</h1>
+  <p class="subtitle">How many times each dollar changes hands per year. The Quantity Theory of Money assumes this is stable. It isn't — velocity has fallen by half since 1997, refuting a core premise of monetarist theory.</p>
+  
+  <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="400" fill="#fafaf8"/>
+    
+    <!-- Chart area -->
+    <!-- Y-axis -->
+    <text x="48" y="38" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="end">2.2</text>
+    <text x="48" y="98" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="end">2.0</text>
+    <text x="48" y="158" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="end">1.8</text>
+    <text x="48" y="218" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="end">1.6</text>
+    <text x="48" y="278" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="end">1.4</text>
+    <text x="48" y="338" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="end">1.2</text>
+    
+    <!-- Gridlines -->
+    <line x1="55" y1="35" x2="670" y2="35" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="55" y1="95" x2="670" y2="95" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="55" y1="155" x2="670" y2="155" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="55" y1="215" x2="670" y2="215" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="55" y1="275" x2="670" y2="275" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="55" y1="335" x2="670" y2="335" stroke="#e2e2e2" stroke-width="0.6"/>
+    
+    <!-- X-axis labels -->
+    <text x="55" y="360" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">1960</text>
+    <text x="147" y="360" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">1970</text>
+    <text x="239" y="360" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">1980</text>
+    <text x="331" y="360" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">1990</text>
+    <text x="424" y="360" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">2000</text>
+    <text x="516" y="360" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">2010</text>
+    <text x="608" y="360" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">2020</text>
+    
+    <!-- Recession shading (key periods) -->
+    <rect x="239" y="35" width="20" height="305" fill="#f0f0ee" opacity="0.6"/><!-- 1980-82 -->
+    <rect x="338" y="35" width="10" height="305" fill="#f0f0ee" opacity="0.6"/><!-- 1990-91 -->
+    <rect x="418" y="35" width="8" height="305" fill="#f0f0ee" opacity="0.6"/><!-- 2001 -->
+    <rect x="487" y="35" width="12" height="305" fill="#f0f0ee" opacity="0.6"/><!-- 2008-09 -->
+    <rect x="563" y="35" width="8" height="305" fill="#f0f0ee" opacity="0.6"/><!-- 2020 -->
+    
+    <!-- Velocity line (M2) - stylized based on FRED data -->
+    <!-- 1960: ~1.7, 1970: ~1.7, 1980: ~1.8, 1990: ~1.85, 1997: ~2.1 (peak), 2000: ~2.05, 2005: ~1.95, 2008: ~1.8, 2010: ~1.7, 2015: ~1.5, 2019: ~1.4, 2020: ~1.1, 2024: ~1.2 -->
+    <polyline 
+      points="55,188 70,190 85,185 100,182 115,180 130,178 147,186 160,182 175,178 190,170 205,165 220,158 239,148 250,145 260,155 275,160 290,148 305,140 320,135 335,128 345,115 355,105 365,95 375,88 385,82 395,78 405,75 415,82 425,88 435,100 445,115 455,128 465,140 475,150 485,160 495,185 505,200 515,215 525,228 535,240 545,255 555,270 565,292 572,310 578,325 585,318 595,305 605,295 615,300 625,295 640,298 655,300 665,303"
+      fill="none" stroke="#E3120B" stroke-width="2"/>
+    
+    <!-- Peak annotation -->
+    <circle cx="395" cy="78" r="3" fill="#E3120B"/>
+    <line x1="395" y1="60" x2="395" y2="72" stroke="#E3120B" stroke-width="0.8" stroke-dasharray="2,2"/>
+    <text x="395" y="55" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#E3120B">Peak: 2.1</text>
+    <text x="395" y="45" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1997</text>
+    
+    <!-- COVID trough -->
+    <circle cx="572" cy="325" r="3" fill="#E3120B"/>
+    <line x1="572" y1="325" x2="615" y2="315" stroke="#888" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <text x="625" y="310" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">COVID: 1.1</text>
+    
+    <!-- Current value -->
+    <circle cx="665" cy="303" r="3" fill="#E3120B"/>
+    <text x="670" y="300" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#E3120B">1.2</text>
+    
+    <!-- Y-axis title -->
+    <text x="12" y="190" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" transform="rotate(-90, 12, 190)" text-anchor="middle">GDP ÷ M2 Money Supply</text>
+    
+    <!-- "Not constant" annotation -->
+    <rect x="100" y="370" width="560" height="22" fill="none"/>
+    <text x="350" y="386" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#6b6b73">Velocity fell 43% from peak to COVID trough — the Quantity Theory's "constant" is anything but</text>
+  </svg>
+  
+  <p class="caption"><strong>Source:</strong> Federal Reserve Economic Data (FRED), M2 Money Stock velocity. Grey bars indicate US recessions. The declining trend since 1997 reflects both the growth of financial assets and changing monetary transmission mechanics.</p>
+</div>
+</body>
+</html>

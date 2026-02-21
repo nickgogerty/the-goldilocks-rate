@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 2.3 — Cowrie: The First Network Currency</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 32px; max-width: 580px; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  /* Readability enhancements */
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 2.3 · Chapter 2</div>
+  <h1>Cowrie: The First Network Currency</h1>
+  <p class="subtitle">A small shell with zero intrinsic value circulated across three continents for 3,000 years. It succeeded because it scored well on dimensions that cattle and grain did not — then died when Europeans flooded the supply.</p>
+  
+  <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="440" fill="#fafaf8"/>
+    
+    <!-- Simplified world map outline - abstracted as regions -->
+    <!-- Africa -->
+    <ellipse cx="310" cy="200" rx="80" ry="110" fill="none" stroke="#d4d4d0" stroke-width="1"/>
+    <text x="310" y="200" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#aaa">Africa</text>
+    
+    <!-- South/East Asia -->
+    <ellipse cx="520" cy="160" rx="100" ry="80" fill="none" stroke="#d4d4d0" stroke-width="1"/>
+    <text x="520" y="150" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#aaa">South &amp;</text>
+    <text x="520" y="164" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#aaa">East Asia</text>
+    
+    <!-- China -->
+    <ellipse cx="560" cy="100" rx="60" ry="40" fill="none" stroke="#d4d4d0" stroke-width="1"/>
+    <text x="560" y="104" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#aaa">China</text>
+    
+    <!-- Pacific -->
+    <ellipse cx="640" cy="230" rx="40" ry="50" fill="none" stroke="#d4d4d0" stroke-width="1"/>
+    <text x="640" y="230" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#aaa">Pacific</text>
+    
+    <!-- Europe -->
+    <ellipse cx="270" cy="80" rx="60" ry="35" fill="none" stroke="#d4d4d0" stroke-width="1"/>
+    <text x="270" y="82" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#aaa">Europe</text>
+    
+    <!-- Maldives: SOURCE -->
+    <circle cx="460" cy="220" r="12" fill="#E3120B" opacity="0.2" stroke="#E3120B" stroke-width="1.5"/>
+    <circle cx="460" cy="220" r="4" fill="#E3120B"/>
+    <text x="460" y="242" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#E3120B">Maldives</text>
+    <text x="460" y="254" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#E3120B">SOURCE</text>
+    
+    <!-- Trade routes as curves from Maldives -->
+    <!-- To China -->
+    <path d="M 472,216 Q 510,150 555,110" fill="none" stroke="#E3120B" stroke-width="1.2" opacity="0.4" stroke-dasharray="4,3"/>
+    <text x="520" y="86" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">~1200 BC</text>
+    
+    <!-- To India/SE Asia -->
+    <path d="M 470,210 Q 510,190 540,180" fill="none" stroke="#E3120B" stroke-width="1.2" opacity="0.4"/>
+    
+    <!-- To East Africa -->
+    <path d="M 448,220 Q 400,220 340,210" fill="none" stroke="#E3120B" stroke-width="1.2" opacity="0.4" stroke-dasharray="4,3"/>
+    
+    <!-- To West Africa -->
+    <path d="M 448,225 Q 380,260 300,240" fill="none" stroke="#E3120B" stroke-width="1.2" opacity="0.4" stroke-dasharray="4,3"/>
+    <text x="290" y="260" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">~1000 AD</text>
+    
+    <!-- To Pacific -->
+    <path d="M 472,225 Q 560,250 630,240" fill="none" stroke="#E3120B" stroke-width="1.2" opacity="0.4" stroke-dasharray="4,3"/>
+    
+    <!-- European supply shock arrow -->
+    <path d="M 270,95 Q 320,130 370,170 Q 420,200 445,215" fill="none" stroke="#E3120B" stroke-width="2.5" opacity="0.6"/>
+    <text x="310" y="130" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#E3120B">European traders</text>
+    <text x="310" y="142" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">ship by the tonne</text>
+    <text x="310" y="154" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">→ hyperinflation</text>
+    
+    <!-- Divider -->
+    <line x1="40" y1="300" x2="660" y2="300" stroke="#e0e0e0" stroke-width="0.5"/>
+    
+    <!-- Scorecard: why cowries worked -->
+    <text x="40" y="325" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#6b6b73" letter-spacing="0.06em">WHY IT WORKED</text>
+    
+    <text x="40" y="348" font-family="IBM Plex Sans" font-size="11" fill="#555">Durable — lasts centuries without degradation</text>
+    <text x="40" y="366" font-family="IBM Plex Sans" font-size="11" fill="#555">Portable — light, small, easy to carry in bulk</text>
+    <text x="40" y="384" font-family="IBM Plex Sans" font-size="11" fill="#555">Uniform — each shell roughly equivalent</text>
+    <text x="40" y="402" font-family="IBM Plex Sans" font-size="11" fill="#555">Near-zero intrinsic value — foreshadowing fiat</text>
+    
+    <text x="400" y="325" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B" letter-spacing="0.06em">WHY IT DIED</text>
+    
+    <text x="400" y="348" font-family="IBM Plex Sans" font-size="11" fill="#555">Supply uncontrolled — no central authority</text>
+    <text x="400" y="366" font-family="IBM Plex Sans" font-size="11" fill="#555">Europeans harvested by the tonne</text>
+    <text x="400" y="384" font-family="IBM Plex Sans" font-size="11" fill="#555">Massive supply shock → purchasing power collapse</text>
+    <text x="400" y="402" font-family="IBM Plex Sans" font-size="11" fill="#E3120B" font-weight="500">First recorded hyperinflation from supply flooding</text>
+    
+    <!-- Bottom -->
+    <text x="350" y="435" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#6b6b73">Lesson: even the perfect medium fails if the supply protocol can be captured by outsiders</text>
+  </svg>
+  
+  <p class="caption"><strong>Key insight:</strong> The cowrie was history's proof-of-concept for fiat: a token with no intrinsic value that worked purely through network belief. Its failure — supply flooding — is the same failure mode that kills modern currencies. The solution is the same too: credible supply control.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 3.4 — Bitcoin: Permanent Asset State</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 40px 20px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 28px; max-width: 600px; }
+  .caption { margin-top: 20px; font-size: 12px; color: #888; line-height: 1.6; border-top: 1px solid #e0e0e0; padding-top: 12px; }
+  .caption strong { color: #555; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 3.4 · Chapter 3</div>
+  <h1>Bitcoin: Designed for the Asset State</h1>
+  <p class="subtitle">A fixed supply of 21 million tokens in a growing economy guarantees permanent deflation. Every purchase has an opportunity cost: "I could have held." This is precisely the asset state — and it's built into the protocol.</p>
+  
+  <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="400" fill="#fafaf8"/>
+    
+    <!-- Chart area -->
+    <text x="55" y="22" font-family="IBM Plex Sans" font-size="10" fill="#888">Indexed supply, stylised projection</text>
+    
+    <!-- Y-axis -->
+    <text x="42" y="55" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">21M</text>
+    <text x="42" y="148" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">15M</text>
+    <text x="42" y="240" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">10M</text>
+    
+    <!-- Cap line -->
+    <line x1="50" y1="52" x2="650" y2="52" stroke="#E3120B" stroke-width="1" stroke-dasharray="6,4"/>
+    <text x="655" y="48" font-family="IBM Plex Sans" font-size="9" font-weight="600" fill="#E3120B">21M cap</text>
+    
+    <!-- Gridlines -->
+    <line x1="50" y1="145" x2="650" y2="145" stroke="#ebebeb" stroke-width="0.5"/>
+    <line x1="50" y1="238" x2="650" y2="238" stroke="#ebebeb" stroke-width="0.5"/>
+    
+    <!-- X-axis -->
+    <text x="50" y="305" font-family="IBM Plex Sans" font-size="9" fill="#888">2009</text>
+    <text x="170" y="305" font-family="IBM Plex Sans" font-size="9" fill="#888">2016</text>
+    <text x="290" y="305" font-family="IBM Plex Sans" font-size="9" fill="#888">2024</text>
+    <text x="420" y="305" font-family="IBM Plex Sans" font-size="9" fill="#888">2032</text>
+    <text x="540" y="305" font-family="IBM Plex Sans" font-size="9" fill="#888">2040</text>
+    <text x="630" y="305" font-family="IBM Plex Sans" font-size="9" fill="#888">2140</text>
+    
+    <!-- BTC supply curve (asymptotic to 21M) -->
+    <polyline points="50,285 80,240 110,200 140,170 170,148 200,130 230,118 260,108 290,96 320,88 350,82 380,76 420,70 460,66 500,62 540,58 580,56 620,54 650,53"
+      fill="none" stroke="#f7931a" stroke-width="2.5"/>
+    
+    <!-- Global GDP line (keeps growing) - separate visual -->
+    <polyline points="50,240 80,235 110,230 140,224 170,218 200,210 230,200 260,190 290,178 320,165 350,150 380,135 420,115 460,95 500,72 540,52 580,35 620,20"
+      fill="none" stroke="#1a1a2e" stroke-width="1.5" stroke-dasharray="5,3"/>
+    
+    <!-- Labels -->
+    <text x="655" y="56" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#f7931a">BTC supply</text>
+    <text x="625" y="22" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#1a1a2e">Economic output</text>
+    <text x="625" y="34" font-family="IBM Plex Sans" font-size="9" fill="#888">(keeps growing)</text>
+    
+    <!-- The growing gap = deflation -->
+    <!-- Shaded area between -->
+    <polygon points="290,96 320,88 350,82 380,76 420,70 460,66 500,62 540,58 580,56 620,54 620,20 580,35 540,52 500,72 460,95 420,115 380,135 350,150 320,165 290,178"
+      fill="#3a5a8c" opacity="0.06"/>
+    
+    <text x="480" y="82" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#3a5a8c">Growing gap =</text>
+    <text x="480" y="95" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#3a5a8c">permanent deflation</text>
+    
+    <!-- Halving markers -->
+    <line x1="120" y1="287" x2="120" y2="200" stroke="#f7931a" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <text x="120" y="296" text-anchor="middle" font-family="IBM Plex Sans" font-size="7" fill="#f7931a">halving</text>
+    
+    <line x1="218" y1="287" x2="218" y2="128" stroke="#f7931a" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <text x="218" y="296" text-anchor="middle" font-family="IBM Plex Sans" font-size="7" fill="#f7931a">halving</text>
+    
+    <line x1="310" y1="287" x2="310" y2="90" stroke="#f7931a" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <text x="310" y="296" text-anchor="middle" font-family="IBM Plex Sans" font-size="7" fill="#f7931a">halving</text>
+    
+    <!-- Bottom explanation -->
+    <line x1="50" y1="325" x2="650" y2="325" stroke="#e0e0e0" stroke-width="0.5"/>
+    
+    <!-- The logic chain -->
+    <text x="55" y="348" font-family="IBM Plex Sans" font-size="11" fill="#555">Fixed supply + growing economy → deflation → holding beats spending → currency stays in asset state</text>
+    
+    <text x="55" y="373" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#E3120B">This is not a bug. It is Bitcoin's design. And it is exactly why no one holds a Bitcoin mortgage.</text>
+    
+    <!-- Volatility comparison -->
+    <rect x="420" y="340" width="230" height="48" fill="#f0f0ee" rx="3"/>
+    <text x="430" y="357" font-family="IBM Plex Sans" font-size="10" fill="#888">BTC annualised volatility: <tspan font-weight="600" fill="#E3120B">35–55%</tspan></text>
+    <text x="430" y="375" font-family="IBM Plex Sans" font-size="10" fill="#888">EUR/USD volatility: <tspan font-weight="600" fill="#1a1a2e">6–9%</tspan></text>
+  </svg>
+  
+  <p class="caption"><strong>Key insight:</strong> Bitcoin's medium (blockchain) is excellent — high verifiability, global reach, no counterparty. Its <em>protocol</em> is the problem. Fixed supply guarantees the asset state. Good digital gold. Bad currency.</p>
+</div>
+</body>
+</html>

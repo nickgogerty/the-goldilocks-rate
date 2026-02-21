@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 2.5 — Electronic Money: Near-Perfect Scores</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 580px; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  /* Readability enhancements */
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 2.5 · Chapter 2</div>
+  <h1>Electronic Money: Near-Perfect Scores</h1>
+  <p class="subtitle">Across the key dimensions that determine a medium's fitness, electronic money scores at or near the optimum on every one. The medium is essentially solved. The only remaining question is the protocol — what inflation rate to run.</p>
+  
+  <svg viewBox="0 0 700 500" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="500" fill="#fafaf8"/>
+    
+    <!-- Radar chart center -->
+    <!-- 8 key dimensions arranged in a circle -->
+    <!-- Center at (350, 230), radius levels: 40, 80, 120, 160 -->
+    
+    <!-- Concentric rings -->
+    <circle cx="350" cy="225" r="40" fill="none" stroke="#e2e2e2" stroke-width="0.6"/>
+    <circle cx="350" cy="225" r="80" fill="none" stroke="#e2e2e2" stroke-width="0.6"/>
+    <circle cx="350" cy="225" r="120" fill="none" stroke="#e2e2e2" stroke-width="0.6"/>
+    <circle cx="350" cy="225" r="160" fill="none" stroke="#e2e2e2" stroke-width="0.6"/>
+    
+    <!-- Ring labels -->
+    <text x="354" y="235" font-family="IBM Plex Sans" font-size="10" fill="#ccc">1</text>
+    <text x="354" y="195" font-family="IBM Plex Sans" font-size="10" fill="#ccc">2</text>
+    <text x="354" y="155" font-family="IBM Plex Sans" font-size="10" fill="#ccc">3</text>
+    <text x="354" y="115" font-family="IBM Plex Sans" font-size="10" fill="#ccc">4</text>
+    <text x="354" y="72" font-family="IBM Plex Sans" font-size="10" fill="#ccc">5 (max)</text>
+    
+    <!-- 8 axes: 0°, 45°, 90°, 135°, 180°, 225°, 270°, 315° -->
+    <!-- Axis lines from center -->
+    <line x1="350" y1="225" x2="350" y2="55" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="350" y1="225" x2="470" y2="105" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="350" y1="225" x2="520" y2="225" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="350" y1="225" x2="470" y2="345" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="350" y1="225" x2="350" y2="395" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="350" y1="225" x2="230" y2="345" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="350" y1="225" x2="180" y2="225" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="350" y1="225" x2="230" y2="105" stroke="#e2e2e2" stroke-width="0.6"/>
+    
+    <!-- Dimension labels -->
+    <text x="350" y="42" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#1a1a2e">Divisibility</text>
+    <text x="488" y="96" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#1a1a2e">Portability</text>
+    <text x="535" y="229" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#1a1a2e">Durability</text>
+    <text x="488" y="362" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#1a1a2e">Uniformity</text>
+    <text x="350" y="410" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#1a1a2e">Verifiability</text>
+    <text x="200" y="362" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#1a1a2e" text-anchor="end">Supply control</text>
+    <text x="164" y="229" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#1a1a2e" text-anchor="end">Network reach</text>
+    <text x="200" y="96" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#1a1a2e" text-anchor="end">Transaction speed</text>
+    
+    <!-- Metal coin polygon (scores: Div=3, Port=2, Dur=4, Uni=3, Ver=3, Sup=2, Net=2, Spd=2) -->
+    <!-- Calculate points: score/5 × 170 from center -->
+    <!-- 0°: (350, 225-102) 45°: (350+48*0.707, 225-48*0.707)... simplified -->
+    <polygon points="350,123 398,177 418,225 398,273 350,293 302,273 282,225 302,177" 
+      fill="#d4d4d0" opacity="0.3" stroke="#999" stroke-width="1"/>
+    
+    <!-- Electronic money polygon (scores: Div=5, Port=5, Dur=5, Uni=5, Ver=4.5, Sup=4, Net=5, Spd=5) -->
+    <polygon points="350,55 463,98 520,225 463,352 350,381 248,328 186,225 248,105" 
+      fill="#E3120B" opacity="0.1" stroke="#E3120B" stroke-width="1.8"/>
+    
+    <!-- Points on electronic polygon -->
+    <circle cx="350" cy="55" r="3" fill="#E3120B"/>
+    <circle cx="463" cy="98" r="3" fill="#E3120B"/>
+    <circle cx="520" cy="225" r="3" fill="#E3120B"/>
+    <circle cx="463" cy="352" r="3" fill="#E3120B"/>
+    <circle cx="350" cy="381" r="3" fill="#E3120B"/>
+    <circle cx="248" cy="328" r="3" fill="#E3120B"/>
+    <circle cx="186" cy="225" r="3" fill="#E3120B"/>
+    <circle cx="248" cy="105" r="3" fill="#E3120B"/>
+    
+    <!-- Legend -->
+    <rect x="50" y="440" width="14" height="14" fill="#E3120B" opacity="0.2" stroke="#E3120B" stroke-width="1"/>
+    <text x="72" y="451" font-family="IBM Plex Sans" font-size="11" fill="#E3120B" font-weight="500">Electronic money (2024)</text>
+    
+    <rect x="260" y="440" width="14" height="14" fill="#d4d4d0" opacity="0.4" stroke="#999" stroke-width="1"/>
+    <text x="282" y="451" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Metal coin (~650 BC)</text>
+    
+    <!-- Bottom annotation -->
+    <text x="350" y="486" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#6b6b73">The medium is solved. The protocol question — the inflation rate — is what remains.</text>
+  </svg>
+  
+  <p class="caption"><strong>Key insight:</strong> Electronic money is the best medium humanity has ever produced. 90% of advanced-economy money exists only as ledger entries. The remaining open question is not <em>what</em> money should be made of, but <em>how fast</em> its purchasing power should decline. That is the Goldilocks question.</p>
+</div>
+</body>
+</html>
