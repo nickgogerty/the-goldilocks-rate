@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 6.1 — Currency Network Topologies</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; max-width: 620px; }
+
+  svg circle:hover { opacity: 1 !important; cursor: pointer; }
+  svg circle { transition: opacity 0.2s ease; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px !important; }
+    .subtitle { font-size: 12px !important; }
+    body { padding: 20px 12px !important; }
+    .caption { font-size: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 6.1 · Chapter 6</div>
+  <h1>Currency Network Topologies</h1>
+  <p class="subtitle">Three network structures, three eras. Barter requires every pair to connect directly (mesh). Currency creates a hub-and-spoke star. Modern finance layers a hierarchical tree of central bank, commercial banks, and users.</p>
+
+  <svg viewBox="0 0 700 380" role="img" aria-label="Three network topology diagrams showing the evolution from barter mesh to currency star to modern hierarchical tree" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="380" fill="#fafaf8"/>
+
+    <!-- Panel 1: Mesh (Barter) -->
+    <text x="120" y="28" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#6b6b73" letter-spacing="0.04em">BARTER</text>
+    <text x="120" y="46" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a1a2e">Mesh</text>
+    <text x="120" y="62" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">N(N-1)/2 links</text>
+
+    <!-- 6 nodes in hexagon, all connected -->
+    <line x1="80" y1="100" x2="160" y2="100" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="80" y1="100" x2="50" y2="155" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="80" y1="100" x2="190" y2="155" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="80" y1="100" x2="50" y2="215" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="80" y1="100" x2="190" y2="215" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="160" y1="100" x2="50" y2="155" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="160" y1="100" x2="190" y2="155" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="160" y1="100" x2="50" y2="215" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="160" y1="100" x2="190" y2="215" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="50" y1="155" x2="190" y2="155" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="50" y1="155" x2="50" y2="215" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="50" y1="155" x2="190" y2="215" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="190" y1="155" x2="50" y2="215" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="190" y1="155" x2="190" y2="215" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="50" y1="215" x2="190" y2="215" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="120" y1="260" x2="80" y2="100" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="120" y1="260" x2="160" y2="100" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="120" y1="260" x2="50" y2="155" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="120" y1="260" x2="190" y2="155" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="120" y1="260" x2="50" y2="215" stroke="#ccc" stroke-width="0.8"/>
+    <line x1="120" y1="260" x2="190" y2="215" stroke="#ccc" stroke-width="0.8"/>
+
+    <circle cx="80" cy="100" r="6" fill="#3a5a8c"/>
+    <circle cx="160" cy="100" r="6" fill="#3a5a8c"/>
+    <circle cx="50" cy="155" r="6" fill="#3a5a8c"/>
+    <circle cx="190" cy="155" r="6" fill="#3a5a8c"/>
+    <circle cx="50" cy="215" r="6" fill="#3a5a8c"/>
+    <circle cx="190" cy="215" r="6" fill="#3a5a8c"/>
+    <circle cx="120" cy="260" r="6" fill="#3a5a8c"/>
+
+    <text x="120" y="290" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#E3120B" font-weight="500">21 links for 7 nodes</text>
+
+    <!-- Panel 2: Star (Currency) -->
+    <text x="350" y="28" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#6b6b73" letter-spacing="0.04em">CURRENCY</text>
+    <text x="350" y="46" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a6b3a">Star</text>
+    <text x="350" y="62" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">N links</text>
+
+    <!-- Central hub + 6 spokes -->
+    <line x1="350" y1="175" x2="310" y2="100" stroke="#1a6b3a" stroke-width="1.5"/>
+    <line x1="350" y1="175" x2="390" y2="100" stroke="#1a6b3a" stroke-width="1.5"/>
+    <line x1="350" y1="175" x2="280" y2="155" stroke="#1a6b3a" stroke-width="1.5"/>
+    <line x1="350" y1="175" x2="420" y2="155" stroke="#1a6b3a" stroke-width="1.5"/>
+    <line x1="350" y1="175" x2="280" y2="215" stroke="#1a6b3a" stroke-width="1.5"/>
+    <line x1="350" y1="175" x2="420" y2="215" stroke="#1a6b3a" stroke-width="1.5"/>
+    <line x1="350" y1="175" x2="350" y2="260" stroke="#1a6b3a" stroke-width="1.5"/>
+
+    <circle cx="350" cy="175" r="10" fill="#E3120B"/>
+    <text x="350" y="179" text-anchor="middle" font-family="IBM Plex Sans" font-size="8" fill="white" font-weight="600">$</text>
+    <circle cx="310" cy="100" r="5" fill="#1a6b3a"/>
+    <circle cx="390" cy="100" r="5" fill="#1a6b3a"/>
+    <circle cx="280" cy="155" r="5" fill="#1a6b3a"/>
+    <circle cx="420" cy="155" r="5" fill="#1a6b3a"/>
+    <circle cx="280" cy="215" r="5" fill="#1a6b3a"/>
+    <circle cx="420" cy="215" r="5" fill="#1a6b3a"/>
+    <circle cx="350" cy="260" r="5" fill="#1a6b3a"/>
+
+    <text x="350" y="290" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#1a6b3a" font-weight="500">7 links for 7 nodes</text>
+
+    <!-- Panel 3: Hierarchical Tree (Modern) -->
+    <text x="580" y="28" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#6b6b73" letter-spacing="0.04em">MODERN</text>
+    <text x="580" y="46" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a1a2e">Hierarchy</text>
+    <text x="580" y="62" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Layered tree</text>
+
+    <!-- Central bank at top -->
+    <line x1="580" y1="100" x2="530" y2="155" stroke="#1a1a2e" stroke-width="1.5"/>
+    <line x1="580" y1="100" x2="630" y2="155" stroke="#1a1a2e" stroke-width="1.5"/>
+    <!-- Commercial banks to users -->
+    <line x1="530" y1="155" x2="505" y2="215" stroke="#888" stroke-width="1"/>
+    <line x1="530" y1="155" x2="545" y2="215" stroke="#888" stroke-width="1"/>
+    <line x1="630" y1="155" x2="615" y2="215" stroke="#888" stroke-width="1"/>
+    <line x1="630" y1="155" x2="655" y2="215" stroke="#888" stroke-width="1"/>
+    <!-- Users to sub-users -->
+    <line x1="505" y1="215" x2="495" y2="260" stroke="#ccc" stroke-width="0.7"/>
+    <line x1="505" y1="215" x2="515" y2="260" stroke="#ccc" stroke-width="0.7"/>
+    <line x1="655" y1="215" x2="645" y2="260" stroke="#ccc" stroke-width="0.7"/>
+    <line x1="655" y1="215" x2="665" y2="260" stroke="#ccc" stroke-width="0.7"/>
+
+    <circle cx="580" cy="100" r="8" fill="#E3120B"/>
+    <text x="580" y="104" text-anchor="middle" font-family="IBM Plex Sans" font-size="7" fill="white" font-weight="600">CB</text>
+    <circle cx="530" cy="155" r="6" fill="#3a5a8c"/>
+    <circle cx="630" cy="155" r="6" fill="#3a5a8c"/>
+    <circle cx="505" cy="215" r="4.5" fill="#888"/>
+    <circle cx="545" cy="215" r="4.5" fill="#888"/>
+    <circle cx="615" cy="215" r="4.5" fill="#888"/>
+    <circle cx="655" cy="215" r="4.5" fill="#888"/>
+    <circle cx="495" cy="260" r="3" fill="#bbb"/>
+    <circle cx="515" cy="260" r="3" fill="#bbb"/>
+    <circle cx="645" cy="260" r="3" fill="#bbb"/>
+    <circle cx="665" cy="260" r="3" fill="#bbb"/>
+
+    <text x="580" y="290" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#1a1a2e" font-weight="500">Tiered access</text>
+
+    <!-- Comparison bar -->
+    <rect x="40" y="310" width="620" height="56" fill="none" stroke="#E3120B" stroke-width="1.5" rx="4"/>
+    <text x="350" y="332" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a1a2e">Topology determines transaction cost</text>
+    <text x="350" y="352" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555">Mesh: O(N<tspan baseline-shift="super" font-size="8">2</tspan>) search cost. Star: O(N). Hierarchy: O(log N). Each evolution <tspan font-style="italic" fill="#E3120B">reduces friction</tspan>.</text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> Currency is a topological transformation. It converts an O(N<sup>2</sup>) search problem into an O(N) routing problem. Every historical advance in monetary systems — from barter to coin to bank to central bank — has been a network topology upgrade that reduces the cost of finding and completing a trade.</p>
+</div>
+<script>
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
+</body>
+</html>

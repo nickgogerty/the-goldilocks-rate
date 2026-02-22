@@ -6,33 +6,104 @@
 <title>Fig 4.2 — Same Medium, Different Protocols</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
-  .container { max-width: 720px; width: 100%; }
-  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
-  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
-  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 600px; }
-  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
-  .caption strong { color: #1a1a2e; font-weight: 600; }
-  
-  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-  th { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #888; text-align: left; padding: 10px 12px; border-bottom: 2px solid #1a1a2e; }
-  td { font-size: 12px; padding: 12px; border-bottom: 1px solid #ebebeb; vertical-align: top; }
-  tr:last-child td { border-bottom: none; }
-  .protocol-name { font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; font-weight: 600; }
-  .state-tag { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 10px; font-weight: 500; letter-spacing: 0.03em; }
-  .asset { background: #e8edf2; color: #3a5a8c; }
-  .currency { background: #eef5ec; color: #1a6b3a; }
-  .wasting { background: #fdf2f0; color: #E3120B; }
 
-  /* Readability enhancements */
-  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  .container { max-width: 740px; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: #f7f7f5;
+    color: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    padding: 48px 24px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .container {
+    max-width: 740px;
+    width: 100%;
+  }
+
+  .fig-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #E3120B;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 4px;
+    color: #1a1a2e;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: #4a4a5a;
+    line-height: 1.55;
+    margin-bottom: 28px;
+    max-width: 620px;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
   svg text { -webkit-font-smoothing: antialiased; }
+
+  .caption {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #606068;
+    line-height: 1.65;
+    border-top: 0.5px solid #d0d0d0;
+    padding-top: 14px;
+  }
+
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  .source-line {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #9090a0;
+    line-height: 1.5;
+  }
+
+  /* Hover states for data elements */
+  svg .data-element { transition: opacity 0.15s ease; cursor: default; }
+  svg .data-element:hover { opacity: 0.8; }
+
+  /* Responsive */
   @media (max-width: 600px) {
-    h1 { font-size: 20px !important; }
-    .subtitle { font-size: 13px !important; }
-    body { padding: 28px 16px !important; }
+    h1 { font-size: 20px; }
+    .subtitle { font-size: 13px; }
+    body { padding: 28px 16px; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px; }
+    .subtitle { font-size: 12px; }
+    body { padding: 20px 12px; }
+    .caption { font-size: 12px; }
+  }
+
+  /* Accessibility: reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+
+  /* Print styles */
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
   }
 </style>
 </head>
@@ -91,14 +162,15 @@
     </tbody>
   </table>
   
-  <svg viewBox="0 0 700 80" xmlns="http://www.w3.org/2000/svg">
-    <rect width="700" height="80" fill="#fafaf8"/>
+  <svg tabindex="0" role="img" aria-label="Same Medium, Different Protocols, Different States: The blockchain medium hosts multiple protocols simultaneously" viewBox="0 0 700 80" xmlns="http://www.w3.org/2000/svg">
     <rect x="60" y="15" width="580" height="50" fill="none" stroke="#E3120B" stroke-width="1" rx="3" stroke-dasharray="4,3"/>
     <text x="350" y="38" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" fill="#1a1a2e">Five protocols. One medium. Three different states.</text>
     <text x="350" y="56" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-style="italic" fill="#E3120B">The medium is innocent. The protocol is everything.</text>
   </svg>
   
   <p class="caption"><strong>Key insight:</strong> This table is the clearest proof that monetary success is a protocol question, not a technology question. Bitcoin and USDC use the same blockchain. One hoards; one circulates. The difference? Supply rules. Terra proved that even the currency state can't be faked without real reserves.</p>
+
+  <p class="source-line">Source: Author&rsquo;s framework. Chapter 4.</p>
 </div>
 <script>
 // Communicate height to parent for iframe auto-resize

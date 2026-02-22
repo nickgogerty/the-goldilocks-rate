@@ -3,114 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fig 11.4 — The Network Equation</title>
+<title>Fig 48 — The Network Equation</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
-  .container { max-width: 720px; width: 100%; }
-  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
-  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
-  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
-  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #f7f7f5; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 4px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.2; margin-bottom: 4px; color: #1a1a2e; }
+  .subtitle { font-size: 14px; color: #6b7280; line-height: 1.6; margin-bottom: 28px; max-width: 640px; }
+  .source { margin-top: 12px; font-size: 11px; color: #6b7280; }
+  .caption { margin-top: 20px; font-size: 13px; color: #6b7280; line-height: 1.65; border-top: 0.5px solid #d1d1d1; padding-top: 14px; max-width: 640px; }
   .caption strong { color: #1a1a2e; font-weight: 600; }
-
-  /* Readability enhancements */
-  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  .container { max-width: 740px; }
   svg text { -webkit-font-smoothing: antialiased; }
-  @media (max-width: 600px) {
-    h1 { font-size: 20px !important; }
-    .subtitle { font-size: 13px !important; }
-    body { padding: 28px 16px !important; }
-  }
+  @media (max-width: 600px) { h1 { font-size: 21px; } .subtitle { font-size: 13px; } body { padding: 28px 16px; } }
+  @media (max-width: 400px) { h1 { font-size: 18px; } .subtitle { font-size: 12px; } body { padding: 20px 12px; } .caption { font-size: 12px; } }
+  svg rect:hover { opacity: 0.85; cursor: pointer; }
+  svg rect { transition: opacity 0.2s ease; }
+  @media (prefers-reduced-motion: reduce) { svg * { transition: none !important; } }
+  @media print { body { padding: 0; background: white; } svg { page-break-inside: avoid; max-width: 100%; } }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="fig-label">Figure 11.4 · Chapter 11</div>
+  <div class="fig-label">Figure 48</div>
   <h1>The Network Equation</h1>
-  <p class="subtitle">The central claim of this book, expressed in a single equation. The optimal inflation rate equals the economy's real growth rate plus a small positive buffer. This is not a policy recommendation — it is a description of what already works.</p>
+  <p class="subtitle">The central claim of this book, expressed in a single equation. The optimal inflation rate equals the economy's real growth rate plus a small positive buffer. This is not a policy recommendation -- it is a description of what already works.</p>
 
-  <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
-    <rect width="700" height="420" fill="#fafaf8"/>
+  <svg role="img" aria-label="Large display of the network equation pi-star equals g plus epsilon, with annotated definitions for each term, followed by an empirical check table comparing predicted and actual inflation targets for the United States, Eurozone, Japan, and India" viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="420" fill="#f7f7f5"/>
 
     <!-- The equation, large and central -->
-    <rect x="100" y="20" width="500" height="80" fill="#fafaf8" stroke="#E3120B" stroke-width="2" rx="6"/>
-    <text x="350" y="68" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="36" font-weight="600" fill="#1a1a2e">π* ≈ g + ε</text>
+    <rect x="100" y="20" width="500" height="80" fill="#f7f7f5" stroke="#E3120B" stroke-width="1.5" rx="6"/>
+    <text x="350" y="68" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="36" font-weight="600" fill="#1a1a2e">pi* = g + epsilon</text>
 
     <!-- Annotation lines from equation parts -->
-    <!-- π* -->
-    <line x1="240" y1="100" x2="240" y2="135" stroke="#E3120B" stroke-width="1"/>
+    <line x1="240" y1="100" x2="240" y2="135" stroke="#E3120B" stroke-width="0.5"/>
     <rect x="140" y="138" width="200" height="40" fill="#fdf2f0" rx="3"/>
-    <text x="240" y="155" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">π* = optimal inflation rate</text>
-    <text x="240" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">The Goldilocks rate</text>
+    <text x="240" y="155" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">pi* = optimal inflation rate</text>
+    <text x="240" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">The Goldilocks rate</text>
 
-    <!-- g -->
-    <line x1="380" y1="100" x2="380" y2="135" stroke="#1a6b3a" stroke-width="1"/>
+    <line x1="380" y1="100" x2="380" y2="135" stroke="#1a6b3a" stroke-width="0.5"/>
     <rect x="300" y="138" width="160" height="40" fill="#f0f5ee" rx="3"/>
     <text x="380" y="155" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">g = real GDP growth</text>
-    <text x="380" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Trend, not cyclical</text>
+    <text x="380" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">Trend, not cyclical</text>
 
-    <!-- ε -->
-    <line x1="470" y1="100" x2="470" y2="135" stroke="#3a5a8c" stroke-width="1"/>
+    <line x1="470" y1="100" x2="470" y2="135" stroke="#2563eb" stroke-width="0.5"/>
     <rect x="400" y="138" width="140" height="40" fill="#f0f2f8" rx="3"/>
-    <text x="470" y="155" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#3a5a8c">ε ≈ 0.5–1%</text>
-    <text x="470" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Asymmetry buffer</text>
+    <text x="470" y="155" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#2563eb">epsilon = 0.5-1%</text>
+    <text x="470" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">Asymmetry buffer</text>
 
     <!-- Real economy data table -->
-    <text x="55" y="210" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#6b6b73" letter-spacing="0.04em">EMPIRICAL CHECK: DEVELOPED ECONOMIES</text>
+    <text x="55" y="210" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b7280" letter-spacing="0.05em">EMPIRICAL CHECK: DEVELOPED ECONOMIES</text>
 
-    <line x1="55" y1="220" x2="645" y2="220" stroke="#1a1a2e" stroke-width="1"/>
-    <!-- Headers -->
-    <text x="60" y="238" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#6b6b73">ECONOMY</text>
-    <text x="220" y="238" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#1a6b3a" text-anchor="middle">g (trend growth)</text>
-    <text x="350" y="238" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#3a5a8c" text-anchor="middle">ε (buffer)</text>
-    <text x="470" y="238" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#6b6b73" text-anchor="middle">g + ε (predicted)</text>
-    <text x="600" y="238" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B" text-anchor="middle">Actual target</text>
+    <line x1="55" y1="220" x2="645" y2="220" stroke="#1a1a2e" stroke-width="0.5"/>
+    <text x="60" y="238" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b7280">ECONOMY</text>
+    <text x="220" y="238" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#1a6b3a" text-anchor="middle">g (trend)</text>
+    <text x="350" y="238" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#2563eb" text-anchor="middle">epsilon</text>
+    <text x="470" y="238" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b7280" text-anchor="middle">g + epsilon</text>
+    <text x="600" y="238" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B" text-anchor="middle">Actual target</text>
 
-    <!-- US -->
     <text x="60" y="260" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">United States</text>
     <text x="220" y="260" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#1a6b3a">~2.0%</text>
-    <text x="350" y="260" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#3a5a8c">~0.5%</text>
+    <text x="350" y="260" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#2563eb">~0.5%</text>
     <text x="470" y="260" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" font-weight="500" fill="#1a1a2e">~2.5%</text>
     <text x="600" y="260" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="#E3120B">2.0%</text>
 
-    <!-- Eurozone -->
     <text x="60" y="282" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">Eurozone</text>
     <text x="220" y="282" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#1a6b3a">~1.5%</text>
-    <text x="350" y="282" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#3a5a8c">~0.5%</text>
+    <text x="350" y="282" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#2563eb">~0.5%</text>
     <text x="470" y="282" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" font-weight="500" fill="#1a1a2e">~2.0%</text>
     <text x="600" y="282" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="#E3120B">2.0%</text>
 
-    <!-- Japan -->
     <text x="60" y="304" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">Japan</text>
     <text x="220" y="304" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#1a6b3a">~0.7%</text>
-    <text x="350" y="304" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#3a5a8c">~0.5%</text>
+    <text x="350" y="304" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#2563eb">~0.5%</text>
     <text x="470" y="304" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" font-weight="500" fill="#1a1a2e">~1.2%</text>
     <text x="600" y="304" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="#E3120B">2.0%</text>
-    <text x="648" y="304" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">*</text>
+    <text x="648" y="304" font-family="IBM Plex Sans" font-size="9" fill="#6b7280">*</text>
 
-    <!-- India (emerging) -->
-    <text x="60" y="326" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#6b6b73">India</text>
+    <text x="60" y="326" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#6b7280">India</text>
     <text x="220" y="326" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#1a6b3a">~6.5%</text>
-    <text x="350" y="326" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#3a5a8c">~0.5%</text>
+    <text x="350" y="326" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#2563eb">~0.5%</text>
     <text x="470" y="326" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" font-weight="500" fill="#1a1a2e">~7.0%</text>
     <text x="600" y="326" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="#E3120B">4.0%</text>
 
-    <line x1="55" y1="340" x2="645" y2="340" stroke="#e0e0e0" stroke-width="0.5"/>
-    <text x="60" y="356" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">* Japan's target of 2% exceeds its g + ε by ~0.8%, which may explain why it struggled to achieve it for 30 years.</text>
+    <line x1="55" y1="340" x2="645" y2="340" stroke="#d1d1d1" stroke-width="0.5"/>
+    <text x="60" y="356" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">* Japan's target of 2% exceeds its g + epsilon by ~0.8%, which may explain why it struggled to achieve it for 30 years.</text>
 
     <!-- The interpretation -->
-    <rect x="55" y="370" width="590" height="46" fill="none" stroke="#E3120B" stroke-width="1" rx="4" stroke-dasharray="4,3"/>
+    <rect x="55" y="370" width="590" height="46" fill="none" stroke="#E3120B" stroke-width="0.5" rx="4" stroke-dasharray="4,3"/>
     <text x="350" y="390" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" fill="#1a1a2e">The equation predicts targets within ~0.5% for every advanced economy.</text>
-    <text x="350" y="408" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#E3120B">Central banks found π* ≈ g + ε by trial and error. This book explains why it works.</text>
+    <text x="350" y="408" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#E3120B">Central banks found pi* = g + epsilon by trial and error. This book explains why it works.</text>
   </svg>
 
-  <p class="caption"><strong>Source:</strong> IMF World Economic Outlook, central bank publications. Japan is the revealing exception: its target exceeds the equation's prediction, and it spent 30 years unable to reach it — consistent with the model's prediction that targets set above g + ε create expectations that never anchor.</p>
+  <p class="caption"><strong>Key insight:</strong> Japan is the revealing exception: its target exceeds the equation's prediction, and it spent 30 years unable to reach it -- consistent with the model's prediction that targets set above g + epsilon create expectations that never anchor.</p>
+  <p class="source">Source: IMF World Economic Outlook, central bank publications</p>
 </div>
 <script>
-// Communicate height to parent for iframe auto-resize
 (function(){
   function postHeight(){
     var h = document.documentElement.scrollHeight;
@@ -119,11 +109,7 @@
   postHeight();
   window.addEventListener('load', postHeight);
   window.addEventListener('resize', postHeight);
-  // Re-post after fonts load
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(postHeight);
-  }
-  // Periodic check for dynamic content
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
   setTimeout(postHeight, 500);
   setTimeout(postHeight, 1500);
 })();

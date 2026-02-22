@@ -3,97 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fig 12.2 — Agent Simulation: Flow Under Different Inflation Regimes</title>
+<title>Fig 50 — Agent Simulation: Flow Under Different Regimes</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
-  .container { max-width: 720px; width: 100%; }
-  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
-  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
-  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
-  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #f7f7f5; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 4px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.2; margin-bottom: 4px; color: #1a1a2e; }
+  .subtitle { font-size: 14px; color: #6b7280; line-height: 1.6; margin-bottom: 28px; max-width: 640px; }
+  .source { margin-top: 12px; font-size: 11px; color: #6b7280; }
+  .caption { margin-top: 20px; font-size: 13px; color: #6b7280; line-height: 1.65; border-top: 0.5px solid #d1d1d1; padding-top: 14px; max-width: 640px; }
   .caption strong { color: #1a1a2e; font-weight: 600; }
-
-  /* Readability enhancements */
-  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  .container { max-width: 740px; }
   svg text { -webkit-font-smoothing: antialiased; }
-  @media (max-width: 600px) {
-    h1 { font-size: 20px !important; }
-    .subtitle { font-size: 13px !important; }
-    body { padding: 28px 16px !important; }
-  }
+  @media (max-width: 600px) { h1 { font-size: 21px; } .subtitle { font-size: 13px; } body { padding: 28px 16px; } }
+  @media (max-width: 400px) { h1 { font-size: 18px; } .subtitle { font-size: 12px; } body { padding: 20px 12px; } .caption { font-size: 12px; } }
+  @media (prefers-reduced-motion: reduce) { svg * { transition: none !important; } }
+  @media print { body { padding: 0; background: white; } svg { page-break-inside: avoid; max-width: 100%; } }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="fig-label">Figure 12.2 · Chapter 12</div>
+  <div class="fig-label">Figure 50</div>
   <h1>Agent Simulation: Flow Under Different Regimes</h1>
   <p class="subtitle">Simulated agents choosing between holding cash and transacting under different inflation regimes. At 2% inflation, transaction volume peaks. Deflation causes hoarding. High inflation causes flight from currency.</p>
 
-  <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
-    <rect width="700" height="340" fill="#fafaf8"/>
+  <svg role="img" aria-label="Line chart showing simulated transaction volume over 100 time periods for five inflation regimes: 2 percent achieves the highest steady-state flow at index 100, 0 percent reaches 85, 5 percent reaches 78, negative 2 percent drops to 43, and 15 percent collapses to 18" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="340" fill="#f7f7f5"/>
 
-    <text x="15" y="150" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" transform="rotate(-90, 15, 150)" text-anchor="middle">Transaction volume (indexed, 100 = max)</text>
-    <text x="42" y="52" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">100</text>
-    <text x="42" y="102" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">80</text>
-    <text x="42" y="152" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">60</text>
-    <text x="42" y="202" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">40</text>
-    <text x="42" y="252" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">20</text>
+    <text x="15" y="150" font-family="IBM Plex Sans" font-size="11" fill="#6b7280" transform="rotate(-90, 15, 150)" text-anchor="middle">Transaction volume (indexed, 100 = max)</text>
+    <text x="42" y="52" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">100</text>
+    <text x="42" y="102" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">80</text>
+    <text x="42" y="152" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">60</text>
+    <text x="42" y="202" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">40</text>
+    <text x="42" y="252" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">20</text>
 
-    <line x1="50" y1="50" x2="640" y2="50" stroke="#e2e2e2" stroke-width="0.6"/>
-    <line x1="50" y1="100" x2="640" y2="100" stroke="#e2e2e2" stroke-width="0.6"/>
-    <line x1="50" y1="150" x2="640" y2="150" stroke="#e2e2e2" stroke-width="0.6"/>
-    <line x1="50" y1="200" x2="640" y2="200" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="50" x2="640" y2="50" stroke="#e8e8e6" stroke-width="0.5"/>
+    <line x1="50" y1="100" x2="640" y2="100" stroke="#e8e8e6" stroke-width="0.5"/>
+    <line x1="50" y1="150" x2="640" y2="150" stroke="#e8e8e6" stroke-width="0.5"/>
+    <line x1="50" y1="200" x2="640" y2="200" stroke="#e8e8e6" stroke-width="0.5"/>
 
-    <line x1="50" y1="270" x2="640" y2="270" stroke="#1a1a2e" stroke-width="1"/>
-    <text x="350" y="295" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Time (simulation periods, 0–100) →</text>
+    <line x1="50" y1="270" x2="640" y2="270" stroke="#1a1a2e" stroke-width="0.5"/>
+    <text x="350" y="295" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">Time (simulation periods, 0-100)</text>
 
-    <!-- Bar chart at bottom showing final steady-state values -->
-    <!-- Actually, let me do lines showing convergence over time for each regime -->
-
-    <!-- −2% deflation: starts okay, gradually declines as hoarding builds -->
+    <!-- -2% deflation -->
     <polyline points="50,100 100,105 150,115 200,128 250,145 300,158 350,168 400,175 450,180 500,182 550,183 600,183 640,183"
-      fill="none" stroke="#3a5a8c" stroke-width="2" stroke-dasharray="6,4"/>
+      fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
 
-    <!-- 0% inflation: decent but not optimal -->
+    <!-- 0% inflation -->
     <polyline points="50,100 100,95 150,88 200,82 250,78 300,76 350,75 400,74 450,74 500,74 550,74 600,74 640,74"
-      fill="none" stroke="#888" stroke-width="1.5"/>
+      fill="none" stroke="#6b7280" stroke-width="1.5"/>
 
-    <!-- 2% inflation: highest steady state -->
+    <!-- 2% inflation -->
     <polyline points="50,100 100,88 150,72 200,62 250,56 300,52 350,51 400,50 450,50 500,50 550,50 600,50 640,50"
       fill="none" stroke="#E3120B" stroke-width="2.5"/>
 
-    <!-- 5% inflation: good initially, lower steady state -->
+    <!-- 5% inflation -->
     <polyline points="50,100 100,92 150,85 200,82 250,85 300,90 350,95 400,100 450,102 500,104 550,105 600,105 640,105"
       fill="none" stroke="#c9a832" stroke-width="1.5"/>
 
-    <!-- 15% inflation: collapses -->
+    <!-- 15% inflation -->
     <polyline points="50,100 100,110 150,130 200,158 250,185 300,208 350,225 400,238 450,245 500,248 550,250 600,250 640,250"
-      fill="none" stroke="#E3120B" stroke-width="1.5" opacity="0.5"/>
+      fill="none" stroke="#E3120B" stroke-width="1.5" opacity="0.4"/>
 
     <!-- Labels at right edge -->
-    <text x="648" y="53" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#E3120B">π = 2%</text>
-    <text x="648" y="77" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">π = 0%</text>
-    <text x="648" y="108" font-family="IBM Plex Sans" font-size="11" fill="#c9a832">π = 5%</text>
-    <text x="648" y="186" font-family="IBM Plex Sans" font-size="11" fill="#3a5a8c">π = −2%</text>
-    <text x="648" y="253" font-family="IBM Plex Sans" font-size="11" fill="#E3120B" opacity="0.5">π = 15%</text>
+    <text x="648" y="53" font-family="IBM Plex Sans" font-size="10" font-weight="600" fill="#E3120B">pi = 2%</text>
+    <text x="648" y="77" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">pi = 0%</text>
+    <text x="648" y="108" font-family="IBM Plex Sans" font-size="10" fill="#c9a832">pi = 5%</text>
+    <text x="648" y="186" font-family="IBM Plex Sans" font-size="10" fill="#2563eb">pi = -2%</text>
+    <text x="648" y="253" font-family="IBM Plex Sans" font-size="10" fill="#E3120B" opacity="0.5">pi = 15%</text>
 
     <!-- Steady-state results bar -->
-    <line x1="50" y1="308" x2="640" y2="308" stroke="#e0e0e0" stroke-width="0.5"/>
-    <text x="55" y="325" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Steady-state flow:</text>
-    <text x="200" y="325" font-family="IBM Plex Sans" font-size="11.5" fill="#3a5a8c">−2%: <tspan font-weight="600">43</tspan></text>
-    <text x="280" y="325" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">0%: <tspan font-weight="600">85</tspan></text>
-    <text x="350" y="325" font-family="IBM Plex Sans" font-size="11.5" font-weight="600" fill="#E3120B">2%: 100</text>
-    <text x="440" y="325" font-family="IBM Plex Sans" font-size="11.5" fill="#c9a832">5%: <tspan font-weight="600">78</tspan></text>
-    <text x="530" y="325" font-family="IBM Plex Sans" font-size="11.5" fill="#E3120B" opacity="0.6">15%: <tspan font-weight="600">18</tspan></text>
+    <line x1="50" y1="308" x2="640" y2="308" stroke="#d1d1d1" stroke-width="0.5"/>
+    <text x="55" y="325" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Steady-state flow:</text>
+    <text x="200" y="325" font-family="IBM Plex Sans" font-size="11" fill="#2563eb">-2%: <tspan font-weight="600">43</tspan></text>
+    <text x="280" y="325" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">0%: <tspan font-weight="600">85</tspan></text>
+    <text x="350" y="325" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#E3120B">2%: 100</text>
+    <text x="440" y="325" font-family="IBM Plex Sans" font-size="11" fill="#c9a832">5%: <tspan font-weight="600">78</tspan></text>
+    <text x="530" y="325" font-family="IBM Plex Sans" font-size="11" fill="#E3120B" opacity="0.5">15%: <tspan font-weight="600">18</tspan></text>
   </svg>
 
-  <p class="caption"><strong>Methodology:</strong> Agent-based simulation with rational agents choosing hold/spend based on expected holding cost (π − g). Agents update expectations adaptively. At π = 2% ≈ g + ε, agents transact at maximum rate because the holding cost is just slightly positive — enough to discourage hoarding but not enough to trigger flight. Results confirm the Flow Curve shape from Figure 12.1.</p>
+  <p class="caption"><strong>Methodology:</strong> Agent-based simulation with rational agents choosing hold/spend based on expected holding cost (pi - g). At pi = 2% approx g + epsilon, agents transact at maximum rate because the holding cost is just slightly positive -- enough to discourage hoarding but not enough to trigger flight. Results confirm the Flow Curve shape from Figure 49.</p>
+  <p class="source">Source: Agent-based simulation model</p>
 </div>
 <script>
-// Communicate height to parent for iframe auto-resize
 (function(){
   function postHeight(){
     var h = document.documentElement.scrollHeight;
@@ -102,11 +95,7 @@
   postHeight();
   window.addEventListener('load', postHeight);
   window.addEventListener('resize', postHeight);
-  // Re-post after fonts load
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(postHeight);
-  }
-  // Periodic check for dynamic content
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
   setTimeout(postHeight, 500);
   setTimeout(postHeight, 1500);
 })();

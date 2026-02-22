@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 2.5 — Currency as Pure Information</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  svg { width: 100%; height: auto; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; max-width: 620px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  svg rect:hover { opacity: 1 !important; cursor: pointer; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px !important; }
+    .subtitle { font-size: 12px !important; }
+    body { padding: 20px 12px !important; }
+    .caption { font-size: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 2.5 · Chapter 2</div>
+  <h1>Currency as Pure Information</h1>
+  <p class="subtitle">A $100 bill costs $0.12 to produce. It has no gold backing. 100% of its value comes from a single source: the shared belief of 330 million network participants that others will accept it.</p>
+
+  <svg viewBox="0 0 700 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-panel comparison showing that 100% of dollar value comes from network information, not physical substrate or legal claim">
+    <rect width="700" height="370" fill="#fafaf8"/>
+
+    <!-- Panel 1: Physical substrate -->
+    <rect x="30" y="30" width="190" height="210" rx="6" fill="#f0f0ee" stroke="#e0e0e0" stroke-width="0.5"/>
+    <text x="125" y="58" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" font-weight="500" fill="#6b6b73" letter-spacing="0.04em">PHYSICAL SUBSTRATE</text>
+    <text x="125" y="78" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555">Paper, cotton, ink</text>
+    <text x="125" y="140" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="36" font-weight="700" fill="#1a1a2e">$0.12</text>
+    <text x="125" y="165" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73" font-style="italic">Cost to produce a $100 bill</text>
+    <text x="125" y="188" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">0.12% of face value</text>
+    <rect x="55" y="208" width="140" height="8" rx="2" fill="#d4d4d0"/>
+    <rect x="55" y="208" width="1" height="8" rx="2" fill="#E3120B"/>
+
+    <!-- Panel 2: Legal claim -->
+    <rect x="250" y="30" width="190" height="210" rx="6" fill="#f0f0ee" stroke="#e0e0e0" stroke-width="0.5"/>
+    <text x="345" y="58" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" font-weight="500" fill="#6b6b73" letter-spacing="0.04em">LEGAL CLAIM</text>
+    <text x="345" y="78" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555">Redeemable for... taxes</text>
+    <text x="345" y="140" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="36" font-weight="700" fill="#1a1a2e">&#8776; $0</text>
+    <text x="345" y="165" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73" font-style="italic">No gold backing since 1971</text>
+    <text x="345" y="188" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">No intrinsic redemption value</text>
+    <rect x="275" y="208" width="140" height="8" rx="2" fill="#d4d4d0"/>
+
+    <!-- Panel 3: Network information (dark, emphasized) -->
+    <rect x="470" y="30" width="200" height="210" rx="6" fill="#1a1a2e" stroke="none"/>
+    <text x="570" y="58" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" font-weight="500" fill="#7a8aab" letter-spacing="0.04em">NETWORK INFORMATION</text>
+    <text x="570" y="78" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="rgba(255,255,255,0.6)">330M nodes &#215; expectations</text>
+    <text x="570" y="140" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="36" font-weight="700" fill="#ffffff">$100</text>
+    <text x="570" y="165" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="rgba(255,255,255,0.5)" font-style="italic">Acceptance &#215; flow &#215; stability</text>
+    <text x="570" y="188" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="rgba(255,255,255,0.5)">99.88% of face value</text>
+    <rect x="500" y="208" width="140" height="8" rx="2" fill="#333"/>
+    <rect x="500" y="208" width="139" height="8" rx="2" fill="#E3120B" opacity="0.8"/>
+
+    <!-- Bottom insight -->
+    <rect x="50" y="268" width="600" height="45" fill="none" stroke="#E3120B" stroke-width="1.5" rx="4"/>
+    <text x="350" y="290" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#1a1a2e">100% of value is network belief</text>
+    <text x="350" y="306" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555">Not the paper. Not the law. The <tspan font-style="italic" fill="#E3120B">shared expectation that others will accept it</tspan>.</text>
+
+    <!-- Equation -->
+    <text x="350" y="345" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" fill="#6b6b73">P = MAX[R, N + S] where R &#8594; 0 and N + S &#8594; $100</text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> Modern fiat currency is pure information. It has no intrinsic value, no commodity backing, no legal redemption promise. Its value is entirely a function of network belief — the shared expectation among hundreds of millions of participants that the protocol will be accepted by others. This is not a weakness. It is the defining feature of a mature currency protocol: the complete triumph of network information over physical substrate.</p>
+</div>
+<script>
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
+</body>
+</html>

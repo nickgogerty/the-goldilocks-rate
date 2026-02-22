@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig C.5 — Complete Credit Lifecycle</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  svg { width: 100%; height: auto; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; max-width: 620px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  svg rect:hover { opacity: 0.95 !important; cursor: pointer; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px !important; }
+    .subtitle { font-size: 12px !important; }
+    body { padding: 20px 12px !important; }
+    .caption { font-size: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure C.5 · Credit Chapter</div>
+  <h1>Complete Credit Lifecycle</h1>
+  <p class="subtitle">Eight steps from protocol stability through credit emergence, expansion, overshoot, crisis, resolution, and restart. The cycle is endogenous — born from the same network dynamics that create currency.</p>
+
+  <svg viewBox="0 0 700 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eight-step credit lifecycle from protocol stability through crisis and recovery">
+    <rect width="700" height="560" fill="#fafaf8"/>
+
+    <!-- Step 1 -->
+    <rect x="40" y="20" width="620" height="48" rx="4" fill="#fafaf8" stroke="#3a5a8c" stroke-width="1"/>
+    <circle cx="65" cy="44" r="14" fill="#3a5a8c" opacity="0.1"/>
+    <text x="65" y="49" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="700" fill="#3a5a8c">1</text>
+    <text x="90" y="38" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#3a5a8c">Protocol stabilises</text>
+    <text x="90" y="56" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Low inflation, trusted nodes, Goldilocks Rate holds</text>
+    <line x1="350" y1="68" x2="350" y2="78" stroke="#e0e0e0" stroke-width="0.5"/>
+
+    <!-- Step 2 -->
+    <rect x="40" y="78" width="620" height="48" rx="4" fill="#fafaf8" stroke="#1a6b3a" stroke-width="1"/>
+    <circle cx="65" cy="102" r="14" fill="#1a6b3a" opacity="0.1"/>
+    <text x="65" y="107" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="700" fill="#1a6b3a">2</text>
+    <text x="90" y="96" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">Credit emerges</text>
+    <text x="90" y="114" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Forward claims on network utility. Settlement gaps become receivables.</text>
+    <line x1="350" y1="126" x2="350" y2="136" stroke="#e0e0e0" stroke-width="0.5"/>
+
+    <!-- Step 3 -->
+    <rect x="40" y="136" width="620" height="48" rx="4" fill="#fafaf8" stroke="#1a6b3a" stroke-width="1"/>
+    <circle cx="65" cy="160" r="14" fill="#1a6b3a" opacity="0.1"/>
+    <text x="65" y="165" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="700" fill="#1a6b3a">3</text>
+    <text x="90" y="154" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">Good credit accelerates flow</text>
+    <text x="90" y="172" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Productive capex, Wright's Law, M0 &#215; 9 = M2 multiplier effect</text>
+    <line x1="350" y1="184" x2="350" y2="194" stroke="#e0e0e0" stroke-width="0.5"/>
+
+    <!-- Step 4 -->
+    <rect x="40" y="194" width="620" height="48" rx="4" fill="#fafaf8" stroke="#1a6b5c" stroke-width="1"/>
+    <circle cx="65" cy="218" r="14" fill="#1a6b5c" opacity="0.1"/>
+    <text x="65" y="223" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="700" fill="#1a6b5c">4</text>
+    <text x="90" y="212" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b5c">Optimism expands credit</text>
+    <text x="90" y="230" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Asset prices rise, collateral grows, lending standards ease</text>
+    <line x1="350" y1="242" x2="350" y2="252" stroke="#e0e0e0" stroke-width="0.5"/>
+
+    <!-- Step 5 -->
+    <rect x="40" y="252" width="620" height="48" rx="4" fill="#fafaf8" stroke="#A37B00" stroke-width="1"/>
+    <circle cx="65" cy="276" r="14" fill="#A37B00" opacity="0.1"/>
+    <text x="65" y="281" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="700" fill="#A37B00">5</text>
+    <text x="90" y="270" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#A37B00">Expectations overshoot</text>
+    <text x="90" y="288" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Claims exceed future deliverable flow. Minsky progression: hedge &#8594; speculative &#8594; Ponzi</text>
+    <line x1="350" y1="300" x2="350" y2="310" stroke="#e0e0e0" stroke-width="0.5"/>
+
+    <!-- Step 6 -->
+    <rect x="40" y="310" width="620" height="48" rx="4" fill="#fafaf8" stroke="#E3120B" stroke-width="1.5"/>
+    <circle cx="65" cy="334" r="14" fill="#E3120B" opacity="0.1"/>
+    <text x="65" y="339" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="700" fill="#E3120B">6</text>
+    <text x="90" y="328" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">Minsky moment</text>
+    <text x="90" y="346" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Ponzi share collapses. Cascade: expectations fail &#8594; collateral deflates &#8594; credit contracts</text>
+    <line x1="350" y1="358" x2="350" y2="368" stroke="#e0e0e0" stroke-width="0.5"/>
+
+    <!-- Step 7 -->
+    <rect x="40" y="368" width="620" height="48" rx="4" fill="#fafaf8" stroke="#3a5a8c" stroke-width="1"/>
+    <circle cx="65" cy="392" r="14" fill="#3a5a8c" opacity="0.1"/>
+    <text x="65" y="397" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="700" fill="#3a5a8c">7</text>
+    <text x="90" y="386" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#3a5a8c">Resolution (4 paths)</text>
+    <text x="90" y="404" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Austerity / Restructure / Redistribute / Debase. Power balance determines the blend.</text>
+    <line x1="350" y1="416" x2="350" y2="426" stroke="#e0e0e0" stroke-width="0.5"/>
+
+    <!-- Step 8 -->
+    <rect x="40" y="426" width="620" height="48" rx="4" fill="#fafaf8" stroke="#1a6b3a" stroke-width="1.5"/>
+    <circle cx="65" cy="450" r="14" fill="#1a6b3a" opacity="0.1"/>
+    <text x="65" y="455" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="700" fill="#1a6b3a">8</text>
+    <text x="90" y="444" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">Recovery — cycle restarts</text>
+    <text x="90" y="462" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Protocol survives if Goldilocks holds. Credit re-emerges. Return to step 1.</text>
+
+    <!-- Cycle arrow back -->
+    <path d="M660,450 Q680,450 680,240 Q680,30 660,30" fill="none" stroke="#1a6b3a" stroke-width="0.5" stroke-dasharray="4,3"/>
+    <polygon points="660,34 660,26 652,30" fill="#1a6b3a"/>
+
+    <!-- Bottom label -->
+    <rect x="100" y="492" width="500" height="50" fill="#1a1a2e" rx="5"/>
+    <text x="350" y="514" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#ffffff">The cycle is endogenous</text>
+    <text x="350" y="532" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#aaa">Born from network dynamics, not external shocks. Stability breeds instability breeds resolution breeds stability.</text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> This is the complete credit argument in a single diagram. Credit is not an add-on to the currency network — it is an emergent property of protocol stability. The same network dynamics that make currency valuable (belief, flow, externalities) also generate credit cycles. The Goldilocks Rate is the precondition for credit emergence (step 1), and credit crises test whether the rate can survive (step 8). The cycle is permanent and unavoidable.</p>
+</div>
+<script>
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
+</body>
+</html>

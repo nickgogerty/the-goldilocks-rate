@@ -7,100 +7,112 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
-  .container { max-width: 720px; width: 100%; }
-  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
-  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
-  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
-  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #f7f7f5; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 4px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.2; margin-bottom: 4px; color: #1a1a2e; }
+  .subtitle { font-size: 14px; color: #6b7280; line-height: 1.6; margin-bottom: 28px; max-width: 640px; }
+  .source { margin-top: 12px; font-size: 11px; color: #6b7280; }
+  .caption { margin-top: 20px; font-size: 13px; color: #6b7280; line-height: 1.65; border-top: 0.5px solid #d1d1d1; padding-top: 14px; max-width: 640px; }
   .caption strong { color: #1a1a2e; font-weight: 600; }
-
-  /* Readability enhancements */
-  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  .container { max-width: 740px; }
   svg text { -webkit-font-smoothing: antialiased; }
   @media (max-width: 600px) {
-    h1 { font-size: 20px !important; }
-    .subtitle { font-size: 13px !important; }
-    body { padding: 28px 16px !important; }
+    h1 { font-size: 21px; }
+    .subtitle { font-size: 13px; }
+    body { padding: 28px 16px; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px; }
+    .subtitle { font-size: 12px; }
+    body { padding: 20px 12px; }
+    .caption { font-size: 12px; }
+  }
+  svg rect.step:hover { opacity: 0.9; cursor: pointer; }
+  svg rect.step { transition: opacity 0.2s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
   }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="fig-label">Figure 8.1 · Chapter 8</div>
+  <div class="fig-label">Figure 32</div>
   <h1>The Universal Five-Step Pattern</h1>
-  <p class="subtitle">Every hyperinflation in history follows the same sequence. The trigger differs — war, revolution, oil collapse — but the mechanism is identical. The pattern has never been broken.</p>
+  <p class="subtitle">Every hyperinflation in history follows the same sequence. The trigger differs -- war, revolution, oil collapse -- but the mechanism is identical.</p>
 
-  <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
-    <rect width="700" height="440" fill="#fafaf8"/>
+  <svg role="img" aria-label="Five-step sequential flow diagram showing the universal hyperinflation pattern: productive capacity destroyed, tax revenue collapses, government prints money, expectations unanchor, protocol death, with a feedback loop between steps 3 and 4" viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="440" fill="#f7f7f5"/>
 
     <!-- Step 1 -->
-    <rect x="50" y="20" width="600" height="64" fill="#f5f0ea" stroke="#c9a832" stroke-width="1" rx="4"/>
-    <rect x="50" y="20" width="40" height="64" fill="#c9a832" rx="4 0 0 4"/>
-    <text x="70" y="58" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="18" font-weight="600" fill="white">1</text>
-    <text x="110" y="42" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a1a2e">Productive capacity destroyed</text>
-    <text x="110" y="60" font-family="IBM Plex Sans" font-size="11" fill="#555">War, revolution, sanctions, or resource collapse wipes out the economy's ability to produce.</text>
-    <text x="110" y="76" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Weimar: reparations + Ruhr occupation · Zimbabwe: land reform · Venezuela: oil crash</text>
+    <rect class="step" x="50" y="20" width="600" height="62" fill="#f5f0ea" stroke="#c9a832" stroke-width="0.5" rx="3"/>
+    <rect x="50" y="20" width="36" height="62" fill="#c9a832" rx="3 0 0 3"/>
+    <text x="68" y="56" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="600" fill="white">1</text>
+    <text x="104" y="42" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a1a2e">Productive capacity destroyed</text>
+    <text x="104" y="58" font-family="IBM Plex Sans" font-size="10.5" fill="#6b7280">War, revolution, sanctions, or resource collapse wipes out the economy's output.</text>
+    <text x="104" y="74" font-family="IBM Plex Sans" font-size="10" fill="#999">Weimar: reparations + Ruhr occupation  |  Zimbabwe: land reform  |  Venezuela: oil crash</text>
 
     <!-- Arrow -->
-    <line x1="350" y1="84" x2="350" y2="102" stroke="#E3120B" stroke-width="1.5"/>
-    <polygon points="344,102 356,102 350,110" fill="#E3120B"/>
+    <line x1="350" y1="82" x2="350" y2="98" stroke="#E3120B" stroke-width="1"/>
+    <polygon points="345,98 355,98 350,105" fill="#E3120B"/>
 
     <!-- Step 2 -->
-    <rect x="50" y="112" width="600" height="64" fill="#f5f0ea" stroke="#c9a832" stroke-width="1" rx="4"/>
-    <rect x="50" y="112" width="40" height="64" fill="#c9a832" rx="4 0 0 4"/>
-    <text x="70" y="150" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="18" font-weight="600" fill="white">2</text>
-    <text x="110" y="134" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a1a2e">Tax revenue collapses</text>
-    <text x="110" y="152" font-family="IBM Plex Sans" font-size="11" fill="#555">With less economic activity, the government cannot collect enough tax to fund obligations.</text>
-    <text x="110" y="168" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Fiscal gap opens. Spending obligations (military, social) remain fixed or grow.</text>
+    <rect class="step" x="50" y="108" width="600" height="62" fill="#f5f0ea" stroke="#c9a832" stroke-width="0.5" rx="3"/>
+    <rect x="50" y="108" width="36" height="62" fill="#c9a832" rx="3 0 0 3"/>
+    <text x="68" y="144" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="600" fill="white">2</text>
+    <text x="104" y="130" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a1a2e">Tax revenue collapses</text>
+    <text x="104" y="146" font-family="IBM Plex Sans" font-size="10.5" fill="#6b7280">With less economic activity, the government cannot collect enough tax to fund obligations.</text>
+    <text x="104" y="162" font-family="IBM Plex Sans" font-size="10" fill="#999">Fiscal gap opens. Spending obligations remain fixed or grow.</text>
 
-    <line x1="350" y1="176" x2="350" y2="194" stroke="#E3120B" stroke-width="1.5"/>
-    <polygon points="344,194 356,194 350,202" fill="#E3120B"/>
+    <line x1="350" y1="170" x2="350" y2="186" stroke="#E3120B" stroke-width="1"/>
+    <polygon points="345,186 355,186 350,193" fill="#E3120B"/>
 
-    <!-- Step 3 -->
-    <rect x="50" y="204" width="600" height="64" fill="#fdf2f0" stroke="#E3120B" stroke-width="1" rx="4"/>
-    <rect x="50" y="204" width="40" height="64" fill="#E3120B" rx="4 0 0 4"/>
-    <text x="70" y="242" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="18" font-weight="600" fill="white">3</text>
-    <text x="110" y="226" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#E3120B">Government prints money to fill the gap</text>
-    <text x="110" y="244" font-family="IBM Plex Sans" font-size="11" fill="#555">The central bank monetises debt. Money supply expands far faster than output.</text>
-    <text x="110" y="260" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">This is the critical decision point. Once begun, the feedback loop starts.</text>
+    <!-- Step 3 (highlighted) -->
+    <rect class="step" x="50" y="196" width="600" height="62" fill="#fdf2f0" stroke="#E3120B" stroke-width="1" rx="3"/>
+    <rect x="50" y="196" width="36" height="62" fill="#E3120B" rx="3 0 0 3"/>
+    <text x="68" y="232" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="600" fill="white">3</text>
+    <text x="104" y="218" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#E3120B">Government prints money to fill the gap</text>
+    <text x="104" y="234" font-family="IBM Plex Sans" font-size="10.5" fill="#6b7280">The central bank monetises debt. Money supply expands far faster than output.</text>
+    <text x="104" y="250" font-family="IBM Plex Sans" font-size="10" fill="#999">This is the critical decision point. Once begun, the feedback loop starts.</text>
 
-    <line x1="350" y1="268" x2="350" y2="286" stroke="#E3120B" stroke-width="1.5"/>
-    <polygon points="344,286 356,286 350,294" fill="#E3120B"/>
+    <line x1="350" y1="258" x2="350" y2="274" stroke="#E3120B" stroke-width="1"/>
+    <polygon points="345,274 355,274 350,281" fill="#E3120B"/>
 
     <!-- Step 4 -->
-    <rect x="50" y="296" width="600" height="64" fill="#fdf2f0" stroke="#E3120B" stroke-width="1.5" rx="4"/>
-    <rect x="50" y="296" width="40" height="64" fill="#E3120B" rx="4 0 0 4"/>
-    <text x="70" y="334" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="18" font-weight="600" fill="white">4</text>
-    <text x="110" y="318" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#E3120B">Expectations unanchor</text>
-    <text x="110" y="336" font-family="IBM Plex Sans" font-size="11" fill="#555">People realise money is losing value. They spend faster, driving prices up further.</text>
-    <text x="110" y="352" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Velocity spike. Self-fulfilling prophecy. The hot-potato effect.</text>
+    <rect class="step" x="50" y="284" width="600" height="62" fill="#fdf2f0" stroke="#E3120B" stroke-width="1" rx="3"/>
+    <rect x="50" y="284" width="36" height="62" fill="#E3120B" rx="3 0 0 3"/>
+    <text x="68" y="320" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="600" fill="white">4</text>
+    <text x="104" y="306" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#E3120B">Expectations unanchor</text>
+    <text x="104" y="322" font-family="IBM Plex Sans" font-size="10.5" fill="#6b7280">People realise money is losing value. They spend faster, driving prices up further.</text>
+    <text x="104" y="338" font-family="IBM Plex Sans" font-size="10" fill="#999">Velocity spike. Self-fulfilling prophecy. The hot-potato effect.</text>
 
     <!-- Feedback arrow from Step 4 back to Step 3 -->
-    <path d="M 650,330 C 680,330 690,250 660,236" fill="none" stroke="#E3120B" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowFeedback)"/>
     <defs>
       <marker id="arrowFeedback" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M 0 0 L 10 5 L 0 10 z" fill="#E3120B"/>
       </marker>
     </defs>
-    <text x="682" y="280" font-family="IBM Plex Sans" font-size="10" fill="#E3120B" transform="rotate(90, 682, 280)">feedback loop</text>
+    <path d="M 650,318 C 680,318 688,245 660,228" fill="none" stroke="#E3120B" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrowFeedback)"/>
+    <text x="672" y="275" font-family="IBM Plex Sans" font-size="9" fill="#E3120B" transform="rotate(90, 672, 275)">feedback loop</text>
 
-    <line x1="350" y1="360" x2="350" y2="378" stroke="#E3120B" stroke-width="1.5"/>
-    <polygon points="344,378 356,378 350,386" fill="#E3120B"/>
+    <line x1="350" y1="346" x2="350" y2="362" stroke="#E3120B" stroke-width="1"/>
+    <polygon points="345,362 355,362 350,369" fill="#E3120B"/>
 
     <!-- Step 5 -->
-    <rect x="50" y="388" width="600" height="48" fill="#1a1a2e" rx="4"/>
-    <rect x="50" y="388" width="40" height="48" fill="#E3120B" rx="4 0 0 4"/>
-    <text x="70" y="418" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="18" font-weight="600" fill="white">5</text>
-    <text x="110" y="410" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="white">Protocol death</text>
-    <text x="110" y="428" font-family="IBM Plex Sans" font-size="11" fill="#aaa">Acceptance collapses. Parallel currency (usually USD) takes over. Protocol is abandoned.</text>
+    <rect class="step" x="50" y="372" width="600" height="48" fill="#1a1a2e" rx="3"/>
+    <rect x="50" y="372" width="36" height="48" fill="#E3120B" rx="3 0 0 3"/>
+    <text x="68" y="400" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="600" fill="white">5</text>
+    <text x="104" y="394" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="white">Protocol death</text>
+    <text x="104" y="412" font-family="IBM Plex Sans" font-size="10.5" fill="#999">Acceptance collapses. Parallel currency takes over. Protocol abandoned.</text>
   </svg>
 
-  <p class="caption"><strong>Key insight:</strong> The pattern is invariant across a century: Weimar (1923), Hungary (1946), Yugoslavia (1994), Zimbabwe (2008), Venezuela (2018). The trigger at Step 1 varies. Steps 2–5 are identical. The feedback loop between Steps 3 and 4 is what makes the process self-accelerating and irreversible once begun.</p>
+  <p class="caption"><strong>Key insight:</strong> The pattern is invariant across a century: Weimar (1923), Hungary (1946), Yugoslavia (1994), Zimbabwe (2008), Venezuela (2018). The trigger at Step 1 varies. Steps 2--5 are identical. The feedback loop between Steps 3 and 4 is what makes the process self-accelerating and irreversible once begun.</p>
+  <p class="source">Source: Hanke &amp; Krus (2013), Sargent (1982), Reinhart &amp; Rogoff (2009)</p>
 </div>
 <script>
-// Communicate height to parent for iframe auto-resize
 (function(){
   function postHeight(){
     var h = document.documentElement.scrollHeight;
@@ -109,11 +121,7 @@
   postHeight();
   window.addEventListener('load', postHeight);
   window.addEventListener('resize', postHeight);
-  // Re-post after fonts load
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(postHeight);
-  }
-  // Periodic check for dynamic content
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
   setTimeout(postHeight, 500);
   setTimeout(postHeight, 1500);
 })();

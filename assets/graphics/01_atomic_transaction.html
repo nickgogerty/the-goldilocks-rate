@@ -6,23 +6,25 @@
 <title>Fig 1.1 — The Atomic Transaction</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
-  
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  
+
   body {
     font-family: 'IBM Plex Sans', sans-serif;
-    background: #fafaf8;
+    background: #f7f7f5;
     color: #1a1a2e;
     display: flex;
     justify-content: center;
     padding: 48px 24px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  
+
   .container {
-    max-width: 720px;
+    max-width: 740px;
     width: 100%;
   }
-  
+
   .fig-label {
     font-size: 12px;
     font-weight: 500;
@@ -31,7 +33,7 @@
     color: #E3120B;
     margin-bottom: 6px;
   }
-  
+
   h1 {
     font-family: 'Source Serif 4', Georgia, serif;
     font-size: 24px;
@@ -40,62 +42,89 @@
     margin-bottom: 4px;
     color: #1a1a2e;
   }
-  
+
   .subtitle {
     font-size: 14px;
     color: #4a4a5a;
     line-height: 1.55;
     margin-bottom: 32px;
-    max-width: 580px;
+    max-width: 620px;
   }
-  
+
   svg {
     width: 100%;
     height: auto;
+    display: block;
   }
-  
+
+  svg text { -webkit-font-smoothing: antialiased; }
+
   .caption {
-    margin-top: 24px;
+    margin-top: 20px;
     font-size: 13px;
     color: #606068;
     line-height: 1.65;
-    border-top: 1px solid #e0e0e0;
-    padding-top: 16px;
+    border-top: 0.5px solid #d0d0d0;
+    padding-top: 14px;
   }
-  
+
   .caption strong { color: #1a1a2e; font-weight: 600; }
 
-  /* Readability enhancements */
-  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  .container { max-width: 740px; }
-  svg text { -webkit-font-smoothing: antialiased; }
+  .source-line {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #9090a0;
+    line-height: 1.5;
+  }
+
+  /* Hover states for data elements */
+  svg .data-element { transition: opacity 0.15s ease; cursor: default; }
+  svg .data-element:hover { opacity: 0.8; }
+
+  /* Responsive */
   @media (max-width: 600px) {
-    h1 { font-size: 20px !important; }
-    .subtitle { font-size: 13px !important; }
-    body { padding: 28px 16px !important; }
+    h1 { font-size: 20px; }
+    .subtitle { font-size: 13px; }
+    body { padding: 28px 16px; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px; }
+    .subtitle { font-size: 12px; }
+    body { padding: 20px 12px; }
+    .caption { font-size: 12px; }
+  }
+
+  /* Accessibility: reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+
+  /* Print styles */
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
   }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="fig-label">Figure 1.1 · Chapter 1</div>
+  <div class="fig-label">Figure 1.1</div>
   <h1>The Atomic Transaction</h1>
   <p class="subtitle">Every economy begins here: two people who value the same objects differently. Trade requires disagreement on value, not agreement.</p>
-  
-  <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
-    <!-- Background -->
-    <rect width="700" height="420" fill="#fafaf8"/>
-    
-    <!-- Alice side -->
-    <circle cx="140" cy="160" r="52" fill="none" stroke="#1a1a2e" stroke-width="1.5"/>
-    <text x="140" y="155" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="18" font-weight="600" fill="#1a1a2e">Alice</text>
-    <text x="140" y="175" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">has apples</text>
-    
-    <!-- Bob side -->
-    <circle cx="560" cy="160" r="52" fill="none" stroke="#1a1a2e" stroke-width="1.5"/>
-    <text x="560" y="155" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="18" font-weight="600" fill="#1a1a2e">Bob</text>
-    <text x="560" y="175" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">has bread</text>
-    
+
+  <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing how an atomic transaction between Alice and Bob creates mutual surplus through differing valuations" tabindex="0">
+
+    <!-- Alice -->
+    <circle cx="140" cy="150" r="48" fill="none" stroke="#1a1a2e" stroke-width="1.2" class="data-element"/>
+    <text x="140" y="146" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="17" font-weight="600" fill="#1a1a2e">Alice</text>
+    <text x="140" y="164" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="11" fill="#6b7280">has apples</text>
+
+    <!-- Bob -->
+    <circle cx="560" cy="150" r="48" fill="none" stroke="#1a1a2e" stroke-width="1.2" class="data-element"/>
+    <text x="560" y="146" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="17" font-weight="600" fill="#1a1a2e">Bob</text>
+    <text x="560" y="164" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="11" fill="#6b7280">has bread</text>
+
     <!-- Exchange arrows -->
     <defs>
       <marker id="arrowR" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
@@ -105,53 +134,53 @@
         <polygon points="0 0, 8 3, 0 6" fill="#1a1a2e"/>
       </marker>
     </defs>
-    
-    <!-- Top arrow: Apple → Bob -->
-    <line x1="200" y1="135" x2="500" y2="135" stroke="#E3120B" stroke-width="2" marker-end="url(#arrowR)"/>
-    <text x="350" y="125" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" font-weight="500" fill="#E3120B">1 apple</text>
-    
-    <!-- Bottom arrow: Bread → Alice -->
-    <line x1="500" y1="185" x2="200" y2="185" stroke="#1a1a2e" stroke-width="2" marker-end="url(#arrowB)"/>
-    <text x="350" y="205" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" font-weight="500" fill="#1a1a2e">1 loaf of bread</text>
-    
-    <!-- Divider -->
-    <line x1="40" y1="260" x2="660" y2="260" stroke="#e0e0e0" stroke-width="0.5"/>
-    
-    <!-- Utility boxes -->
-    <text x="40" y="290" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#6b6b73" letter-spacing="0.06em" text-transform="uppercase">ALICE'S VALUATION</text>
-    <text x="400" y="290" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#6b6b73" letter-spacing="0.06em" text-transform="uppercase">BOB'S VALUATION</text>
-    
-    <!-- Alice utility bars -->
-    <rect x="40" y="305" width="140" height="22" fill="#f0f0ee" rx="2"/>
-    <rect x="40" y="305" width="56" height="22" fill="#d4d4d0" rx="2"/>
-    <text x="48" y="320" font-family="IBM Plex Sans" font-size="11.5" fill="#1a1a2e">Apple</text>
-    <text x="190" y="320" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="end">low to her</text>
-    
-    <rect x="40" y="335" width="280" height="22" fill="#fce8e6" rx="2"/>
-    <rect x="40" y="335" width="224" height="22" fill="#E3120B" opacity="0.15" rx="2"/>
-    <text x="48" y="350" font-family="IBM Plex Sans" font-size="11.5" fill="#1a1a2e">Bread</text>
-    <text x="330" y="350" font-family="IBM Plex Sans" font-size="11.5" fill="#E3120B" text-anchor="end">high to her</text>
-    
-    <!-- Bob utility bars -->
-    <rect x="400" y="305" width="260" height="22" fill="#fce8e6" rx="2"/>
-    <rect x="400" y="305" width="208" height="22" fill="#E3120B" opacity="0.15" rx="2"/>
-    <text x="408" y="320" font-family="IBM Plex Sans" font-size="11.5" fill="#1a1a2e">Apple</text>
-    <text x="668" y="320" font-family="IBM Plex Sans" font-size="11.5" fill="#E3120B" text-anchor="end">high to him</text>
-    
-    <rect x="400" y="335" width="120" height="22" fill="#f0f0ee" rx="2"/>
-    <rect x="400" y="335" width="48" height="22" fill="#d4d4d0" rx="2"/>
-    <text x="408" y="350" font-family="IBM Plex Sans" font-size="11.5" fill="#1a1a2e">Bread</text>
-    <text x="530" y="350" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="end">low to him</text>
-    
-    <!-- Surplus callout -->
-    <rect x="190" y="375" width="320" height="32" fill="none" stroke="#E3120B" stroke-width="1" rx="3" stroke-dasharray="4,3"/>
-    <text x="350" y="395" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-style="italic" fill="#E3120B">Both gain. Total surplus is created, not transferred.</text>
+
+    <!-- Top arrow: Apple to Bob -->
+    <line x1="196" y1="128" x2="504" y2="128" stroke="#E3120B" stroke-width="1.5" marker-end="url(#arrowR)"/>
+    <text x="350" y="119" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="500" fill="#E3120B">1 apple</text>
+
+    <!-- Bottom arrow: Bread to Alice -->
+    <line x1="504" y1="172" x2="196" y2="172" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrowB)"/>
+    <text x="350" y="192" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="500" fill="#1a1a2e">1 loaf of bread</text>
+
+    <!-- Thin rule divider -->
+    <line x1="40" y1="240" x2="660" y2="240" stroke="#d0d0d0" stroke-width="0.5"/>
+
+    <!-- Valuation labels -->
+    <text x="40" y="268" font-family="'IBM Plex Sans', sans-serif" font-size="10" font-weight="500" fill="#6b7280" letter-spacing="0.08em">ALICE'S VALUATION</text>
+    <text x="400" y="268" font-family="'IBM Plex Sans', sans-serif" font-size="10" font-weight="500" fill="#6b7280" letter-spacing="0.08em">BOB'S VALUATION</text>
+
+    <!-- Alice's valuations -->
+    <rect x="40" y="280" width="140" height="20" fill="#f0f0ee" rx="2" class="data-element"/>
+    <rect x="40" y="280" width="56" height="20" fill="#d4d4d0" rx="2"/>
+    <text x="48" y="294" font-family="'IBM Plex Sans', sans-serif" font-size="11" fill="#1a1a2e">Apple</text>
+    <text x="188" y="294" font-family="'IBM Plex Sans', sans-serif" font-size="11" fill="#6b7280" text-anchor="end">low to her</text>
+
+    <rect x="40" y="308" width="280" height="20" fill="#E3120B" opacity="0.08" rx="2" class="data-element"/>
+    <rect x="40" y="308" width="224" height="20" fill="#E3120B" opacity="0.12" rx="2"/>
+    <text x="48" y="322" font-family="'IBM Plex Sans', sans-serif" font-size="11" fill="#1a1a2e">Bread</text>
+    <text x="328" y="322" font-family="'IBM Plex Sans', sans-serif" font-size="11" fill="#E3120B" text-anchor="end">high to her</text>
+
+    <!-- Bob's valuations -->
+    <rect x="400" y="280" width="260" height="20" fill="#E3120B" opacity="0.08" rx="2" class="data-element"/>
+    <rect x="400" y="280" width="208" height="20" fill="#E3120B" opacity="0.12" rx="2"/>
+    <text x="408" y="294" font-family="'IBM Plex Sans', sans-serif" font-size="11" fill="#1a1a2e">Apple</text>
+    <text x="668" y="294" font-family="'IBM Plex Sans', sans-serif" font-size="11" fill="#E3120B" text-anchor="end">high to him</text>
+
+    <rect x="400" y="308" width="120" height="20" fill="#f0f0ee" rx="2" class="data-element"/>
+    <rect x="400" y="308" width="48" height="20" fill="#d4d4d0" rx="2"/>
+    <text x="408" y="322" font-family="'IBM Plex Sans', sans-serif" font-size="11" fill="#1a1a2e">Bread</text>
+    <text x="528" y="322" font-family="'IBM Plex Sans', sans-serif" font-size="11" fill="#6b7280" text-anchor="end">low to him</text>
+
+    <!-- Insight callout -->
+    <rect x="190" y="352" width="320" height="30" fill="none" stroke="#E3120B" stroke-width="0.75" rx="3" stroke-dasharray="4,3"/>
+    <text x="350" y="372" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="12.5" font-style="italic" fill="#E3120B">Both gain. Total surplus is created, not transferred.</text>
   </svg>
-  
-  <p class="caption"><strong>Key insight:</strong> Trade does not require agreement on value — it requires <em>disagreement</em>. Every successful transaction is proof that two people valued the same objects differently. The surplus created is the atomic unit of economic growth.</p>
+
+  <p class="caption"><strong>Key insight:</strong> Trade does not require agreement on value -- it requires <em>disagreement</em>. Every successful transaction is proof that two people valued the same objects differently. The surplus created is the atomic unit of economic growth.</p>
+  <p class="source-line">Source: Author's framework. Chapter 1.</p>
 </div>
 <script>
-// Communicate height to parent for iframe auto-resize
 (function(){
   function postHeight(){
     var h = document.documentElement.scrollHeight;
@@ -160,11 +189,9 @@
   postHeight();
   window.addEventListener('load', postHeight);
   window.addEventListener('resize', postHeight);
-  // Re-post after fonts load
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(postHeight);
   }
-  // Periodic check for dynamic content
   setTimeout(postHeight, 500);
   setTimeout(postHeight, 1500);
 })();

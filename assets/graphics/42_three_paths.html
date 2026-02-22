@@ -3,37 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fig 10.1 — When Your Currency Dies: Three Paths</title>
+<title>Fig 42 — When Your Currency Dies: Three Paths</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
-  .container { max-width: 720px; width: 100%; }
-  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
-  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
-  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
-  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #f7f7f5; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 4px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.2; margin-bottom: 4px; color: #1a1a2e; }
+  .subtitle { font-size: 14px; color: #6b7280; line-height: 1.6; margin-bottom: 28px; max-width: 640px; }
+  .source { margin-top: 12px; font-size: 11px; color: #6b7280; }
+  .caption { margin-top: 20px; font-size: 13px; color: #6b7280; line-height: 1.65; border-top: 0.5px solid #d1d1d1; padding-top: 14px; max-width: 640px; }
   .caption strong { color: #1a1a2e; font-weight: 600; }
-
-  /* Readability enhancements */
-  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  .container { max-width: 740px; }
   svg text { -webkit-font-smoothing: antialiased; }
-  @media (max-width: 600px) {
-    h1 { font-size: 20px !important; }
-    .subtitle { font-size: 13px !important; }
-    body { padding: 28px 16px !important; }
-  }
+  @media (max-width: 600px) { h1 { font-size: 21px; } .subtitle { font-size: 13px; } body { padding: 28px 16px; } }
+  @media (max-width: 400px) { h1 { font-size: 18px; } .subtitle { font-size: 12px; } body { padding: 20px 12px; } .caption { font-size: 12px; } }
+  svg rect:hover { opacity: 0.85; cursor: pointer; }
+  svg rect { transition: opacity 0.2s ease; }
+  @media (prefers-reduced-motion: reduce) { svg * { transition: none !important; } }
+  @media print { body { padding: 0; background: white; } svg { page-break-inside: avoid; max-width: 100%; } }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="fig-label">Figure 10.1 · Chapter 10</div>
+  <div class="fig-label">Figure 42</div>
   <h1>When Your Currency Dies: Three Paths</h1>
   <p class="subtitle">When a currency protocol fails, populations do not wait for government permission. They spontaneously adopt one of three crisis strategies. The choice depends on access, infrastructure, and severity.</p>
 
-  <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
-    <rect width="700" height="440" fill="#fafaf8"/>
+  <svg role="img" aria-label="Flow diagram showing three paths after currency protocol failure: Dollarisation as the most common path with examples like Ecuador and Panama, Barter or commodity money for severest cases like post-war Germany, and Parallel currencies as a transitional path used in Cambodia and Argentina" viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="440" fill="#f7f7f5"/>
 
     <defs>
       <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
@@ -44,86 +42,86 @@
     <!-- Top: Currency death node -->
     <rect x="230" y="15" width="240" height="50" fill="#1a1a2e" rx="6"/>
     <text x="350" y="37" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="white">Currency protocol fails</text>
-    <text x="350" y="54" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#aaa">Hyperinflation / collapse / abandonment</text>
+    <text x="350" y="54" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#999">Hyperinflation / collapse / abandonment</text>
 
     <!-- Three branches -->
-    <line x1="200" y1="65" x2="120" y2="105" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arr)"/>
-    <line x1="350" y1="65" x2="350" y2="105" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arr)"/>
-    <line x1="500" y1="65" x2="580" y2="105" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="200" y1="65" x2="120" y2="105" stroke="#1a1a2e" stroke-width="1" marker-end="url(#arr)"/>
+    <line x1="350" y1="65" x2="350" y2="105" stroke="#1a1a2e" stroke-width="1" marker-end="url(#arr)"/>
+    <line x1="500" y1="65" x2="580" y2="105" stroke="#1a1a2e" stroke-width="1" marker-end="url(#arr)"/>
 
     <!-- PATH 1: Dollarisation -->
-    <rect x="20" y="108" width="210" height="200" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="1.5" rx="5"/>
+    <rect x="20" y="108" width="210" height="200" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="1" rx="5"/>
     <rect x="20" y="108" width="210" height="32" fill="#1a6b3a" rx="5 5 0 0"/>
     <text x="125" y="130" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="white">1. Dollarisation</text>
 
     <text x="35" y="160" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#1a6b3a">Adopt a foreign currency</text>
-    <text x="35" y="180" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Population switches to USD,</text>
-    <text x="35" y="194" font-family="IBM Plex Sans" font-size="11.5" fill="#555">EUR, or another stable protocol.</text>
+    <text x="35" y="180" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Population switches to USD,</text>
+    <text x="35" y="194" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">EUR, or another stable protocol.</text>
 
-    <text x="35" y="220" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#1a6b3a">GAIN</text>
-    <text x="35" y="234" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Instant stability, credibility</text>
-    <text x="35" y="254" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">COST</text>
-    <text x="35" y="268" font-family="IBM Plex Sans" font-size="11.5" fill="#555">No monetary policy, seigniorage</text>
-    <text x="35" y="282" font-family="IBM Plex Sans" font-size="11.5" fill="#555">lost, dependent on Fed/ECB</text>
+    <text x="35" y="220" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#1a6b3a">GAIN</text>
+    <text x="35" y="234" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Instant stability, credibility</text>
+    <text x="35" y="254" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B">COST</text>
+    <text x="35" y="268" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">No monetary policy, seigniorage</text>
+    <text x="35" y="282" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">lost, dependent on Fed/ECB</text>
 
-    <text x="35" y="300" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Ecuador, El Salvador, Zimbabwe,</text>
-    <text x="35" y="312" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Panama, Kosovo, Montenegro</text>
+    <text x="35" y="300" font-family="IBM Plex Sans" font-size="10" fill="#999">Ecuador, El Salvador, Zimbabwe,</text>
+    <text x="35" y="312" font-family="IBM Plex Sans" font-size="10" fill="#999">Panama, Kosovo, Montenegro</text>
 
     <!-- PATH 2: Barter / Commodity money -->
-    <rect x="245" y="108" width="210" height="200" fill="#f5f0ea" stroke="#c9a832" stroke-width="1.5" rx="5"/>
+    <rect x="245" y="108" width="210" height="200" fill="#f5f0ea" stroke="#c9a832" stroke-width="1" rx="5"/>
     <rect x="245" y="108" width="210" height="32" fill="#c9a832" rx="5 5 0 0"/>
     <text x="350" y="130" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="white">2. Barter / Commodity</text>
 
     <text x="260" y="160" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#c9a832">Revert to physical exchange</text>
-    <text x="260" y="180" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Cigarettes, fuel, food, gold</text>
-    <text x="260" y="194" font-family="IBM Plex Sans" font-size="11.5" fill="#555">become de facto money.</text>
+    <text x="260" y="180" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Cigarettes, fuel, food, gold</text>
+    <text x="260" y="194" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">become de facto money.</text>
 
-    <text x="260" y="220" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#1a6b3a">GAIN</text>
-    <text x="260" y="234" font-family="IBM Plex Sans" font-size="11.5" fill="#555">No trust required, immediate</text>
-    <text x="260" y="254" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">COST</text>
-    <text x="260" y="268" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Massive efficiency loss. Back</text>
-    <text x="260" y="282" font-family="IBM Plex Sans" font-size="11.5" fill="#555">to pre-monetary exchange.</text>
+    <text x="260" y="220" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#1a6b3a">GAIN</text>
+    <text x="260" y="234" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">No trust required, immediate</text>
+    <text x="260" y="254" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B">COST</text>
+    <text x="260" y="268" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Massive efficiency loss. Back</text>
+    <text x="260" y="282" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">to pre-monetary exchange.</text>
 
-    <text x="260" y="300" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Post-war Germany (cigarettes),</text>
-    <text x="260" y="312" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Venezuela (fuel, food), prisons</text>
+    <text x="260" y="300" font-family="IBM Plex Sans" font-size="10" fill="#999">Post-war Germany (cigarettes),</text>
+    <text x="260" y="312" font-family="IBM Plex Sans" font-size="10" fill="#999">Venezuela (fuel, food), prisons</text>
 
     <!-- PATH 3: Parallel currencies -->
-    <rect x="470" y="108" width="210" height="200" fill="#f2f0f8" stroke="#3a5a8c" stroke-width="1.5" rx="5"/>
-    <rect x="470" y="108" width="210" height="32" fill="#3a5a8c" rx="5 5 0 0"/>
+    <rect x="470" y="108" width="210" height="200" fill="#f0f2f8" stroke="#2563eb" stroke-width="1" rx="5"/>
+    <rect x="470" y="108" width="210" height="32" fill="#2563eb" rx="5 5 0 0"/>
     <text x="575" y="130" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="white">3. Parallel currencies</text>
 
-    <text x="485" y="160" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#3a5a8c">Multiple currencies coexist</text>
-    <text x="485" y="180" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Local currency for small</text>
-    <text x="485" y="194" font-family="IBM Plex Sans" font-size="11.5" fill="#555">transactions; USD for large ones.</text>
+    <text x="485" y="160" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#2563eb">Multiple currencies coexist</text>
+    <text x="485" y="180" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Local currency for small</text>
+    <text x="485" y="194" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">transactions; USD for large ones.</text>
 
-    <text x="485" y="220" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#1a6b3a">GAIN</text>
-    <text x="485" y="234" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Retains some sovereignty,</text>
-    <text x="485" y="248" font-family="IBM Plex Sans" font-size="11.5" fill="#555">gradual transition</text>
-    <text x="485" y="268" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">COST</text>
-    <text x="485" y="282" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Complexity, exchange risk,</text>
-    <text x="485" y="296" font-family="IBM Plex Sans" font-size="11.5" fill="#555">often unstable transition</text>
+    <text x="485" y="220" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#1a6b3a">GAIN</text>
+    <text x="485" y="234" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Retains some sovereignty,</text>
+    <text x="485" y="248" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">gradual transition</text>
+    <text x="485" y="268" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B">COST</text>
+    <text x="485" y="282" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Complexity, exchange risk,</text>
+    <text x="485" y="296" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">often unstable transition</text>
 
-    <text x="485" y="312" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Cambodia, Cuba, Argentina,</text>
-    <text x="485" y="324" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">many developing economies</text>
+    <text x="485" y="312" font-family="IBM Plex Sans" font-size="10" fill="#999">Cambodia, Cuba, Argentina,</text>
+    <text x="485" y="324" font-family="IBM Plex Sans" font-size="10" fill="#999">many developing economies</text>
 
     <!-- Frequency labels -->
-    <text x="125" y="325" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a6b3a">Most common</text>
-    <text x="350" y="325" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#c9a832">Severest cases</text>
-    <text x="575" y="340" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#3a5a8c">Transitional</text>
+    <text x="125" y="325" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a6b3a">Most common</text>
+    <text x="350" y="325" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#c9a832">Severest cases</text>
+    <text x="575" y="340" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#2563eb">Transitional</text>
 
     <!-- Bottom insight -->
-    <line x1="30" y1="360" x2="680" y2="360" stroke="#e0e0e0" stroke-width="0.5"/>
+    <line x1="30" y1="360" x2="680" y2="360" stroke="#d1d1d1" stroke-width="0.5"/>
 
-    <rect x="30" y="372" width="650" height="60" fill="none" stroke="#E3120B" stroke-width="1" rx="4" stroke-dasharray="4,3"/>
+    <rect x="30" y="372" width="650" height="60" fill="none" stroke="#E3120B" stroke-width="0.5" rx="4" stroke-dasharray="4,3"/>
     <text x="355" y="394" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" fill="#1a1a2e">The common thread: in all three paths, the population <tspan font-style="italic" fill="#E3120B">abandons the failed protocol</tspan>.</text>
-    <text x="355" y="414" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555">No government has ever successfully forced a population to keep using a hyperinflating currency.</text>
-    <text x="355" y="428" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555">Protocol death is a network decision, not a policy decision.</text>
+    <text x="355" y="414" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">No government has ever successfully forced a population to keep using a hyperinflating currency.</text>
+    <text x="355" y="428" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Protocol death is a network decision, not a policy decision.</text>
   </svg>
 
   <p class="caption"><strong>Key insight:</strong> The choice between paths is determined by infrastructure: countries with banking systems and trade links dollarise (Path 1). Isolated or war-torn populations revert to barter (Path 2). Countries with partial stability develop dual-currency systems (Path 3). All three confirm the same principle: network participants will exit a failing protocol.</p>
+  <p class="source">Source: IMF, historical currency collapse case studies</p>
 </div>
 <script>
-// Communicate height to parent for iframe auto-resize
 (function(){
   function postHeight(){
     var h = document.documentElement.scrollHeight;
@@ -132,11 +130,7 @@
   postHeight();
   window.addEventListener('load', postHeight);
   window.addEventListener('resize', postHeight);
-  // Re-post after fonts load
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(postHeight);
-  }
-  // Periodic check for dynamic content
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
   setTimeout(postHeight, 500);
   setTimeout(postHeight, 1500);
 })();

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig C.3 — The Minsky Progression</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  svg { width: 100%; height: auto; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; max-width: 620px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  svg rect:hover { opacity: 1 !important; cursor: pointer; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px !important; }
+    .subtitle { font-size: 12px !important; }
+    body { padding: 20px 12px !important; }
+    .caption { font-size: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure C.3 · Credit Chapter</div>
+  <h1>The Minsky Progression</h1>
+  <p class="subtitle">During credit expansion, quality drifts silently from safe to fragile. Hedge finance gives way to speculative finance, which gives way to Ponzi finance. The system becomes brittle without anyone noticing.</p>
+
+  <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-stage progression from Hedge to Speculative to Ponzi finance with quality spectrum">
+    <rect width="700" height="400" fill="#fafaf8"/>
+
+    <defs>
+      <marker id="arrowMn" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#d0d0ce"/>
+      </marker>
+      <linearGradient id="minskyGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#1a6b3a"/>
+        <stop offset="50%" stop-color="#A37B00"/>
+        <stop offset="100%" stop-color="#E3120B"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Hedge -->
+    <rect x="30" y="30" width="190" height="150" rx="6" fill="#fafaf8" stroke="#1a6b3a" stroke-width="1.5"/>
+    <text x="125" y="58" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="17" font-weight="600" fill="#1a6b3a">Hedge</text>
+    <line x1="60" y1="68" x2="190" y2="68" stroke="#1a6b3a" stroke-width="0.5" opacity="0.3"/>
+    <text x="125" y="90" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555">Income covers</text>
+    <text x="125" y="107" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">principal + interest</text>
+    <text x="125" y="130" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">~60% of credit</text>
+    <text x="125" y="150" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#1a6b3a" font-style="italic">Sustainable</text>
+    <text x="125" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">Factory loan, mortgage</text>
+
+    <line x1="228" y1="105" x2="242" y2="105" stroke="#d0d0ce" stroke-width="1" marker-end="url(#arrowMn)"/>
+
+    <!-- Speculative -->
+    <rect x="255" y="30" width="190" height="150" rx="6" fill="#fafaf8" stroke="#A37B00" stroke-width="1.5"/>
+    <text x="350" y="58" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="17" font-weight="600" fill="#A37B00">Speculative</text>
+    <line x1="285" y1="68" x2="415" y2="68" stroke="#A37B00" stroke-width="0.5" opacity="0.3"/>
+    <text x="350" y="90" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555">Income covers</text>
+    <text x="350" y="107" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#A37B00">interest only</text>
+    <text x="350" y="130" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">~30% of credit</text>
+    <text x="350" y="150" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#A37B00" font-style="italic">Needs refinancing</text>
+    <text x="350" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">Interest-only mortgage</text>
+
+    <line x1="453" y1="105" x2="467" y2="105" stroke="#d0d0ce" stroke-width="1" marker-end="url(#arrowMn)"/>
+
+    <!-- Ponzi -->
+    <rect x="480" y="30" width="190" height="150" rx="6" fill="#fafaf8" stroke="#E3120B" stroke-width="1.5"/>
+    <text x="575" y="58" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="17" font-weight="600" fill="#E3120B">Ponzi</text>
+    <line x1="510" y1="68" x2="640" y2="68" stroke="#E3120B" stroke-width="0.5" opacity="0.3"/>
+    <text x="575" y="90" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555">Income covers</text>
+    <text x="575" y="107" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">neither</text>
+    <text x="575" y="130" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">~10% of credit</text>
+    <text x="575" y="150" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#E3120B" font-style="italic">Needs price appreciation</text>
+    <text x="575" y="170" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">Crypto leverage, subprime 2006</text>
+
+    <!-- Drift annotation -->
+    <text x="350" y="210" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" font-weight="500" fill="#E3120B">During expansion, credit quality drifts right. The Ponzi share grows silently.</text>
+
+    <!-- Quality spectrum bar -->
+    <rect x="50" y="230" width="600" height="10" rx="5" fill="url(#minskyGrad)"/>
+    <text x="50" y="258" font-family="IBM Plex Sans" font-size="10" fill="#1a6b3a" font-weight="500">Safe</text>
+    <text x="650" y="258" text-anchor="end" font-family="IBM Plex Sans" font-size="10" fill="#E3120B" font-weight="500">Fragile</text>
+
+    <!-- Time series showing drift -->
+    <text x="50" y="285" font-family="IBM Plex Sans" font-size="10.5" font-weight="500" fill="#6b6b73" letter-spacing="0.04em">COMPOSITION OVER TIME</text>
+
+    <!-- Early cycle -->
+    <text x="50" y="308" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Early cycle:</text>
+    <rect x="130" y="296" width="360" height="16" rx="2" fill="#1a6b3a" opacity="0.15"/>
+    <rect x="130" y="296" width="252" height="16" rx="2" fill="#1a6b3a" opacity="0.25"/>
+    <text x="256" y="308" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#1a6b3a">70% hedge</text>
+    <text x="420" y="308" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">25% spec</text>
+    <text x="480" y="308" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">5%</text>
+
+    <!-- Late cycle -->
+    <text x="50" y="336" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Late cycle:</text>
+    <rect x="130" y="324" width="360" height="16" rx="2" fill="#E3120B" opacity="0.08"/>
+    <rect x="130" y="324" width="144" height="16" rx="2" fill="#1a6b3a" opacity="0.2"/>
+    <rect x="274" y="324" width="144" height="16" rx="2" fill="#A37B00" opacity="0.15"/>
+    <text x="202" y="336" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#1a6b3a">40% hedge</text>
+    <text x="346" y="336" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#A37B00">40% spec</text>
+    <text x="450" y="336" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#E3120B" font-weight="600">20% Ponzi</text>
+
+    <!-- Bottom insight -->
+    <rect x="80" y="358" width="540" height="32" fill="#1a1a2e" rx="4"/>
+    <text x="350" y="378" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#ffffff">Stability breeds instability. This is Minsky's fundamental insight.</text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> Minsky's financial instability hypothesis, applied to the currency network: prolonged stability encourages progressively riskier credit. The system does not break suddenly from the outside — it weakens gradually from the inside as the composition of credit shifts toward fragile forms. The Minsky moment occurs when the Ponzi share can no longer be sustained by rising asset prices.</p>
+</div>
+<script>
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 10.1 — The Dollar's Shadow Network</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; max-width: 620px; }
+
+  svg circle:hover { opacity: 1 !important; cursor: pointer; }
+  svg circle { transition: opacity 0.2s ease; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px !important; }
+    .subtitle { font-size: 12px !important; }
+    body { padding: 20px 12px !important; }
+    .caption { font-size: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 10.1 · Chapter 10</div>
+  <h1>The Dollar's Shadow Network</h1>
+  <p class="subtitle">The US dollar is the currency of 330 million Americans — but the effective network is far larger. An estimated $1 trillion in physical cash circulates outside the US, and over 60% of global foreign exchange reserves are denominated in dollars.</p>
+
+  <svg viewBox="0 0 700 420" role="img" aria-label="Concentric ring diagram showing the dollar's network layers from 330 million domestic users to 4 billion effective global reach" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="420" fill="#fafaf8"/>
+
+    <!-- Outermost ring: Global trade -->
+    <circle cx="350" cy="210" r="185" fill="#E3120B" opacity="0.04" stroke="#E3120B" stroke-width="1" stroke-dasharray="4,3"/>
+    <text x="350" y="40" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">Global trade invoicing: ~40% of world trade</text>
+    <text x="350" y="55" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#E3120B">~4 billion effective nodes</text>
+
+    <!-- Ring 2: Forex reserves -->
+    <circle cx="350" cy="210" r="140" fill="#E3120B" opacity="0.06" stroke="#E3120B" stroke-width="1"/>
+    <text x="530" y="115" font-family="IBM Plex Sans" font-size="10" fill="#E3120B">FX reserves: 59%</text>
+    <text x="530" y="128" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">of global central bank</text>
+    <text x="530" y="141" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">reserves held in USD</text>
+
+    <!-- Ring 3: Dollar cash abroad -->
+    <circle cx="350" cy="210" r="100" fill="#c9a832" opacity="0.08" stroke="#c9a832" stroke-width="1"/>
+    <text x="180" y="148" font-family="IBM Plex Sans" font-size="10" fill="#c9a832">$1T cash abroad</text>
+    <text x="180" y="161" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">~45% of all physical</text>
+    <text x="180" y="174" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">dollars are overseas</text>
+
+    <!-- Ring 4: Dollarised economies -->
+    <circle cx="350" cy="210" r="68" fill="#3a5a8c" opacity="0.08" stroke="#3a5a8c" stroke-width="1"/>
+    <text x="530" y="225" font-family="IBM Plex Sans" font-size="10" fill="#3a5a8c">Dollarised economies</text>
+    <text x="530" y="238" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Ecuador, Panama,</text>
+    <text x="530" y="251" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">El Salvador, Zimbabwe</text>
+
+    <!-- Core: Domestic US -->
+    <circle cx="350" cy="210" r="38" fill="#1a6b3a" opacity="0.12" stroke="#1a6b3a" stroke-width="2"/>
+    <text x="350" y="205" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">US</text>
+    <text x="350" y="220" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#1a6b3a">330M</text>
+
+    <!-- Annotation lines -->
+    <line x1="350" y1="172" x2="350" y2="115" stroke="#c9a832" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <text x="350" y="108" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#c9a832">~500M use dollar regularly</text>
+
+    <!-- Bottom: the paradox -->
+    <rect x="100" y="365" width="500" height="44" fill="none" stroke="#E3120B" stroke-width="1.5" rx="4"/>
+    <text x="350" y="383" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">The Dollar Paradox</text>
+    <text x="350" y="400" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555">330M citizens, but <tspan fill="#E3120B" font-weight="500">~4B effective users</tspan>. Domestic population understates network size by 12x.</text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> The dollar's dominance is a network effect, not a policy choice. Each new user who invoices in dollars or holds dollar reserves strengthens the reason for every other user to do the same. This creates a self-reinforcing loop that explains why the dollar remains dominant despite decades of predictions of its decline. The network <em>is</em> the moat.</p>
+</div>
+<script>
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
+</body>
+</html>

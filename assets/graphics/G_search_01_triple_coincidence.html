@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 2.1 — The Triple Coincidence Problem</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  svg { width: 100%; height: auto; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; max-width: 620px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  svg circle:hover, svg rect:hover { opacity: 1 !important; cursor: pointer; }
+  svg circle { transition: opacity 0.2s ease; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px !important; }
+    .subtitle { font-size: 12px !important; }
+    body { padding: 20px 12px !important; }
+    .caption { font-size: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 2.1 · Chapter 2</div>
+  <h1>The Triple Coincidence Problem</h1>
+  <p class="subtitle">Barter demands three simultaneous matches: the right counterparty, at the right time, agreeing on the right value ratio. The probability of all three aligning falls to near-zero at scale.</p>
+
+  <svg viewBox="0 0 700 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn diagram showing three overlapping circles for Counterparty, Time, and Value Match, with trade possible only at their intersection">
+    <rect width="700" height="460" fill="#fafaf8"/>
+
+    <!-- Three overlapping circles -->
+    <circle cx="280" cy="175" r="120" fill="#3a5a8c" opacity="0.06" stroke="#3a5a8c" stroke-width="1"/>
+    <circle cx="420" cy="175" r="120" fill="#E3120B" opacity="0.06" stroke="#E3120B" stroke-width="1"/>
+    <circle cx="350" cy="290" r="120" fill="#1a6b3a" opacity="0.06" stroke="#1a6b3a" stroke-width="1"/>
+
+    <!-- Circle labels -->
+    <text x="195" y="112" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#3a5a8c">Counterparty</text>
+    <text x="195" y="130" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Must want what you have</text>
+    <text x="195" y="144" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">and have what you want</text>
+
+    <text x="505" y="112" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#E3120B">Value Match</text>
+    <text x="505" y="130" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Must agree on</text>
+    <text x="505" y="144" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">the exchange ratio</text>
+
+    <text x="350" y="385" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#1a6b3a">Time</text>
+    <text x="350" y="403" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Must coincide in the same moment</text>
+
+    <!-- Pairwise intersection labels -->
+    <text x="350" y="142" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" font-style="italic">Right person,</text>
+    <text x="350" y="155" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" font-style="italic">right price</text>
+
+    <text x="250" y="265" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" font-style="italic">Right person,</text>
+    <text x="250" y="278" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" font-style="italic">right time</text>
+
+    <text x="450" y="265" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" font-style="italic">Right price,</text>
+    <text x="450" y="278" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" font-style="italic">right time</text>
+
+    <!-- Central intersection — where trade happens -->
+    <circle cx="350" cy="215" r="32" fill="#1a1a2e" opacity="0.07"/>
+    <text x="350" y="210" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a1a2e">Trade</text>
+    <text x="350" y="228" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#E3120B" font-style="italic">Vanishingly rare</text>
+
+    <!-- Probability callout -->
+    <rect x="150" y="420" width="400" height="32" fill="none" stroke="#E3120B" stroke-width="1" rx="3" stroke-dasharray="5,3"/>
+    <text x="350" y="441" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#E3120B">P(trade) = P(match) x P(time) x P(value) <tspan font-weight="600"> &#8594; 0</tspan> as N grows</text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> Barter is not merely inconvenient — it is mathematically impossible at scale. Each additional person in an economy increases the search space combinatorially, while the probability of a triple coincidence falls toward zero. This is why every society above a few dozen people independently invents some form of currency: it is the only solution to an otherwise intractable search problem.</p>
+</div>
+<script>
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
+</body>
+</html>

@@ -3,108 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fig 8.5 — Hungary 1946: Prices Double Every 15 Hours</title>
+<title>Fig 8.5 — Hungary 1946: The All-Time Record</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
-  .container { max-width: 720px; width: 100%; }
-  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
-  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
-  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
-  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #f7f7f5; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 4px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.2; margin-bottom: 4px; color: #1a1a2e; }
+  .subtitle { font-size: 14px; color: #6b7280; line-height: 1.6; margin-bottom: 28px; max-width: 640px; }
+  .source { margin-top: 12px; font-size: 11px; color: #6b7280; }
+  .caption { margin-top: 20px; font-size: 13px; color: #6b7280; line-height: 1.65; border-top: 0.5px solid #d1d1d1; padding-top: 14px; max-width: 640px; }
   .caption strong { color: #1a1a2e; font-weight: 600; }
-
-  /* Readability enhancements */
-  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  .container { max-width: 740px; }
   svg text { -webkit-font-smoothing: antialiased; }
-  @media (max-width: 600px) {
-    h1 { font-size: 20px !important; }
-    .subtitle { font-size: 13px !important; }
-    body { padding: 28px 16px !important; }
-  }
+  @media (max-width: 600px) { h1 { font-size: 21px; } .subtitle { font-size: 13px; } body { padding: 28px 16px; } }
+  @media (max-width: 400px) { h1 { font-size: 18px; } .subtitle { font-size: 12px; } body { padding: 20px 12px; } .caption { font-size: 12px; } }
+  svg rect:hover { opacity: 0.85; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { svg * { transition: none !important; } }
+  @media print { body { padding: 0; background: white; } svg { page-break-inside: avoid; max-width: 100%; } }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="fig-label">Figure 8.5 · Chapter 8</div>
+  <div class="fig-label">Figure 36</div>
   <h1>Hungary 1946: The All-Time Record</h1>
   <p class="subtitle">The worst hyperinflation in recorded history. In July 1946, prices doubled every 15.6 hours. The peak daily inflation rate was 207%. The numbers exceed the capacity of standard notation.</p>
 
-  <svg viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg">
-    <rect width="700" height="360" fill="#fafaf8"/>
+  <svg role="img" aria-label="Bar chart showing exponential bread price doubling over one week in Hungary 1946, from 1 pengo on Monday morning to approximately 2000 times by Sunday, with key statistics: 4.19 times 10 to the 16th percent peak monthly inflation, 15.6 hour doubling time" viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="360" fill="#f7f7f5"/>
 
-    <!-- Visual: exponential doubling illustration -->
-    <!-- Show what "doubles every 15 hours" means over 1 week -->
-    <text x="55" y="35" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#6b6b73" letter-spacing="0.04em">WHAT "DOUBLES EVERY 15 HOURS" LOOKS LIKE: THE PRICE OF BREAD</text>
+    <text x="55" y="35" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b7280" letter-spacing="0.05em">WHAT "DOUBLES EVERY 15 HOURS" LOOKS LIKE: THE PRICE OF BREAD</text>
 
-    <!-- Day markers and price bars -->
-    <!-- Monday morning: 1 pengő -->
+    <!-- Day bars with proportional heights -->
     <rect x="60" y="175" width="70" height="2" fill="#E3120B" rx="1"/>
-    <text x="95" y="172" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">1</text>
-    <text x="95" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Mon AM</text>
+    <text x="95" y="172" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">1</text>
+    <text x="95" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#999">Mon AM</text>
 
-    <!-- Monday night: 2 -->
     <rect x="145" y="172" width="70" height="5" fill="#E3120B" rx="1"/>
-    <text x="180" y="168" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">2</text>
-    <text x="180" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Mon PM</text>
+    <text x="180" y="168" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">2</text>
+    <text x="180" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#999">Mon PM</text>
 
-    <!-- Tuesday morning: 4 -->
     <rect x="230" y="166" width="70" height="11" fill="#E3120B" rx="1"/>
-    <text x="265" y="162" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">4</text>
-    <text x="265" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Tue AM</text>
+    <text x="265" y="162" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">4</text>
+    <text x="265" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#999">Tue AM</text>
 
-    <!-- Wednesday: 16 -->
     <rect x="315" y="149" width="70" height="28" fill="#E3120B" rx="1"/>
-    <text x="350" y="145" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">16</text>
-    <text x="350" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Wed</text>
+    <text x="350" y="145" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">16</text>
+    <text x="350" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#999">Wed</text>
 
-    <!-- Thursday: 64 -->
     <rect x="400" y="112" width="70" height="65" fill="#E3120B" rx="1"/>
-    <text x="435" y="108" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">64</text>
-    <text x="435" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Thu</text>
+    <text x="435" y="108" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">64</text>
+    <text x="435" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#999">Thu</text>
 
-    <!-- Friday: 256 -->
     <rect x="485" y="60" width="70" height="117" fill="#E3120B" opacity="0.8" rx="1"/>
-    <text x="520" y="55" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#E3120B">256×</text>
-    <text x="520" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Fri</text>
+    <text x="520" y="55" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">256x</text>
+    <text x="520" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#999">Fri</text>
 
-    <!-- Sunday: ~2,000 -->
     <rect x="570" y="48" width="80" height="129" fill="#E3120B" opacity="0.6" rx="1"/>
-    <text x="610" y="43" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">~2,000×</text>
-    <text x="610" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Sun</text>
+    <text x="610" y="43" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">~2,000x</text>
+    <text x="610" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#999">Sun</text>
 
-    <!-- Arrow showing progression -->
-    <text x="360" y="210" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">← one week →</text>
+    <text x="360" y="210" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">one week</text>
 
     <!-- Key statistics -->
-    <line x1="50" y1="230" x2="660" y2="230" stroke="#e0e0e0" stroke-width="0.5"/>
+    <line x1="50" y1="230" x2="660" y2="230" stroke="#d1d1d1" stroke-width="0.5"/>
 
-    <rect x="55" y="242" width="190" height="50" fill="#fdf2f0" rx="3"/>
-    <text x="150" y="262" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="18" font-weight="600" fill="#E3120B">4.19 × 10¹⁶ %</text>
-    <text x="150" y="280" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">peak monthly inflation rate</text>
-    <text x="150" y="290" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">41.9 quadrillion percent</text>
+    <rect x="55" y="242" width="190" height="48" fill="#fdf2f0" rx="2"/>
+    <text x="150" y="261" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="600" fill="#E3120B">4.19 x 10&#xB9;&#x2076; %</text>
+    <text x="150" y="278" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">peak monthly inflation rate</text>
 
-    <rect x="260" y="242" width="150" height="50" fill="#fdf2f0" rx="3"/>
-    <text x="335" y="265" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="18" font-weight="600" fill="#E3120B">15.6 hrs</text>
-    <text x="335" y="283" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">prices doubled every</text>
+    <rect x="260" y="242" width="150" height="48" fill="#fdf2f0" rx="2"/>
+    <text x="335" y="264" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="600" fill="#E3120B">15.6 hrs</text>
+    <text x="335" y="281" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">prices doubled every</text>
 
-    <rect x="425" y="242" width="230" height="50" fill="#fdf2f0" rx="3"/>
-    <text x="540" y="262" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#E3120B">100,000,000,000,000,000,000</text>
-    <text x="540" y="280" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">pengő = largest denomination note</text>
-    <text x="540" y="290" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">(100 quintillion)</text>
+    <rect x="425" y="242" width="230" height="48" fill="#fdf2f0" rx="2"/>
+    <text x="540" y="261" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#E3120B">100 quintillion</text>
+    <text x="540" y="278" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">largest denomination note</text>
 
     <!-- Resolution -->
-    <rect x="55" y="305" width="600" height="42" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="1" rx="3"/>
+    <rect x="55" y="305" width="600" height="40" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="0.5" rx="2"/>
     <text x="65" y="322" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">Resolution: August 1, 1946</text>
-    <text x="65" y="340" font-family="IBM Plex Sans" font-size="11" fill="#555">New forint introduced at 400 octillion (4 × 10²⁹) pengő per forint. Complete protocol reset.</text>
+    <text x="65" y="338" font-family="IBM Plex Sans" font-size="10.5" fill="#6b7280">New forint introduced at 400 octillion pengő per forint. Complete protocol reset.</text>
   </svg>
 
-  <p class="caption"><strong>Source:</strong> Hanke &amp; Krus (2013), Hungarian National Bank. Hungary's hyperinflation exceeded Weimar's by orders of magnitude. It remains the fastest price acceleration ever recorded. The trigger: wartime destruction of 40% of national capital stock, followed by Soviet occupation and reparations demands.</p>
+  <p class="caption"><strong>Key insight:</strong> Hungary's hyperinflation exceeded Weimar's by orders of magnitude. It remains the fastest price acceleration ever recorded. The trigger: wartime destruction of 40% of national capital stock, followed by Soviet occupation and reparations demands.</p>
+  <p class="source">Source: Hanke &amp; Krus (2013), Hungarian National Bank</p>
 </div>
 <script>
-// Communicate height to parent for iframe auto-resize
 (function(){
   function postHeight(){
     var h = document.documentElement.scrollHeight;
@@ -113,11 +98,7 @@
   postHeight();
   window.addEventListener('load', postHeight);
   window.addEventListener('resize', postHeight);
-  // Re-post after fonts load
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(postHeight);
-  }
-  // Periodic check for dynamic content
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
   setTimeout(postHeight, 500);
   setTimeout(postHeight, 1500);
 })();

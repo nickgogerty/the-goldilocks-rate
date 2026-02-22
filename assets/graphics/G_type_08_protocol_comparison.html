@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 4.2 — Currency as Protocol: A Comparison</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; max-width: 620px; }
+
+  svg rect:hover { opacity: 0.95 !important; cursor: pointer; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px !important; }
+    .subtitle { font-size: 12px !important; }
+    body { padding: 20px 12px !important; }
+    .caption { font-size: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 4.2 · Chapter 4</div>
+  <h1>Currency as Protocol: A Structural Comparison</h1>
+  <p class="subtitle">Currencies share the same structural properties as communication protocols like TCP/IP or HTTP. This table maps each protocol concept to its currency equivalent, showing the analogy is not metaphorical but structural.</p>
+
+  <svg viewBox="0 0 700 480" role="img" aria-label="Comparison table mapping communication protocol concepts to their currency equivalents, showing structural parallels between TCP/IP and monetary systems" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="480" fill="#fafaf8"/>
+
+    <!-- Column headers -->
+    <rect x="40" y="20" width="200" height="35" fill="#1a1a2e" rx="3 3 0 0"/>
+    <text x="140" y="42" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="white">Protocol Concept</text>
+    <rect x="248" y="20" width="200" height="35" fill="#3a5a8c" rx="3 3 0 0"/>
+    <text x="348" y="42" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="white">TCP/IP</text>
+    <rect x="456" y="20" width="210" height="35" fill="#E3120B" rx="3 3 0 0"/>
+    <text x="561" y="42" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="white">Currency (USD)</text>
+
+    <!-- Row 1: Medium -->
+    <rect x="40" y="60" width="200" height="40" fill="#f5f5f3"/>
+    <rect x="248" y="60" width="200" height="40" fill="#f8f9fb"/>
+    <rect x="456" y="60" width="210" height="40" fill="#fef8f7"/>
+    <text x="55" y="78" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">Medium</text>
+    <text x="55" y="92" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Physical carrier</text>
+    <text x="263" y="84" font-family="IBM Plex Sans" font-size="11" fill="#3a5a8c">Copper, fibre, radio</text>
+    <text x="471" y="84" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">Paper, coin, electrons</text>
+
+    <!-- Row 2: Protocol -->
+    <rect x="40" y="105" width="200" height="40" fill="#fafaf8"/>
+    <rect x="248" y="105" width="200" height="40" fill="#fafaf8"/>
+    <rect x="456" y="105" width="210" height="40" fill="#fafaf8"/>
+    <text x="55" y="123" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">Protocol</text>
+    <text x="55" y="137" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Rules of exchange</text>
+    <text x="263" y="129" font-family="IBM Plex Sans" font-size="11" fill="#3a5a8c">TCP/IP specification</text>
+    <text x="471" y="129" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">Legal tender law + norms</text>
+
+    <!-- Row 3: Packet / Token -->
+    <rect x="40" y="150" width="200" height="40" fill="#f5f5f3"/>
+    <rect x="248" y="150" width="200" height="40" fill="#f8f9fb"/>
+    <rect x="456" y="150" width="210" height="40" fill="#fef8f7"/>
+    <text x="55" y="168" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">Token / Packet</text>
+    <text x="55" y="182" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Unit of transmission</text>
+    <text x="263" y="174" font-family="IBM Plex Sans" font-size="11" fill="#3a5a8c">Data packet</text>
+    <text x="471" y="174" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">Dollar bill / bank entry</text>
+
+    <!-- Row 4: Network effect -->
+    <rect x="40" y="195" width="200" height="40" fill="#fafaf8"/>
+    <rect x="248" y="195" width="200" height="40" fill="#fafaf8"/>
+    <rect x="456" y="195" width="210" height="40" fill="#fafaf8"/>
+    <text x="55" y="213" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">Network Effect</text>
+    <text x="55" y="227" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Value scales with users</text>
+    <text x="263" y="219" font-family="IBM Plex Sans" font-size="11" fill="#3a5a8c">Metcalfe's law</text>
+    <text x="471" y="219" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">Currency network premium</text>
+
+    <!-- Row 5: Throughput -->
+    <rect x="40" y="240" width="200" height="40" fill="#f5f5f3"/>
+    <rect x="248" y="240" width="200" height="40" fill="#f8f9fb"/>
+    <rect x="456" y="240" width="210" height="40" fill="#fef8f7"/>
+    <text x="55" y="258" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">Throughput</text>
+    <text x="55" y="272" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Flow per unit time</text>
+    <text x="263" y="264" font-family="IBM Plex Sans" font-size="11" fill="#3a5a8c">Bandwidth (Gbps)</text>
+    <text x="471" y="264" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">Velocity x money supply</text>
+
+    <!-- Row 6: Congestion -->
+    <rect x="40" y="285" width="200" height="40" fill="#fafaf8"/>
+    <rect x="248" y="285" width="200" height="40" fill="#fafaf8"/>
+    <rect x="456" y="285" width="210" height="40" fill="#fafaf8"/>
+    <text x="55" y="303" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">Congestion</text>
+    <text x="55" y="317" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Overload failure</text>
+    <text x="263" y="309" font-family="IBM Plex Sans" font-size="11" fill="#3a5a8c">Packet loss / latency</text>
+    <text x="471" y="309" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">Hyperinflation</text>
+
+    <!-- Row 7: Protocol death -->
+    <rect x="40" y="330" width="200" height="40" fill="#f5f5f3"/>
+    <rect x="248" y="330" width="200" height="40" fill="#f8f9fb"/>
+    <rect x="456" y="330" width="210" height="40" fill="#fef8f7"/>
+    <text x="55" y="348" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">Protocol Death</text>
+    <text x="55" y="362" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Users abandon</text>
+    <text x="263" y="354" font-family="IBM Plex Sans" font-size="11" fill="#3a5a8c">Gopher, Token Ring</text>
+    <text x="471" y="354" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">Weimar mark, Zimbabwe $</text>
+
+    <!-- Row 8: Governance -->
+    <rect x="40" y="375" width="200" height="40" fill="#fafaf8"/>
+    <rect x="248" y="375" width="200" height="40" fill="#fafaf8"/>
+    <rect x="456" y="375" width="210" height="40" fill="#fafaf8"/>
+    <text x="55" y="393" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">Governance</text>
+    <text x="55" y="407" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Who sets the rules</text>
+    <text x="263" y="399" font-family="IBM Plex Sans" font-size="11" fill="#3a5a8c">IETF / W3C</text>
+    <text x="471" y="399" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">Central bank / treasury</text>
+
+    <!-- Bottom insight -->
+    <rect x="40" y="430" width="626" height="38" fill="none" stroke="#E3120B" stroke-width="1.5" rx="4"/>
+    <text x="350" y="454" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12.5" font-style="italic" fill="#1a1a2e">The analogy is not metaphorical. Currency <tspan font-weight="600" fill="#E3120B">is</tspan> a protocol — for value, not data.</text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> Once you see currency as a protocol, the entire toolkit of network science becomes applicable: network effects, topology, routing efficiency, congestion, and protocol death. This is not an analogy — it is a structural identity.</p>
+</div>
+<script>
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
+</body>
+</html>

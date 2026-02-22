@@ -3,105 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fig 11.1 — How 2% Went Global</title>
+<title>Fig 45 — How 2% Went Global</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
-  .container { max-width: 720px; width: 100%; }
-  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
-  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
-  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
-  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #f7f7f5; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 4px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.2; margin-bottom: 4px; color: #1a1a2e; }
+  .subtitle { font-size: 14px; color: #6b7280; line-height: 1.6; margin-bottom: 28px; max-width: 640px; }
+  .source { margin-top: 12px; font-size: 11px; color: #6b7280; }
+  .caption { margin-top: 20px; font-size: 13px; color: #6b7280; line-height: 1.65; border-top: 0.5px solid #d1d1d1; padding-top: 14px; max-width: 640px; }
   .caption strong { color: #1a1a2e; font-weight: 600; }
-
-  /* Readability enhancements */
-  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  .container { max-width: 740px; }
   svg text { -webkit-font-smoothing: antialiased; }
-  @media (max-width: 600px) {
-    h1 { font-size: 20px !important; }
-    .subtitle { font-size: 13px !important; }
-    body { padding: 28px 16px !important; }
-  }
+  @media (max-width: 600px) { h1 { font-size: 21px; } .subtitle { font-size: 13px; } body { padding: 28px 16px; } }
+  @media (max-width: 400px) { h1 { font-size: 18px; } .subtitle { font-size: 12px; } body { padding: 20px 12px; } .caption { font-size: 12px; } }
+  svg circle:hover { opacity: 0.7; cursor: pointer; }
+  svg circle { transition: opacity 0.2s ease; }
+  @media (prefers-reduced-motion: reduce) { svg * { transition: none !important; } }
+  @media print { body { padding: 0; background: white; } svg { page-break-inside: avoid; max-width: 100%; } }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="fig-label">Figure 11.1 · Chapter 11</div>
+  <div class="fig-label">Figure 45</div>
   <h1>How 2% Went Global</h1>
-  <p class="subtitle">No economist derived 2% from first principles. It began as a casual remark by a New Zealand finance minister and spread by imitation. Within 35 years, it became the global default — the most successful monetary meme in history.</p>
+  <p class="subtitle">No economist derived 2% from first principles. It began as a casual remark by a New Zealand finance minister and spread by imitation. Within 35 years, it became the global default -- the most successful monetary meme in history.</p>
 
-  <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
-    <rect width="700" height="400" fill="#fafaf8"/>
+  <svg role="img" aria-label="Vertical timeline from 1989 to 2025 showing the global spread of the 2 percent inflation target, starting with New Zealand in 1989, through Canada 1991, UK 1992, ECB 1998, Federal Reserve 2012, Bank of Japan 2013, to 60-plus central banks by 2025, with a cumulative adoption curve on the right side" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="400" fill="#f7f7f5"/>
 
     <!-- Timeline spine -->
-    <line x1="80" y1="30" x2="80" y2="360" stroke="#1a1a2e" stroke-width="2"/>
+    <line x1="80" y1="30" x2="80" y2="360" stroke="#1a1a2e" stroke-width="1.5"/>
 
-    <!-- Cumulative curve (right side) showing number of countries -->
-    <!-- Y-axis on right for cumulative -->
-    <text x="660" y="50" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">60+</text>
-    <text x="660" y="120" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">40</text>
-    <text x="660" y="200" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">20</text>
-    <text x="660" y="310" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1</text>
+    <!-- Cumulative curve (right side) -->
+    <text x="660" y="50" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">60+</text>
+    <text x="660" y="120" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">40</text>
+    <text x="660" y="200" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">20</text>
+    <text x="660" y="310" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">1</text>
 
     <!-- Cumulative adoption area -->
     <polygon points="500,310 500,290 510,260 530,220 550,180 570,140 590,100 620,70 640,55 640,360 500,360"
-      fill="#E3120B" opacity="0.06"/>
+      fill="#E3120B" opacity="0.04"/>
     <polyline points="500,310 500,290 510,260 530,220 550,180 570,140 590,100 620,70 640,55"
       fill="none" stroke="#E3120B" stroke-width="2"/>
-    <text x="620" y="42" font-family="IBM Plex Sans" font-size="11" fill="#E3120B" font-weight="500">Countries targeting ~2%</text>
+    <text x="620" y="42" font-family="IBM Plex Sans" font-size="10" fill="#E3120B" font-weight="500">Countries targeting ~2%</text>
 
-    <!-- Timeline events -->
     <!-- 1989: RBNZ -->
-    <circle cx="80" cy="55" r="6" fill="#E3120B"/>
+    <circle cx="80" cy="55" r="5" fill="#E3120B"/>
     <text x="95" y="50" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#E3120B">1989</text>
-    <text x="95" y="65" font-family="IBM Plex Sans" font-size="11" fill="#555">New Zealand — world's first inflation target</text>
-    <text x="95" y="78" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Finance Minister Roger Douglas picks "0–2%"</text>
+    <text x="95" y="65" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">New Zealand -- world's first inflation target</text>
+    <text x="95" y="78" font-family="IBM Plex Sans" font-size="10" fill="#999">Finance Minister Roger Douglas picks "0-2%"</text>
 
     <!-- 1991: Canada -->
     <circle cx="80" cy="105" r="4" fill="#1a1a2e"/>
     <text x="95" y="100" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">1991</text>
-    <text x="95" y="114" font-family="IBM Plex Sans" font-size="11" fill="#555">Canada adopts 2% target</text>
+    <text x="95" y="114" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Canada adopts 2% target</text>
 
     <!-- 1992: UK -->
     <circle cx="80" cy="140" r="4" fill="#1a1a2e"/>
     <text x="95" y="136" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">1992</text>
-    <text x="95" y="150" font-family="IBM Plex Sans" font-size="11" fill="#555">UK, Sweden, Australia adopt targets</text>
-    <text x="95" y="163" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Post-ERM crisis; 2% becomes standard</text>
+    <text x="95" y="150" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">UK, Sweden, Australia adopt targets</text>
+    <text x="95" y="163" font-family="IBM Plex Sans" font-size="10" fill="#999">Post-ERM crisis; 2% becomes standard</text>
 
     <!-- 1998: ECB -->
-    <circle cx="80" cy="195" r="5" fill="#3a5a8c"/>
-    <text x="95" y="191" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#3a5a8c">1998</text>
-    <text x="95" y="205" font-family="IBM Plex Sans" font-size="11" fill="#555">ECB: "below but close to 2%"</text>
-    <text x="95" y="218" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">19 countries adopt simultaneously via eurozone</text>
+    <circle cx="80" cy="195" r="5" fill="#2563eb"/>
+    <text x="95" y="191" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#2563eb">1998</text>
+    <text x="95" y="205" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">ECB: "below but close to 2%"</text>
+    <text x="95" y="218" font-family="IBM Plex Sans" font-size="10" fill="#999">19 countries adopt simultaneously via eurozone</text>
 
     <!-- 2012: Fed -->
     <circle cx="80" cy="255" r="5" fill="#E3120B"/>
     <text x="95" y="251" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#E3120B">2012</text>
-    <text x="95" y="265" font-family="IBM Plex Sans" font-size="11" fill="#555">Federal Reserve formally adopts 2%</text>
-    <text x="95" y="278" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Bernanke makes it official — 23 years after NZ</text>
+    <text x="95" y="265" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Federal Reserve formally adopts 2%</text>
+    <text x="95" y="278" font-family="IBM Plex Sans" font-size="10" fill="#999">Bernanke makes it official -- 23 years after NZ</text>
 
     <!-- 2013: BoJ -->
     <circle cx="80" cy="300" r="4" fill="#1a1a2e"/>
     <text x="95" y="296" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">2013</text>
-    <text x="95" y="310" font-family="IBM Plex Sans" font-size="11" fill="#555">Bank of Japan targets 2% (Abenomics)</text>
+    <text x="95" y="310" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Bank of Japan targets 2% (Abenomics)</text>
 
     <!-- 2025: 60+ -->
     <circle cx="80" cy="345" r="5" fill="#1a6b3a"/>
     <text x="95" y="341" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">2025</text>
-    <text x="95" y="355" font-family="IBM Plex Sans" font-size="11" fill="#555">60+ central banks target approximately 2%</text>
-    <text x="95" y="368" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">De facto global standard</text>
+    <text x="95" y="355" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">60+ central banks target approximately 2%</text>
+    <text x="95" y="368" font-family="IBM Plex Sans" font-size="10" fill="#999">De facto global standard</text>
 
     <!-- Bottom -->
-    <line x1="30" y1="382" x2="680" y2="382" stroke="#e0e0e0" stroke-width="0.5"/>
+    <line x1="30" y1="382" x2="680" y2="382" stroke="#d1d1d1" stroke-width="0.5"/>
     <text x="35" y="400" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#E3120B">No derivation. No proof. Just convergence. The question this book asks: why did it work?</text>
   </svg>
 
-  <p class="caption"><strong>Source:</strong> Hammond (2012), IMF Annual Report on Exchange Arrangements. The 2% target was not discovered — it was adopted by imitation. This book argues the convergence was not accidental: 2% approximates the Goldilocks rate π* ≈ g + ε for developed economies with ~2% trend growth.</p>
+  <p class="caption"><strong>Key insight:</strong> The 2% target was not discovered -- it was adopted by imitation. This book argues the convergence was not accidental: 2% approximates the Goldilocks rate pi* approx g + epsilon for developed economies with ~2% trend growth.</p>
+  <p class="source">Source: Hammond (2012), IMF Annual Report on Exchange Arrangements</p>
 </div>
 <script>
-// Communicate height to parent for iframe auto-resize
 (function(){
   function postHeight(){
     var h = document.documentElement.scrollHeight;
@@ -110,11 +106,7 @@
   postHeight();
   window.addEventListener('load', postHeight);
   window.addEventListener('resize', postHeight);
-  // Re-post after fonts load
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(postHeight);
-  }
-  // Periodic check for dynamic content
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
   setTimeout(postHeight, 500);
   setTimeout(postHeight, 1500);
 })();

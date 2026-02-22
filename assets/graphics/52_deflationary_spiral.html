@@ -3,99 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fig 12.4 — The Deflationary Spiral</title>
+<title>Fig 52 — The Deflationary Spiral</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
-  .container { max-width: 720px; width: 100%; }
-  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
-  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
-  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
-  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #f7f7f5; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 4px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.2; margin-bottom: 4px; color: #1a1a2e; }
+  .subtitle { font-size: 14px; color: #6b7280; line-height: 1.6; margin-bottom: 28px; max-width: 640px; }
+  .source { margin-top: 12px; font-size: 11px; color: #6b7280; }
+  .caption { margin-top: 20px; font-size: 13px; color: #6b7280; line-height: 1.65; border-top: 0.5px solid #d1d1d1; padding-top: 14px; max-width: 640px; }
   .caption strong { color: #1a1a2e; font-weight: 600; }
-
-  /* Readability enhancements */
-  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  .container { max-width: 740px; }
   svg text { -webkit-font-smoothing: antialiased; }
-  @media (max-width: 600px) {
-    h1 { font-size: 20px !important; }
-    .subtitle { font-size: 13px !important; }
-    body { padding: 28px 16px !important; }
-  }
+  @media (max-width: 600px) { h1 { font-size: 21px; } .subtitle { font-size: 13px; } body { padding: 28px 16px; } }
+  @media (max-width: 400px) { h1 { font-size: 18px; } .subtitle { font-size: 12px; } body { padding: 20px 12px; } .caption { font-size: 12px; } }
+  svg rect:hover { opacity: 0.85; cursor: pointer; }
+  svg rect { transition: opacity 0.2s ease; }
+  @media (prefers-reduced-motion: reduce) { svg * { transition: none !important; } }
+  @media print { body { padding: 0; background: white; } svg { page-break-inside: avoid; max-width: 100%; } }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="fig-label">Figure 12.4 · Chapter 12</div>
+  <div class="fig-label">Figure 52</div>
   <h1>The Deflationary Spiral</h1>
-  <p class="subtitle">Deflation is the mirror image of hyperinflation — but slower and harder to escape. Once the loop begins, each step reinforces the next. Japan entered this loop in 1991 and did not fully escape until 2022.</p>
+  <p class="subtitle">Deflation is the mirror image of hyperinflation -- but slower and harder to escape. Once the loop begins, each step reinforces the next. Japan entered this loop in 1991 and did not fully escape until 2022.</p>
 
-  <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
-    <rect width="700" height="400" fill="#fafaf8"/>
+  <svg role="img" aria-label="Six-node circular feedback loop showing the deflationary vicious cycle: prices fall leads to cash gains value leads to spending falls leads to revenue declines leads to wages and jobs cut leads to debt burden rises, which feeds back to prices falling again. Centre label reads Vicious Cycle." viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="400" fill="#f7f7f5"/>
 
     <defs>
       <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-        <path d="M 0 0 L 10 5 L 0 10 z" fill="#3a5a8c"/>
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
       </marker>
     </defs>
 
-    <!-- Central spiral concept: 6-node circular loop -->
-    <!-- Node positions in a hexagon centred at (350, 190), radius ~130 -->
-
     <!-- Node 1: Prices fall (top) -->
-    <rect x="283" y="30" width="134" height="44" fill="#f0f2f8" stroke="#3a5a8c" stroke-width="1.5" rx="5"/>
-    <text x="350" y="50" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#3a5a8c">Prices fall</text>
-    <text x="350" y="66" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">CPI turns negative</text>
+    <rect x="283" y="30" width="134" height="44" fill="#f0f2f8" stroke="#2563eb" stroke-width="1" rx="5"/>
+    <text x="350" y="50" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#2563eb">Prices fall</text>
+    <text x="350" y="66" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">CPI turns negative</text>
 
     <!-- Node 2: Cash gains value (upper right) -->
-    <rect x="480" y="95" width="150" height="44" fill="#f0f2f8" stroke="#3a5a8c" stroke-width="1.5" rx="5"/>
-    <text x="555" y="115" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#3a5a8c">Cash gains value</text>
-    <text x="555" y="131" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Real return on holding ↑</text>
+    <rect x="480" y="95" width="150" height="44" fill="#f0f2f8" stroke="#2563eb" stroke-width="1" rx="5"/>
+    <text x="555" y="115" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#2563eb">Cash gains value</text>
+    <text x="555" y="131" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">Real return on holding up</text>
 
     <!-- Node 3: Spending falls (lower right) -->
-    <rect x="480" y="215" width="150" height="44" fill="#f0f2f8" stroke="#3a5a8c" stroke-width="1.5" rx="5"/>
-    <text x="555" y="235" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#3a5a8c">Spending falls</text>
-    <text x="555" y="251" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">"Why buy today?"</text>
+    <rect x="480" y="215" width="150" height="44" fill="#f0f2f8" stroke="#2563eb" stroke-width="1" rx="5"/>
+    <text x="555" y="235" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#2563eb">Spending falls</text>
+    <text x="555" y="251" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">"Why buy today?"</text>
 
     <!-- Node 4: Revenue declines (bottom) -->
-    <rect x="283" y="290" width="134" height="44" fill="#f0f2f8" stroke="#3a5a8c" stroke-width="1.5" rx="5"/>
-    <text x="350" y="310" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#3a5a8c">Revenue declines</text>
-    <text x="350" y="326" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Firms earn less</text>
+    <rect x="283" y="290" width="134" height="44" fill="#f0f2f8" stroke="#2563eb" stroke-width="1" rx="5"/>
+    <text x="350" y="310" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#2563eb">Revenue declines</text>
+    <text x="350" y="326" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">Firms earn less</text>
 
     <!-- Node 5: Jobs cut (lower left) -->
-    <rect x="70" y="215" width="150" height="44" fill="#f0f2f8" stroke="#3a5a8c" stroke-width="1.5" rx="5"/>
-    <text x="145" y="235" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#3a5a8c">Wages/jobs cut</text>
-    <text x="145" y="251" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Income falls</text>
+    <rect x="70" y="215" width="150" height="44" fill="#f0f2f8" stroke="#2563eb" stroke-width="1" rx="5"/>
+    <text x="145" y="235" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#2563eb">Wages/jobs cut</text>
+    <text x="145" y="251" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">Income falls</text>
 
     <!-- Node 6: Debt burden rises (upper left) -->
-    <rect x="70" y="95" width="150" height="44" fill="#f0f2f8" stroke="#3a5a8c" stroke-width="1.5" rx="5"/>
-    <text x="145" y="115" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#3a5a8c">Debt burden rises</text>
-    <text x="145" y="131" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Real debt ↑ as prices ↓</text>
+    <rect x="70" y="95" width="150" height="44" fill="#f0f2f8" stroke="#2563eb" stroke-width="1" rx="5"/>
+    <text x="145" y="115" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#2563eb">Debt burden rises</text>
+    <text x="145" y="131" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">Real debt up as prices down</text>
 
     <!-- Curved arrows connecting clockwise -->
-    <path d="M 417,55 C 445,60 470,80 485,100" fill="none" stroke="#3a5a8c" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
-    <path d="M 570,139 C 575,165 575,195 565,215" fill="none" stroke="#3a5a8c" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
-    <path d="M 505,259 C 470,280 430,300 417,305" fill="none" stroke="#3a5a8c" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
-    <path d="M 283,310 C 250,305 200,280 195,259" fill="none" stroke="#3a5a8c" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
-    <path d="M 130,215 C 125,185 125,160 130,139" fill="none" stroke="#3a5a8c" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
-    <path d="M 195,95 C 220,80 260,65 283,55" fill="none" stroke="#3a5a8c" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+    <path d="M 417,55 C 445,60 470,80 485,100" fill="none" stroke="#2563eb" stroke-width="1" marker-end="url(#arrowBlue)"/>
+    <path d="M 570,139 C 575,165 575,195 565,215" fill="none" stroke="#2563eb" stroke-width="1" marker-end="url(#arrowBlue)"/>
+    <path d="M 505,259 C 470,280 430,300 417,305" fill="none" stroke="#2563eb" stroke-width="1" marker-end="url(#arrowBlue)"/>
+    <path d="M 283,310 C 250,305 200,280 195,259" fill="none" stroke="#2563eb" stroke-width="1" marker-end="url(#arrowBlue)"/>
+    <path d="M 130,215 C 125,185 125,160 130,139" fill="none" stroke="#2563eb" stroke-width="1" marker-end="url(#arrowBlue)"/>
+    <path d="M 195,95 C 220,80 260,65 283,55" fill="none" stroke="#2563eb" stroke-width="1" marker-end="url(#arrowBlue)"/>
 
     <!-- Centre label -->
-    <text x="350" y="185" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#3a5a8c">VICIOUS</text>
-    <text x="350" y="203" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#3a5a8c">CYCLE</text>
+    <text x="350" y="185" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#2563eb">VICIOUS</text>
+    <text x="350" y="203" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#2563eb">CYCLE</text>
 
     <!-- vs hyperinflation comparison -->
-    <line x1="50" y1="355" x2="660" y2="355" stroke="#e0e0e0" stroke-width="0.5"/>
-    <text x="55" y="378" font-family="IBM Plex Sans" font-size="11" fill="#555">Hyperinflation spiral: months to crisis. Velocity ↑ ↑ ↑. Protocol dies.</text>
-    <text x="55" y="396" font-family="IBM Plex Sans" font-size="11" fill="#3a5a8c" font-weight="500">Deflation spiral: decades of stagnation. Velocity ↓ ↓ ↓. Protocol survives but underperforms.</text>
+    <line x1="50" y1="355" x2="660" y2="355" stroke="#d1d1d1" stroke-width="0.5"/>
+    <text x="55" y="378" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Hyperinflation spiral: months to crisis. Velocity up. Protocol dies.</text>
+    <text x="55" y="396" font-family="IBM Plex Sans" font-size="11" fill="#2563eb" font-weight="500">Deflation spiral: decades of stagnation. Velocity down. Protocol survives but underperforms.</text>
   </svg>
 
-  <p class="caption"><strong>Source:</strong> Fisher (1933), Koo (2008). Japan is the canonical example: entering the spiral after the 1989 asset bubble, it experienced 33 years of near-zero growth and intermittent deflation. The spiral is self-reinforcing because falling prices increase the real return on cash, which reduces spending, which causes prices to fall further. The escape requires sustained inflation expectations — precisely what π* ≈ g + ε provides.</p>
+  <p class="caption"><strong>Key insight:</strong> Japan is the canonical example: entering the spiral after the 1989 asset bubble, it experienced 33 years of near-zero growth and intermittent deflation. The escape requires sustained inflation expectations -- precisely what pi* approx g + epsilon provides.</p>
+  <p class="source">Source: Fisher (1933), Koo (2008)</p>
 </div>
 <script>
-// Communicate height to parent for iframe auto-resize
 (function(){
   function postHeight(){
     var h = document.documentElement.scrollHeight;
@@ -104,11 +99,7 @@
   postHeight();
   window.addEventListener('load', postHeight);
   window.addEventListener('resize', postHeight);
-  // Re-post after fonts load
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(postHeight);
-  }
-  // Periodic check for dynamic content
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
   setTimeout(postHeight, 500);
   setTimeout(postHeight, 1500);
 })();

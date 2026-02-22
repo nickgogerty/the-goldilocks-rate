@@ -6,23 +6,104 @@
 <title>Fig 2.5 — Electronic Money: Near-Perfect Scores</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
-  .container { max-width: 720px; width: 100%; }
-  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
-  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
-  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 580px; }
-  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: #f7f7f5;
+    color: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    padding: 48px 24px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .container {
+    max-width: 740px;
+    width: 100%;
+  }
+
+  .fig-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #E3120B;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 4px;
+    color: #1a1a2e;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: #4a4a5a;
+    line-height: 1.55;
+    margin-bottom: 28px;
+    max-width: 620px;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  svg text { -webkit-font-smoothing: antialiased; }
+
+  .caption {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #606068;
+    line-height: 1.65;
+    border-top: 0.5px solid #d0d0d0;
+    padding-top: 14px;
+  }
+
   .caption strong { color: #1a1a2e; font-weight: 600; }
 
-  /* Readability enhancements */
-  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  .container { max-width: 740px; }
-  svg text { -webkit-font-smoothing: antialiased; }
+  .source-line {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #9090a0;
+    line-height: 1.5;
+  }
+
+  /* Hover states for data elements */
+  svg .data-element { transition: opacity 0.15s ease; cursor: default; }
+  svg .data-element:hover { opacity: 0.8; }
+
+  /* Responsive */
   @media (max-width: 600px) {
-    h1 { font-size: 20px !important; }
-    .subtitle { font-size: 13px !important; }
-    body { padding: 28px 16px !important; }
+    h1 { font-size: 20px; }
+    .subtitle { font-size: 13px; }
+    body { padding: 28px 16px; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px; }
+    .subtitle { font-size: 12px; }
+    body { padding: 20px 12px; }
+    .caption { font-size: 12px; }
+  }
+
+  /* Accessibility: reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+
+  /* Print styles */
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
   }
 </style>
 </head>
@@ -32,8 +113,7 @@
   <h1>Electronic Money: Near-Perfect Scores</h1>
   <p class="subtitle">Across the key dimensions that determine a medium's fitness, electronic money scores at or near the optimum on every one. The medium is essentially solved. The only remaining question is the protocol — what inflation rate to run.</p>
   
-  <svg viewBox="0 0 700 500" xmlns="http://www.w3.org/2000/svg">
-    <rect width="700" height="500" fill="#fafaf8"/>
+  <svg tabindex="0" role="img" aria-label="Electronic Money: Near-Perfect Scores: Across the key dimensions that determine a medium&#39;s fitness, electronic money scores at or near the optimum on every one" viewBox="0 0 700 500" xmlns="http://www.w3.org/2000/svg">
     
     <!-- Radar chart center -->
     <!-- 8 key dimensions arranged in a circle -->
@@ -105,6 +185,8 @@
   </svg>
   
   <p class="caption"><strong>Key insight:</strong> Electronic money is the best medium humanity has ever produced. 90% of advanced-economy money exists only as ledger entries. The remaining open question is not <em>what</em> money should be made of, but <em>how fast</em> its purchasing power should decline. That is the Goldilocks question.</p>
+
+  <p class="source-line">Source: Author&rsquo;s assessment of electronic money properties. Chapter 2.</p>
 </div>
 <script>
 // Communicate height to parent for iframe auto-resize

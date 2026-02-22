@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 2.6 — The Inflation Bargain</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  svg { width: 100%; height: auto; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; max-width: 620px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  svg rect:hover { opacity: 1 !important; cursor: pointer; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px !important; }
+    .subtitle { font-size: 12px !important; }
+    body { padding: 20px 12px !important; }
+    .caption { font-size: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 2.6 · Chapter 2</div>
+  <h1>The Inflation Bargain</h1>
+  <p class="subtitle">The cost of 2% inflation on $100 is $0.17 per month. The benefit: access to a $28 trillion network with 330 million counterparties. The bargain is overwhelmingly in the holder's favour.</p>
+
+  <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Balance scale showing cost of inflation versus benefit of network access">
+    <rect width="700" height="400" fill="#fafaf8"/>
+
+    <!-- Balance beam -->
+    <line x1="350" y1="30" x2="350" y2="58" stroke="#1a1a2e" stroke-width="2"/>
+    <polygon points="342,30 358,30 350,18" fill="#1a1a2e"/>
+    <line x1="145" y1="65" x2="555" y2="65" stroke="#1a1a2e" stroke-width="2"/>
+
+    <!-- Left arm: COST -->
+    <line x1="145" y1="65" x2="145" y2="95" stroke="#1a1a2e" stroke-width="1"/>
+
+    <rect x="40" y="95" width="210" height="160" rx="6" fill="#FFF8E1" stroke="#A37B00" stroke-width="1"/>
+
+    <text x="145" y="120" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#A37B00">COST</text>
+
+    <text x="145" y="148" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">~2% annual depreciation</text>
+    <text x="145" y="166" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">on purchasing power</text>
+
+    <text x="145" y="200" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="28" font-weight="700" fill="#A37B00">$0.17/mo</text>
+    <text x="145" y="222" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73" font-style="italic">on $100 held for one month</text>
+
+    <text x="145" y="245" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#A37B00" font-weight="500">Trivial</text>
+
+    <!-- Right arm: BENEFIT -->
+    <line x1="555" y1="65" x2="555" y2="82" stroke="#1a1a2e" stroke-width="1"/>
+
+    <rect x="430" y="82" width="240" height="225" rx="6" fill="#E8F5E9" stroke="#1a6b3a" stroke-width="1"/>
+
+    <text x="550" y="110" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#1a6b3a">BENEFIT</text>
+
+    <text x="550" y="138" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Search function resolved</text>
+
+    <text x="550" y="168" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a6b3a">330 million counterparties</text>
+    <text x="550" y="186" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Any trade, any time, any value</text>
+
+    <text x="550" y="220" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="28" font-weight="700" fill="#1a6b3a">$28T</text>
+    <text x="550" y="242" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73" font-style="italic">annual GDP network access</text>
+
+    <text x="550" y="268" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">+ Store of value (imperfect)</text>
+    <text x="550" y="284" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">+ Unit of account</text>
+    <text x="550" y="300" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#1a6b3a" font-weight="500">Immense</text>
+
+    <!-- Ratio callout -->
+    <rect x="130" y="320" width="440" height="50" fill="#1a1a2e" rx="5"/>
+    <text x="350" y="344" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="600" fill="#ffffff">Benefit/Cost ratio: ~165,000 : 1</text>
+    <text x="350" y="362" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#aaa">$28T network value &#247; $0.17 monthly cost = the best bargain in economics</text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> Inflation is not a tax — it is a membership fee. At 2% per year, the cost of holding $100 for a month is seventeen cents. In exchange, you gain instant access to a $28 trillion economy with 330 million willing trading partners, available 24/7, for any amount, in any direction. No subscription, no contract, no permission needed. The benefit-to-cost ratio is not merely favourable — it is overwhelming.</p>
+</div>
+<script>
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
+</body>
+</html>

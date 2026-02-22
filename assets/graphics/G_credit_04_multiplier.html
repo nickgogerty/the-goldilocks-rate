@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig C.2 — The Credit Multiplier Effect</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  svg { width: 100%; height: auto; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; max-width: 620px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  svg rect:hover { opacity: 1 !important; cursor: pointer; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px !important; }
+    .subtitle { font-size: 12px !important; }
+    body { padding: 20px 12px !important; }
+    .caption { font-size: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure C.2 · Credit Chapter</div>
+  <h1>The Credit Multiplier Effect</h1>
+  <p class="subtitle">Physical currency (M0) is roughly $2.3 trillion. Add credit and deposits, and the effective money supply (M2) reaches ~$21 trillion — a 9&#215; multiplier that enables flow rates physical money alone cannot support.</p>
+
+  <svg viewBox="0 0 700 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visual comparison of M0 base money versus M2 credit-expanded money supply">
+    <rect width="700" height="370" fill="#fafaf8"/>
+
+    <defs>
+      <marker id="arrowMult" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#1a6b3a"/>
+      </marker>
+    </defs>
+
+    <!-- M0 block -->
+    <rect x="40" y="40" width="180" height="100" rx="5" fill="#f0f0ee" stroke="#3a5a8c" stroke-width="1"/>
+    <text x="130" y="68" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#3a5a8c">M0 Base</text>
+    <text x="130" y="88" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Physical currency</text>
+    <text x="130" y="108" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="20" font-weight="700" fill="#3a5a8c">~$2.3T</text>
+    <text x="130" y="128" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Notes + coins in circulation</text>
+
+    <!-- Arrow -->
+    <line x1="230" y1="90" x2="290" y2="90" stroke="#1a6b3a" stroke-width="1.5" marker-end="url(#arrowMult)"/>
+    <text x="260" y="78" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="700" fill="#1a6b3a">&#215; 9</text>
+
+    <!-- M2 block (larger) -->
+    <rect x="300" y="20" width="370" height="140" rx="5" fill="#E8F5E9" stroke="#1a6b3a" stroke-width="1.5"/>
+    <text x="485" y="52" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a6b3a">M0 + Credit = M2</text>
+    <text x="485" y="73" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Deposits + credit + money market</text>
+    <text x="485" y="100" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="28" font-weight="700" fill="#1a6b3a">~$21T</text>
+    <text x="485" y="122" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#1a6b3a" font-weight="500">~9&#215; multiplier on base money</text>
+    <text x="485" y="142" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Every $1 of M0 supports ~$9 of effective money</text>
+
+    <!-- Flow capacity comparison -->
+    <text x="350" y="195" font-family="IBM Plex Sans" font-size="10.5" font-weight="500" fill="#6b6b73" letter-spacing="0.04em">FLOW CAPACITY COMPARISON</text>
+
+    <!-- M0-only flow bar -->
+    <rect x="40" y="210" width="60" height="35" rx="3" fill="#3a5a8c" opacity="0.2"/>
+    <text x="70" y="232" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#3a5a8c">1&#215;</text>
+    <text x="115" y="232" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Cash-only flow capacity</text>
+
+    <!-- M2 flow bar -->
+    <rect x="40" y="260" width="540" height="35" rx="3" fill="#1a6b3a" opacity="0.12"/>
+    <text x="310" y="282" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#1a6b3a">~9&#215; flow capacity</text>
+    <text x="595" y="282" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Credit-enhanced</text>
+
+    <!-- Bottom insight -->
+    <rect x="40" y="315" width="620" height="42" fill="none" stroke="#E3120B" stroke-width="1.5" rx="4"/>
+    <text x="350" y="337" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-style="italic" fill="#E3120B">Credit does not just add to the money supply — it <tspan font-weight="600">multiplies</tspan> the network's flow capacity.</text>
+    <text x="350" y="352" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#555">Without credit, the US economy would have ~$2.3T to support $28T of GDP.</text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> Credit is not a separate system layered on top of currency. It is the mechanism by which a currency network amplifies its own flow capacity. Every dollar deposited in a bank becomes the basis for roughly nine dollars of lending, each of which circulates through the network generating transactions. This multiplier is what enables modern economies to operate at scales vastly exceeding the physical money supply.</p>
+</div>
+<script>
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
+</body>
+</html>

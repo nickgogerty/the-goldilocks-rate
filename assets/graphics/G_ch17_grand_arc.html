@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 17.2 — 10,000 Years and Counting</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  svg { width: 100%; height: auto; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; max-width: 620px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px !important; }
+    .subtitle { font-size: 12px !important; }
+    body { padding: 20px 12px !important; }
+    .caption { font-size: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 17.2 · Chapter 17</div>
+  <h1>10,000 Years and Counting</h1>
+  <p class="subtitle">The grand arc of monetary evolution — from cattle to CBDCs — is a single trend: the progressive replacement of physical substrate with network information. Each era solved a binding constraint; each solution created the next.</p>
+
+  <svg viewBox="0 0 700 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grand timeline of monetary evolution from 8000 BCE to the future">
+    <rect width="700" height="500" fill="#fafaf8"/>
+
+    <!-- Timeline axis -->
+    <line x1="50" y1="420" x2="660" y2="420" stroke="#1a1a2e" stroke-width="2"/>
+
+    <!-- Rising arc (protocol fitness) -->
+    <path d="M60,380 Q150,370 220,340 Q300,300 370,240 Q430,185 490,120 Q540,70 600,40 Q640,28 660,25" fill="none" stroke="#1a6b3a" stroke-width="2" stroke-dasharray="0"/>
+    <text x="660" y="20" text-anchor="end" font-family="IBM Plex Sans" font-size="10" fill="#1a6b3a" font-weight="500">Protocol fitness -></text>
+
+    <!-- Era markers on timeline -->
+    <!-- Cattle/grain -->
+    <line x1="80" y1="415" x2="80" y2="425" stroke="#1a1a2e" stroke-width="1.5"/>
+    <rect x="55" y="340" width="95" height="65" rx="3" fill="#fafaf8" stroke="#A37B00" stroke-width="1"/>
+    <text x="102" y="358" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="11" font-weight="600" fill="#A37B00">Cattle</text>
+    <text x="102" y="372" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#555">Perishable, indivisible</text>
+    <text x="102" y="386" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#555">High redemption value</text>
+    <text x="102" y="398" text-anchor="middle" font-family="IBM Plex Sans" font-size="8" fill="#6b6b73">~8000 BCE</text>
+    <line x1="102" y1="405" x2="80" y2="415" stroke="#A37B00" stroke-width="0.5" stroke-dasharray="3,2"/>
+
+    <!-- Cowrie shells -->
+    <line x1="155" y1="415" x2="155" y2="425" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="155" y="440" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">Cowrie</text>
+    <text x="155" y="450" text-anchor="middle" font-family="IBM Plex Sans" font-size="8" fill="#6b6b73">~3000 BCE</text>
+
+    <!-- Metal coins -->
+    <line x1="230" y1="415" x2="230" y2="425" stroke="#1a1a2e" stroke-width="1.5"/>
+    <rect x="195" y="270" width="95" height="65" rx="3" fill="#fafaf8" stroke="#A37B00" stroke-width="1"/>
+    <text x="242" y="288" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="11" font-weight="600" fill="#A37B00">Metal coins</text>
+    <text x="242" y="302" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#555">Durable, divisible</text>
+    <text x="242" y="316" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#555">Intrinsic + network</text>
+    <text x="242" y="328" text-anchor="middle" font-family="IBM Plex Sans" font-size="8" fill="#6b6b73">~600 BCE</text>
+    <line x1="242" y1="335" x2="230" y2="415" stroke="#A37B00" stroke-width="0.5" stroke-dasharray="3,2"/>
+
+    <!-- Paper money -->
+    <line x1="350" y1="415" x2="350" y2="425" stroke="#1a1a2e" stroke-width="1.5"/>
+    <rect x="315" y="200" width="95" height="65" rx="3" fill="#fafaf8" stroke="#3a5a8c" stroke-width="1"/>
+    <text x="362" y="218" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="11" font-weight="600" fill="#3a5a8c">Paper money</text>
+    <text x="362" y="232" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#555">Portable, cheap</text>
+    <text x="362" y="246" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#555">Backed -> unbacked</text>
+    <text x="362" y="258" text-anchor="middle" font-family="IBM Plex Sans" font-size="8" fill="#6b6b73">~1000 CE</text>
+    <line x1="362" y1="265" x2="350" y2="415" stroke="#3a5a8c" stroke-width="0.5" stroke-dasharray="3,2"/>
+
+    <!-- Electronic/fiat -->
+    <line x1="470" y1="415" x2="470" y2="425" stroke="#1a1a2e" stroke-width="1.5"/>
+    <rect x="430" y="115" width="105" height="75" rx="3" fill="#fafaf8" stroke="#3a5a8c" stroke-width="1.5"/>
+    <text x="482" y="133" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="11" font-weight="600" fill="#3a5a8c">Electronic fiat</text>
+    <text x="482" y="147" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#555">Near-perfect scores</text>
+    <text x="482" y="161" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#555">Zero redemption</text>
+    <text x="482" y="175" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#555">100% network info</text>
+    <text x="482" y="185" text-anchor="middle" font-family="IBM Plex Sans" font-size="8" fill="#6b6b73">~1970 CE</text>
+    <line x1="482" y1="190" x2="470" y2="415" stroke="#3a5a8c" stroke-width="0.5" stroke-dasharray="3,2"/>
+
+    <!-- Future -->
+    <line x1="590" y1="415" x2="590" y2="425" stroke="#1a1a2e" stroke-width="1.5"/>
+    <rect x="548" y="35" width="110" height="75" rx="3" fill="#fafaf8" stroke="#E3120B" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="603" y="53" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="11" font-weight="600" fill="#E3120B">CBDC / AI era</text>
+    <text x="603" y="67" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#555">Programmable money</text>
+    <text x="603" y="81" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#555">Adaptive pi* = g + epsilon</text>
+    <text x="603" y="95" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#555">Real-time search</text>
+    <text x="603" y="105" text-anchor="middle" font-family="IBM Plex Sans" font-size="8" fill="#E3120B">2025+ CE</text>
+    <line x1="603" y1="110" x2="590" y2="415" stroke="#E3120B" stroke-width="0.5" stroke-dasharray="3,2"/>
+
+    <!-- Timeline labels -->
+    <text x="80" y="470" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">8000 BCE</text>
+    <text x="230" y="470" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">600 BCE</text>
+    <text x="350" y="470" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">1000 CE</text>
+    <text x="470" y="470" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">1970</text>
+    <text x="590" y="470" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">2025+</text>
+
+    <!-- Bottom insight -->
+    <text x="350" y="495" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#E3120B">One trend, 10,000 years: physical substrate gives way to network information.</text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> The arc of monetary history bends toward pure information. Every transition — from cattle to coins to paper to electronic — increased dimensional fitness and reduced reliance on physical substrate. The Goldilocks Rate is not a modern invention: it is the operating parameter that this 10,000-year evolutionary process has been converging toward. What changes is the medium; what remains is the protocol's need to keep tokens flowing at the rate that maximises network value.</p>
+</div>
+<script>
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
+</body>
+</html>

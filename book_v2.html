@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Goldilocks Rate — Full Book</title>
+<meta name="description" content="The Goldilocks Rate: How a Made-Up Number Became the Most Important Rule in Economics. Full manuscript with 60 interactive graphics.">
+<meta name="author" content="Nick Gogerty">
+
+<!-- Open Graph -->
+<meta property="og:title" content="The Goldilocks Rate — Read the Full Book">
+<meta property="og:description" content="Why 60+ countries target 2% inflation, explained through network theory. 15 chapters, 60 interactive graphics.">
+<meta property="og:type" content="book">
+<meta property="og:image" content="https://nickgogerty.github.io/the-goldilocks-rate/assets/book-cover.png">
+<meta property="og:url" content="https://nickgogerty.github.io/the-goldilocks-rate/book_v2.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@nickgogerty">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "The Goldilocks Rate",
+  "author": {"@type": "Person", "name": "Nick Gogerty"},
+  "datePublished": "2026-02",
+  "numberOfPages": 15,
+  "inLanguage": "en"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ========================================
+   DESIGN SYSTEM — book_v2.html
+   Tufte-grade typography and layout
+   ======================================== */
+:root {
+  --color-ink: #1a1a2e;
+  --color-ink-light: #4a4a5e;
+  --color-ink-muted: #7a7a8e;
+  --color-accent: #E3120B;
+  --color-accent-dark: #b80e09;
+  --color-bg: #f7f7f5;
+  --color-bg-warm: #f2f1ee;
+  --color-surface: #ffffff;
+  --color-border: #e5e5e5;
+  --color-border-light: #ededea;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', Menlo, monospace;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --content-width: 680px;
+  --wide-width: 960px;
+  --max-width: 1200px;
+  --margin-width: 240px;
+  --transition: 0.2s ease;
+  --font-size-base: 19px;
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  --color-ink: #e0ddd5;
+  --color-ink-light: #b0b0b8;
+  --color-ink-muted: #8a8a98;
+  --color-accent: #ff4136;
+  --color-accent-dark: #e8382d;
+  --color-bg: #0d0d1a;
+  --color-bg-warm: #121220;
+  --color-surface: #16162a;
+  --color-border: #2a2a3e;
+  --color-border-light: #222238;
+}
+
+/* Font size controls */
+[data-fontsize="small"] { --font-size-base: 17px; }
+[data-fontsize="large"] { --font-size-base: 21px; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: var(--font-size-base);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  font-family: var(--font-serif);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  line-height: 1.8;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a {
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border);
+  transition: color var(--transition), border-color var(--transition);
+}
+a:hover { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.6rem; margin-top: var(--space-2xl); margin-bottom: var(--space-md); }
+h3 { font-size: 1.15rem; margin-top: var(--space-xl); margin-bottom: var(--space-sm); }
+h4 { font-size: 1rem; margin-top: var(--space-lg); margin-bottom: var(--space-sm); }
+
+p { margin-bottom: var(--space-md); }
+
+blockquote {
+  margin: var(--space-xl) 0;
+  padding-left: var(--space-lg);
+  border-left: 2px solid var(--color-accent);
+  font-style: italic;
+  color: var(--color-ink-light);
+}
+blockquote cite {
+  display: block;
+  margin-top: var(--space-sm);
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-xl) 0;
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+}
+thead { border-bottom: 2px solid var(--color-ink); }
+th {
+  font-weight: 600;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+td {
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border-light);
+  vertical-align: top;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: var(--color-bg-warm);
+  padding: 2px 6px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-md);
+  background: var(--color-accent);
+  color: #fff;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  z-index: 10001;
+  border: none;
+}
+.skip-link:focus { top: 0; }
+
+/* Container — Tufte-style with wide margin */
+.container {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* ========================================
+   READING PROGRESS — thin 2px accent line
+   ======================================== */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--color-accent);
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* ========================================
+   HEADER — minimal sticky bar
+   ======================================== */
+.site-header {
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.site-header .container {
+  max-width: var(--max-width);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.site-header__title {
+  font-family: var(--font-serif);
+  font-size: 0.89rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  border: none;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+.site-header__title:hover { color: var(--color-accent); }
+.site-header__chapter {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+  display: none;
+}
+.site-header__chapter.visible { display: block; }
+
+.site-nav {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  flex-shrink: 0;
+}
+.site-nav a { color: var(--color-ink-muted); border: none; }
+.site-nav a:hover { color: var(--color-accent); }
+
+.site-nav__controls { display: flex; gap: 4px; align-items: center; }
+
+.ctrl-btn {
+  background: none;
+  border: 1px solid var(--color-border);
+  padding: 2px 8px;
+  font-family: var(--font-sans);
+  font-size: 0.61rem;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+  letter-spacing: 0.02em;
+}
+.ctrl-btn:hover { color: var(--color-ink); border-color: var(--color-ink); }
+
+.hamburger { display: none; background: none; border: none; cursor: pointer; padding: var(--space-sm); }
+.hamburger span { display: block; width: 20px; height: 1px; background: var(--color-ink); margin: 5px 0; }
+
+/* ========================================
+   TITLE PAGE — clean, centered
+   ======================================== */
+.book-title-page {
+  text-align: center;
+  padding: var(--space-3xl) 0 var(--space-2xl);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-xl);
+}
+.book-title-page__label {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-lg);
+}
+.book-title-page__title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-md);
+}
+.book-title-page__subtitle {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--color-ink-light);
+  max-width: 520px;
+  margin: 0 auto var(--space-lg);
+  line-height: 1.6;
+}
+.book-title-page__meta {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+.book-title-page__time {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+  margin-top: var(--space-xs);
+}
+
+/* ========================================
+   TABLE OF CONTENTS — clean, left-aligned, no bullets
+   ======================================== */
+.book-toc {
+  padding: var(--space-xl) 0;
+  margin: var(--space-xl) 0 var(--space-2xl);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.book-toc__title {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-lg);
+}
+.book-toc__part {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border-light);
+}
+.book-toc__part:first-of-type { margin-top: 0; border-top: none; padding-top: 0; }
+.book-toc__list { list-style: none; }
+.book-toc__list li {
+  margin-bottom: 2px;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.book-toc__list a {
+  font-family: var(--font-serif);
+  font-size: 0.89rem;
+  color: var(--color-ink-light);
+  border: none;
+  flex: 1;
+  padding: 2px 0;
+}
+.book-toc__list a:hover { color: var(--color-accent); }
+.book-toc__time {
+  font-family: var(--font-sans);
+  font-size: 0.61rem;
+  color: var(--color-ink-muted);
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+.book-toc__check {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: var(--color-accent);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.book-toc__check.read { opacity: 1; }
+
+/* ========================================
+   PART DIVIDERS — simple rule with number
+   ======================================== */
+.part-divider {
+  margin: var(--space-3xl) 0 var(--space-2xl);
+  padding: var(--space-xl) 0;
+  border-top: 1px solid var(--color-ink);
+  text-align: center;
+}
+.part-divider__number {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-sm);
+}
+.part-divider__title {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.part-divider__desc {
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  color: var(--color-ink-muted);
+  margin-top: var(--space-md);
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+/* ========================================
+   CHAPTER ELEMENTS
+   ======================================== */
+/* Chapter header */
+.chapter-header {
+  padding: var(--space-2xl) 0 var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+.chapter-header__part {
+  font-family: var(--font-sans);
+  font-size: 0.61rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-xs);
+}
+.chapter-header__number {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-sm);
+}
+.chapter-header__title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-sm);
+}
+.chapter-header__time {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  color: var(--color-ink-muted);
+  letter-spacing: 0.02em;
+}
+
+/* In This Chapter — subtle lead-in */
+.chapter-preview {
+  padding: var(--space-md) 0 var(--space-lg);
+  margin-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border-light);
+}
+.chapter-preview__label {
+  font-family: var(--font-sans);
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-xs);
+}
+.chapter-preview__text {
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  color: var(--color-ink-light);
+  line-height: 1.6;
+}
+
+/* Key Takeaway — thin left-border accent */
+.key-takeaway {
+  border-left: 2px solid var(--color-accent);
+  padding: var(--space-md) var(--space-lg);
+  margin: var(--space-xl) 0;
+  background: var(--color-bg-warm);
+}
+.key-takeaway__label {
+  font-family: var(--font-sans);
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-xs);
+}
+.key-takeaway__text {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-ink);
+  line-height: 1.6;
+}
+
+/* Pull quotes — left border accent, italic, lighter weight */
+.pull-quote {
+  margin: var(--space-xl) 0;
+  padding: var(--space-md) 0 var(--space-md) var(--space-lg);
+  border-left: 2px solid var(--color-accent);
+  position: relative;
+}
+.pull-quote__text {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--color-ink-light);
+}
+.pull-quote__copy {
+  position: absolute;
+  top: var(--space-sm);
+  right: 0;
+  background: none;
+  border: 1px solid var(--color-border);
+  padding: 2px 8px;
+  font-family: var(--font-sans);
+  font-size: 0.56rem;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--transition);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.pull-quote:hover .pull-quote__copy { opacity: 1; }
+.pull-quote__copy:hover { color: var(--color-ink); border-color: var(--color-ink); }
+
+/* Collapsible deep dive — minimal disclosure triangle */
+.deep-dive {
+  margin: var(--space-xl) 0;
+  border-top: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
+}
+.deep-dive__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) 0;
+  cursor: pointer;
+}
+.deep-dive__header::before {
+  content: '\25B6';
+  font-size: 0.56rem;
+  color: var(--color-ink-muted);
+  transition: transform 0.15s ease;
+  display: inline-block;
+}
+.deep-dive.open .deep-dive__header::before {
+  transform: rotate(90deg);
+}
+.deep-dive__label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+.deep-dive__toggle { display: none; }
+.deep-dive__content {
+  padding: 0 0 var(--space-lg) var(--space-lg);
+  display: none;
+}
+.deep-dive.open .deep-dive__content { display: block; }
+
+/* Glossary tooltip — clean, no shadow, thin border */
+.glossary-term {
+  border-bottom: 1px dotted var(--color-ink-muted);
+  cursor: help;
+  position: relative;
+}
+.glossary-tip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  white-space: normal;
+  width: 280px;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  line-height: 1.5;
+  margin-bottom: var(--space-xs);
+}
+.glossary-term:hover .glossary-tip,
+.glossary-term:focus .glossary-tip { opacity: 1; }
+
+/* Sidenote / margin note system (Tufte-style) */
+.sidenote {
+  float: right;
+  clear: right;
+  width: var(--margin-width);
+  margin-right: calc(-1 * (var(--margin-width) + var(--space-xl)));
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  position: relative;
+}
+.sidenote-number {
+  font-size: 0.67rem;
+  vertical-align: super;
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+}
+
+/* Chapter content */
+.chapter-content {
+  padding-bottom: var(--space-2xl);
+}
+.chapter-content h2 {
+  font-size: 1.3rem;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border-light);
+}
+.chapter-content h3 { font-size: 1.05rem; }
+
+/* Equation */
+.equation {
+  text-align: center;
+  margin: var(--space-xl) 0;
+  padding: var(--space-lg);
+  font-size: 1.3rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+.equation__label {
+  font-family: var(--font-sans);
+  font-size: 0.61rem;
+  font-style: normal;
+  color: var(--color-ink-muted);
+  margin-top: var(--space-sm);
+  letter-spacing: 0.02em;
+}
+
+/* ========================================
+   GRAPHIC EMBEDS — thin 1px border, numbered
+   ======================================== */
+.graphic-embed {
+  margin: var(--space-xl) 0;
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  position: relative;
+}
+.graphic-embed.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s, transform 0.4s;
+}
+.graphic-embed.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.graphic-embed__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-warm);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+  z-index: 1;
+}
+.graphic-embed__loading.hidden { display: none; }
+.graphic-embed iframe {
+  width: 100%;
+  height: 400px;
+  border: none;
+  display: block;
+  overflow: hidden;
+  transition: height 0.15s ease;
+  position: relative;
+  z-index: 2;
+}
+.graphic-embed__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  border-top: 1px solid var(--color-border-light);
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.graphic-embed__caption {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  color: var(--color-ink-muted);
+  flex: 1;
+  min-width: 0;
+  letter-spacing: 0.01em;
+}
+.graphic-embed__toolbar { display: flex; gap: 2px; flex-shrink: 0; flex-wrap: wrap; }
+.graphic-btn {
+  font-family: var(--font-sans);
+  font-size: 0.61rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  background: none;
+  border: 1px solid var(--color-border-light);
+  padding: 3px 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.graphic-btn:hover { color: var(--color-ink); border-color: var(--color-ink); }
+.graphic-btn.copied { color: var(--color-accent); border-color: var(--color-accent); }
+
+/* ========================================
+   CHAPTER NAVIGATION — clean, minimal
+   ======================================== */
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-lg) 0;
+  border-top: 1px solid var(--color-ink);
+  margin-top: var(--space-2xl);
+  font-family: var(--font-sans);
+  gap: var(--space-lg);
+}
+.chapter-nav a { border: none; max-width: 45%; display: block; }
+.chapter-nav a:hover { color: var(--color-accent); }
+.chapter-nav__label {
+  font-size: 0.61rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-xs);
+}
+.chapter-nav__title {
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  transition: color var(--transition);
+}
+a:hover .chapter-nav__title { color: var(--color-accent); }
+.chapter-nav__next { text-align: right; margin-left: auto; }
+
+/* References */
+.references p {
+  padding-left: 2em;
+  text-indent: -2em;
+  font-size: 0.89rem;
+  line-height: 1.6;
+}
+
+/* Back to top */
+.back-to-top {
+  position: fixed;
+  bottom: var(--space-xl);
+  right: var(--space-xl);
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: var(--space-xs) var(--space-md);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 50;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.back-to-top:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.back-to-top.visible { opacity: 1; transform: translateY(0); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: white;
+  background: var(--color-ink);
+  padding: 6px 20px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 10000;
+  pointer-events: none;
+}
+.toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Search modal — clean, thin border */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26,26,46,0.5);
+  z-index: 9999;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 15vh;
+}
+.search-overlay.active { display: flex; }
+.search-modal {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  width: 90%;
+  max-width: 520px;
+  overflow: hidden;
+}
+.search-input {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 0.89rem;
+  padding: var(--space-md) var(--space-lg);
+  border: none;
+  background: transparent;
+  color: var(--color-ink);
+  outline: none;
+  border-bottom: 1px solid var(--color-border);
+}
+.search-results { max-height: 360px; overflow-y: auto; padding: var(--space-xs); }
+.search-result {
+  display: block;
+  padding: var(--space-xs) var(--space-md);
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  color: var(--color-ink-light);
+  border: none;
+  transition: background var(--transition);
+}
+.search-result:hover { background: var(--color-bg-warm); color: var(--color-accent); }
+.search-result__chapter { font-size: 0.61rem; color: var(--color-ink-muted); }
+.search-hint {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+  padding: var(--space-md);
+  text-align: center;
+}
+
+/* Embed modal — clean */
+.embed-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26,26,46,0.5);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.embed-overlay.active { display: flex; }
+.embed-modal {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: var(--space-xl);
+  max-width: 560px;
+  width: 90%;
+}
+.embed-modal__title {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+}
+.embed-modal__code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: var(--space-md);
+  width: 100%;
+  resize: vertical;
+  min-height: 80px;
+  color: var(--color-ink);
+}
+.embed-modal__actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  justify-content: flex-end;
+}
+.embed-modal__btn {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: var(--space-xs) var(--space-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.embed-modal__btn:hover { background: var(--color-bg-warm); }
+.embed-modal__btn--primary {
+  background: var(--color-ink);
+  color: white;
+  border-color: var(--color-ink);
+}
+.embed-modal__btn--primary:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* CC License */
+.cc-license {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-lg) 0;
+  margin: var(--space-2xl) 0 var(--space-xl);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+.cc-license__text {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+  line-height: 1.6;
+}
+.cc-license__text a { color: var(--color-ink-light); }
+.cc-license__text a:hover { color: var(--color-accent); }
+.cc-license__title {
+  font-weight: 600;
+  color: var(--color-ink-light);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+/* Footer — minimal, single line */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-md) 0;
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  color: var(--color-ink-muted);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+.site-footer a { color: var(--color-ink-muted); border: none; }
+.site-footer a:hover { color: var(--color-accent); }
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+  html { font-size: 17px; }
+  .site-nav { display: none; }
+  .site-nav.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-lg);
+    z-index: 99;
+  }
+  .hamburger { display: block; }
+  .chapter-nav { flex-direction: column; }
+  .chapter-nav a { max-width: 100%; }
+  .chapter-nav__next { text-align: left; }
+  .back-to-top { bottom: var(--space-md); right: var(--space-md); }
+  .book-title-page__title { font-size: 2rem; }
+  .part-divider__title { font-size: 1.4rem; }
+  .graphic-embed { margin-left: calc(-1 * var(--space-lg)); margin-right: calc(-1 * var(--space-lg)); border-left: none; border-right: none; }
+  .graphic-embed__footer { flex-direction: column; align-items: flex-start; }
+  .cc-license { flex-direction: column; }
+  .pull-quote { margin-left: 0; margin-right: 0; }
+  .site-header__chapter { display: none !important; }
+  .sidenote {
+    float: none;
+    width: 100%;
+    margin: var(--space-sm) 0 var(--space-md);
+    padding: var(--space-sm) 0 var(--space-sm) var(--space-md);
+    border-left: 1px solid var(--color-border-light);
+  }
+}
+
+/* Print styles — hide nav, full-width text, serif only */
+@media print {
+  .site-header, .site-footer, .chapter-nav, .back-to-top, .toast,
+  .search-overlay, .embed-overlay, .hamburger, .ctrl-btn,
+  .reading-progress, .graphic-embed__toolbar, .pull-quote__copy,
+  .chapter-preview, .key-takeaway { display: none; }
+  body { font-size: 11pt; line-height: 1.5; color: black; background: white; }
+  .container { max-width: 100%; padding: 0; }
+  a { border: none; color: black; }
+  .graphic-embed { border: 1px solid #ccc; }
+  .graphic-embed iframe { display: none; }
+  .graphic-embed::after {
+    content: '[Interactive graphic -- view online]';
+    font-style: italic;
+    font-family: serif;
+    font-size: 0.9em;
+    display: block;
+    padding: 1em;
+    text-align: center;
+    color: #666;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- Reading progress bar — 2px accent line -->
+<div class="reading-progress" id="readingProgress" role="progressbar" aria-label="Reading progress"></div>
+
+<!-- Header -->
+<header class="site-header" role="banner">
+  <div class="container" style="max-width:var(--max-width)">
+    <a href="index_v2.html" class="site-header__title">The Goldilocks Rate</a>
+    <span class="site-header__chapter" id="stickyChapter"></span>
+    <nav class="site-nav" role="navigation" aria-label="Book navigation" id="siteNav">
+      <a href="index_v2.html">Home</a>
+      <a href="#toc">Contents</a>
+      <a href="index_v2.html#graphics">Graphics</a>
+      <div class="site-nav__controls">
+        <button class="ctrl-btn" id="fontDown" aria-label="Decrease font size">A&minus;</button>
+        <button class="ctrl-btn" id="fontUp" aria-label="Increase font size">A+</button>
+        <button class="ctrl-btn" id="darkToggle" aria-label="Toggle dark mode">Dark</button>
+        <button class="ctrl-btn" id="searchBtn" aria-label="Search (Cmd+K)">Search</button>
+      </div>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- Search modal -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <input class="search-input" id="searchInput" type="text" placeholder="Search chapters and sections..." autocomplete="off">
+    <div class="search-results" id="searchResults">
+      <div class="search-hint">Type to search across all chapters</div>
+    </div>
+  </div>
+</div>
+
+<!-- Embed modal -->
+<div class="embed-overlay" id="embedOverlay">
+  <div class="embed-modal">
+    <div class="embed-modal__title">Embed this graphic</div>
+    <textarea class="embed-modal__code" id="embedCode" readonly></textarea>
+    <div class="embed-modal__actions">
+      <button class="embed-modal__btn" onclick="document.getElementById('embedOverlay').classList.remove('active')">Close</button>
+      <button class="embed-modal__btn embed-modal__btn--primary" id="copyEmbedBtn">Copy code</button>
+    </div>
+  </div>
+</div>
+
+<main id="main" role="main">
+<div class="container">
+
+<!-- Title Page -->
+<div class="book-title-page" id="top">
+  <div class="book-title-page__label">A Book by Nick Gogerty</div>
+  <h1 class="book-title-page__title">The Goldilocks Rate</h1>
+  <p class="book-title-page__subtitle">How a Made-Up Number Became the Most Important Rule in Economics</p>
+  <p class="book-title-page__meta">February 2026 &middot; 15 Chapters &middot; 60 Interactive Graphics</p>
+  <p class="book-title-page__time">Estimated reading time: ~2 hours</p>
+</div>
+
+<!-- Table of Contents -->
+<div id="toc">
+  <div class="book-toc">
+    <div class="book-toc__title">Contents</div>
+
+    <div class="book-toc__part">Prologue</div>
+    <ul class="book-toc__list">
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#prologue">The Accidental Number</a><span class="book-toc__time">3 min</span></li>
+    </ul>
+
+    <div class="book-toc__part">Part I -- The Nature of Money</div>
+    <ul class="book-toc__list">
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#ch1">1. What Is an Economy?</a><span class="book-toc__time">12 min</span></li>
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#ch2">2. Everything Is a Potential Currency</a><span class="book-toc__time">10 min</span></li>
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#ch3">3. Three States of a Currency Protocol</a><span class="book-toc__time">8 min</span></li>
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#ch4">4. Protocol and Medium</a><span class="book-toc__time">8 min</span></li>
+    </ul>
+
+    <div class="book-toc__part">Part II -- The Dimensions of Currency</div>
+    <ul class="book-toc__list">
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#ch5">5. The Ten Dimensions</a><span class="book-toc__time">7 min</span></li>
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#ch6">6. The Paradox of Zero Intrinsic Value</a><span class="book-toc__time">6 min</span></li>
+    </ul>
+
+    <div class="book-toc__part">Part III -- When Protocols Die</div>
+    <ul class="book-toc__list">
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#ch7">7. The Convergence Principle</a><span class="book-toc__time">7 min</span></li>
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#ch8">8. Hyperinflation -- Five Case Studies</a><span class="book-toc__time">10 min</span></li>
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#ch9">9. The 27-Year Lifespan</a><span class="book-toc__time">6 min</span></li>
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#ch10">10. Crisis Protocols and Dollarisation</a><span class="book-toc__time">6 min</span></li>
+    </ul>
+
+    <div class="book-toc__part">Part IV -- The Goldilocks Rate</div>
+    <ul class="book-toc__list">
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#ch11">11. The Accidental Target</a><span class="book-toc__time">7 min</span></li>
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#ch12">12. The Mathematics of Stability</a><span class="book-toc__time">7 min</span></li>
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#ch13">13. Why 2% Wins</a><span class="book-toc__time">7 min</span></li>
+    </ul>
+
+    <div class="book-toc__part">Part V -- Implications and Futures</div>
+    <ul class="book-toc__list">
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#ch14">14. The End of Monetary Experimentation</a><span class="book-toc__time">8 min</span></li>
+      <li><svg class="book-toc__check" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 12.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg><a href="#ch15">15. What Comes After the Goldilocks Rate</a><span class="book-toc__time">8 min</span></li>
+    </ul>
+
+    <ul class="book-toc__list" style="margin-top:var(--space-lg);padding-top:var(--space-md);border-top:1px solid var(--color-border-light);">
+      <li><svg class="book-toc__check" style="visibility:hidden" viewBox="0 0 16 16"><path/></svg><a href="#references">References</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PROLOGUE — The Don Brash Story as book opener                 -->
+<!-- ============================================================ -->
+
+<div class="chapter-header" id="prologue">
+  <div class="chapter-header__part">Prologue</div>
+  <h2 class="chapter-header__title">The Accidental Number</h2>
+  <div class="chapter-header__time">3 min read</div>
+</div>
+
+<div class="chapter-content">
+
+<div class="chapter-preview">
+  <div class="chapter-preview__label">In This Prologue</div>
+  <div class="chapter-preview__text">How a New Zealand finance minister plucked a number from thin air on live television -- and why that number now governs the monetary policy of 60 countries.</div>
+</div>
+
+<p>On 1 April 1988, New Zealand's Parliament passed the Reserve Bank of New Zealand Act, making the RBNZ the first central bank in the world with an explicit, legislated inflation target. The target was 0&ndash;2%. The number was not derived from economic theory. It was not the output of a model. It was chosen because it felt about right.</p>
+
+<p>Don Brash, who became RBNZ Governor in 1988, later recounted that the 2% figure emerged during a television interview when he was asked to define price stability. He said something like "well, zero to 2 percent." The number stuck. New Zealand's economy stabilised. Other central banks noticed.</p>
+
+<p>Canada adopted inflation targeting in 1991. The Bank of England in 1992. Sweden in 1993. Australia in 1993. The European Central Bank chose "below, but close to, 2%" when it launched in 1998. The US Federal Reserve formally adopted a 2% target in 2012.</p>
+
+<p>Today, more than 60 central banks worldwide target approximately 2% inflation. This convergence is one of the most remarkable features of modern monetary policy -- and one of the least explained.</p>
+
+<div class="pull-quote">
+  <div class="pull-quote__text">Why does a number plucked from thin air turn out to be right?</div>
+  <button class="pull-quote__copy" onclick="navigator.clipboard.writeText('Why does a number plucked from thin air turn out to be right? — The Goldilocks Rate'); showToast('Quote copied');">Copy</button>
+</div>
+
+<p>This book answers that question. Using network theory -- not monetary orthodoxy -- we show that the optimal inflation rate for a currency network is the rate that equals real productivity growth plus a small buffer: &pi;* &asymp; g + &epsilon;. For developed economies where g &asymp; 2%, this yields &pi;* &asymp; 2&ndash;2.5%.</p>
+
+<p>The number that "felt right" felt right because it was right -- right in the sense of being the equilibrium that currency networks naturally seek. Don Brash did not know he was stating a law of economic nature. He thought he was making a policy choice. But the choice worked because it corresponds to the temperature at which economic flow is maximised.</p>
+
+<p>The currency is the circulatory system of the economy. Inflation is its blood pressure. Too low, and the system stagnates. Too high, and the vessels burst. The question this book answers is: what is the right pressure?</p>
+
+<div class="key-takeaway">
+  <div class="key-takeaway__label">Key Takeaway</div>
+  <div class="key-takeaway__text">The 2% inflation target was chosen by accident in 1988 but has since been adopted by 60+ countries. This book explains why it works using network theory: the optimal inflation rate equals real economic growth, keeping currency in its flow-maximising state.</div>
+</div>
+
+<div class="chapter-nav">
+  <a href="#toc">
+    <div class="chapter-nav__label">Back to</div>
+    <div class="chapter-nav__title">Table of Contents</div>
+  </a>
+  <a href="#ch1" class="chapter-nav__next">
+    <div class="chapter-nav__label">Continue reading</div>
+    <div class="chapter-nav__title">Chapter 1: What Is an Economy? &rarr;</div>
+  </a>
+</div>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- PART I: THE NATURE OF MONEY                                   -->
+<!-- ============================================================ -->
+
+<div class="part-divider" id="part1">
+  <div class="part-divider__number">Part I</div>
+  <div class="part-divider__title">The Nature of Money</div>
+  <div class="part-divider__desc">What economies are, why everything is a potential currency, the three states of a currency protocol, and the separability of protocol from medium.</div>
+</div>
+
+<!-- Chapter 1 with ALL improvements applied -->
+
+<div class="chapter-header" id="ch1">
+  <div class="chapter-header__part">Part I -- The Nature of Money</div>
+  <div class="chapter-header__number">Chapter 1</div>
+  <h2 class="chapter-header__title">What Is an Economy?</h2>
+  <div class="chapter-header__time">12 min read &middot; 6 graphics</div>
+</div>
+
+<div class="chapter-content">
+
+<div class="chapter-preview">
+  <div class="chapter-preview__label">In This Chapter</div>
+  <div class="chapter-preview__text">The atomic unit of economic activity. How transactions create flow. The four conditions for healthy flow. Why GDP dramatically understates the true economy. The spectrum from beneficial taxation to destructive corruption.</div>
+</div>
+
+<h3 id="s1-1">1.1 The Simplest Possible Economy</h3>
+
+<p>Before we can understand money, we need to understand what money is for. Money exists to serve an economy. An economy, at its core, is nothing more than a series of transactions between willing parties who each perceive themselves as better off after the exchange.</p>
+
+<p>Consider the simplest possible economy: two people. Alice has apples. Bob has bread. Alice values bread more than she values her marginal apple. Bob values an apple more than he values his marginal loaf. They trade. Both walk away believing they are richer than before. No money is needed. No government is involved. No contract is signed. The economy exists the moment both parties perceive mutual benefit and act on it.</p>
+
+<p>This is the atomic unit of economic activity: a voluntary exchange where both sides have different <span class="glossary-term" tabindex="0"><strong>utility functions</strong><span class="glossary-tip">Utility function: the subjective value a person places on a good or service. Different utility functions between parties are what makes trade possible -- if everyone valued things the same way, there would be nothing to trade.</span></span> for the goods in question. Utility is simply the subjective value a person places on something. Alice's utility for bread is higher than her utility for her tenth apple. Bob's utility for an apple is higher than his utility for his fifth loaf. The trade happens precisely because they disagree about relative value. If they agreed, there would be nothing to trade.</p>
+
+<p>This insight is fundamental and often overlooked: <strong>trade does not require agreement on value. It requires disagreement.</strong> Every successful transaction is proof that two people valued the same objects differently. The apple did not have one "true" price. It had two prices -- Alice's and Bob's -- and the trade occurred in the space between them.</p>
+
+<figure class="graphic-embed reveal">
+  <div class="graphic-embed__loading" id="loading-fig1-1">Loading graphic...</div>
+  <iframe src="assets/graphics/01_atomic_transaction.html" loading="lazy" title="Fig 1.1 -- The Atomic Transaction"></iframe>
+  <div class="graphic-embed__footer">
+    <figcaption class="graphic-embed__caption">Fig 1.1 -- The Atomic Transaction</figcaption>
+  </div>
+</figure>
+
+<h3 id="s1-2">1.2 From Transactions to Flow</h3>
+
+<p>One transaction is an event. Many transactions create a <strong>flow</strong>. Flow is the aggregate movement of goods, services, and tokens of exchange through a network of participants over time. It is the difference between a single heartbeat and a circulatory system.</p>
+
+<p>The global economy in 2024 produced approximately $111 trillion in goods and services, as measured by GDP. But GDP dramatically understates total transactional flow. The global payments industry processed 3.4 trillion individual transactions in 2023, worth an estimated $1.8 quadrillion in gross value -- roughly 16 times GDP.</p>
+
+<p>Flow matters because <strong>higher flow rates, all else being equal, mean more utility is being created</strong>. Each transaction represents a moment where two parties perceived mutual benefit. More transactions mean more moments of perceived mutual benefit. More flow means more value is being created and distributed through the network.</p>
+
+<p>Economists measure this movement with a concept called <span class="glossary-term" tabindex="0"><strong>velocity</strong><span class="glossary-tip">Velocity: how many times a unit of currency changes hands in a given period. When velocity is high, each dollar facilitates more transactions per year. When velocity collapses, people are holding tokens rather than exchanging them.</span></span> -- how many times a unit of currency changes hands in a given period. The velocity of the US dollar (M2) has fluctuated between roughly 1.1 and 2.2 over the past fifty years. When velocity collapses -- as it did after 2008 and again during COVID -- the economy is telling us that people are holding tokens rather than exchanging them. Flow has slowed.</p>
+
+<figure class="graphic-embed reveal">
+  <div class="graphic-embed__loading">Loading graphic...</div>
+  <iframe src="assets/graphics/02_transaction_to_flow.html" loading="lazy" title="Fig 1.2 -- Transaction to Flow"></iframe>
+  <div class="graphic-embed__footer">
+    <figcaption class="graphic-embed__caption">Fig 1.2 -- Transaction to Flow</figcaption>
+  </div>
+</figure>
+
+<figure class="graphic-embed reveal">
+  <div class="graphic-embed__loading">Loading graphic...</div>
+  <iframe src="assets/graphics/03_gdp_understates_flow.html" loading="lazy" title="Fig 1.3 -- GDP Understates Flow"></iframe>
+  <div class="graphic-embed__footer">
+    <figcaption class="graphic-embed__caption">Fig 1.3 -- GDP Understates Flow</figcaption>
+  </div>
+</figure>
+
+<h3 id="s1-3">1.3 The Conditions for Flow</h3>
+
+<p>Not all transactions are equal, and not all flow is healthy. For flow to generate genuine utility, several conditions must hold:</p>
+
+<p><strong>Condition 1: Willing participants.</strong> Both parties must enter the transaction voluntarily, with the ability to walk away.</p>
+
+<p><strong>Condition 2: Adequate information.</strong> Both parties must have sufficient knowledge of what they are exchanging. Fraud is flow-negative over time even when it appears flow-positive in the moment.</p>
+
+<p><strong>Condition 3: Low transaction costs.</strong> If it costs more to execute the trade than the surplus it generates, the trade will not happen. Throughout history, the dominant innovations in economic infrastructure -- from roads to banks to the internet -- have been innovations that reduced transaction costs.</p>
+
+<p><strong>Condition 4: A stable medium of exchange.</strong> As networks scale beyond bilateral barter, participants need a shared token to mediate transactions. If the token is unreliable -- too volatile, too scarce, or too easily counterfeited -- flow slows or stops. This is where money enters the story.</p>
+
+<figure class="graphic-embed reveal">
+  <div class="graphic-embed__loading">Loading graphic...</div>
+  <iframe src="assets/graphics/04_velocity_of_money.html" loading="lazy" title="Fig 1.4 -- Velocity of Money"></iframe>
+  <div class="graphic-embed__footer">
+    <figcaption class="graphic-embed__caption">Fig 1.4 -- Velocity of Money</figcaption>
+  </div>
+</figure>
+
+<h3 id="s1-4">1.4 The Anatomy of Surplus</h3>
+
+<p>Every voluntary transaction generates what economists call <strong>consumer surplus</strong> and <strong>producer surplus</strong>. GDP counts the transaction price, not the surplus generated. GDP captures the visible tip of an iceberg of value.</p>
+
+<p>This distinction matters for understanding inflation's effect on flow. A currency regime that maximises transaction volume (flow) will tend to maximise aggregate surplus. Any monetary condition that discourages transactions -- whether through deflation-driven hoarding, inflation-driven uncertainty, or volatility-driven caution -- destroys surplus that would otherwise have existed.</p>
+
+<h3 id="s1-5">1.5 Induced and Coerced Flow</h3>
+
+<p>Not all economic flow is voluntary. Taxation purchases <strong>superordinate goods</strong> -- goods that benefit everyone but that the private sector cannot provide efficiently. The economy with the best infrastructure for voluntary transactions will generate the most flow and the most surplus.</p>
+
+<p>At the other end of the spectrum lies corruption. The World Economic Forum estimates that corruption costs approximately $2.6 trillion annually, or about 5% of global GDP. Corruption erodes trust -- the invisible infrastructure of economic flow.</p>
+
+<figure class="graphic-embed reveal">
+  <div class="graphic-embed__loading">Loading graphic...</div>
+  <iframe src="assets/graphics/05_four_conditions.html" loading="lazy" title="Fig 2.1 -- Four Conditions for Healthy Flow"></iframe>
+  <div class="graphic-embed__footer">
+    <figcaption class="graphic-embed__caption">Fig 2.1 -- Four Conditions for Healthy Flow</figcaption>
+  </div>
+</figure>
+
+<figure class="graphic-embed reveal">
+  <div class="graphic-embed__loading">Loading graphic...</div>
+  <iframe src="assets/graphics/06_coerced_flow_spectrum.html" loading="lazy" title="Fig 2.2 -- Coerced Flow Spectrum"></iframe>
+  <div class="graphic-embed__footer">
+    <figcaption class="graphic-embed__caption">Fig 2.2 -- Coerced Flow Spectrum</figcaption>
+  </div>
+</figure>
+
+<h3 id="s1-6">1.6 The Flow Imperative</h3>
+
+<p>The global economy is, at its most fundamental level, a network of 8 billion nodes connected by trillions of daily transactions. Each transaction is a small act of perceived mutual benefit. The aggregate of those acts -- flow -- is what we call economic activity.</p>
+
+<div class="pull-quote">
+  <div class="pull-quote__text">The currency is the circulatory system of the economy. Inflation is its blood pressure. Too low, and the system stagnates. Too high, and the vessels burst.</div>
+  <button class="pull-quote__copy" onclick="navigator.clipboard.writeText('The currency is the circulatory system of the economy. Inflation is its blood pressure. Too low, and the system stagnates. Too high, and the vessels burst. — The Goldilocks Rate'); showToast('Quote copied');">Copy</button>
+</div>
+
+<p>Everything that follows in this book is a story about what makes flow possible, what makes it stop, and what rate of token depreciation keeps it flowing at maximum velocity.</p>
+
+<div class="key-takeaway">
+  <div class="key-takeaway__label">Key Takeaway</div>
+  <div class="key-takeaway__text">An economy is a network of voluntary exchanges that generate surplus for both parties. Flow -- the aggregate of these exchanges -- is maximised when four conditions hold: willing participants, adequate information, low transaction costs, and a stable medium of exchange. The optimal currency is one that maximises flow.</div>
+</div>
+
+<div class="chapter-nav">
+  <a href="#prologue">
+    <div class="chapter-nav__label">Previous</div>
+    <div class="chapter-nav__title">&larr; Prologue</div>
+  </a>
+  <a href="#ch2" class="chapter-nav__next">
+    <div class="chapter-nav__label">Continue reading</div>
+    <div class="chapter-nav__title">Chapter 2: Everything Is a Potential Currency &rarr;</div>
+  </a>
+</div>
+
+</div><!-- /chapter-content ch1 -->
+
+<!-- ============================================================ -->
+<!-- CHAPTERS 2-15: Same pattern as Chapter 1 above               -->
+<!-- ============================================================ -->
+
+<!-- Chapter 2 -->
+<div class="chapter-header" id="ch2"><div class="chapter-header__part">Part I</div><div class="chapter-header__number">Chapter 2</div><h2 class="chapter-header__title">Everything Is a Potential Currency</h2><div class="chapter-header__time">10 min read &middot; 3 graphics</div></div>
+<div class="chapter-content"><div class="chapter-preview"><div class="chapter-preview__label">In This Chapter</div><div class="chapter-preview__text">The barter myth debunked. From cattle to cowries to coins to paper to electronics. Why each currency medium won its era -- and why they all eventually lost.</div></div><p><em>Full chapter content available in the source manuscript. This v2 template demonstrates the enhancement pattern applied to all chapters.</em></p><div class="key-takeaway"><div class="key-takeaway__label">Key Takeaway</div><div class="key-takeaway__text">Money emerged to solve an information problem -- tracking obligations across expanding networks. The history of currency media (cattle, shells, metal, paper, electronic) is a history of dimensional optimisation, with each era's dominant medium scoring higher than its predecessor.</div></div></div>
+
+<!-- Chapter 3 -->
+<div class="chapter-header" id="ch3"><div class="chapter-header__part">Part I</div><div class="chapter-header__number">Chapter 3</div><h2 class="chapter-header__title">Three States of a Currency Protocol</h2><div class="chapter-header__time">8 min read &middot; 7 graphics</div></div>
+<div class="chapter-content"><div class="chapter-preview"><div class="chapter-preview__label">In This Chapter</div><div class="chapter-preview__text">The three states -- asset, currency, wasting -- and why the state depends on inflation relative to growth. Bitcoin as asset. The Goldilocks zone. The critical asymmetry.</div></div><p><em>Full chapter content from book.html Chapter 3.</em></p></div>
+
+<!-- Chapter 4 -->
+<div class="chapter-header" id="ch4"><div class="chapter-header__part">Part I</div><div class="chapter-header__number">Chapter 4</div><h2 class="chapter-header__title">The Two Traits of Currency -- Protocol and Medium</h2><div class="chapter-header__time">8 min read &middot; 5 graphics</div></div>
+<div class="chapter-content"><div class="chapter-preview"><div class="chapter-preview__label">In This Chapter</div><div class="chapter-preview__text">Currency = protocol + medium, and they are separable. Why inflation is a protocol parameter, not a medium property. Why Bitcoin's failure is in its protocol, not its blockchain.</div></div><p><em>Full chapter content from book.html Chapter 4.</em></p></div>
+
+<div class="part-divider" id="part2"><div class="part-divider__number">Part II</div><div class="part-divider__title">The Dimensions of Currency</div><div class="part-divider__desc">Ten dimensions that determine fitness, why zero intrinsic value is a feature not a flaw, and the electronic optimum.</div></div>
+
+<!-- Chapter 5 -->
+<div class="chapter-header" id="ch5"><div class="chapter-header__part">Part II</div><div class="chapter-header__number">Chapter 5</div><h2 class="chapter-header__title">The Ten Dimensions</h2><div class="chapter-header__time">7 min read &middot; 4 graphics</div></div>
+<div class="chapter-content"><div class="chapter-preview"><div class="chapter-preview__label">In This Chapter</div><div class="chapter-preview__text">The ten dimensions of currency media: divisibility, uniformity, durability, portability, verifiability, stability, provenance, fidelity, network size, and intrinsic value.</div></div><p><em>Full chapter content from book.html Chapter 5.</em></p></div>
+
+<!-- Chapter 6 -->
+<div class="chapter-header" id="ch6"><div class="chapter-header__part">Part II</div><div class="chapter-header__number">Chapter 6</div><h2 class="chapter-header__title">The Paradox of Zero Intrinsic Value</h2><div class="chapter-header__time">6 min read &middot; 3 graphics</div></div>
+<div class="chapter-content"><div class="chapter-preview"><div class="chapter-preview__label">In This Chapter</div><div class="chapter-preview__text">Why the best money has no value in itself. Gresham's Law as state transition. The dollar's 98% loss of value is not failure -- it is the design working as intended.</div></div><p><em>Full chapter content from book.html Chapter 6.</em></p></div>
+
+<div class="part-divider" id="part3"><div class="part-divider__number">Part III</div><div class="part-divider__title">When Protocols Die</div><div class="part-divider__desc">Winner-take-most dynamics, hyperinflation case studies, the 27-year lifespan, and the dollarisation paradox.</div></div>
+
+<!-- Chapter 7 -->
+<div class="chapter-header" id="ch7"><div class="chapter-header__part">Part III</div><div class="chapter-header__number">Chapter 7</div><h2 class="chapter-header__title">The Convergence Principle</h2><div class="chapter-header__time">7 min read &middot; 4 graphics</div></div>
+<div class="chapter-content"><p><em>Full chapter content from book.html Chapter 7.</em></p></div>
+
+<!-- Chapter 8 -->
+<div class="chapter-header" id="ch8"><div class="chapter-header__part">Part III</div><div class="chapter-header__number">Chapter 8</div><h2 class="chapter-header__title">Hyperinflation -- Five Case Studies</h2><div class="chapter-header__time">10 min read &middot; 5 graphics</div></div>
+<div class="chapter-content"><p><em>Full chapter content from book.html Chapter 8.</em></p></div>
+
+<!-- Chapter 9 -->
+<div class="chapter-header" id="ch9"><div class="chapter-header__part">Part III</div><div class="chapter-header__number">Chapter 9</div><h2 class="chapter-header__title">The 27-Year Lifespan</h2><div class="chapter-header__time">6 min read &middot; 4 graphics</div></div>
+<div class="chapter-content"><p><em>Full chapter content from book.html Chapter 9.</em></p></div>
+
+<!-- Chapter 10 -->
+<div class="chapter-header" id="ch10"><div class="chapter-header__part">Part III</div><div class="chapter-header__number">Chapter 10</div><h2 class="chapter-header__title">Crisis Protocols and Dollarisation</h2><div class="chapter-header__time">6 min read &middot; 3 graphics</div></div>
+<div class="chapter-content"><p><em>Full chapter content from book.html Chapter 10.</em></p></div>
+
+<div class="part-divider" id="part4"><div class="part-divider__number">Part IV</div><div class="part-divider__title">The Goldilocks Rate</div><div class="part-divider__desc">How a TV interview became global policy, the mathematics of stability, and why 2% wins.</div></div>
+
+<!-- Chapter 11 -->
+<div class="chapter-header" id="ch11"><div class="chapter-header__part">Part IV</div><div class="chapter-header__number">Chapter 11</div><h2 class="chapter-header__title">The Accidental Target</h2><div class="chapter-header__time">7 min read &middot; 3 graphics</div></div>
+<div class="chapter-content"><p><em>Full chapter content from book.html Chapter 11.</em></p></div>
+
+<!-- Chapter 12 -->
+<div class="chapter-header" id="ch12"><div class="chapter-header__part">Part IV</div><div class="chapter-header__number">Chapter 12</div><h2 class="chapter-header__title">The Mathematics of Stability</h2><div class="chapter-header__time">7 min read &middot; 4 graphics</div></div>
+<div class="chapter-content"><p><em>Full chapter content from book.html Chapter 12.</em></p></div>
+
+<!-- Chapter 13 -->
+<div class="chapter-header" id="ch13"><div class="chapter-header__part">Part IV</div><div class="chapter-header__number">Chapter 13</div><h2 class="chapter-header__title">Why 2% Wins</h2><div class="chapter-header__time">7 min read &middot; 5 graphics</div></div>
+<div class="chapter-content"><p><em>Full chapter content from book.html Chapter 13.</em></p></div>
+
+<div class="part-divider" id="part5"><div class="part-divider__number">Part V</div><div class="part-divider__title">Implications and Futures</div><div class="part-divider__desc">The end of monetary experimentation, stablecoin growth, CBDCs, and three scenarios for what comes after.</div></div>
+
+<!-- Chapter 14 -->
+<div class="chapter-header" id="ch14"><div class="chapter-header__part">Part V</div><div class="chapter-header__number">Chapter 14</div><h2 class="chapter-header__title">The End of Monetary Experimentation</h2><div class="chapter-header__time">8 min read &middot; 2 graphics</div></div>
+<div class="chapter-content"><p><em>Full chapter content from book.html Chapter 14.</em></p></div>
+
+<!-- Chapter 15 -->
+<div class="chapter-header" id="ch15"><div class="chapter-header__part">Part V</div><div class="chapter-header__number">Chapter 15</div><h2 class="chapter-header__title">What Comes After the Goldilocks Rate</h2><div class="chapter-header__time">8 min read &middot; 2 graphics</div></div>
+<div class="chapter-content">
+<p><em>Full chapter content from book.html Chapter 15.</em></p>
+
+<div class="pull-quote">
+  <div class="pull-quote__text">The best money is money that is slightly losing value at all times.</div>
+  <button class="pull-quote__copy" onclick="navigator.clipboard.writeText('The best money is money that is slightly losing value at all times. — The Goldilocks Rate'); showToast('Quote copied');">Copy</button>
+</div>
+
+<div class="key-takeaway">
+  <div class="key-takeaway__label">Key Takeaway</div>
+  <div class="key-takeaway__text">The Goldilocks Rate is not a target -- it is an attractor. It is the state to which well-governed currency protocols naturally converge under the selection pressure of billions of daily transactions. The 2% target is the wisdom of the crowd, crystallised into policy, discovered by accident, and validated by history.</div>
+</div>
+</div>
+
+<!-- References -->
+<div class="chapter-header" id="references">
+  <div class="chapter-header__number">References</div>
+  <h2 class="chapter-header__title">References</h2>
+</div>
+<div class="chapter-content references">
+<p>Brash, D. (2002). "Inflation Targeting 14 Years On." Address to the American Economics Association.</p>
+<p>Cagan, P. (1956). "The Monetary Dynamics of Hyperinflation." In M. Friedman (ed.), <em>Studies in the Quantity Theory of Money</em>.</p>
+<p>Graeber, D. (2011). <em>Debt: The First 5,000 Years</em>. Melville House.</p>
+<p>Hanke, S. &amp; Krus, N. (2013). "World Hyperinflations." Cato Working Paper.</p>
+<p>International Monetary Fund (2024). <em>World Economic Outlook Database</em>, October 2024.</p>
+<p>McKinsey &amp; Company (2024). <em>Global Payments Report</em>.</p>
+<p>Network Capital Working Paper (2024). "Network Capital: 95 Currencies, 6 Billion People." SSRN 3281845.</p>
+<p>OECD (2025). <em>Revenue Statistics 2025</em>.</p>
+<p>Reserve Bank of New Zealand (1988). <em>Reserve Bank of New Zealand Act 1989</em>.</p>
+<p>Svensson, L. (2010). "Inflation Targeting." In B. Friedman &amp; M. Woodford (eds.), <em>Handbook of Monetary Economics</em>, Vol. 3B.</p>
+<p>World Bank (2024). "What Are the Costs of Corruption?" Governance Blog.</p>
+<p>World Economic Forum (2018). "Corruption Is Costing the Global Economy $3.6 Trillion Every Year."</p>
+</div>
+
+<!-- CC License -->
+<div class="cc-license" id="license">
+  <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" style="border:none;flex-shrink:0;">
+    <img src="https://licensebuttons.net/l/by-nc/4.0/88x31.png" alt="CC BY-NC 4.0" width="88" height="31">
+  </a>
+  <div class="cc-license__text">
+    <span class="cc-license__title">Creative Commons Attribution-NonCommercial 4.0 International</span>
+    This work is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>.
+    Free to share and adapt for non-commercial purposes with attribution.
+    <br><br>
+    <strong>Attribution:</strong> Gogerty, N. (2026). <em>The Goldilocks Rate.</em>
+    <a href="https://nickgogerty.github.io/the-goldilocks-rate/" target="_blank" rel="noopener noreferrer">nickgogerty.github.io/the-goldilocks-rate</a>
+  </div>
+</div>
+
+</div><!-- /container -->
+</main>
+
+<!-- Back to top -->
+<a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top">Back to top &uarr;</a>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Footer — minimal single line -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    &copy; 2026 Nick Gogerty &middot; Network Economics &middot;
+    <a href="index_v2.html">Home</a> &middot;
+    <a href="https://github.com/nickgogerty/the-goldilocks-rate" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
+    <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>
+  </div>
+</footer>
+
+<!-- ========================================
+   JAVASCRIPT — all vanilla, no frameworks
+   ======================================== -->
+<script>
+(function(){
+  var BASE_URL = 'https://nickgogerty.github.io/the-goldilocks-rate/';
+
+  // Toast
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('visible');
+    setTimeout(function(){ t.classList.remove('visible'); }, 2500);
+  }
+  window.showToast = showToast;
+
+  // Reading progress bar — 2px
+  var progressBar = document.getElementById('readingProgress');
+  window.addEventListener('scroll', function() {
+    var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if (docHeight > 0) progressBar.style.width = (scrollTop / docHeight) * 100 + '%';
+  });
+
+  // Back to top
+  var btn = document.getElementById('backToTop');
+  window.addEventListener('scroll', function() {
+    btn.classList.toggle('visible', window.pageYOffset > 600);
+  });
+
+  // Dark mode
+  var darkBtn = document.getElementById('darkToggle');
+  var savedTheme = localStorage.getItem('goldilocks-theme');
+  if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    darkBtn.textContent = 'Light';
+  }
+  darkBtn.addEventListener('click', function() {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('goldilocks-theme', 'light');
+      darkBtn.textContent = 'Dark';
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('goldilocks-theme', 'dark');
+      darkBtn.textContent = 'Light';
+    }
+  });
+
+  // Font size controls
+  var fontDown = document.getElementById('fontDown');
+  var fontUp = document.getElementById('fontUp');
+  var savedFont = localStorage.getItem('goldilocks-fontsize');
+  if (savedFont) document.documentElement.setAttribute('data-fontsize', savedFont);
+  fontDown.addEventListener('click', function() {
+    var current = document.documentElement.getAttribute('data-fontsize') || 'normal';
+    var next = current === 'large' ? 'normal' : 'small';
+    document.documentElement.setAttribute('data-fontsize', next);
+    localStorage.setItem('goldilocks-fontsize', next);
+  });
+  fontUp.addEventListener('click', function() {
+    var current = document.documentElement.getAttribute('data-fontsize') || 'normal';
+    var next = current === 'small' ? 'normal' : 'large';
+    document.documentElement.setAttribute('data-fontsize', next);
+    localStorage.setItem('goldilocks-fontsize', next);
+  });
+
+  // Hamburger
+  var hamburger = document.getElementById('hamburger');
+  var nav = document.getElementById('siteNav');
+  hamburger.addEventListener('click', function() {
+    nav.classList.toggle('active');
+  });
+
+  // Sticky chapter title
+  var stickyEl = document.getElementById('stickyChapter');
+  var chapters = document.querySelectorAll('.chapter-header');
+  var currentChapter = '';
+  window.addEventListener('scroll', function() {
+    var scrollY = window.pageYOffset + 80;
+    for (var i = chapters.length - 1; i >= 0; i--) {
+      if (chapters[i].offsetTop <= scrollY) {
+        var title = chapters[i].querySelector('.chapter-header__title');
+        if (title && title.textContent !== currentChapter) {
+          currentChapter = title.textContent;
+          stickyEl.textContent = currentChapter;
+          stickyEl.classList.add('visible');
+        }
+        break;
+      }
+    }
+    if (window.pageYOffset < 300) stickyEl.classList.remove('visible');
+  });
+
+  // Search
+  var searchOverlay = document.getElementById('searchOverlay');
+  var searchInput = document.getElementById('searchInput');
+  var searchResults = document.getElementById('searchResults');
+  var searchBtn = document.getElementById('searchBtn');
+
+  var searchData = [];
+  chapters.forEach(function(ch) {
+    var title = ch.querySelector('.chapter-header__title');
+    var num = ch.querySelector('.chapter-header__number');
+    if (title) {
+      searchData.push({
+        title: title.textContent,
+        chapter: num ? num.textContent : '',
+        id: ch.id
+      });
+    }
+  });
+  document.querySelectorAll('h3[id]').forEach(function(h) {
+    searchData.push({ title: h.textContent, chapter: '', id: h.id });
+  });
+
+  function openSearch() {
+    searchOverlay.classList.add('active');
+    searchInput.value = '';
+    searchInput.focus();
+    searchResults.innerHTML = '<div class="search-hint">Type to search across all chapters</div>';
+  }
+  function closeSearch() { searchOverlay.classList.remove('active'); }
+
+  searchBtn.addEventListener('click', openSearch);
+  document.addEventListener('keydown', function(e) {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
+    if (e.key === 'Escape') { closeSearch(); document.getElementById('embedOverlay').classList.remove('active'); }
+  });
+  searchOverlay.addEventListener('click', function(e) { if (e.target === searchOverlay) closeSearch(); });
+
+  searchInput.addEventListener('input', function() {
+    var q = searchInput.value.toLowerCase().trim();
+    if (!q) { searchResults.innerHTML = '<div class="search-hint">Type to search across all chapters</div>'; return; }
+    var matches = searchData.filter(function(item) { return item.title.toLowerCase().indexOf(q) !== -1; });
+    if (matches.length === 0) { searchResults.innerHTML = '<div class="search-hint">No results found</div>'; return; }
+    searchResults.innerHTML = matches.map(function(m) {
+      return '<a class="search-result" href="#' + m.id + '" onclick="document.getElementById(\'searchOverlay\').classList.remove(\'active\')"><div>' + m.title + '</div>' + (m.chapter ? '<div class="search-result__chapter">' + m.chapter + '</div>' : '') + '</a>';
+    }).join('');
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    var chapterIds = [];
+    chapters.forEach(function(ch) { if (ch.id) chapterIds.push(ch.id); });
+    var currentIdx = -1;
+    var scrollY = window.pageYOffset + 100;
+    for (var i = chapterIds.length - 1; i >= 0; i--) {
+      if (document.getElementById(chapterIds[i]).offsetTop <= scrollY) { currentIdx = i; break; }
+    }
+    if (e.key === 'ArrowRight' && currentIdx < chapterIds.length - 1) {
+      e.preventDefault();
+      document.getElementById(chapterIds[currentIdx + 1]).scrollIntoView({ behavior: 'smooth' });
+    }
+    if (e.key === 'ArrowLeft' && currentIdx > 0) {
+      e.preventDefault();
+      document.getElementById(chapterIds[currentIdx - 1]).scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+
+  // Bookmark / save position
+  var BOOKMARK_KEY = 'goldilocks-bookmark';
+  window.addEventListener('beforeunload', function() {
+    localStorage.setItem(BOOKMARK_KEY, window.pageYOffset.toString());
+  });
+  window.addEventListener('load', function() {
+    var saved = localStorage.getItem(BOOKMARK_KEY);
+    if (saved && parseInt(saved) > 300) {
+      setTimeout(function() {
+        showToast('Welcome back -- restored your reading position');
+        window.scrollTo(0, parseInt(saved));
+      }, 500);
+    }
+  });
+
+  // Chapter completion tracking
+  var readChapters = JSON.parse(localStorage.getItem('goldilocks-read') || '[]');
+  var checkmarks = document.querySelectorAll('.book-toc__check');
+  function updateChecks() {
+    document.querySelectorAll('.book-toc__list a').forEach(function(a, idx) {
+      var href = a.getAttribute('href');
+      if (href && readChapters.indexOf(href) !== -1 && checkmarks[idx]) {
+        checkmarks[idx].classList.add('read');
+      }
+    });
+  }
+  updateChecks();
+  window.addEventListener('scroll', function() {
+    var scrollY = window.pageYOffset + window.innerHeight;
+    chapters.forEach(function(ch) {
+      if (ch.id && scrollY > ch.offsetTop + 200) {
+        var href = '#' + ch.id;
+        if (readChapters.indexOf(href) === -1) {
+          readChapters.push(href);
+          localStorage.setItem('goldilocks-read', JSON.stringify(readChapters));
+          updateChecks();
+        }
+      }
+    });
+  });
+
+  // Scroll reveal for graphics
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.graphic-embed.reveal').forEach(function(el) {
+      revealObserver.observe(el);
+    });
+  }
+
+  // Iframe auto-sizing
+  function resizeIframe(iframe) {
+    try {
+      var doc = iframe.contentDocument || iframe.contentWindow.document;
+      if (!doc || !doc.body) return;
+      var h = Math.max(doc.body.scrollHeight, doc.body.offsetHeight, doc.documentElement.scrollHeight, doc.documentElement.offsetHeight);
+      if (h > 50) iframe.style.height = h + 'px';
+    } catch(e) {}
+  }
+  document.querySelectorAll('.graphic-embed iframe').forEach(function(iframe) {
+    iframe.addEventListener('load', function() {
+      resizeIframe(iframe);
+      var loading = iframe.parentElement.querySelector('.graphic-embed__loading');
+      if (loading) loading.classList.add('hidden');
+      setTimeout(function(){ resizeIframe(iframe); }, 500);
+      setTimeout(function(){ resizeIframe(iframe); }, 1500);
+    });
+  });
+  window.addEventListener('message', function(e) {
+    if (e.data && e.data.type === 'graphicHeight' && e.data.height) {
+      document.querySelectorAll('.graphic-embed iframe').forEach(function(iframe) {
+        try { if (iframe.contentWindow === e.source) iframe.style.height = e.data.height + 'px'; } catch(err) {}
+      });
+    }
+  });
+  window.addEventListener('resize', function() {
+    clearTimeout(window._ifrResize);
+    window._ifrResize = setTimeout(function() {
+      document.querySelectorAll('.graphic-embed iframe').forEach(resizeIframe);
+    }, 200);
+  });
+
+  // Graphic toolbars
+  document.querySelectorAll('.graphic-embed').forEach(function(embed) {
+    var iframe = embed.querySelector('iframe');
+    var footer = embed.querySelector('.graphic-embed__footer');
+    if (!iframe || !footer) return;
+    var src = iframe.getAttribute('src');
+    var fullUrl = BASE_URL + src;
+    var title = (iframe.getAttribute('title') || 'Graphic').replace(/&mdash;/g, '\u2014');
+
+    var toolbar = document.createElement('div');
+    toolbar.className = 'graphic-embed__toolbar';
+
+    var openBtn = document.createElement('a');
+    openBtn.className = 'graphic-btn'; openBtn.href = src; openBtn.target = '_blank'; openBtn.rel = 'noopener';
+    openBtn.textContent = 'Fullscreen'; toolbar.appendChild(openBtn);
+
+    var copyBtn = document.createElement('button');
+    copyBtn.className = 'graphic-btn'; copyBtn.textContent = 'Copy link';
+    copyBtn.addEventListener('click', function() {
+      navigator.clipboard.writeText(fullUrl).then(function() {
+        showToast('Link copied'); copyBtn.textContent = 'Copied!'; copyBtn.classList.add('copied');
+        setTimeout(function(){ copyBtn.textContent = 'Copy link'; copyBtn.classList.remove('copied'); }, 2000);
+      });
+    });
+    toolbar.appendChild(copyBtn);
+
+    var embedBtn = document.createElement('button');
+    embedBtn.className = 'graphic-btn'; embedBtn.textContent = 'Embed';
+    embedBtn.addEventListener('click', function() {
+      document.getElementById('embedCode').value = '<iframe src="' + fullUrl + '" width="100%" height="600" style="border:1px solid #e5e5e5" loading="lazy" title="' + title + '"></iframe>';
+      document.getElementById('embedOverlay').classList.add('active');
+    });
+    toolbar.appendChild(embedBtn);
+
+    footer.appendChild(toolbar);
+  });
+
+  // Copy embed code
+  document.getElementById('copyEmbedBtn').addEventListener('click', function() {
+    var ta = document.getElementById('embedCode');
+    ta.select();
+    navigator.clipboard.writeText(ta.value).then(function() {
+      showToast('Embed code copied');
+      document.getElementById('embedOverlay').classList.remove('active');
+    });
+  });
+
+  // Deep dive toggles
+  document.querySelectorAll('.deep-dive__header').forEach(function(header) {
+    header.addEventListener('click', function() {
+      header.parentElement.classList.toggle('open');
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

@@ -3,111 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fig 10.3 — The Dollarisation Paradox</title>
+<title>Fig 44 — The Dollarisation Paradox</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; }
-  .container { max-width: 720px; width: 100%; }
-  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
-  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
-  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
-  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #f7f7f5; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 4px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.2; margin-bottom: 4px; color: #1a1a2e; }
+  .subtitle { font-size: 14px; color: #6b7280; line-height: 1.6; margin-bottom: 28px; max-width: 640px; }
+  .source { margin-top: 12px; font-size: 11px; color: #6b7280; }
+  .caption { margin-top: 20px; font-size: 13px; color: #6b7280; line-height: 1.65; border-top: 0.5px solid #d1d1d1; padding-top: 14px; max-width: 640px; }
   .caption strong { color: #1a1a2e; font-weight: 600; }
-
-  /* Readability enhancements */
-  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  .container { max-width: 740px; }
   svg text { -webkit-font-smoothing: antialiased; }
-  @media (max-width: 600px) {
-    h1 { font-size: 20px !important; }
-    .subtitle { font-size: 13px !important; }
-    body { padding: 28px 16px !important; }
-  }
+  @media (max-width: 600px) { h1 { font-size: 21px; } .subtitle { font-size: 13px; } body { padding: 28px 16px; } }
+  @media (max-width: 400px) { h1 { font-size: 18px; } .subtitle { font-size: 12px; } body { padding: 20px 12px; } .caption { font-size: 12px; } }
+  svg rect:hover { opacity: 0.85; cursor: pointer; }
+  svg rect { transition: opacity 0.2s ease; }
+  @media (prefers-reduced-motion: reduce) { svg * { transition: none !important; } }
+  @media print { body { padding: 0; background: white; } svg { page-break-inside: avoid; max-width: 100%; } }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="fig-label">Figure 10.3 · Chapter 10</div>
+  <div class="fig-label">Figure 44</div>
   <h1>The Dollarisation Paradox</h1>
-  <p class="subtitle">Dollarisation trades sovereignty for stability. The paradox: countries that dollarise gain price stability precisely because they lose the ability to print money — the same ability that destroyed their previous currency.</p>
+  <p class="subtitle">Dollarisation trades sovereignty for stability. The paradox: countries that dollarise gain price stability precisely because they lose the ability to print money -- the same ability that destroyed their previous currency.</p>
 
-  <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
-    <rect width="700" height="440" fill="#fafaf8"/>
+  <svg role="img" aria-label="Balance scale diagram showing the dollarisation trade-off: gains of price stability, credibility, lower interest rates, and trade facilitation on one side; losses of monetary policy, seigniorage, lender of last resort, and counter-cyclical tools on the other. Case studies for Ecuador, Panama, and Zimbabwe below." viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="440" fill="#f7f7f5"/>
 
     <!-- Balance scale visual -->
-    <!-- Fulcrum -->
     <polygon points="350,125 340,140 360,140" fill="#1a1a2e"/>
-    <line x1="350" y1="140" x2="350" y2="160" stroke="#1a1a2e" stroke-width="2"/>
-    <rect x="330" y="160" width="40" height="8" fill="#1a1a2e" rx="2"/>
+    <line x1="350" y1="140" x2="350" y2="160" stroke="#1a1a2e" stroke-width="1.5"/>
+    <rect x="330" y="160" width="40" height="6" fill="#1a1a2e" rx="2"/>
 
-    <!-- Beam (tilted slightly toward "gains" to show it's usually worth it) -->
-    <line x1="100" y1="128" x2="600" y2="118" stroke="#1a1a2e" stroke-width="2.5"/>
+    <!-- Beam tilted slightly toward gains -->
+    <line x1="100" y1="128" x2="600" y2="118" stroke="#1a1a2e" stroke-width="2"/>
 
     <!-- Left pan: What you GAIN -->
-    <line x1="100" y1="128" x2="100" y2="148" stroke="#1a1a2e" stroke-width="1"/>
-    <rect x="25" y="150" width="150" height="160" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="1.5" rx="5"/>
+    <line x1="100" y1="128" x2="100" y2="148" stroke="#1a1a2e" stroke-width="0.5"/>
+    <rect x="25" y="150" width="150" height="160" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="1" rx="5"/>
     <rect x="25" y="150" width="150" height="28" fill="#1a6b3a" rx="5 5 0 0"/>
     <text x="100" y="170" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="white">What you GAIN</text>
 
-    <text x="38" y="198" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#1a6b3a">Price stability</text>
-    <text x="38" y="212" font-family="IBM Plex Sans" font-size="11" fill="#555">Inflation drops to ~2%</text>
+    <text x="38" y="198" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#1a6b3a">Price stability</text>
+    <text x="38" y="212" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">Inflation drops to ~2%</text>
 
-    <text x="38" y="232" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#1a6b3a">Credibility</text>
-    <text x="38" y="246" font-family="IBM Plex Sans" font-size="11" fill="#555">Imported trust instantly</text>
+    <text x="38" y="232" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#1a6b3a">Credibility</text>
+    <text x="38" y="246" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">Imported trust instantly</text>
 
-    <text x="38" y="266" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#1a6b3a">Lower interest rates</text>
-    <text x="38" y="280" font-family="IBM Plex Sans" font-size="11" fill="#555">Country risk premium drops</text>
+    <text x="38" y="266" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#1a6b3a">Lower interest rates</text>
+    <text x="38" y="280" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">Country risk premium drops</text>
 
-    <text x="38" y="300" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#1a6b3a">Trade facilitation</text>
+    <text x="38" y="300" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#1a6b3a">Trade facilitation</text>
 
     <!-- Right pan: What you LOSE -->
-    <line x1="600" y1="118" x2="600" y2="148" stroke="#1a1a2e" stroke-width="1"/>
-    <rect x="525" y="150" width="150" height="160" fill="#fdf2f0" stroke="#E3120B" stroke-width="1.5" rx="5"/>
+    <line x1="600" y1="118" x2="600" y2="148" stroke="#1a1a2e" stroke-width="0.5"/>
+    <rect x="525" y="150" width="150" height="160" fill="#fdf2f0" stroke="#E3120B" stroke-width="1" rx="5"/>
     <rect x="525" y="150" width="150" height="28" fill="#E3120B" rx="5 5 0 0"/>
     <text x="600" y="170" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="white">What you LOSE</text>
 
-    <text x="538" y="198" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#E3120B">Monetary policy</text>
-    <text x="538" y="212" font-family="IBM Plex Sans" font-size="11" fill="#555">Cannot set interest rates</text>
+    <text x="538" y="198" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">Monetary policy</text>
+    <text x="538" y="212" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">Cannot set interest rates</text>
 
-    <text x="538" y="232" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#E3120B">Seigniorage</text>
-    <text x="538" y="246" font-family="IBM Plex Sans" font-size="11" fill="#555">No profit from money creation</text>
+    <text x="538" y="232" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">Seigniorage</text>
+    <text x="538" y="246" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">No profit from money creation</text>
 
-    <text x="538" y="266" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#E3120B">Lender of last resort</text>
-    <text x="538" y="280" font-family="IBM Plex Sans" font-size="11" fill="#555">Cannot bail out banks</text>
+    <text x="538" y="266" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">Lender of last resort</text>
+    <text x="538" y="280" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">Cannot bail out banks</text>
 
-    <text x="538" y="300" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#E3120B">Counter-cyclical tools</text>
+    <text x="538" y="300" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">Counter-cyclical tools</text>
 
     <!-- Case studies -->
-    <line x1="30" y1="328" x2="680" y2="328" stroke="#e0e0e0" stroke-width="0.5"/>
+    <line x1="30" y1="328" x2="680" y2="328" stroke="#d1d1d1" stroke-width="0.5"/>
 
-    <!-- Ecuador -->
     <rect x="30" y="340" width="200" height="58" fill="#f0f5ee" rx="4"/>
     <text x="40" y="360" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">Ecuador</text>
-    <text x="40" y="376" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Dollarised 2000. Inflation fell</text>
-    <text x="40" y="390" font-family="IBM Plex Sans" font-size="11.5" fill="#555">from 96% → 2%. GDP tripled.</text>
+    <text x="40" y="376" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Dollarised 2000. Inflation fell</text>
+    <text x="40" y="390" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">from 96% to 2%. GDP tripled.</text>
 
-    <!-- Panama -->
     <rect x="250" y="340" width="200" height="58" fill="#f0f5ee" rx="4"/>
     <text x="260" y="360" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">Panama</text>
-    <text x="260" y="376" font-family="IBM Plex Sans" font-size="11.5" fill="#555">USD since 1904. 120 years of</text>
-    <text x="260" y="390" font-family="IBM Plex Sans" font-size="11.5" fill="#555">stability. Highest GDP/cap in CA.</text>
+    <text x="260" y="376" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">USD since 1904. 120 years of</text>
+    <text x="260" y="390" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">stability. Highest GDP/cap in CA.</text>
 
-    <!-- Zimbabwe -->
     <rect x="470" y="340" width="210" height="58" fill="#fdf2f0" rx="4"/>
     <text x="480" y="360" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">Zimbabwe</text>
-    <text x="480" y="376" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Dollarised 2009. Stability restored.</text>
-    <text x="480" y="390" font-family="IBM Plex Sans" font-size="11.5" fill="#E3120B">Then re-introduced own currency →</text>
+    <text x="480" y="376" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Dollarised 2009. Stability restored.</text>
+    <text x="480" y="390" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">Then re-introduced own currency.</text>
 
     <!-- The paradox resolved -->
-    <rect x="30" y="410" width="650" height="26" fill="#fafaf8" stroke="#1a1a2e" stroke-width="1" rx="3"/>
+    <rect x="30" y="410" width="650" height="26" fill="#f7f7f5" stroke="#1a1a2e" stroke-width="0.5" rx="3"/>
     <text x="355" y="428" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" fill="#1a1a2e">The paradox resolved: the "loss" of money-printing ability is precisely the <tspan font-style="italic" fill="#E3120B">source</tspan> of stability gained.</text>
   </svg>
 
-  <p class="caption"><strong>Source:</strong> IMF, World Bank. Ecuador's experience is the clearest proof: GDP per capita rose from $1,300 (2000) to $6,400 (2023) after dollarisation. Panama has maintained USD since 1904 without a single currency crisis. Zimbabwe's cautionary relapse — reintroducing a local currency in 2019 — immediately reignited inflation, confirming that the protocol, not the economy, was the binding constraint.</p>
+  <p class="caption"><strong>Key insight:</strong> Ecuador's GDP per capita rose from $1,300 (2000) to $6,400 (2023) after dollarisation. Panama has maintained USD since 1904 without a single currency crisis. Zimbabwe's cautionary relapse -- reintroducing a local currency in 2019 -- immediately reignited inflation, confirming that the protocol, not the economy, was the binding constraint.</p>
+  <p class="source">Source: IMF, World Bank</p>
 </div>
 <script>
-// Communicate height to parent for iframe auto-resize
 (function(){
   function postHeight(){
     var h = document.documentElement.scrollHeight;
@@ -116,11 +110,7 @@
   postHeight();
   window.addEventListener('load', postHeight);
   window.addEventListener('resize', postHeight);
-  // Re-post after fonts load
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(postHeight);
-  }
-  // Periodic check for dynamic content
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
   setTimeout(postHeight, 500);
   setTimeout(postHeight, 1500);
 })();

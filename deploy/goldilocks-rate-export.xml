@@ -9,44 +9,115 @@
 <channel>
   <title>The Goldilocks Rate</title>
   <link>https://thegoldilocksrate.wordpress.com</link>
-  <description>Why Currency Networks Converge on 2% Inflation</description>
+  <description>How a Made-Up Number Became the Most Important Rule in Economics</description>
   <wp:wxr_version>1.2</wp:wxr_version>
   <wp:base_site_url>https://thegoldilocksrate.wordpress.com</wp:base_site_url>
   <wp:base_blog_url>https://thegoldilocksrate.wordpress.com</wp:base_blog_url>
 
-  
-    <item>
-      <title>The Goldilocks Rate</title>
-      <link>https://thegoldilocksrate.wordpress.com/</link>
-      <wp:post_id>100</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>page</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>home</wp:post_name>
-      <content:encoded><![CDATA[<div style="text-align:center; padding:2em 0;">
-<p style="color:#888; font-size:0.9em; letter-spacing:0.1em; text-transform:uppercase;">Working Paper — Expanded Edition</p>
+  <!-- ============================== -->
+  <!-- CATEGORIES (Parts I-V)         -->
+  <!-- ============================== -->
+  <wp:category>
+    <wp:term_id>1</wp:term_id>
+    <wp:category_nicename>part-i</wp:category_nicename>
+    <wp:category_parent></wp:category_parent>
+    <wp:cat_name><![CDATA[Part I — The Transaction]]></wp:cat_name>
+  </wp:category>
+  <wp:category>
+    <wp:term_id>2</wp:term_id>
+    <wp:category_nicename>part-ii</wp:category_nicename>
+    <wp:category_parent></wp:category_parent>
+    <wp:cat_name><![CDATA[Part II — The Three States / Credit]]></wp:cat_name>
+  </wp:category>
+  <wp:category>
+    <wp:term_id>3</wp:term_id>
+    <wp:category_nicename>part-iii</wp:category_nicename>
+    <wp:category_parent></wp:category_parent>
+    <wp:cat_name><![CDATA[Part III — Networks & Competition]]></wp:cat_name>
+  </wp:category>
+  <wp:category>
+    <wp:term_id>4</wp:term_id>
+    <wp:category_nicename>part-iv</wp:category_nicename>
+    <wp:category_parent></wp:category_parent>
+    <wp:cat_name><![CDATA[Part IV — Death, Survival & Convergence]]></wp:cat_name>
+  </wp:category>
+  <wp:category>
+    <wp:term_id>5</wp:term_id>
+    <wp:category_nicename>part-v</wp:category_nicename>
+    <wp:category_parent></wp:category_parent>
+    <wp:cat_name><![CDATA[Part V — The Future]]></wp:cat_name>
+  </wp:category>
+
+  <!-- ============================== -->
+  <!-- TAG                            -->
+  <!-- ============================== -->
+  <wp:tag>
+    <wp:term_id>10</wp:term_id>
+    <wp:tag_slug>goldilocks-rate</wp:tag_slug>
+    <wp:tag_name><![CDATA[goldilocks-rate]]></wp:tag_name>
+  </wp:tag>
+
+  <!-- ============================== -->
+  <!-- HOMEPAGE                       -->
+  <!-- ============================== -->
+  <item>
+    <title>The Goldilocks Rate</title>
+    <link>https://thegoldilocksrate.wordpress.com/</link>
+    <wp:post_id>100</wp:post_id>
+    <wp:post_date>2026-02-22 12:00:00</wp:post_date>
+    <wp:post_type>page</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>home</wp:post_name>
+    <content:encoded><![CDATA[<div style="text-align:center; padding:2em 0;">
+<p style="color:#888; font-size:0.9em; letter-spacing:0.1em; text-transform:uppercase;">Working Paper — Extended Edition v2</p>
 <h1 style="font-size:2.4em; color:#1a1a2e; margin:0.3em 0;">The Goldilocks Rate</h1>
-<p style="font-size:1.3em; color:#555;">Why Currency Networks Converge on 2% Inflation</p>
-<p style="color:#888; font-size:0.9em;">Protocol States, Medium Dimensions, and Agent-Based Flow Optimisation · February 2026</p>
-<p style="font-size:1.5em; color:#E3120B; font-family:serif;">π* ≈ g + ε</p>
+<p style="font-size:1.3em; color:#555;">How a Made-Up Number Became the Most Important Rule in Economics</p>
+<p style="color:#888; font-size:0.9em;">Protocol States, Medium Dimensions, and Agent-Based Flow Optimisation</p>
+<p style="color:#888; font-size:0.9em;">Nick Gogerty &middot; February 2026</p>
+<p style="font-size:1.5em; color:#E3120B; font-family:serif;">&pi;* &asymp; g + &epsilon;</p>
 </div>
 <hr />
-<h2>Abstract</h2>
-<p><strong>Bottom line:</strong> The 2% inflation target was plucked from thin air by a New Zealand finance minister in 1988. Yet 60+ countries now use it. We explain why it works using network theory. Currency exists in one of three states—asset, currency, or wasting consumable—determined by the inflation rate relative to real growth. Every currency has two separable traits: protocol (the informational unit) and medium (its physical expression). An agent-based simulation shows the flow-maximising inflation rate equals real productivity growth plus a small buffer: <em>π* ≈ g + ε</em>. For developed economies at <em>g ≈ 2%</em>, this yields <em>π* ≈ 2–2.5%</em>.</p>
-<p style="color:#888; font-size:0.9em;">JEL: E31, E52, D85, G12 · 15 Chapters · 60 Interactive Graphics</p>]]></content:encoded>
-    </item>
 
-    <item>
-      <title>Chapter 1: What Is an Economy?</title>
-      <link>https://thegoldilocksrate.wordpress.com/chapter-1-what-is-an-economy/</link>
-      <wp:post_id>101</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>post</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>chapter-1-what-is-an-economy</wp:post_name>
-      <category domain="category" nicename="part-i"><![CDATA[Part I — The Nature of Money]]></category>
-      <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
-      <content:encoded><![CDATA[<p class="chapter-number">Chapter 1</p>
+<blockquote>"The figure was plucked out of the air to influence the public's expectations."<br/><cite>&mdash; Don Brash, Reserve Bank of New Zealand Governor, 1988</cite></blockquote>
+
+<h2>Abstract</h2>
+<p><strong>Bottom line:</strong> The 2% inflation target was plucked from thin air by a New Zealand finance minister on live television in 1988. Yet more than 60 countries now use it. This paper explains why the number works using network theory, not monetary orthodoxy.</p>
+<p>Currency is a search function optimiser. Trade requires solving a triple coincidence problem &mdash; right counterparty, right time, right value &mdash; and the search cost of barter scales quadratically with network size (N-squared matching pairs). Currency collapses this search space to N by creating a universal intermediate good, transforming the network from a dense mesh into a star topology. Currency value is therefore entirely informational: the shared expectation of future acceptance across a network of nodes.</p>
+<p>Currency exists in one of three states &mdash; asset, currency, or wasting &mdash; determined by the inflation rate relative to real growth. Every currency has two separable traits: a protocol (the informational unit) and a medium (its physical or electronic expression). Media have ten dimensions with optimal states that drive convergence toward dominant protocol+medium combinations through winner-take-most network dynamics.</p>
+<p>Credit extends the search function across time, allowing the network to make forward claims on future flow. The credit multiplier (M0 &times; 9 = M2) adds temporal edges to the network graph, dramatically increasing effective transaction capacity. Wright's Law creates a deflationary flywheel that is the true engine of real productivity growth, making mild positive inflation necessary to offset this natural deflation and maintain the currency state.</p>
+<p>An agent-based simulation shows the flow-maximising inflation rate equals real productivity growth plus a small buffer: <em>&pi;* &asymp; g + &epsilon;</em>. For developed economies where <em>g &asymp; 2%</em>, this yields <em>&pi;* &asymp; 2&ndash;2.5%</em>.</p>
+<p style="color:#888; font-size:0.9em;">JEL: E31, E52, D85, G12 &middot; 19 Chapters &middot; 5 Parts &middot; 80+ Citations &middot; 60 Interactive Graphics</p>
+
+<hr />
+
+<h2>How to Read This Book</h2>
+<p>The argument is built in five parts, each depending on the ones before it.</p>
+<p><strong>Part I &mdash; The Transaction</strong> (Chapters 1&ndash;4) establishes the foundation: the economy as a network of voluntary exchanges, the search function that currency solves, the history of currency media, and the three-state framework.</p>
+<p><strong>Part II &mdash; The Three States / Credit</strong> (Chapters 5&ndash;9) separates protocol from medium, maps the ten dimensions, explains the paradox of zero intrinsic value, describes convergence dynamics, and introduces credit as an emergent network property including what happens when credit fails.</p>
+<p><strong>Part III &mdash; Networks &amp; Competition</strong> (Chapters 10&ndash;13) examines hyperinflation case studies, the 27-year average lifespan, crisis protocols and dollarisation.</p>
+<p><strong>Part IV &mdash; Death, Survival &amp; Convergence</strong> (Chapters 14&ndash;17) derives and validates the Goldilocks Rate &mdash; the accidental target, the mathematics of stability, why 2% wins, and the end of monetary experimentation.</p>
+<p><strong>Part V &mdash; The Future</strong> (Chapters 18&ndash;19) explores what comes after and takes the long view.</p>
+<p><strong>For the impatient reader:</strong> Chapters 2, 4, 15, and 16 carry the core argument.</p>
+<p><strong>For the sceptical reader:</strong> Chapters 8, 9, and 10 provide the empirical grounding.</p>]]></content:encoded>
+  </item>
+
+  <!-- ============================================================ -->
+  <!-- PART I — THE TRANSACTION (Chapters 1-4)                      -->
+  <!-- ============================================================ -->
+
+  <!-- Chapter 1 -->
+  <item>
+    <title>Chapter 1: What Is an Economy?</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-1-what-is-an-economy/</link>
+    <wp:post_id>101</wp:post_id>
+    <wp:post_date>2026-02-22 12:01:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-1-what-is-an-economy</wp:post_name>
+    <category domain="category" nicename="part-i"><![CDATA[Part I — The Transaction]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 1</p>
+<p class="chapter-intro"><em>In this chapter, we establish the atomic unit of economic activity &mdash; the voluntary transaction &mdash; and show how millions of such transactions create economic flow. We define the conditions under which flow generates genuine value, and we ask the question that motivates the rest of the book: what keeps flow moving at maximum velocity?</em></p>
 <h2>1.1 The Simplest Possible Economy</h2>
 <p>Before we can understand money, we need to understand what money is for. Money exists to serve an economy. An economy, at its core, is nothing more than a series of transactions between willing parties who each perceive themselves as better off after the exchange.</p>
 <p>Consider the simplest possible economy: two people. Alice has apples. Bob has bread. Alice values bread more than she values her marginal apple. Bob values an apple more than he values his marginal loaf. They trade. Both walk away believing they are richer than before. No money is needed. No government is involved. No contract is signed.</p>
@@ -56,392 +127,614 @@
 <h2>1.2 From Transactions to Flow</h2>
 <p>One transaction is an event. Many transactions create a <strong>flow</strong>. Flow is the aggregate movement of goods, services, and tokens of exchange through a network of participants over time. It is the difference between a single heartbeat and a circulatory system.</p>
 [graphic file="02_transaction_to_flow.html" caption="Fig 1.2 — From Transaction to Flow" height="520"]
-<p>The global economy in 2024 produced approximately $111 trillion in goods and services, as measured by GDP. But GDP dramatically understates total transactional flow. The global payments industry processed 3.4 trillion individual transactions in 2023, worth an estimated $1.8 quadrillion in gross value — roughly 16 times GDP.</p>
+<p>The global economy in 2024 produced approximately $111 trillion in goods and services, as measured by GDP. But GDP dramatically understates total transactional flow. The global payments industry processed 3.4 trillion individual transactions in 2023, worth an estimated $1.8 quadrillion in gross value &mdash; roughly 16 times GDP.</p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://www.mckinsey.com/industries/financial-services/our-insights/global-payments-report" target="_blank" rel="noopener">McKinsey Global Payments Report 2024; World Bank GDP data</a></p>
 [graphic file="03_gdp_understates_flow.html" caption="Fig 1.3 — GDP Understates Flow" height="480"]
-<p>Economists measure this movement with a concept called <strong>velocity</strong> — how many times a unit of currency changes hands in a given period. The velocity of the US dollar (M2) has fluctuated between roughly 1.1 and 2.2 over the past fifty years.</p>
+<p>Economists measure this movement with a concept called <strong>velocity</strong> &mdash; how many times a unit of currency changes hands in a given period. The velocity of the US dollar (M2) has fluctuated between roughly 1.1 and 2.2 over the past fifty years.</p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://fred.stlouisfed.org/series/M2V" target="_blank" rel="noopener">Federal Reserve Economic Data (FRED), M2 Velocity series</a></p>
 [graphic file="04_velocity_of_money.html" caption="Fig 1.4 — Velocity of Money (M2) 1960–2024" height="520"]
-<h2>1.3 The Four Conditions for Flow</h2>
+<h2>1.3 The Conditions for Flow</h2>
 <p>For transactions to occur, four conditions must be met simultaneously:</p>
 <p><strong>Condition 1: Willing participants.</strong> Both parties must enter the transaction voluntarily, with the ability to walk away.</p>
 <p><strong>Condition 2: Adequate information.</strong> Both parties must have sufficient knowledge of what they are exchanging.</p>
-<p><strong>Condition 3: Low transaction costs.</strong> If it costs more to execute the trade than the surplus it generates, the trade will not happen.</p>
+<p><strong>Condition 3: Low transaction costs.</strong> If it costs more to execute the trade than the surplus it generates, the trade will not happen. Search cost is the most fundamental &mdash; a problem addressed directly in Chapter 2.</p>
 <p><strong>Condition 4: A stable medium of exchange.</strong> As networks scale beyond bilateral barter, participants need a shared token.</p>
 [graphic file="05_four_conditions.html" caption="Fig 1.5 — The Four Conditions for Flow" height="480"]
-<h2>1.4 Induced and Coerced Flow</h2>
-<p>Not all economic flow is voluntary. Power — political, military, or criminal — can compel transactions. Taxation is the most widespread form of coerced flow, averaging roughly 34% of GDP across OECD countries.</p>
+<h2>1.4 The Anatomy of Surplus</h2>
+<p>Every voluntary transaction generates <strong>consumer surplus</strong> and <strong>producer surplus</strong>. GDP counts the transaction price, not the surplus generated. GDP captures the visible tip of an iceberg of value. A currency regime that maximises transaction volume (flow) will tend to maximise aggregate surplus, because each transaction is a surplus-generating event.</p>
+<h2>1.5 Induced and Coerced Flow</h2>
+<p>Not all economic flow is voluntary. Taxation is the most widespread form of coerced flow, averaging roughly 34% of GDP across OECD countries. Taxation purchases <strong>superordinate goods</strong> &mdash; goods that benefit everyone but that the private sector cannot provide efficiently. At the other end, corruption costs approximately $2.6 trillion annually, or about 5% of global GDP.</p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://www.oecd.org/tax/tax-policy/revenue-statistics-highlights-brochure.htm" target="_blank" rel="noopener">OECD Revenue Statistics 2024; World Economic Forum corruption estimates</a></p>
 [graphic file="06_coerced_flow_spectrum.html" caption="Fig 1.6 — The Coerced Flow Spectrum" height="520"]
-<h2>1.5 The Flow Imperative</h2>
-<p>The global economy is, at its most fundamental level, a network of 8 billion nodes connected by trillions of daily transactions. Each transaction is a small act of perceived mutual benefit. The aggregate — flow — is what we call economic activity. GDP is its shadow on the wall.</p>
-<p><strong>The currency is the circulatory system of the economy. Inflation is its blood pressure. Too low, and the system stagnates. Too high, and the vessels burst.</strong></p>]]></content:encoded>
-    </item>
+<h2>1.6 The Flow Imperative</h2>
+<p>The global economy is, at its most fundamental level, a network of 8 billion nodes connected by trillions of daily transactions. Each transaction is a small act of perceived mutual benefit. The aggregate &mdash; flow &mdash; is what we call economic activity. GDP is its shadow on the wall.</p>
+<p><strong>The currency is the circulatory system of the economy. Inflation is its blood pressure. Too low, and the system stagnates. Too high, and the vessels burst.</strong></p>
+<p>But if flow is the goal, we must first ask a more fundamental question: what problem does the currency token actually solve? The answer, as we shall see in Chapter 2, is surprisingly precise.</p>]]></content:encoded>
+  </item>
 
-    <item>
-      <title>Chapter 2: Everything Is a Potential Currency</title>
-      <link>https://thegoldilocksrate.wordpress.com/chapter-2-everything-is-a-potential-currency/</link>
-      <wp:post_id>102</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>post</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>chapter-2-everything-is-a-potential-currency</wp:post_name>
-      <category domain="category" nicename="part-i"><![CDATA[Part I — The Nature of Money]]></category>
-      <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
-      <content:encoded><![CDATA[<p class="chapter-number">Chapter 2</p>
-<h2>2.1 Before Money: The Barter Myth</h2>
-<p>The standard economics textbook begins the story of money with barter. Two farmers meet. One has wheat; the other has fish. They trade. The story is clean, intuitive, and almost certainly wrong.</p>
-<p>David Graeber, drawing on decades of ethnographic fieldwork, argued that no society has ever operated primarily through barter. Instead, the earliest economies ran on gift exchange and debt — on obligations, not simultaneous swaps.</p>
-<p>This matters because it reframes what money actually is. Money did not emerge to solve a logistics problem. It emerged to solve an <strong>information problem</strong>: how to track obligations across time, space, and expanding networks of strangers.</p>
+  <!-- Chapter 2 (NEW) -->
+  <item>
+    <title>Chapter 2: The Search Function</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-2-the-search-function/</link>
+    <wp:post_id>102</wp:post_id>
+    <wp:post_date>2026-02-22 12:02:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-2-the-search-function</wp:post_name>
+    <category domain="category" nicename="part-i"><![CDATA[Part I — The Transaction]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 2</p>
+<p class="chapter-intro"><em>This chapter presents the book's central theoretical claim: currency exists because it solves the search problem. Barter scales quadratically; currency collapses search to linear. Understanding this function reveals why currency has value, why it generates positive externalities, and why a small depreciation rate is not a tax but a bargain.</em></p>
+<h2>2.1 The Problem Nobody Solved</h2>
+<p>Every transaction requires solving a coordination problem. This search has three dimensions &mdash; the <strong>triple coincidence problem</strong>:</p>
+<p><strong>Counterparty.</strong> You must find someone who wants what you have and has what you want.</p>
+<p><strong>Time.</strong> You must find that person at a moment when both of you are ready to trade.</p>
+<p><strong>Value.</strong> You must agree on the exchange ratio.</p>
+[graphic file="G_search_01_triple_coincidence.html" caption="Fig 2.1 — The Triple Coincidence Problem" height="520"]
+<h2>2.2 Why Search Does Not Scale</h2>
+<p>In a barter economy with N goods, the number of possible bilateral exchange pairs is <strong>N(N-1)/2</strong>. This is quadratic growth. With 10,000 goods &mdash; a modest count for a modern economy &mdash; it is nearly 50 million pairs. The search cost of finding a counterparty scales quadratically. As the economy grows, barter becomes mathematically impossible.</p>
+[graphic file="G_search_02_n_squared.html" caption="Fig 2.2 — Search Cost Explosion: N-Squared vs. N" height="520"]
+<p>The Dunbar number &mdash; roughly 150 people &mdash; is approximately the scale at which informal obligation tracking breaks down and a search-resolution technology becomes necessary.</p>
+<h2>2.3 How Currency Resolves the Search</h2>
+<p>Currency resolves the triple coincidence problem through <strong>constraint relaxation</strong>. Instead of requiring a direct match between wants, currency decomposes every trade into two half-transactions: sell your good for tokens, then buy what you want with tokens.</p>
+[graphic file="G_search_03_constraint_relaxation.html" caption="Fig 2.3 — Constraint Relaxation" height="520"]
+<p>Topologically, this transforms the network. Barter requires a full mesh &mdash; N(N-1)/2 links. Currency creates a <strong>star topology</strong> &mdash; only N links. For 10,000 goods, that is 10,000 links instead of 50 million. <strong>The search space has collapsed from quadratic to linear.</strong></p>
+<h2>2.4 The Network Resolves Its State</h2>
+<p>Currency emerges as the network's solution to unresolved value gradients. It is not designed by a central authority. It emerges because the network "wants" to resolve its gradients. Each actor independently discovers that holding an intermediate good dramatically expands their ability to find and execute trades.</p>
+[graphic file="G_search_05_network_resolution.html" caption="Fig 2.4 — Network State Resolution" height="520"]
+<h2>2.5 Currency as Information</h2>
+<p>A $100 bill costs approximately 12 cents to print. The other $99.88 of its value is pure information &mdash; the shared expectation, held by hundreds of millions of people, that other people will accept this piece of paper in exchange for real goods and services. The information is the value. The paper is just the carrier.</p>
+[graphic file="G_search_06_pure_information.html" caption="Fig 2.5 — Currency as Pure Information" height="520"]
+<h2>2.6 Positive Externalities and the Flywheel</h2>
+<p>Currency belongs to a rare category: <strong>goods with positive externalities</strong>. Every new participant who accepts a currency makes it slightly more valuable for every existing holder. The flywheel creates winner-take-most consolidation: the US dollar accounts for approximately 58% of global foreign exchange reserves and 88% of one side of all foreign exchange transactions.</p>
+<p class="source-citation"><span class="source-label">Source:</span> <a href="https://www.bis.org/statistics/rpfx22.htm" target="_blank" rel="noopener">BIS Triennial Central Bank Survey 2022</a></p>
+<h2>2.7 The Cost of the Search Function</h2>
+<p>At 2% annual inflation, holding $100 in cash costs the holder approximately <strong>$0.17 per month</strong> in depreciation. In exchange, that $100 note provides frictionless access to a network of hundreds of millions of accepting nodes. The inflation "tax" is not a tax at all. It is the operating cost of the search function &mdash; and it is spectacularly cheap.</p>
+[graphic file="G_search_09_inflation_bargain.html" caption="Fig 2.6 — The Inflation Bargain" height="520"]
+<p><strong>Inflation is not a defect. It is the operating cost of the most powerful coordination technology in human economic history.</strong></p>
+<h2>2.8 From Search Resolution to the Goldilocks Rate</h2>
+<p>The argument chain can now be stated in seven propositions:</p>
+<ol>
+<li>Economic value is created through voluntary exchange (Chapter 1).</li>
+<li>Exchange requires finding counterparties &mdash; a search problem that scales quadratically under barter.</li>
+<li>Currency collapses the search problem from N-squared to N.</li>
+<li>Currency value is entirely informational &mdash; shared expectations of acceptance.</li>
+<li>Currency generates positive externalities, creating winner-take-most dynamics.</li>
+<li>The inflation rate determines whether currency functions as a search optimiser (currency state), a store of value (asset state), or a depreciating waste product (wasting state).</li>
+<li>The optimal inflation rate &mdash; the rate that maximises the search function's performance &mdash; equals real economic growth plus a small buffer: approximately 2% for developed economies.</li>
+</ol>
+[graphic file="G_search_20_argument_chain.html" caption="Fig 2.7 — The Complete Argument Chain" height="520"]]]></content:encoded>
+  </item>
+
+  <!-- Chapter 3 -->
+  <item>
+    <title>Chapter 3: Everything Is a Potential Currency</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-3-everything-is-a-potential-currency/</link>
+    <wp:post_id>103</wp:post_id>
+    <wp:post_date>2026-02-22 12:03:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-3-everything-is-a-potential-currency</wp:post_name>
+    <category domain="category" nicename="part-i"><![CDATA[Part I — The Transaction]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 3</p>
+<p class="chapter-intro"><em>This chapter traces the 10,000-year evolution of currency media &mdash; from cattle to blockchain &mdash; showing how each transition improved the dimensional fitness of the carrier while the protocol question remained unsolved.</em></p>
+<h2>3.1 Before Money: The Barter Myth</h2>
+<p>The standard economics textbook begins the story of money with barter. The story is clean, intuitive, and almost certainly wrong. David Graeber argued that no society has ever operated primarily through barter. Instead, the earliest economies ran on gift exchange and debt. Money emerged to solve an <strong>information problem</strong>: how to track obligations across time, space, and expanding networks of strangers.</p>
 <p class="source-citation"><span class="source-label">Reference:</span> David Graeber, <em>Debt: The First 5,000 Years</em> (Melville House, 2011)</p>
-[graphic file="07_debt_not_barter.html" caption="Fig 2.1 — Before Money: Debt, Not Barter" height="520"]
-<h2>2.2 10,000 Years of Currency Media</h2>
-<p>The physical expression of currency has evolved through distinct eras. Cattle are the oldest form of standardised exchange, dating to at least 9000 BC. The etymological fingerprints remain: <em>pecunia</em> (money) derives from <em>pecus</em> (cattle). "Capital" traces to <em>caput</em> (head of cattle).</p>
-[graphic file="08_currency_timeline.html" caption="Fig 2.2 — 10,000 Years of Currency Media" height="520"]
-<h2>2.3 Cowrie: The First Network Currency</h2>
-<p>Cowrie shells represented a genuine leap in currency technology. First used in China around 1200 BC, cowries eventually circulated from the Maldive Islands through India, China, Southeast Asia, across the Indian Ocean to East Africa.</p>
-<p>Critically, they had <strong>near-zero intrinsic value</strong> — their value was entirely derived from the network of people who agreed to accept them. This is the same structure that sustains the US dollar today.</p>
-[graphic file="09_cowrie_network.html" caption="Fig 2.3 — Cowrie: The First Network Currency" height="520"]
-<h2>2.4 The Debasement Cycle</h2>
-<p>The Kingdom of Lydia (modern Turkey) minted the first standardised coins around 650 BC. But coins introduced a new problem: <strong>debasement</strong>. The Roman denarius began as nearly pure silver under Augustus. By the reign of Gallienus (260–268 AD), it contained less than 5% silver.</p>
-[graphic file="10_debasement_cycle.html" caption="Fig 2.4 — The Debasement Cycle" height="520"]
-<h2>2.5 Electronics: The Final Medium?</h2>
-<p>Today roughly 90% of the money in advanced economies exists only as entries in bank databases. Electronic money scores at or near the optimum on every currency dimension. The question that remains is not about the medium. It is about the protocol. Specifically: <strong>at what rate should the protocol depreciate?</strong></p>
-[graphic file="11_electronic_optimum.html" caption="Fig 2.5 — Electronic Money: Near-Perfect Scores" height="520"]]]></content:encoded>
-    </item>
+[graphic file="07_debt_not_barter.html" caption="Fig 3.1 — Before Money: Debt, Not Barter" height="520"]
+<h2>3.2 The First Currencies: Cattle, Grain, and Perishability</h2>
+<p>Cattle are the oldest form of standardised exchange, dating to at least 9000 BC. The etymological fingerprints remain: <em>pecunia</em> (money) derives from <em>pecus</em> (cattle). "Capital" traces to <em>caput</em> (head of cattle). Cattle had clear advantages but scored poorly on divisibility, uniformity, and durability. Grain solved some problems &mdash; more divisible, more uniform &mdash; but rotted in humid climates.</p>
+[graphic file="08_currency_timeline.html" caption="Fig 3.2 — 10,000 Years of Currency Media" height="520"]
+<h2>3.3 Shells: The First True Network Currency</h2>
+<p>Cowrie shells represented a genuine leap in currency technology. First used in China around 1200 BC, they had <strong>near-zero intrinsic value</strong> &mdash; their value was entirely derived from the network of people who agreed to accept them. This near-zero intrinsic value is not a weakness but a strength.</p>
+[graphic file="09_cowrie_network.html" caption="Fig 3.3 — Cowrie: The First Network Currency" height="520"]
+<h2>3.4 Metal: The Dimensional Leap</h2>
+<p>The Kingdom of Lydia minted the first standardised coins around 650 BC. But coins introduced <strong>debasement</strong>. The Roman denarius began as nearly pure silver under Augustus. By the reign of Gallienus (260&ndash;268 AD), it contained less than 5% silver.</p>
+[graphic file="10_debasement_cycle.html" caption="Fig 3.4 — The Debasement Cycle" height="520"]
+<h2>3.5 Paper: The Medium Vanishes</h2>
+<p>China invented paper money during the Tang Dynasty (618&ndash;907 AD), roughly 800 years before Europe. The Free Banking Era (1837&ndash;1864) in the US produced 8,000+ bank notes with 33% counterfeit. The solution was centralisation: a single issuer with a monopoly on note production.</p>
+<h2>3.6 Electronics: The Final Medium?</h2>
+<p>Today roughly 90% of the money in advanced economies exists only as entries in bank databases. Electronic money scores at or near the optimum on every currency dimension. The question that remains is not about the medium. It is about the protocol: <strong>at what rate should the protocol depreciate?</strong></p>
+[graphic file="11_electronic_optimum.html" caption="Fig 3.5 — Electronic Money: Near-Perfect Scores" height="520"]]]></content:encoded>
+  </item>
 
-    <item>
-      <title>Chapter 3: The Three States of Currency Protocol</title>
-      <link>https://thegoldilocksrate.wordpress.com/chapter-3-the-three-states-of-currency-protocol/</link>
-      <wp:post_id>103</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>post</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>chapter-3-the-three-states-of-currency-protocol</wp:post_name>
-      <category domain="category" nicename="part-ii"><![CDATA[Part II — The Dimensions of Currency]]></category>
-      <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
-      <content:encoded><![CDATA[<p class="chapter-number">Chapter 3</p>
-<h2>3.1 The Central Insight</h2>
+  <!-- Chapter 4 -->
+  <item>
+    <title>Chapter 4: The Three States of a Currency Protocol</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-4-the-three-states-of-a-currency-protocol/</link>
+    <wp:post_id>104</wp:post_id>
+    <wp:post_date>2026-02-22 12:04:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-4-the-three-states-of-a-currency-protocol</wp:post_name>
+    <category domain="category" nicename="part-i"><![CDATA[Part I — The Transaction]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 4</p>
+<p class="chapter-intro"><em>In this chapter, we formalise the three states that every currency occupies &mdash; asset, currency, or wasting &mdash; and show that the inflation rate relative to real growth determines which state prevails. This framework is the conceptual engine of the book.</em></p>
+<h2>4.1 The Central Insight</h2>
 <p>Every economic good exists in one of three states at any given moment. The state is not determined by what the object <em>is</em>. It is determined by what its holder <em>expects it to become</em>.</p>
 <p><strong>State 1: Asset.</strong> The holder expects the good to increase in value. Rational behaviour is to hold. Flow declines.</p>
 <p><strong>State 2: Currency.</strong> The holder expects stable or mildly declining value. Hold briefly, spend when needed. Flow is maximised.</p>
-<p><strong>State 3: Wasting Consumable.</strong> The holder expects rapid value loss. Spend immediately — hot potato. Acceptance collapses.</p>
-[graphic file="12_three_states.html" caption="Fig 3.1 — Three States Phase Diagram" height="520"]
-<h2>3.2 The Gold Standard Problem</h2>
-<p>For most of human history, gold-backed currencies experienced periodic deflation as economic output grew faster than the gold supply. The classical gold standard era (1870–1914) produced an average deflation rate of roughly 1.5% per year in the United States.</p>
+<p><strong>State 3: Wasting Consumable.</strong> The holder expects rapid value loss. Spend immediately &mdash; hot potato. Acceptance collapses.</p>
+[graphic file="12_three_states.html" caption="Fig 4.1 — Three States Phase Diagram" height="520"]
+<h2>4.2 The Gold Standard Problem</h2>
+<p>The classical gold standard era (1870&ndash;1914) produced an average deflation rate of roughly 1.5% per year in the United States. This created chronic problems: farmers couldn't repay debts, business investment faced higher real hurdle rates, and downturns were amplified.</p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://files.stlouisfed.org/files/htdocs/publications/review/81/05/Classical_May1981.pdf" target="_blank" rel="noopener">Michael D. Bordo, "The Classical Gold Standard," Federal Reserve Bank of St. Louis Review, 1981</a></p>
-[graphic file="13_gold_standard_deflation.html" caption="Fig 3.2 — The Gold Standard Deflation Problem" height="520"]
-<h2>3.3 Japan's Lost Decades</h2>
-<p>Japan provides the modern case study. After the asset bubble collapse of 1989–91, Japan entered chronic deflation. The BoJ's adoption of a 2% target in 2013 was an explicit attempt to push the yen back into the currency state.</p>
+[graphic file="13_gold_standard_deflation.html" caption="Fig 4.2 — The Gold Standard Deflation Problem" height="520"]
+<h2>4.3 Japan's Lost Decades</h2>
+<p>Japan provides the modern case study. After the asset bubble collapse of 1989&ndash;91, Japan entered chronic deflation. The BoJ's adoption of a 2% target in 2013 was an explicit attempt to push the yen back into the currency state.</p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://www.boj.or.jp/en/mopo/outline/qqe.htm" target="_blank" rel="noopener">Bank of Japan, "Price Stability Target of 2 Percent," 2013</a></p>
-[graphic file="14_japan_lost_decades.html" caption="Fig 3.3 — Japan's Lost Decades" height="520"]
-<h2>3.4 Bitcoin: Permanent Asset State</h2>
+[graphic file="14_japan_lost_decades.html" caption="Fig 4.3 — Japan's Lost Decades" height="520"]
+<h2>4.4 Bitcoin: Permanent Asset State</h2>
 <p>Bitcoin's protocol caps supply at 21 million tokens, ensuring permanent deflation in a growing economy. Bitcoin is, by protocol design, an asset. It is not and cannot be a currency.</p>
-[graphic file="15_bitcoin_asset_state.html" caption="Fig 3.4 — Bitcoin: Permanent Asset State" height="520"]
-<h2>3.5 The State Transition Map</h2>
-<p>The state a token occupies is determined by one variable: the <strong>real holding cost</strong>, defined as π − g. When π &lt; g, tokens drift to asset state. When π ≈ g, tokens remain currency. When π ≫ g, tokens enter wasting state.</p>
-[graphic file="16_state_transition_map.html" caption="Fig 3.5 — The State Transition Map" height="520"]]]></content:encoded>
-    </item>
+[graphic file="15_bitcoin_asset_state.html" caption="Fig 4.4 — Bitcoin: Permanent Asset State" height="520"]
+<h2>4.5 The State Transition Map</h2>
+<p>The state a token occupies is determined by one variable: the <strong>real holding cost</strong>, defined as &pi; &minus; g. When &pi; &lt; g, tokens drift to asset state. When &pi; &asymp; g, tokens remain currency. When &pi; &Gt; g, tokens enter wasting state.</p>
+[graphic file="16_state_transition_map.html" caption="Fig 4.5 — The State Transition Map" height="520"]]]></content:encoded>
+  </item>
 
-    <item>
-      <title>Chapter 4: Two Traits — Protocol and Medium</title>
-      <link>https://thegoldilocksrate.wordpress.com/chapter-4-two-traits-protocol-and-medium/</link>
-      <wp:post_id>104</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>post</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>chapter-4-two-traits-protocol-and-medium</wp:post_name>
-      <category domain="category" nicename="part-ii"><![CDATA[Part II — The Dimensions of Currency]]></category>
-      <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
-      <content:encoded><![CDATA[<p class="chapter-number">Chapter 4</p>
-<h2>4.1 The Separation Principle</h2>
+  <!-- ============================================================ -->
+  <!-- PART II — THE THREE STATES / CREDIT (Chapters 5-9)           -->
+  <!-- ============================================================ -->
+
+  <!-- Chapter 5 -->
+  <item>
+    <title>Chapter 5: Protocol and Medium</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-5-protocol-and-medium/</link>
+    <wp:post_id>105</wp:post_id>
+    <wp:post_date>2026-02-22 12:05:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-5-protocol-and-medium</wp:post_name>
+    <category domain="category" nicename="part-ii"><![CDATA[Part II — The Three States / Credit]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 5</p>
+<p class="chapter-intro"><em>This chapter introduces the most important analytical distinction in the book: the separation of a currency's informational layer (the protocol) from its physical or electronic substrate (the medium). This separation reveals that inflation is a protocol parameter, not a medium property.</em></p>
+<h2>5.1 The Separation Principle</h2>
 <p>Every currency has exactly two separable components. The <strong>protocol</strong> is the informational layer: unit of account, denomination rules, issuer identity. The <strong>medium</strong> is the physical or electronic substrate: paper, metal, ledger entries, blockchain.</p>
-[graphic file="17_protocol_vs_medium.html" caption="Fig 4.1 — Protocol ≠ Medium" height="520"]
+[graphic file="17_protocol_vs_medium.html" caption="Fig 5.1 — Protocol &#8800; Medium" height="520"]
 <p><strong>These are separable.</strong> The USD protocol is expressed through paper notes, coins, bank entries, Fed balances, and USDC on blockchain simultaneously.</p>
-[graphic file="18_same_medium_diff_protocols.html" caption="Fig 4.2 — Same Medium, Different Protocols" height="520"]
-<h2>4.2 Why This Matters</h2>
-<p><strong>Inflation is a protocol-level phenomenon, not a medium-level one.</strong> Bitcoin's failure as currency is not its blockchain medium — which is excellent — but its protocol: fixed supply producing permanent deflation.</p>
-[graphic file="19_british_pound_timeline.html" caption="Fig 4.3 — The British Pound: 1,000 Years of Media" height="520"]
-<h2>4.3 Media Evolution Scorecard</h2>
-<p>Each era's currency medium has a binding constraint — the single weakest dimension that limits adoption. Progress comes from solving that constraint, which then reveals the next one.</p>
-[graphic file="20_media_scorecard.html" caption="Fig 4.4 — Media Evolution Scorecard" height="600"]
-[graphic file="21_constraint_chain.html" caption="Fig 4.5 — Each Era's Binding Constraint" height="520"]]]></content:encoded>
-    </item>
+[graphic file="18_same_medium_diff_protocols.html" caption="Fig 5.2 — Same Medium, Different Protocols" height="520"]
+<h2>5.2 Why This Matters</h2>
+<p><strong>Inflation is a protocol-level phenomenon, not a medium-level one.</strong> Bitcoin's failure as currency is not its blockchain medium &mdash; which is excellent &mdash; but its protocol: fixed supply producing permanent deflation. Stablecoins use the same blockchain medium but adopt a different protocol (pegged to a fiat currency targeting mild inflation) &mdash; and they function as electronic currency where Bitcoin cannot.</p>
+[graphic file="19_british_pound_timeline.html" caption="Fig 5.3 — The British Pound: 1,000 Years of Media" height="520"]
+<h2>5.3 Media Evolution Scorecard</h2>
+<p>Each era's currency medium has a binding constraint &mdash; the single weakest dimension that limits adoption. Progress comes from solving that constraint, which then reveals the next one.</p>
+[graphic file="20_media_scorecard.html" caption="Fig 5.4 — Media Evolution Scorecard" height="600"]
+[graphic file="21_constraint_chain.html" caption="Fig 5.5 — Each Era's Binding Constraint" height="520"]]]></content:encoded>
+  </item>
 
-    <item>
-      <title>Chapter 5: The Ten Dimensions</title>
-      <link>https://thegoldilocksrate.wordpress.com/chapter-5-the-ten-dimensions/</link>
-      <wp:post_id>105</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>post</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>chapter-5-the-ten-dimensions</wp:post_name>
-      <category domain="category" nicename="part-ii"><![CDATA[Part II — The Dimensions of Currency]]></category>
-      <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
-      <content:encoded><![CDATA[<p class="chapter-number">Chapter 5</p>
-<h2>5.1 The Framework</h2>
+  <!-- Chapter 6 -->
+  <item>
+    <title>Chapter 6: The Ten Dimensions</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-6-the-ten-dimensions/</link>
+    <wp:post_id>106</wp:post_id>
+    <wp:post_date>2026-02-22 12:06:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-6-the-ten-dimensions</wp:post_name>
+    <category domain="category" nicename="part-ii"><![CDATA[Part II — The Three States / Credit]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 6</p>
+<p class="chapter-intro"><em>In this chapter, we map the complete design space of currency media &mdash; ten measurable dimensions, each with an optimal state. This framework reveals why the long arc of monetary history bends toward electronic money, and why one dimension &mdash; stability &mdash; stands apart from the rest.</em></p>
+<h2>6.1 The Framework</h2>
 <p>Each currency medium can be evaluated along ten dimensions that determine its fitness for enabling network flow: <strong>divisibility, uniformity, durability, portability, verifiability, stability, provenance, fidelity, network size,</strong> and <strong>intrinsic value</strong>.</p>
-[graphic file="22_ten_dimensions.html" caption="Fig 5.1 — The Ten Dimensions of Currency" height="520"]
-<h2>5.2 Scoring Historical Media</h2>
-<p>Rating six major currency media across all ten dimensions reveals a clear evolutionary trajectory. Each transition pushed aggregate dimensional fitness higher.</p>
-[graphic file="23_full_heatmap.html" caption="Fig 5.2 — Scoring Historical Media" height="650"]
-[graphic file="24_fitness_over_time.html" caption="Fig 5.3 — Dimensional Fitness Over Time" height="520"]
-<h2>5.3 The Electronic Optimum</h2>
-<p>Electronic money scores near-perfectly on the first nine dimensions. The only dimension where it scores low is intrinsic value — and as the next chapter argues, that is actually optimal.</p>
+[graphic file="22_ten_dimensions.html" caption="Fig 6.1 — The Ten Dimensions of Currency" height="520"]
+<h2>6.2 Scoring Historical Media</h2>
+<p>Rating six major currency media across all ten dimensions reveals a clear evolutionary trajectory. Each transition pushed aggregate dimensional fitness higher. The <strong>stability</strong> column reads "protocol-dependent" for every medium &mdash; stability is not a property of the physical carrier but of the informational protocol.</p>
+[graphic file="23_full_heatmap.html" caption="Fig 6.2 — Scoring Historical Media" height="650"]
+[graphic file="24_fitness_over_time.html" caption="Fig 6.3 — Dimensional Fitness Over Time" height="520"]
+<h2>6.3 The Electronic Optimum</h2>
+<p>Electronic money scores near-perfectly on the first nine dimensions. The only dimension where it scores low is intrinsic value &mdash; and as the next chapter argues, that is actually optimal. <strong>The medium determines eight of the ten dimensions. The protocol determines the ninth (stability) and heavily influences the tenth (network size).</strong></p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3281845" target="_blank" rel="noopener">Network Capital framework, SSRN 3281845</a></p>
-[graphic file="25_electronic_optimum_radar.html" caption="Fig 5.4 — The Electronic Optimum" height="520"]]]></content:encoded>
-    </item>
+[graphic file="25_electronic_optimum_radar.html" caption="Fig 6.4 — The Electronic Optimum" height="520"]]]></content:encoded>
+  </item>
 
-    <item>
-      <title>Chapter 6: The Paradox of Zero Intrinsic Value</title>
-      <link>https://thegoldilocksrate.wordpress.com/chapter-6-the-paradox-of-zero-intrinsic-value/</link>
-      <wp:post_id>106</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>post</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>chapter-6-the-paradox-of-zero-intrinsic-value</wp:post_name>
-      <category domain="category" nicename="part-ii"><![CDATA[Part II — The Dimensions of Currency]]></category>
-      <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
-      <content:encoded><![CDATA[<p class="chapter-number">Chapter 6</p>
-<h2>6.1 The Inverse Law</h2>
-<p><strong>The optimal currency medium has zero intrinsic value.</strong> This sounds counterintuitive. The answer is no — intrinsic value creates a gravitational pull toward the asset state.</p>
-[graphic file="26_inverse_law.html" caption="Fig 6.1 — The Inverse Law of Currency" height="520"]
-<h2>6.2 Gresham's Law in Action</h2>
-<p>When the US Mint reduced silver content in dimes and quarters in 1965, pre-1965 coins vanished from circulation almost overnight. The "good" money (silver) was driven out by the "bad" money (base metal).</p>
-[graphic file="27_greshams_law.html" caption="Fig 6.2 — Gresham's Law in Action" height="520"]
-<h2>6.3 The Dollar's Paradox</h2>
-<p>The dollar's purchasing power has declined 98% since 1913. But the US economy grew over 2,000%. The dollar succeeded <em>not despite</em> its depreciation but <em>partly because of it</em>.</p>
+  <!-- Chapter 7 -->
+  <item>
+    <title>Chapter 7: The Paradox of Zero Intrinsic Value</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-7-the-paradox-of-zero-intrinsic-value/</link>
+    <wp:post_id>107</wp:post_id>
+    <wp:post_date>2026-02-22 12:07:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-7-the-paradox-of-zero-intrinsic-value</wp:post_name>
+    <category domain="category" nicename="part-ii"><![CDATA[Part II — The Three States / Credit]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 7</p>
+<p class="chapter-intro"><em>This short chapter presents one of the book's most counter-intuitive claims: the best money has no value in itself. Its power comes precisely from its worthlessness.</em></p>
+<h2>7.1 The Inverse Law</h2>
+<p><strong>The optimal currency medium has zero intrinsic value.</strong> Non-zero intrinsic value creates a gravitational pull toward the asset state. When a medium's melt value exceeds its face value, holders withdraw tokens from circulation &mdash; Gresham's Law as state transition.</p>
+[graphic file="26_inverse_law.html" caption="Fig 7.1 — The Inverse Law of Currency" height="520"]
+<h2>7.2 Gresham's Law in Action</h2>
+<p>When the US Mint reduced silver content in dimes and quarters in 1965, pre-1965 coins vanished from circulation almost overnight. The "good" money (silver) was driven out by the "bad" money (base metal). The lesson generalises: <strong>the lower the intrinsic value of the medium, the more tokens remain in circulation, the higher the network flow.</strong></p>
+[graphic file="27_greshams_law.html" caption="Fig 7.2 — Gresham's Law in Action" height="520"]
+<h2>7.3 The Dollar's Paradox</h2>
+<p>The dollar's purchasing power has declined 98% since 1913. But the US economy grew over 2,000% &mdash; a 42-fold increase in real GDP. The dollar succeeded <em>not despite</em> its depreciation but <em>partly because of it</em>. The mild, steady loss of unit value kept tokens in the currency state, which maximised the network flow that produced the growth.</p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://www.bls.gov/data/inflation_calculator.htm" target="_blank" rel="noopener">Bureau of Labor Statistics CPI data; Bureau of Economic Analysis GDP data</a></p>
-[graphic file="28_dollar_paradox.html" caption="Fig 6.3 — The Dollar's Paradox" height="520"]]]></content:encoded>
-    </item>
+[graphic file="28_dollar_paradox.html" caption="Fig 7.3 — The Dollar's Paradox" height="520"]
+<h2>7.4 The Paradox Stated</h2>
+<p><strong>The paradox:</strong> The best money has no value in itself. Its power comes precisely from its worthlessness. The progression from high-intrinsic-value media (cattle) to zero-intrinsic-value media (electronic fiat) is not a degradation. It is an optimisation.</p>]]></content:encoded>
+  </item>
 
-    <item>
-      <title>Chapter 7: The Convergence Principle</title>
-      <link>https://thegoldilocksrate.wordpress.com/chapter-7-the-convergence-principle/</link>
-      <wp:post_id>107</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>post</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>chapter-7-the-convergence-principle</wp:post_name>
-      <category domain="category" nicename="part-iii"><![CDATA[Part III — When Protocols Die]]></category>
-      <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
-      <content:encoded><![CDATA[<p class="chapter-number">Chapter 7</p>
-<h2>7.1 Winner-Take-Most Dynamics</h2>
-<p>Currency networks exhibit powerful winner-take-most dynamics following Metcalfe's law. Fewer than 10 currency protocols account for 95% of global trade. The US dollar alone is involved in 88% of foreign exchange transactions.</p>
+  <!-- Chapter 8 (NEW) -->
+  <item>
+    <title>Chapter 8: Credit as Emergent Network Property</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-8-credit-as-emergent-network-property/</link>
+    <wp:post_id>108</wp:post_id>
+    <wp:post_date>2026-02-22 12:08:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-8-credit-as-emergent-network-property</wp:post_name>
+    <category domain="category" nicename="part-ii"><![CDATA[Part II — The Three States / Credit]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 8</p>
+<p class="chapter-intro"><em>This chapter introduces credit as an emergent property of stable currency networks. Credit is future network flow brought forward to the present. It requires four preconditions and transforms the effective topology of the network by adding temporal edges.</em></p>
+<h2>8.1 The Settlement Gap: Where Credit Begins</h2>
+<p>Before banks existed, credit already existed in the gap between trade and settlement. Every business that ships before it is paid has made a loan. The Federal Reserve's Flow of Funds data show approximately $4.5 trillion in trade receivables outstanding in the US at any given time. Supply chains are credit chains. Every link is a loan.</p>
+[graphic file="G_credit_01_emergence.html" caption="Fig 8.1 — Credit Emerges from the Settlement Gap" height="520"]
+<h2>8.2 The Credit Ladder</h2>
+<p>Trade receivables are the first rung of a ladder that extends upward through increasing layers of formalisation:</p>
+<p><strong>Rung 1: Trade receivables</strong> &mdash; ~$4.5T (US), invisible to monetary statistics.</p>
+<p><strong>Rung 2: Trade credit lines</strong> &mdash; ~$3T revolving bilateral arrangements.</p>
+<p><strong>Rung 3: Bank loans</strong> &mdash; ~$12T, the first formally intermediated credit.</p>
+<p><strong>Rung 4: Bonds and securities</strong> &mdash; ~$50T, tradeable credit instruments.</p>
+<p><strong>Rung 5: Derivatives</strong> &mdash; ~$600T globally in notional outstanding.</p>
+<h2>8.3 What Credit Actually Is</h2>
+<p><strong>Credit is future network flow brought forward to the present.</strong> Without credit, an entrepreneur must save $10 million before building a factory &mdash; 20 years at $500K/year. With credit, the factory is built in year one. For the next 19 years, the network receives utility that would otherwise have been delayed.</p>
+<h2>8.4 The Four Preconditions for Credit</h2>
+<p><strong>1. Stable protocol</strong> &mdash; low, predictable inflation (the currency state).</p>
+<p><strong>2. Network maturity</strong> &mdash; enough nodes and flow for reliable expectations.</p>
+<p><strong>3. Expectations alignment</strong> &mdash; creditors and debtors broadly agree on future trajectory.</p>
+<p><strong>4. Legal enforcement</strong> &mdash; contracts must be enforceable across time.</p>
+<h2>8.5 The Credit Multiplier</h2>
+<p>The US monetary base (M0) is approximately $2.3 trillion. The broader money supply (M2) is approximately $21 trillion &mdash; a multiplier of roughly <strong>9x</strong>. In network terms, credit adds temporal edges to the graph, dramatically increasing the effective density of the network.</p>
+<h2>8.6 Wright's Law: The Deflationary Engine</h2>
+<p>Theodore Wright observed in 1936 that the cost of producing an aircraft fell by a consistent percentage each time cumulative production doubled. This "learning curve" has been confirmed across dozens of industries: solar PV (~24% per doubling), lithium-ion batteries (~18%), semiconductors (~35%).</p>
+<p>Wright's Law matters because real productivity growth is inherently deflationary: more output from the same inputs means each unit costs less. If the currency protocol had zero inflation, this deflationary force would push the protocol toward the asset state. <strong>The 2% inflation target offsets this natural deflation, keeping the protocol in the currency state where flow &mdash; and therefore Wright's Law &mdash; is maximised.</strong></p>
+<p class="source-citation"><span class="source-label">Reference:</span> Wright, T. P. (1936). "Factors Affecting the Cost of Airplanes." <em>Journal of Aeronautical Sciences</em> 3(4).</p>]]></content:encoded>
+  </item>
+
+  <!-- Chapter 9 (NEW) -->
+  <item>
+    <title>Chapter 9: When Credit Fails</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-9-when-credit-fails/</link>
+    <wp:post_id>109</wp:post_id>
+    <wp:post_date>2026-02-22 12:09:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-9-when-credit-fails</wp:post_name>
+    <category domain="category" nicename="part-ii"><![CDATA[Part II — The Three States / Credit]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 9</p>
+<p class="chapter-intro"><em>This chapter examines what happens when credit fails: the crisis cascade, the four resolution paths (austerity, restructuring, redistribution, debasement), and the tripartite power structure that determines which path a society follows.</em></p>
+<h2>9.1 The Credit Cycle</h2>
+<p>Credit is inherently cyclical. The cycle has five phases: <strong>recovery, expansion, euphoria, crisis, and resolution</strong>. During euphoria, Hyman Minsky observed that credit quality systematically degrades through three stages: <strong>hedge finance</strong> (income covers principal and interest), <strong>speculative finance</strong> (income covers interest only), and <strong>Ponzi finance</strong> (income covers neither; repayment depends on asset appreciation).</p>
+<p class="source-citation"><span class="source-label">Reference:</span> Minsky, H. (1986). <em>Stabilizing an Unstable Economy</em>. Yale University Press.</p>
+<h2>9.2 The Crisis Cascade</h2>
+<p>The cascade follows a predictable five-step sequence:</p>
+<p><strong>Step 1:</strong> Expectations about future network flow fail.</p>
+<p><strong>Step 2:</strong> Collateral deflates (the doom loop).</p>
+<p><strong>Step 3:</strong> Credit contracts across the network.</p>
+<p><strong>Step 4:</strong> Network flow collapses. After 2008, M2 velocity fell from ~1.7 to ~1.1 &mdash; a 35% collapse.</p>
+<p><strong>Step 5:</strong> The currency protocol comes under stress.</p>
+<h2>9.3 The Four Resolutions</h2>
+<p>When a credit crisis occurs, there are exactly four ways to close the expectations gap:</p>
+<p><strong>Resolution 1: Austerity</strong> &mdash; choke network flow. Greece 2010&ndash;2018: GDP fell 25%, unemployment reached 28%.</p>
+<p><strong>Resolution 2: Restructuring</strong> &mdash; extend and pretend. Japan 1990&ndash;2012: two lost decades of zombie banks and zombie companies.</p>
+<p><strong>Resolution 3: Redistribution</strong> &mdash; tax and transfer. US 2008 TARP: $700 billion in taxpayer funds to failing banks.</p>
+<p><strong>Resolution 4: Debasement</strong> &mdash; dilute the protocol. The Fed's balance sheet expanded from $800B to $9T between 2008 and 2022.</p>
+<p>Crises resolved primarily through debasement recover fastest. Crises resolved primarily through austerity recover slowest.</p>
+<h2>9.4 The Tripartite Power Structure</h2>
+<p>Three groups shape credit policy: <strong>bankers</strong> (prefer bailout), <strong>politicians</strong> (prefer debasement), and <strong>the populace</strong> (preferences vary). When institutions are strong and power is balanced, the result is a managed blend. The independent central bank sits inside the tripartite triangle as a buffer.</p>
+<p>The Goldilocks Rate is the tripartite equilibrium &mdash; the rate at which no vertex has sufficient incentive to break the deal:</p>
+<ul>
+<li><strong>Bankers</strong> accept it because it supports credit creation without excessive risk.</li>
+<li><strong>Politicians</strong> accept it because it permits sufficient growth without pressure to intervene.</li>
+<li><strong>The populace</strong> accepts it because purchasing power erodes slowly enough to tolerate &mdash; $0.17 per month on $100 is invisible in daily life.</li>
+</ul>
+<p class="source-citation"><span class="source-label">Reference:</span> Calomiris, C. and Haber, S. (2014). <em>Fragile by Design</em>. Princeton University Press.</p>]]></content:encoded>
+  </item>
+
+  <!-- ============================================================ -->
+  <!-- PART III — NETWORKS & COMPETITION (Chapters 10-13)           -->
+  <!-- ============================================================ -->
+
+  <!-- Chapter 10 -->
+  <item>
+    <title>Chapter 10: The Convergence Principle</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-10-the-convergence-principle/</link>
+    <wp:post_id>110</wp:post_id>
+    <wp:post_date>2026-02-22 12:10:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-10-the-convergence-principle</wp:post_name>
+    <category domain="category" nicename="part-iii"><![CDATA[Part III — Networks & Competition]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 10</p>
+<p class="chapter-intro"><em>Currency networks exhibit powerful winner-take-most dynamics. This chapter explores how convergence operates through network effects, dimensional selection, and the search function.</em></p>
+<h2>10.1 Winner-Take-Most Dynamics</h2>
+<p>Currency networks exhibit powerful winner-take-most dynamics. Fewer than 10 currency protocols account for 95% of global trade. The US dollar alone is involved in 88% of foreign exchange transactions. The utility of a currency protocol scales with the number of accepting nodes &mdash; roughly as N &middot; log(N), reflecting that most people transact with a local subset of the total network.</p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://www.bis.org/statistics/rpfx22.htm" target="_blank" rel="noopener">BIS Triennial Central Bank Survey 2022</a></p>
-[graphic file="29_winner_take_most.html" caption="Fig 7.1 — Winner-Take-Most" height="520"]
-<h2>7.2 The Network Dividend</h2>
-<p>Analysis of 95 currency protocols reveals that currency value per node converges when normalised by GDP per capita. Larger networks generate more value per node — the relationship is super-linear.</p>
+[graphic file="29_winner_take_most.html" caption="Fig 10.1 — Winner-Take-Most" height="520"]
+<h2>10.2 The Network Dividend</h2>
+<p>Analysis of 95 currency protocols reveals that currency value per node converges when normalised by GDP per capita. Larger networks generate more value per node &mdash; the relationship is super-linear.</p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3281845" target="_blank" rel="noopener">Network Capital analysis of 95 currencies, SSRN 3281845</a></p>
-[graphic file="30_value_per_node.html" caption="Fig 7.2 — Currency Value Per Node" height="520"]
-<h2>7.3 The Flywheel</h2>
-<p>Network effects create a self-reinforcing flywheel: more adoption → more utility → more acceptance → more adoption. Once a currency protocol achieves critical mass, it becomes extremely difficult to displace.</p>
-[graphic file="31_network_flywheel.html" caption="Fig 7.3 — The Network Effects Flywheel" height="520"]]]></content:encoded>
-    </item>
+[graphic file="30_value_per_node.html" caption="Fig 10.2 — Currency Value Per Node" height="520"]
+<h2>10.3 The Flywheel</h2>
+<p>Network effects create a self-reinforcing flywheel: more adoption &rarr; more utility &rarr; more acceptance &rarr; more adoption. Once a currency protocol achieves critical mass, it becomes extremely difficult to displace. The convergence toward a handful of dominant currencies is the result of dimensional selection operating across billions of individual decisions.</p>
+[graphic file="31_network_flywheel.html" caption="Fig 10.3 — The Network Effects Flywheel" height="520"]]]></content:encoded>
+  </item>
 
-    <item>
-      <title>Chapter 8: Hyperinflation — Five Cases</title>
-      <link>https://thegoldilocksrate.wordpress.com/chapter-8-hyperinflation-five-cases/</link>
-      <wp:post_id>108</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>post</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>chapter-8-hyperinflation-five-cases</wp:post_name>
-      <category domain="category" nicename="part-iii"><![CDATA[Part III — When Protocols Die]]></category>
-      <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
-      <content:encoded><![CDATA[<p class="chapter-number">Chapter 8</p>
-<h2>8.1 The Universal Pattern</h2>
-<p>Every hyperinflation follows the same five-step pattern: <strong>productive capacity drops → government revenue falls → money printing fills the gap → inflation expectations unanchor → death spiral</strong>.</p>
-[graphic file="32_five_step_pattern.html" caption="Fig 8.1 — The Universal Five-Step Pattern" height="520"]
-<h2>8.2 Weimar Germany (1921–1923)</h2>
-<p>After World War I, the Treaty of Versailles imposed crippling reparations. By November 1923, prices doubled every 3.7 days. A loaf of bread cost 200 billion marks.</p>
+  <!-- Chapter 11 -->
+  <item>
+    <title>Chapter 11: Hyperinflation — Five Cases</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-11-hyperinflation-five-cases/</link>
+    <wp:post_id>111</wp:post_id>
+    <wp:post_date>2026-02-22 12:11:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-11-hyperinflation-five-cases</wp:post_name>
+    <category domain="category" nicename="part-iii"><![CDATA[Part III — Networks & Competition]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 11</p>
+<p class="chapter-intro"><em>Five case studies of hyperinflation reveal a universal five-step death pattern that maps precisely onto the three-state framework. Every hyperinflation is a story of state failure, not monetary policy error.</em></p>
+<h2>11.1 The Universal Pattern</h2>
+<p>Every hyperinflation follows the same five-step pattern: <strong>productive capacity drops &rarr; government revenue falls &rarr; money printing fills the gap &rarr; inflation expectations unanchor &rarr; death spiral</strong>. Every recorded hyperinflation has been preceded by a collapse in the state's fiscal capacity. Hyperinflation is a fiscal phenomenon that expresses itself through the monetary system.</p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://www.cato.org/working-paper/world-hyperinflations" target="_blank" rel="noopener">Steve H. Hanke and Nicholas Krus, "World Hyperinflations," Cato Working Paper, 2012</a></p>
-[graphic file="33_weimar.html" caption="Fig 8.2 — Weimar: The Mark Dies" height="520"]
-<h2>8.3 Zimbabwe (2007–2009)</h2>
-<p>Zimbabwe's hyperinflation began with the destruction of productive capacity through forced land redistribution. By November 2008, monthly inflation reached 79.6 billion percent.</p>
-[graphic file="34_zimbabwe.html" caption="Fig 8.3 — Zimbabwe: 100 Trillion Dollar Note" height="520"]
-<h2>8.4 Venezuela (2013–present)</h2>
-<p>Venezuela's crisis combined oil price collapse, price controls that destroyed domestic production, and massive money printing. By 2018, annual inflation exceeded 1,000,000%.</p>
-[graphic file="35_venezuela.html" caption="Fig 8.4 — Venezuela: Oil Curse" height="520"]
-<h2>8.5 Hungary (1945–1946)</h2>
-<p>The most extreme hyperinflation in recorded history. Hungary's monthly inflation peaked at 41.9 quadrillion percent. Prices doubled every 15.3 hours.</p>
-[graphic file="36_hungary.html" caption="Fig 8.5 — Hungary: Prices Double Every 15 Hours" height="520"]
-<h2>8.6 Comparative Analysis</h2>
-[graphic file="37_five_cases_table.html" caption="Fig 8.6 — Five Cases Side-by-Side" height="480"]]]></content:encoded>
-    </item>
+[graphic file="32_five_step_pattern.html" caption="Fig 11.1 — The Universal Five-Step Pattern" height="520"]
+<h2>11.2 Weimar Germany (1921&ndash;1923)</h2>
+<p>After World War I, the Treaty of Versailles imposed crippling reparations. The Ruhr occupation in January 1923 accelerated the spiral. By November 1923, the exchange rate had collapsed to 4.2 trillion marks per dollar. A loaf of bread cost 200 billion marks. The mark was replaced by the Rentenmark, backed by a mortgage on German industrial and agricultural land.</p>
+[graphic file="33_weimar.html" caption="Fig 11.2 — Weimar: The Mark Dies" height="520"]
+<h2>11.3 Zimbabwe (2007&ndash;2009)</h2>
+<p>Hyperinflation began with the destruction of productive capacity through forced land redistribution. Agricultural output fell by more than 50%. By November 2008, monthly inflation reached 79.6 billion percent &mdash; prices doubling every 24.7 hours. The government attempted five separate replacement currencies. All failed.</p>
+[graphic file="34_zimbabwe.html" caption="Fig 11.3 — Zimbabwe: 100 Trillion Dollar Note" height="520"]
+<h2>11.4 Venezuela (2016&ndash;present)</h2>
+<p>Oil price collapse combined with price controls, expropriation, and massive money printing. PDVSA production fell from 3.2 million barrels/day to under 700,000. By 2018, annual inflation exceeded 1,000,000%. Most Venezuelans conduct transactions in US dollars wherever possible.</p>
+[graphic file="35_venezuela.html" caption="Fig 11.4 — Venezuela: Oil Curse" height="520"]
+<h2>11.5 Hungary (1945&ndash;1946)</h2>
+<p>The most extreme hyperinflation in recorded history. Prices doubled every 15.3 hours. Monthly inflation peaked at 41.9 quadrillion percent. The government issued a 100-quintillion pengo note. The forint replaced it in August 1946.</p>
+[graphic file="36_hungary.html" caption="Fig 11.5 — Hungary: Prices Double Every 15 Hours" height="520"]
+<h2>11.6 Comparative Analysis</h2>
+<p>The resolutions all involve the same mechanism: the old protocol is abandoned and a new protocol is introduced with credible supply constraints. You cannot fix a dead protocol. You can only replace it.</p>
+[graphic file="37_five_cases_table.html" caption="Fig 11.6 — Five Cases Side-by-Side" height="480"]]]></content:encoded>
+  </item>
 
-    <item>
-      <title>Chapter 9: The 27-Year Lifespan</title>
-      <link>https://thegoldilocksrate.wordpress.com/chapter-9-the-27-year-lifespan/</link>
-      <wp:post_id>109</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>post</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>chapter-9-the-27-year-lifespan</wp:post_name>
-      <category domain="category" nicename="part-iii"><![CDATA[Part III — When Protocols Die]]></category>
-      <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
-      <content:encoded><![CDATA[<p class="chapter-number">Chapter 9</p>
-<h2>9.1 The Mortality Data</h2>
-<p>Analysis of 95 currency protocols reveals a median lifespan of approximately 27 years. The distribution is heavily right-skewed — a handful of currencies survive for centuries while the majority die young.</p>
-[graphic file="38_lifespan_histogram.html" caption="Fig 9.1 — Currency Lifespan Distribution" height="520"]
-<h2>9.2 Causes of Death</h2>
-<p>Hyperinflation is the leading cause of currency protocol death. Political dissolution, conquest, and voluntary adoption of a foreign protocol account for most of the remainder.</p>
-[graphic file="39_how_protocols_die.html" caption="Fig 9.2 — How Protocols Die" height="520"]
-<h2>9.3 The Survival Curve</h2>
-<p>A Kaplan-Meier survival curve reveals a steep initial decline — roughly half of all currencies fail within their first 30 years — followed by a flattening tail. Longevity breeds longevity.</p>
-[graphic file="40_survival_curve.html" caption="Fig 9.3 — The Survival Curve" height="520"]
-<h2>9.4 What Survivors Share</h2>
-<p>Long-lived currencies share common traits: institutional credibility, inflation near 2%, large network size, and willingness to adapt their medium while preserving protocol continuity.</p>
+  <!-- Chapter 12 -->
+  <item>
+    <title>Chapter 12: The 27-Year Lifespan</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-12-the-27-year-lifespan/</link>
+    <wp:post_id>112</wp:post_id>
+    <wp:post_date>2026-02-22 12:12:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-12-the-27-year-lifespan</wp:post_name>
+    <category domain="category" nicename="part-iii"><![CDATA[Part III — Networks & Competition]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 12</p>
+<p class="chapter-intro"><em>The average currency protocol survives only 27 years. Most currencies in circulation today are younger than the people who use them.</em></p>
+<h2>12.1 The Mortality Data</h2>
+<p>The Network Capital study (SSRN 3281845) analysed 95 active currency protocols serving approximately 6 billion people. One of its most striking findings: the average lifespan is roughly 27 years. The US dollar in its current fiat form dates only to August 1971. The euro began circulating in 2002.</p>
+[graphic file="38_lifespan_histogram.html" caption="Fig 12.1 — Currency Lifespan Distribution" height="520"]
+<h2>12.2 Causes of Death</h2>
+<p>Currency death occurs through a limited number of mechanisms: <strong>hyperinflation</strong> (the most common), <strong>political dissolution</strong> (the Soviet ruble died when the USSR dissolved), <strong>voluntary union</strong> (twelve currencies died when the euro launched), and <strong>conquest</strong> (colonial currencies imposed on conquered territories).</p>
+[graphic file="39_how_protocols_die.html" caption="Fig 12.2 — How Protocols Die" height="520"]
+<h2>12.3 The Survival Curve</h2>
+<p>A Kaplan-Meier survival curve reveals high infant mortality &mdash; roughly half of all currencies fail within their first 30 years &mdash; followed by a flattening tail. Longevity breeds longevity.</p>
+[graphic file="40_survival_curve.html" caption="Fig 12.3 — The Survival Curve" height="520"]
+<h2>12.4 What Survivors Share</h2>
+<p>Long-lived currencies share common traits: institutional credibility, inflation near the Goldilocks Rate, large network size, independent central banks, and willingness to adapt their medium while preserving protocol continuity. The 2% target is the inflation rate at which currency protocols maximise their survival probability.</p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3281845" target="_blank" rel="noopener">Network Capital dataset of 95 currencies, SSRN 3281845</a></p>
-[graphic file="41_survivors.html" caption="Fig 9.4 — Survivors and Their Crises" height="520"]]]></content:encoded>
-    </item>
+[graphic file="41_survivors.html" caption="Fig 12.4 — Survivors and Their Crises" height="520"]]]></content:encoded>
+  </item>
 
-    <item>
-      <title>Chapter 10: Crisis Protocols and Dollarisation</title>
-      <link>https://thegoldilocksrate.wordpress.com/chapter-10-crisis-protocols-and-dollarisation/</link>
-      <wp:post_id>110</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>post</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>chapter-10-crisis-protocols-and-dollarisation</wp:post_name>
-      <category domain="category" nicename="part-iii"><![CDATA[Part III — When Protocols Die]]></category>
-      <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
-      <content:encoded><![CDATA[<p class="chapter-number">Chapter 10</p>
-<h2>10.1 Three Paths When Currency Dies</h2>
-<p>When a currency protocol fails, three paths emerge: <strong>dollarisation</strong> (adopt a foreign protocol), <strong>barter</strong> (direct exchange without any protocol), or <strong>parallel currencies</strong> (use multiple protocols simultaneously).</p>
-[graphic file="42_three_paths.html" caption="Fig 10.1 — When Your Currency Dies: Three Paths" height="520"]
-<h2>10.2 The Dollarised World</h2>
-<p>Dozens of countries and territories use the US dollar or euro as their primary currency. Ecuador, El Salvador, Panama, Zimbabwe, and Kosovo are among the most prominent cases.</p>
+  <!-- Chapter 13 -->
+  <item>
+    <title>Chapter 13: Crisis Protocols and Dollarisation</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-13-crisis-protocols-and-dollarisation/</link>
+    <wp:post_id>113</wp:post_id>
+    <wp:post_date>2026-02-22 12:13:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-13-crisis-protocols-and-dollarisation</wp:post_name>
+    <category domain="category" nicename="part-iii"><![CDATA[Part III — Networks & Competition]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 13</p>
+<p class="chapter-intro"><em>When a currency dies, economic life does not stop. This chapter examines the three paths economies take after protocol death &mdash; and the sovereignty paradox that haunts each one.</em></p>
+<h2>13.1 Three Paths When Currency Dies</h2>
+<p>When a currency protocol fails, three paths emerge: <strong>dollarisation</strong> (adopt a foreign protocol), <strong>barter</strong> (direct exchange without any protocol), or <strong>parallel currencies</strong> (use multiple protocols simultaneously). Ecuador dollarised formally in 2000. El Salvador in 2001. Zimbabwe informally in 2008.</p>
+[graphic file="42_three_paths.html" caption="Fig 13.1 — When Your Currency Dies: Three Paths" height="520"]
+<h2>13.2 The Dollarised World</h2>
+<p>Dozens of countries and territories use the US dollar or euro as their primary currency.</p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://www.imf.org/en/Publications/Annual-Report-on-Exchange-Arrangements-and-Exchange-Restrictions" target="_blank" rel="noopener">IMF Annual Report on Exchange Arrangements and Exchange Restrictions</a></p>
-[graphic file="43_dollarised_world.html" caption="Fig 10.2 — The Dollarised World" height="600"]
-<h2>10.3 The Dollarisation Paradox</h2>
-<p>Dollarisation creates a paradox: the country gains protocol stability but permanently surrenders the ability to set monetary policy appropriate to its own economic conditions.</p>
-[graphic file="44_dollarisation_paradox.html" caption="Fig 10.3 — The Dollarisation Paradox" height="520"]]]></content:encoded>
-    </item>
+[graphic file="43_dollarised_world.html" caption="Fig 13.2 — The Dollarised World" height="600"]
+<h2>13.3 The Dollarisation Paradox</h2>
+<p>Dollarisation solves the immediate crisis but comes at a profound cost: the country surrenders its monetary sovereignty. Ecuador, dollarised since 2000, was unable to devalue during the 2015 oil price collapse and suffered a severe recession that a sovereign currency might have cushioned.</p>
+<p>The ability to issue currency is, after military force and taxation, the most fundamental power a state possesses. This is why even countries with terrible monetary track records keep trying to restore their own protocol.</p>
+[graphic file="44_dollarisation_paradox.html" caption="Fig 13.3 — The Dollarisation Paradox" height="520"]]]></content:encoded>
+  </item>
 
-    <item>
-      <title>Chapter 11: The Accidental Target</title>
-      <link>https://thegoldilocksrate.wordpress.com/chapter-11-the-accidental-target/</link>
-      <wp:post_id>111</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>post</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>chapter-11-the-accidental-target</wp:post_name>
-      <category domain="category" nicename="part-iv"><![CDATA[Part IV — The Goldilocks Rate]]></category>
-      <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
-      <content:encoded><![CDATA[<p class="chapter-number">Chapter 11</p>
-<h2>11.1 The Origin Story</h2>
-<p>In 1988, New Zealand's Finance Minister Roger Douglas mentioned "around 0 to 1 percent" inflation on live television. Reserve Bank Governor Don Brash nudged it to 0–2%. The number was essentially improvised.</p>
-<blockquote>"The figure was plucked out of the air to influence the public's expectations."<cite>— Don Brash, Reserve Bank of New Zealand Governor, 1988</cite></blockquote>
-<p>Within a decade, Canada (1991), the UK (1992), Sweden (1993), and Australia (1993) adopted similar targets. By 2025, over 60 central banks target approximately 2%.</p>
+  <!-- ============================================================ -->
+  <!-- PART IV — DEATH, SURVIVAL & CONVERGENCE (Chapters 14-17)     -->
+  <!-- ============================================================ -->
+
+  <!-- Chapter 14 -->
+  <item>
+    <title>Chapter 14: The Accidental Target</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-14-the-accidental-target/</link>
+    <wp:post_id>114</wp:post_id>
+    <wp:post_date>2026-02-22 12:14:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-14-the-accidental-target</wp:post_name>
+    <category domain="category" nicename="part-iv"><![CDATA[Part IV — Death, Survival & Convergence]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 14</p>
+<p class="chapter-intro"><em>This chapter tells the origin story of the 2% inflation target &mdash; born in a New Zealand television studio &mdash; and explains why a number chosen by instinct corresponds to a deep network equilibrium.</em></p>
+<h2>14.1 The Origin Story</h2>
+<blockquote>"The figure was plucked out of the air to influence the public's expectations."<cite>&mdash; Don Brash, Reserve Bank of New Zealand Governor, 1988</cite></blockquote>
+<p>On 1 April 1988, New Zealand's Parliament passed the Reserve Bank of New Zealand Act. The 0&ndash;2% target was essentially improvised. Within a decade, Canada (1991), the UK (1992), Sweden (1993), and Australia (1993) adopted similar targets. By 2025, approximately 30 central banks explicitly target an inflation rate at or near 2%.</p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://www.rbnz.govt.nz/monetary-policy" target="_blank" rel="noopener">Reserve Bank of New Zealand, "A History of Inflation Targeting," 2018</a></p>
-[graphic file="45_how_2pct_global.html" caption="Fig 11.1 — How 2% Went Global" height="520"]
-[graphic file="46_global_targets.html" caption="Fig 11.2 — 60+ Central Banks Target ~2%" height="600"]
-<h2>11.2 Three Arguments for Low Inflation</h2>
-<p>Orthodox economics offers three justifications: the <strong>zero lower bound</strong>, <strong>measurement bias</strong>, and <strong>downward wage rigidity</strong>. These arguments are correct but incomplete. They explain why the target should be positive. They do not explain why it should be approximately 2%.</p>
-[graphic file="47_three_arguments.html" caption="Fig 11.3 — Three Arguments for Low Inflation" height="520"]
-<h2>11.3 The Network Equation</h2>
+[graphic file="45_how_2pct_global.html" caption="Fig 14.1 — How 2% Went Global" height="520"]
+[graphic file="46_global_targets.html" caption="Fig 14.2 — Central Banks Target ~2%" height="600"]
+<h2>14.2 Three Arguments for Low Inflation</h2>
+<p>Orthodox economics offers three justifications: the <strong>zero lower bound</strong>, <strong>measurement bias</strong>, and <strong>downward wage rigidity</strong>. These arguments explain why the target should be positive. They do not explain why it should be approximately 2%.</p>
+[graphic file="47_three_arguments.html" caption="Fig 14.3 — Three Arguments for Low Inflation" height="520"]
+<h2>14.3 The Network Equation</h2>
 <p>This book offers a deeper explanation. The optimal inflation rate emerges from network dynamics:</p>
-<div class="equation">π* ≈ g + ε<div class="equation__label">where g = real productivity growth (~2%) and ε = buffer for measurement error (~0.5%)</div></div>
-<p>For developed economies where g ≈ 2%, this yields π* ≈ 2–2.5%. The 2% target was an accident that landed on the equilibrium.</p>
-[graphic file="48_network_equation.html" caption="Fig 11.4 — The Network Equation" height="550"]]]></content:encoded>
-    </item>
+<div class="equation">&pi;* &asymp; g + &epsilon;<div class="equation__label">where g = real productivity growth (~2%) and &epsilon; = buffer for measurement error (~0.5%)</div></div>
+<p>For developed economies where g &asymp; 2%, this yields &pi;* &asymp; 2&ndash;2.5%. The 2% target was an accident that landed on the equilibrium. The number "felt right" because it was right &mdash; right in the sense of being the equilibrium that the currency network was naturally seeking.</p>
+[graphic file="48_network_equation.html" caption="Fig 14.4 — The Network Equation" height="550"]]]></content:encoded>
+  </item>
 
-    <item>
-      <title>Chapter 12: The Mathematics of Stability</title>
-      <link>https://thegoldilocksrate.wordpress.com/chapter-12-the-mathematics-of-stability/</link>
-      <wp:post_id>112</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>post</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>chapter-12-the-mathematics-of-stability</wp:post_name>
-      <category domain="category" nicename="part-iv"><![CDATA[Part IV — The Goldilocks Rate]]></category>
-      <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
-      <content:encoded><![CDATA[<p class="chapter-number">Chapter 12</p>
-<h2>12.1 The Flow Curve</h2>
+  <!-- Chapter 15 -->
+  <item>
+    <title>Chapter 15: The Mathematics of Stability</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-15-the-mathematics-of-stability/</link>
+    <wp:post_id>115</wp:post_id>
+    <wp:post_date>2026-02-22 12:15:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-15-the-mathematics-of-stability</wp:post_name>
+    <category domain="category" nicename="part-iv"><![CDATA[Part IV — Death, Survival & Convergence]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 15</p>
+<p class="chapter-intro"><em>This chapter formalises the intuition, presenting the flow maximisation model and agent-based simulation that confirm the inverted-U relationship between inflation and network flow.</em></p>
+<h2>15.1 The Flow Curve</h2>
 <p>Network flow as a function of inflation follows an inverted U-curve. At the left extreme (deep deflation), flow approaches zero as all tokens are hoarded. At the right extreme (hyperinflation), flow also approaches zero as acceptance collapses. The peak occurs where inflation approximately equals real productivity growth.</p>
-[graphic file="49_flow_curve.html" caption="Fig 12.1 — The Flow Curve (Inverted U)" height="520"]
-<h2>12.2 Agent-Based Simulation</h2>
-<p>An agent-based model with 1,000 rational agents confirms the theory. At π = 2% ≈ g + ε, agents transact at maximum rate. At −2% deflation, steady-state flow settles at only 43% of maximum. At 2%, flow reaches 100%. At 15%, flow collapses to 18%.</p>
-[graphic file="50_agent_simulation.html" caption="Fig 12.2 — Agent Simulation Results" height="520"]
-<h2>12.3 The Critical Asymmetry</h2>
-<p>Equal deviations from the optimum cause <strong>unequal damage</strong>. A 2 percentage point overshoot reduces flow modestly. A 2 percentage point undershoot reduces flow substantially more. Deflation is worse than equivalent inflation.</p>
-<p>This asymmetry explains why ε > 0 — it is <strong>safer to lean slightly inflationary than slightly deflationary</strong>.</p>
-[graphic file="51_asymmetry.html" caption="Fig 12.3 — Deflation vs. Inflation" height="520"]
-[graphic file="52_deflationary_spiral.html" caption="Fig 12.4 — The Deflationary Spiral" height="520"]]]></content:encoded>
-    </item>
+[graphic file="49_flow_curve.html" caption="Fig 15.1 — The Flow Curve (Inverted U)" height="520"]
+<h2>15.2 Agent-Based Simulation</h2>
+<p>An agent-based model with 1,000 agents on a small-world network (Watts-Strogatz, k=10, p=0.1) confirms the theory. Agent types: ~60% transactors, ~25% savers, ~15% investors. The simulation sweeps &pi; from -2% to +15%:</p>
+<p>At &pi; = -2% (deflation), flow is roughly 40% below maximum. At &pi; = 0%, flow is ~85% of maximum. At &pi; = 2% (with g = 2%), flow reaches its maximum. At &pi; = 5%, flow begins to decline. At &pi; = 10%+, flow drops sharply. At &pi; = 50%+, the protocol collapses.</p>
+<p>The peak shifts with g: when growth is set to 3%, the flow-maximising inflation rate shifts to approximately 3%. The relationship &pi;* = g + &epsilon; holds across all tested parameter configurations.</p>
+[graphic file="50_agent_simulation.html" caption="Fig 15.2 — Agent Simulation Results" height="520"]
+<h2>15.3 The Critical Asymmetry</h2>
+<p>Equal deviations from the optimum cause <strong>unequal damage</strong>. A 2 percentage point overshoot reduces flow modestly. A 2 percentage point undershoot reduces flow substantially more. Deflation is worse than equivalent inflation because of nominal wage rigidity, debt-deflation dynamics, and the zero lower bound.</p>
+<p>This asymmetry explains why &epsilon; &gt; 0 &mdash; it is <strong>safer to lean slightly inflationary than slightly deflationary</strong>.</p>
+<p class="source-citation"><span class="source-label">Reference:</span> Akerlof, G.A., Dickens, W.T. &amp; Perry, G.L. (1996). "The Macroeconomics of Low Inflation." <em>Brookings Papers on Economic Activity</em>.</p>
+[graphic file="51_asymmetry.html" caption="Fig 15.3 — Deflation vs. Inflation" height="520"]
+[graphic file="52_deflationary_spiral.html" caption="Fig 15.4 — The Deflationary Spiral" height="520"]]]></content:encoded>
+  </item>
 
-    <item>
-      <title>Chapter 13: Why 2% Wins</title>
-      <link>https://thegoldilocksrate.wordpress.com/chapter-13-why-2%-wins/</link>
-      <wp:post_id>113</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>post</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>chapter-13-why-2%-wins</wp:post_name>
-      <category domain="category" nicename="part-iv"><![CDATA[Part IV — The Goldilocks Rate]]></category>
-      <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
-      <content:encoded><![CDATA[<p class="chapter-number">Chapter 13</p>
-<h2>13.1 Cross-Country Evidence</h2>
-<p>Countries with inflation in the 1–4% band consistently achieve higher real GDP growth than those with inflation below 1% or above 5%. The relationship follows the inverted-U shape predicted by the flow curve.</p>
+  <!-- Chapter 16 -->
+  <item>
+    <title>Chapter 16: Why 2% Wins</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-16-why-2-percent-wins/</link>
+    <wp:post_id>116</wp:post_id>
+    <wp:post_date>2026-02-22 12:16:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-16-why-2-percent-wins</wp:post_name>
+    <category domain="category" nicename="part-iv"><![CDATA[Part IV — Death, Survival & Convergence]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 16</p>
+<p class="chapter-intro"><em>This chapter tests the Goldilocks Rate prediction against the empirical record, examining inflation regimes across countries and decades. It addresses the two most common objections: why not 0%? And why not 4%?</em></p>
+<h2>16.1 Cross-Country Evidence</h2>
+<p>Countries with inflation in the 1&ndash;4% band consistently achieve higher real GDP growth than those with inflation below 1% or above 5%. The relationship follows the inverted-U shape predicted by the flow curve. Countries with D &lt; 2% (inflation close to growth) grow at ~3.8%, compared to 2.9% for D between 2&ndash;5% and 1.2% for D &gt; 5%.</p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://www.imf.org/en/Publications/WEO" target="_blank" rel="noopener">IMF World Economic Outlook historical data</a></p>
-[graphic file="53_regimes_vs_growth.html" caption="Fig 13.1 — Inflation Regimes vs. Growth" height="520"]
-<h2>13.2 The Holding Cost</h2>
-<p>At 0% inflation with 2% growth, cash appreciates — agents hoard. At 2% inflation with 2% growth, the holding cost is 0% — cash is neutral. At 4%, the holding cost is +2% — a modest nudge to invest or spend. The 2% target produces a holding cost close to zero.</p>
-[graphic file="54_holding_cost.html" caption="Fig 13.2 — Real Holding Cost Comparison" height="520"]
-<h2>13.3 The Goldilocks Zone</h2>
-<p>The optimal inflation rate sits in a narrow band — and the tails are asymmetric. The left tail (deflation toward asset state) is a gentle slope. The right tail (inflation toward wasting state) is a steep cliff. Therefore ε > 0: it is <em>safer to lean slightly right</em>.</p>
-<div class="equation">π* ≈ g + ε<div class="equation__label">For advanced economies: ~2% growth + ~0.5% buffer ≈ 2–2.5% optimal inflation</div></div>
-[graphic file="55_goldilocks_zone.html" caption="Fig 13.3 — The Goldilocks Zone" height="520"]]]></content:encoded>
-    </item>
+[graphic file="53_regimes_vs_growth.html" caption="Fig 16.1 — Inflation Regimes vs. Growth" height="520"]
+<h2>16.2 The Holding Cost</h2>
+<p>At 0% inflation with 2% growth, cash appreciates &mdash; agents hoard. At 2% inflation with 2% growth, the holding cost is 0% &mdash; cash is neutral. At 4%, the holding cost is +2% &mdash; a modest nudge to invest or spend.</p>
+[graphic file="54_holding_cost.html" caption="Fig 16.2 — Real Holding Cost Comparison" height="520"]
+<h2>16.3 Why Not 0%?</h2>
+<p>Zero inflation in a growing economy means the real holding cost is negative (0% &minus; 2% = &minus;2%). Money appreciates in real terms. This is the asset state &mdash; exactly what Japan experienced for two decades. Zero inflation in a growing economy is not stability &mdash; it is slow-motion contraction.</p>
+<h2>16.4 Why Not 4%?</h2>
+<p>At 4% inflation in a 2% growth economy, the real holding cost is +2%. Agents reduce transaction balances, which reduces the economy's capacity for spontaneous transactions &mdash; a persistent drag on flow, akin to running an engine with insufficient oil.</p>
+<h2>16.5 The Goldilocks Zone</h2>
+<p>The optimal inflation rate sits in a narrow band &mdash; and the tails are asymmetric. Therefore &epsilon; &gt; 0: it is <em>safer to lean slightly right</em>.</p>
+<div class="equation">&pi;* &asymp; g + &epsilon;<div class="equation__label">For advanced economies: ~2% growth + ~0.5% buffer &asymp; 2&ndash;2.5% optimal inflation</div></div>
+[graphic file="55_goldilocks_zone.html" caption="Fig 16.3 — The Goldilocks Zone" height="520"]
+<h2>16.6 The 2021&ndash;2023 Inflation Surge</h2>
+<p>US M2 expanded ~40% between March 2020 and early 2022 &mdash; the largest peacetime monetary expansion. CPI hit 9.1% in June 2022. The Fed raised rates from 0&ndash;0.25% to 5.25&ndash;5.50% by July 2023 &mdash; the fastest tightening in 40 years. Inflation fell to ~2.5% by late 2024. The episode confirmed that institutional credibility and central bank independence determine whether an inflationary shock triggers a temporary deviation or a permanent shift to the wasting state.</p>]]></content:encoded>
+  </item>
 
-    <item>
-      <title>Chapter 14: The End of Monetary Experimentation</title>
-      <link>https://thegoldilocksrate.wordpress.com/chapter-14-the-end-of-monetary-experimentation/</link>
-      <wp:post_id>114</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>post</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>chapter-14-the-end-of-monetary-experimentation</wp:post_name>
-      <category domain="category" nicename="part-v"><![CDATA[Part V — Implications and Futures]]></category>
-      <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
-      <content:encoded><![CDATA[<p class="chapter-number">Chapter 14</p>
-<h2>14.1 2,000 Years of Experiments</h2>
-<p>Humanity has been running monetary experiments for millennia. Fixed supply fails — chronic deflation starves the network. Unconstrained supply fails — hyperinflation destroys the protocol. The survivor: <strong>adaptive supply targeting low, stable inflation near the growth rate</strong>.</p>
-[graphic file="56_grand_timeline.html" caption="Fig 14.1 — 2,000 Years of Monetary Evolution" height="520"]
-<h2>14.2 Fixed vs. Adaptive: The Thermostat</h2>
-<p>Bitcoin is the digital gold standard: excellent medium, wrong protocol. Stablecoins grew from $0 to over $200 billion because they combine the electronic medium with an adaptive protocol.</p>
-<p>The analogy: Bitcoin is a house with no thermostat. A well-managed fiat currency is a house with a thermostat set to 2%. Both have the same walls — but only one is liveable year-round.</p>
+  <!-- Chapter 17 -->
+  <item>
+    <title>Chapter 17: The End of Monetary Experimentation</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-17-the-end-of-monetary-experimentation/</link>
+    <wp:post_id>117</wp:post_id>
+    <wp:post_date>2026-02-22 12:17:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-17-the-end-of-monetary-experimentation</wp:post_name>
+    <category domain="category" nicename="part-iv"><![CDATA[Part IV — Death, Survival & Convergence]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 17</p>
+<p class="chapter-intro"><em>This chapter places the 2% convergence in its broadest evolutionary context: two millennia of uncoordinated experimentation in which currencies competed, failed, and were replaced &mdash; until the surviving configuration emerged.</em></p>
+<h2>17.1 2,000 Years of Experiments</h2>
+<p>Fixed supply fails &mdash; chronic deflation starves the network. Unconstrained supply fails &mdash; hyperinflation destroys the protocol. The survivor: <strong>adaptive supply targeting low, stable inflation near the growth rate</strong>. This is not a target imposed by central bankers. It is an attractor that the system converges upon under selection pressure.</p>
+[graphic file="56_grand_timeline.html" caption="Fig 17.1 — 2,000 Years of Monetary Evolution" height="520"]
+<h2>17.2 What Bitcoin Got Right and Wrong</h2>
+<p>Bitcoin's contribution is a <strong>medium innovation</strong>, not a protocol innovation. The blockchain is excellent: censorship resistance, trustless verification, programmable rules, digital scarcity. But Bitcoin's protocol (fixed supply, deflationary by design) is the wrong protocol for a functioning currency.</p>
+<p>Bitcoin's design is the monetary equivalent of a thermostat set permanently to one temperature. A central bank targeting 2% is a thermostat that adjusts. The 2% target is not a fixed destination but a dynamic rule that responds to the economy's real conditions.</p>
+<p class="source-citation"><span class="source-label">Reference:</span> Nakamoto, S. (2008). "Bitcoin: A Peer-to-Peer Electronic Cash System."</p>
+[graphic file="57_fixed_vs_adaptive.html" caption="Fig 17.2 — Fixed vs. Adaptive: The Thermostat" height="520"]
+<h2>17.3 The Stablecoin Experiment</h2>
+<p>Stablecoins use the blockchain medium (scoring high on verifiability, portability, and programmability) while inheriting the US dollar's protocol (including its ~2% inflation target). The growth of stablecoins from negligible to over $200 billion by 2024 confirms that the dollar protocol is healthy while the demand for better media is high.</p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://www.coingecko.com/en/categories/stablecoins" target="_blank" rel="noopener">CoinGecko stablecoin market cap data</a></p>
-[graphic file="57_fixed_vs_adaptive.html" caption="Fig 14.2 — Fixed vs. Adaptive: The Thermostat" height="520"]
-[graphic file="58_stablecoin_growth.html" caption="Fig 14.3 — Stablecoin Growth" height="520"]]]></content:encoded>
-    </item>
+[graphic file="58_stablecoin_growth.html" caption="Fig 17.3 — Stablecoin Growth" height="520"]]]></content:encoded>
+  </item>
 
-    <item>
-      <title>Chapter 15: What Comes After</title>
-      <link>https://thegoldilocksrate.wordpress.com/chapter-15-what-comes-after/</link>
-      <wp:post_id>115</wp:post_id>
-      <wp:post_date>2026-02-21 21:36:20</wp:post_date>
-      <wp:post_type>post</wp:post_type>
-      <wp:status>publish</wp:status>
-      <wp:post_name>chapter-15-what-comes-after</wp:post_name>
-      <category domain="category" nicename="part-v"><![CDATA[Part V — Implications and Futures]]></category>
-      <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
-      <content:encoded><![CDATA[<p class="chapter-number">Chapter 15</p>
-<h2>15.1 Three Scenarios for Growth</h2>
-<p>π* ≈ g + ε means the optimal target is not fixed — it moves with g.</p>
-<p><strong>Scenario 1: AI acceleration.</strong> If AI drives g to 4–5%, the optimal inflation target rises with it.</p>
+  <!-- ============================================================ -->
+  <!-- PART V — THE FUTURE (Chapters 18-19)                         -->
+  <!-- ============================================================ -->
+
+  <!-- Chapter 18 -->
+  <item>
+    <title>Chapter 18: What Comes After</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-18-what-comes-after/</link>
+    <wp:post_id>118</wp:post_id>
+    <wp:post_date>2026-02-22 12:18:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-18-what-comes-after</wp:post_name>
+    <category domain="category" nicename="part-v"><![CDATA[Part V — The Future]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 18</p>
+<p class="chapter-intro"><em>This chapter considers the conditions under which the optimal inflation rate might shift &mdash; and what that tells us about the nature of the 2% target.</em></p>
+<h2>18.1 Three Scenarios for Growth</h2>
+<p>&pi;* &asymp; g + &epsilon; means the optimal target is not fixed &mdash; it moves with g.</p>
+<p><strong>Scenario 1: AI acceleration.</strong> If AI drives g to 4&ndash;5%, the optimal inflation target rises with it. During the postwar growth miracle (1950s&ndash;60s), when g averaged 4&ndash;5%, central banks tolerated inflation of 3&ndash;4% without adverse consequences.</p>
 <p><strong>Scenario 2: Demographic decline.</strong> Ageing populations may push g below 1%. The Goldilocks zone narrows.</p>
-<p><strong>Scenario 3: Climate disruption.</strong> Supply shocks create noise that the target must filter. The ε buffer may need to widen.</p>
-[graphic file="59_three_scenarios.html" caption="Fig 15.1 — Three Scenarios for g" height="520"]
-<h2>15.2 CBDCs: The Next Medium</h2>
-<p>Over 100 countries are developing Central Bank Digital Currencies. CBDCs represent the logical endpoint of the medium evolution. The medium is changing. The protocol question remains the same: at what rate should it depreciate?</p>
+<p><strong>Scenario 3: Climate disruption.</strong> Supply shocks create noise that the target must filter. The &epsilon; buffer may need to widen. What matters is whether agents are hoarding or panic-spending. If velocity is stable and transactions are voluntary, the protocol is healthy regardless of the headline number.</p>
+[graphic file="59_three_scenarios.html" caption="Fig 18.1 — Three Scenarios for g" height="520"]
+<h2>18.2 CBDCs: The Next Medium</h2>
+<p>Over 100 countries are developing Central Bank Digital Currencies. CBDCs represent the logical endpoint of the medium evolution: maximum divisibility, uniformity, durability, portability, and verifiability. The protocol &mdash; including the inflation target &mdash; remains unchanged.</p>
+<p>CBDCs introduce one dimension that no previous medium has offered: <strong>programmable provenance</strong>. Whether this programmability is used wisely or abused is a governance question, not a monetary one.</p>
 <p class="source-citation"><span class="source-label">Source:</span> <a href="https://www.atlanticcouncil.org/cbdctracker/" target="_blank" rel="noopener">Atlantic Council CBDC Tracker, 2025</a></p>
-[graphic file="60_cbdc_status.html" caption="Fig 15.2 — CBDC Global Status" height="600"]
-<h2>15.3 Conclusion</h2>
-<p>The 2% target was an accident. A finance minister said a number on television. A central bank governor rounded it up. Other central bankers copied each other.</p>
-<p>But the number works. It works because currency is a network protocol. Networks need flow to survive. Flow is maximised when inflation equals real growth plus a small positive buffer. <strong>It is the rate at which money is neither an asset (too valuable to spend) nor a wasting resource (too costly to hold). It is just right.</strong></p>]]></content:encoded>
-    </item>
+[graphic file="60_cbdc_status.html" caption="Fig 18.2 — CBDC Global Status" height="600"]]]></content:encoded>
+  </item>
+
+  <!-- Chapter 19 -->
+  <item>
+    <title>Chapter 19: The Long View</title>
+    <link>https://thegoldilocksrate.wordpress.com/chapter-19-the-long-view/</link>
+    <wp:post_id>119</wp:post_id>
+    <wp:post_date>2026-02-22 12:19:00</wp:post_date>
+    <wp:post_type>post</wp:post_type>
+    <wp:status>publish</wp:status>
+    <wp:post_name>chapter-19-the-long-view</wp:post_name>
+    <category domain="category" nicename="part-v"><![CDATA[Part V — The Future]]></category>
+    <category domain="post_tag" nicename="goldilocks-rate"><![CDATA[goldilocks-rate]]></category>
+    <content:encoded><![CDATA[<p class="chapter-number">Chapter 19</p>
+<p class="chapter-intro"><em>We close by restating the argument in its simplest form &mdash; four pillars, one number, and a philosophical insight about the nature of money.</em></p>
+<h2>19.1 The Four Pillars</h2>
+<p>This book has argued that the 2% inflation target, arrived at by accident in a New Zealand television studio in 1988, corresponds to a deep structural equilibrium that maximises currency network flow. The argument rests on four pillars:</p>
+<p><strong>First</strong>, currency exists in three states &mdash; asset, currency, and wasting &mdash; determined by the inflation rate relative to real growth. The currency state maximises flow.</p>
+<p><strong>Second</strong>, currencies compete in a winner-take-most network where the dominant protocol attracts more users in a self-reinforcing cycle. Currencies that fail to maintain the currency state lose users and eventually die.</p>
+<p><strong>Third</strong>, the historical record of 58 hyperinflations, 95 active currencies, and a 27-year average protocol lifespan confirms that the selection pressure is real.</p>
+<p><strong>Fourth</strong>, the flow-maximising inflation rate is &pi;* = g + &epsilon;, which for developed economies with g &asymp; 2% yields &pi;* &asymp; 2&ndash;2.5%.</p>
+<h2>19.2 What the Economy Tells Us About Itself</h2>
+<p>The deepest insight is not about the specific number. The economy is a network of voluntary exchanges, mediated by a shared token, whose properties determine the rate at which value flows between participants. The optimal token is one that nobody wants to hold for its own sake &mdash; one that exists purely to facilitate exchange.</p>
+<p>The search function is the unifying thread. Currency emerged to solve it. The ten dimensions describe how well different media serve it. The three states describe what happens when inflation pushes holders into or out of it. Credit extends it across time. The Goldilocks Rate is the depreciation rate at which the search function operates at maximum capacity. Every chapter in this book is, at its core, a chapter about search.</p>
+<p><strong>The best money is money that is slightly losing value at all times.</strong> Money exists to move. Anything that encourages it to sit still defeats its purpose.</p>
+<p>The 2% inflation rate is not a tax on savings. It is the maintenance cost of a functioning circulatory system. Just as a healthy body maintains a temperature of 37&deg;C &mdash; warm enough to keep biochemistry flowing, cool enough to prevent organ damage &mdash; a healthy economy maintains an inflation rate of approximately 2%.</p>
+<h2>19.3 Conclusion</h2>
+<p>When Roger Douglas went on television in 1988 and said that inflation should be between zero and two percent, he did not know he was stating a law of economic nature. He thought he was making a policy choice. He was. But the choice worked &mdash; and has worked for more than 60 countries since &mdash; because it happens to correspond to the equilibrium rate that maximises flow in a currency network growing at approximately 2% per year.</p>
+<p><strong>The Goldilocks Rate is not a target. It is an attractor.</strong> It is the state to which well-governed currency protocols naturally converge under the selection pressure of billions of daily transactions, each one a small vote for the currency regime that best serves its holders. The 2% target is the wisdom of the crowd, crystallised into policy, discovered by accident, and validated by history.</p>
+<p>The porridge is neither too hot nor too cold. It is just right.</p>]]></content:encoded>
+  </item>
 
 </channel>
 </rss>

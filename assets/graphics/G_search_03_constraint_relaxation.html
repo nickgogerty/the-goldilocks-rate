@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 2.3 — Constraint Relaxation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  svg { width: 100%; height: auto; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; max-width: 620px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  svg circle:hover, svg rect:hover { opacity: 1 !important; cursor: pointer; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px !important; }
+    .subtitle { font-size: 12px !important; }
+    body { padding: 20px 12px !important; }
+    .caption { font-size: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 2.3 · Chapter 2</div>
+  <h1>Constraint Relaxation</h1>
+  <p class="subtitle">Currency simultaneously relaxes all three barter constraints. What was rigid becomes flexible. What was impossible becomes trivial.</p>
+
+  <svg viewBox="0 0 700 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Before and after diagram showing how currency relaxes counterparty, time, and value constraints">
+    <rect width="700" height="390" fill="#fafaf8"/>
+
+    <defs>
+      <marker id="arrowG" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#1a6b3a"/>
+      </marker>
+    </defs>
+
+    <!-- Headers -->
+    <text x="175" y="32" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#E3120B">Barter: Rigid</text>
+    <line x1="100" y1="42" x2="250" y2="42" stroke="#E3120B" stroke-width="0.5" opacity="0.4"/>
+    <text x="530" y="32" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#1a6b3a">Currency: Flexible</text>
+    <line x1="455" y1="42" x2="605" y2="42" stroke="#1a6b3a" stroke-width="0.5" opacity="0.4"/>
+
+    <!-- Row 1: Counterparty -->
+    <rect x="30" y="55" width="280" height="72" rx="4" fill="#f0f2f8" stroke="#3a5a8c" stroke-width="1"/>
+    <text x="170" y="78" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#3a5a8c">Counterparty</text>
+    <text x="170" y="96" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#555">Must find exact match:</text>
+    <text x="170" y="112" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#555">wants what you have AND has what you want</text>
+
+    <line x1="320" y1="91" x2="378" y2="91" stroke="#1a6b3a" stroke-width="1.5" marker-end="url(#arrowG)"/>
+
+    <rect x="390" y="55" width="280" height="72" rx="4" fill="none" stroke="#1a6b3a" stroke-width="1.5"/>
+    <text x="530" y="78" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a6b3a">Anyone</text>
+    <text x="530" y="96" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#555">who accepts the protocol.</text>
+    <text x="530" y="112" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#1a6b3a">330 million counterparties (USD)</text>
+
+    <!-- Row 2: Time -->
+    <rect x="30" y="147" width="280" height="72" rx="4" fill="#f0f2f8" stroke="#3a5a8c" stroke-width="1"/>
+    <text x="170" y="170" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#3a5a8c">Time</text>
+    <text x="170" y="188" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#555">Must trade simultaneously.</text>
+    <text x="170" y="204" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#555">No storage, no deferral.</text>
+
+    <line x1="320" y1="183" x2="378" y2="183" stroke="#1a6b3a" stroke-width="1.5" marker-end="url(#arrowG)"/>
+
+    <rect x="390" y="147" width="280" height="72" rx="4" fill="none" stroke="#1a6b3a" stroke-width="1.5"/>
+    <text x="530" y="170" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a6b3a">Any time</text>
+    <text x="530" y="188" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#555">Hold value across days, years, decades.</text>
+    <text x="530" y="204" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#1a6b3a">Temporal search fully resolved</text>
+
+    <!-- Row 3: Value -->
+    <rect x="30" y="239" width="280" height="72" rx="4" fill="#f0f2f8" stroke="#3a5a8c" stroke-width="1"/>
+    <text x="170" y="262" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#3a5a8c">Value</text>
+    <text x="170" y="280" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#555">Must match exactly:</text>
+    <text x="170" y="296" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#555">3 chickens = 1 goat? Non-negotiable.</text>
+
+    <line x1="320" y1="275" x2="378" y2="275" stroke="#1a6b3a" stroke-width="1.5" marker-end="url(#arrowG)"/>
+
+    <rect x="390" y="239" width="280" height="72" rx="4" fill="none" stroke="#1a6b3a" stroke-width="1.5"/>
+    <text x="530" y="262" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a6b3a">Any ratio</text>
+    <text x="530" y="280" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#555">Divisible, fungible units.</text>
+    <text x="530" y="296" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#1a6b3a">$17.43 for exactly 2.7 kg</text>
+
+    <!-- Bottom summary -->
+    <rect x="120" y="340" width="460" height="38" fill="none" stroke="#E3120B" stroke-width="1.5" rx="4"/>
+    <text x="350" y="364" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-style="italic" fill="#E3120B">Three rigid constraints become three flexible options. <tspan font-weight="600">Simultaneously.</tspan></text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> Currency does not relax these constraints one at a time. It relaxes all three at once, which is what makes it an emergent protocol rather than a mere convenience. No single invention in human history has done more to compress search costs than the adoption of a shared medium of exchange.</p>
+</div>
+<script>
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Goldilocks Rate — How a Made-Up Number Became the Most Important Rule in Economics</title>
+<meta name="description" content="In 1988, a New Zealand politician said '2 percent' on television, essentially making it up. Now 60 countries use that number. This book explains why a number plucked from thin air turned out to be right.">
+<meta name="author" content="Nick Gogerty">
+
+<!-- Open Graph -->
+<meta property="og:title" content="The Goldilocks Rate">
+<meta property="og:description" content="How a Made-Up Number Became the Most Important Rule in Economics. Why 60+ countries target 2% inflation — explained through network theory.">
+<meta property="og:type" content="book">
+<meta property="og:image" content="https://nickgogerty.github.io/the-goldilocks-rate/assets/book-cover.png">
+<meta property="og:url" content="https://nickgogerty.github.io/the-goldilocks-rate/">
+<meta property="og:site_name" content="The Goldilocks Rate">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Goldilocks Rate">
+<meta name="twitter:description" content="How a Made-Up Number Became the Most Important Rule in Economics">
+<meta name="twitter:image" content="https://nickgogerty.github.io/the-goldilocks-rate/assets/book-cover.png">
+<meta name="twitter:creator" content="@nickgogerty">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "The Goldilocks Rate",
+  "alternateName": "How a Made-Up Number Became the Most Important Rule in Economics",
+  "author": { "@type": "Person", "name": "Nick Gogerty" },
+  "datePublished": "2026-02",
+  "inLanguage": "en",
+  "about": ["Economics", "Inflation", "Monetary Policy", "Network Theory"],
+  "url": "https://nickgogerty.github.io/the-goldilocks-rate/"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ========================================
+   DESIGN SYSTEM — index_v2.html
+   Tufte-grade, Economist-meets-Swiss
+   ======================================== */
+:root {
+  --color-ink: #1a1a2e;
+  --color-ink-light: #4a4a5e;
+  --color-ink-muted: #7a7a8e;
+  --color-accent: #E3120B;
+  --color-accent-dark: #b80e09;
+  --color-bg: #f7f7f5;
+  --color-bg-warm: #f2f1ee;
+  --color-surface: #ffffff;
+  --color-border: #e5e5e5;
+  --color-border-light: #ededea;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --content-width: 680px;
+  --wide-width: 960px;
+  --max-width: 1200px;
+  --transition: 0.2s ease;
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  --color-ink: #e0ddd5;
+  --color-ink-light: #b0b0b8;
+  --color-ink-muted: #8a8a98;
+  --color-accent: #ff4136;
+  --color-accent-dark: #e8382d;
+  --color-bg: #0d0d1a;
+  --color-bg-warm: #121220;
+  --color-surface: #16162a;
+  --color-border: #2a2a3e;
+  --color-border-light: #222238;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 19px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  font-family: var(--font-serif);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  line-height: 1.8;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a {
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border);
+  transition: color var(--transition), border-color var(--transition);
+}
+a:hover { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-md);
+  background: var(--color-accent);
+  color: #fff;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  z-index: 10001;
+  border: none;
+}
+.skip-link:focus { top: 0; }
+
+/* ========================================
+   HEADER — minimal top bar
+   ======================================== */
+.site-header {
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.site-header .container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.site-header__title {
+  font-family: var(--font-serif);
+  font-size: 0.89rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  text-decoration: none;
+  border: none;
+}
+.site-header__title:hover { color: var(--color-accent); }
+.site-nav {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+.site-nav a { color: var(--color-ink-muted); border: none; }
+.site-nav a:hover { color: var(--color-accent); }
+.site-nav__controls { display: flex; gap: var(--space-sm); align-items: center; }
+.dark-toggle {
+  background: none;
+  border: 1px solid var(--color-border);
+  padding: 2px 8px;
+  font-family: var(--font-sans);
+  font-size: 0.61rem;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+  letter-spacing: 0.02em;
+}
+.dark-toggle:hover { color: var(--color-ink); border-color: var(--color-ink); }
+.hamburger { display: none; background: none; border: none; cursor: pointer; padding: var(--space-sm); }
+.hamburger span { display: block; width: 20px; height: 1px; background: var(--color-ink); margin: 5px 0; }
+
+/* ========================================
+   HERO — clean, centered, book cover
+   ======================================== */
+.hero {
+  padding: var(--space-3xl) 0 var(--space-2xl);
+  border-bottom: 1px solid var(--color-border);
+}
+.hero__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-xl);
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: var(--space-3xl);
+  align-items: center;
+}
+.hero__label {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-md);
+}
+.hero__title {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--color-ink);
+  margin-bottom: var(--space-md);
+}
+.hero__subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--color-ink-light);
+  line-height: 1.6;
+  max-width: 500px;
+}
+.hero__pitch {
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  color: var(--color-ink-light);
+  margin-top: var(--space-lg);
+  line-height: 1.7;
+  max-width: 500px;
+  padding-left: var(--space-lg);
+  border-left: 2px solid var(--color-accent);
+}
+.hero__equation {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--color-ink);
+  margin-top: var(--space-xl);
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid var(--color-border);
+  display: inline-block;
+}
+.hero__ctas {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  flex-wrap: wrap;
+}
+.hero__cta {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: var(--space-sm) var(--space-lg);
+  transition: all var(--transition);
+  text-transform: uppercase;
+}
+.hero__cta--primary {
+  background: var(--color-accent);
+  color: white;
+  border: 1px solid var(--color-accent);
+}
+.hero__cta--primary:hover {
+  background: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  color: white;
+}
+.hero__cta--secondary {
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  background: transparent;
+}
+.hero__cta--secondary:hover {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+.hero__image { display: flex; justify-content: center; }
+.hero__image img {
+  max-height: 440px;
+  width: auto;
+  border: 1px solid var(--color-border);
+}
+
+/* ========================================
+   CONTAINERS
+   ======================================== */
+.container { max-width: var(--content-width); margin: 0 auto; padding: 0 var(--space-lg); }
+.container--wide { max-width: var(--wide-width); }
+.container--full { max-width: var(--max-width); }
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-top: var(--space-2xl);
+  margin-bottom: var(--space-lg);
+}
+
+/* ========================================
+   KEY ARGUMENTS — clean numbered list
+   ======================================== */
+.pillars {
+  margin: var(--space-lg) 0 var(--space-2xl);
+  counter-reset: pillar;
+}
+.pillar {
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid var(--color-border-light);
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: var(--space-md);
+  align-items: start;
+}
+.pillar:first-child { border-top: 1px solid var(--color-border-light); }
+.pillar__number {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1.2;
+}
+.pillar__title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+  line-height: 1.3;
+}
+.pillar__text {
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  color: var(--color-ink-light);
+  line-height: 1.6;
+}
+
+/* ========================================
+   BOOK AT A GLANCE
+   ======================================== */
+.glance {
+  padding: var(--space-xl) 0;
+  margin: var(--space-lg) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-lg);
+}
+.glance__stat { text-align: center; }
+.glance__number {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1;
+}
+.glance__label {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  color: var(--color-ink-muted);
+  margin-top: var(--space-xs);
+  letter-spacing: 0.02em;
+}
+
+/* ========================================
+   ABSTRACT
+   ======================================== */
+.abstract {
+  padding: var(--space-xl) 0;
+  margin: var(--space-xl) 0;
+  border-top: 1px solid var(--color-border);
+}
+.abstract__label {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-md);
+}
+.abstract__text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--color-ink-light);
+}
+.abstract__text strong { color: var(--color-ink); }
+
+/* ========================================
+   PARTS GRID — contents
+   ======================================== */
+.parts-grid {
+  margin: var(--space-lg) 0 var(--space-2xl);
+}
+.part-card {
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+.part-card:first-child { border-top: 1px solid var(--color-border-light); }
+.part-card__number {
+  font-family: var(--font-sans);
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-xs);
+}
+.part-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+.part-card__desc {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+  line-height: 1.6;
+}
+.part-card__chapters {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  color: var(--color-ink-muted);
+  margin-top: var(--space-sm);
+  letter-spacing: 0.02em;
+}
+
+/* ========================================
+   ENDORSEMENTS — minimal
+   ======================================== */
+.blurbs {
+  margin: var(--space-2xl) 0;
+}
+.blurbs__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-xl);
+}
+.blurb {
+  padding: 0;
+}
+.blurb__text {
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-ink-light);
+  margin-bottom: var(--space-sm);
+}
+.blurb__author {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+/* ========================================
+   GRAPHICS GALLERY — clean grid, thin borders
+   ======================================== */
+.graphics-section { margin-top: var(--space-2xl); }
+.graphics-filters {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border-light);
+  padding-bottom: var(--space-md);
+}
+.filter-btn {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+  color: var(--color-ink-muted);
+  letter-spacing: 0.02em;
+}
+.filter-btn:hover { color: var(--color-ink); }
+.filter-btn.active {
+  color: var(--color-ink);
+  border-bottom: 2px solid var(--color-accent);
+}
+.graphics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--color-border-light);
+  border: 1px solid var(--color-border-light);
+}
+.graphic-card {
+  background: var(--color-surface);
+  padding: var(--space-md) var(--space-lg);
+  display: block;
+  border: none;
+  transition: background var(--transition);
+}
+.graphic-card:hover { background: var(--color-bg-warm); color: var(--color-ink); }
+.graphic-card__number {
+  font-family: var(--font-sans);
+  font-size: 0.61rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.graphic-card__title {
+  font-family: var(--font-serif);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  transition: color var(--transition);
+}
+.graphic-card:hover .graphic-card__title { color: var(--color-accent); }
+.graphic-card__part {
+  font-family: var(--font-sans);
+  font-size: 0.56rem;
+  color: var(--color-ink-muted);
+  margin-top: 2px;
+  letter-spacing: 0.02em;
+}
+.graphic-card[hidden] { display: none; }
+
+/* ========================================
+   AUTHOR BIO — simple text
+   ======================================== */
+.author-section {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-2xl) 0;
+  margin-top: var(--space-2xl);
+}
+.author__inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+.author__label {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-md);
+}
+.author__name {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+}
+.author__bio {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-ink-light);
+  line-height: 1.7;
+}
+
+/* ========================================
+   NEWSLETTER — contained, accent border
+   ======================================== */
+.newsletter {
+  border-left: 2px solid var(--color-accent);
+  padding: var(--space-lg) var(--space-xl);
+  margin: var(--space-2xl) 0;
+  background: var(--color-bg-warm);
+}
+.newsletter__label {
+  font-family: var(--font-sans);
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-xs);
+}
+.newsletter__title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+.newsletter__desc {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-md);
+  line-height: 1.6;
+}
+.newsletter__form { display: flex; gap: var(--space-sm); max-width: 420px; }
+.newsletter__input {
+  flex: 1;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  outline: none;
+}
+.newsletter__input:focus { border-color: var(--color-accent); }
+.newsletter__input::placeholder { color: var(--color-ink-muted); }
+.newsletter__button {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-accent);
+  color: white;
+  border: 1px solid var(--color-accent);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.newsletter__button:hover { background: var(--color-accent-dark); border-color: var(--color-accent-dark); }
+
+/* ========================================
+   CC LICENSE
+   ======================================== */
+.cc-license {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-lg) 0;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+.cc-license img { flex-shrink: 0; }
+.cc-license__text {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+  line-height: 1.6;
+}
+.cc-license__text strong {
+  color: var(--color-ink-light);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+/* ========================================
+   FOOTER — minimal, single line
+   ======================================== */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-md) 0;
+}
+.footer__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  color: var(--color-ink-muted);
+  flex-wrap: wrap;
+  letter-spacing: 0.02em;
+}
+.footer__inner a {
+  color: var(--color-ink-muted);
+  border: none;
+}
+.footer__inner a:hover { color: var(--color-accent); }
+.footer__sep { color: var(--color-border); }
+
+/* ========================================
+   TOAST
+   ======================================== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: white;
+  background: var(--color-ink);
+  padding: 6px 20px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 10000;
+  pointer-events: none;
+}
+.toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+  html { font-size: 17px; }
+  .site-nav { display: none; }
+  .site-nav.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-lg);
+    gap: var(--space-md);
+    z-index: 99;
+  }
+  .hamburger { display: block; }
+  .hero { padding: var(--space-2xl) 0; }
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    text-align: center;
+  }
+  .hero__image { order: -1; }
+  .hero__image img { max-height: 280px; margin: 0 auto; }
+  .hero__title { font-size: 2.2rem; }
+  .hero__subtitle, .hero__pitch { max-width: 100%; }
+  .hero__pitch { border-left: none; padding-left: 0; border-top: 2px solid var(--color-accent); padding-top: var(--space-md); text-align: left; }
+  .hero__ctas { justify-content: center; }
+  .graphics-grid { grid-template-columns: 1fr; }
+  .cc-license { flex-direction: column; }
+  .newsletter__form { flex-direction: column; }
+  .glance {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pillar {
+    grid-template-columns: 32px 1fr;
+  }
+  .blurbs__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .glance { grid-template-columns: repeat(2, 1fr); }
+  .footer__inner { flex-direction: column; gap: var(--space-xs); }
+}
+
+/* Print */
+@media print {
+  .site-header, .site-footer, .newsletter, .hamburger, .dark-toggle,
+  .graphics-filters, .toast, .hero__ctas { display: none; }
+  body { font-size: 11pt; color: black; background: white; }
+  .hero { padding: var(--space-xl) 0; border-bottom: 1px solid #ccc; }
+  a { border: none; color: black; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #666; }
+}
+</style>
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- Header — minimal top bar -->
+<header class="site-header" role="banner">
+  <div class="container container--full">
+    <a href="./" class="site-header__title">The Goldilocks Rate</a>
+    <nav class="site-nav" role="navigation" aria-label="Main navigation" id="siteNav">
+      <a href="book_v2.html">Read the Book</a>
+      <a href="#arguments">Key Arguments</a>
+      <a href="#contents">Contents</a>
+      <a href="#graphics">Graphics</a>
+      <a href="https://github.com/nickgogerty/the-goldilocks-rate" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <div class="site-nav__controls">
+        <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">Dark</button>
+      </div>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Hero — clean, centered, book cover -->
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__text">
+      <div class="hero__label">A Book by Nick Gogerty</div>
+      <h1 class="hero__title">The Goldilocks Rate</h1>
+      <p class="hero__subtitle">How a Made-Up Number Became the Most Important Rule in Economics</p>
+      <div class="hero__pitch">
+        In 1988, a New Zealand politician said "2 percent" on television, essentially making it up. Now 60 countries use that number. This book explains why a number plucked from thin air turned out to be right -- and what happens when it's wrong.
+      </div>
+      <div class="hero__equation">&pi;* &asymp; g + &epsilon;</div>
+      <div class="hero__ctas">
+        <a href="book_v2.html" class="hero__cta hero__cta--primary">Start Reading &rarr;</a>
+        <a href="#contents" class="hero__cta hero__cta--secondary">Explore Contents</a>
+      </div>
+    </div>
+    <div class="hero__image">
+      <img src="assets/book-cover.png" alt="The Goldilocks Rate -- Book Cover" width="400" height="600" loading="eager">
+    </div>
+  </div>
+</section>
+
+<!-- Main content -->
+<main id="main" role="main">
+
+<!-- Book at a Glance -->
+<div class="container container--wide">
+  <div class="glance">
+    <div class="glance__stat">
+      <div class="glance__number">15</div>
+      <div class="glance__label">Chapters across 5 Parts</div>
+    </div>
+    <div class="glance__stat">
+      <div class="glance__number">60</div>
+      <div class="glance__label">Interactive Graphics</div>
+    </div>
+    <div class="glance__stat">
+      <div class="glance__number">95</div>
+      <div class="glance__label">Currency Protocols Analysed</div>
+    </div>
+    <div class="glance__stat">
+      <div class="glance__number">27</div>
+      <div class="glance__label">Average Currency Lifespan (years)</div>
+    </div>
+    <div class="glance__stat">
+      <div class="glance__number">60+</div>
+      <div class="glance__label">Countries Targeting 2%</div>
+    </div>
+  </div>
+</div>
+
+<!-- Abstract -->
+<div class="container" id="abstract">
+  <div class="abstract">
+    <div class="abstract__label">What This Book Is About</div>
+    <div class="abstract__text">
+      <strong>The core question:</strong> The 2% inflation target was plucked from thin air by a New Zealand finance minister in 1988. Yet 60+ countries now use it. Why does it work?
+      <br><br>
+      This book answers using network theory. Currency exists in one of three states -- asset, currency, or wasting consumable -- determined by the inflation rate relative to real growth. An agent-based simulation shows the flow-maximising inflation rate equals real productivity growth plus a small buffer: <em>&pi;* &asymp; g + &epsilon;</em>. For developed economies where <em>g &asymp; 2%</em>, this yields <em>&pi;* &asymp; 2&ndash;2.5%</em>. The number that "felt right" felt right because it was right.
+    </div>
+  </div>
+</div>
+
+<!-- Key Arguments / 5 Pillars — clean numbered list -->
+<div class="container" id="arguments">
+  <div class="section-label">The Argument in Five Pillars</div>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar__number">1</div>
+      <div>
+        <div class="pillar__title">Three States of Currency</div>
+        <div class="pillar__text">Every currency exists as an asset (hoarded in deflation), a currency (circulating optimally), or a wasting consumable (dumped in hyperinflation). The state depends on inflation relative to growth.</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar__number">2</div>
+      <div>
+        <div class="pillar__title">Protocol vs Medium</div>
+        <div class="pillar__text">Currency has two separable traits: the protocol (informational unit -- "dollar") and the medium (physical substrate -- paper, electronic, blockchain). Inflation is a protocol parameter, not a medium property.</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar__number">3</div>
+      <div>
+        <div class="pillar__title">Winner-Take-Most Networks</div>
+        <div class="pillar__text">Currency networks exhibit strong network effects. The dominant protocol attracts more users, which makes it more useful. 95% of international trade uses fewer than 10 currencies. Average protocol lifespan: 27 years.</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar__number">4</div>
+      <div>
+        <div class="pillar__title">The Goldilocks Equation</div>
+        <div class="pillar__text">The flow-maximising inflation rate equals real growth plus a small buffer: &pi;* &asymp; g + &epsilon;. For developed economies with g &asymp; 2%, this yields &pi;* &asymp; 2-2.5%. The accidental target was right all along.</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar__number">5</div>
+      <div>
+        <div class="pillar__title">Zero Intrinsic Value Wins</div>
+        <div class="pillar__text">The best money has no value in itself. Gold, cattle, and shells failed as currencies because their intrinsic value pulled tokens out of circulation. Fiat money's "worthlessness" is its greatest design feature.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contents -->
+<div class="container" id="contents">
+  <div class="section-label">Contents</div>
+</div>
+
+<div class="container">
+  <div class="parts-grid">
+    <div class="part-card">
+      <div class="part-card__number">Part I</div>
+      <div class="part-card__title">The Nature of Money</div>
+      <div class="part-card__desc">What economies are, why everything is a potential currency, the three states of a currency protocol, and the separability of protocol from medium.</div>
+      <div class="part-card__chapters">Chapters 1-4 &middot; 21 graphics &middot; ~35 min read</div>
+    </div>
+    <div class="part-card">
+      <div class="part-card__number">Part II</div>
+      <div class="part-card__title">The Dimensions of Currency</div>
+      <div class="part-card__desc">Ten dimensions that determine fitness, why zero intrinsic value is a feature not a flaw, and the electronic optimum.</div>
+      <div class="part-card__chapters">Chapters 5-6 &middot; 7 graphics &middot; ~15 min read</div>
+    </div>
+    <div class="part-card">
+      <div class="part-card__number">Part III</div>
+      <div class="part-card__title">When Protocols Die</div>
+      <div class="part-card__desc">Winner-take-most dynamics, hyperinflation case studies (Weimar, Zimbabwe, Venezuela, Hungary), the 27-year lifespan, and the dollarisation paradox.</div>
+      <div class="part-card__chapters">Chapters 7-10 &middot; 16 graphics &middot; ~30 min read</div>
+    </div>
+    <div class="part-card">
+      <div class="part-card__number">Part IV</div>
+      <div class="part-card__title">The Goldilocks Rate</div>
+      <div class="part-card__desc">How a TV interview became global policy, the mathematics of stability, and why 2% wins against both 0% and 4%.</div>
+      <div class="part-card__chapters">Chapters 11-13 &middot; 11 graphics &middot; ~25 min read</div>
+    </div>
+    <div class="part-card">
+      <div class="part-card__number">Part V</div>
+      <div class="part-card__title">Implications and Futures</div>
+      <div class="part-card__desc">Bitcoin's design error, stablecoin growth, CBDCs, and three scenarios for what comes after: AI acceleration, demographic decline, and climate disruption.</div>
+      <div class="part-card__chapters">Chapters 14-15 &middot; 5 graphics &middot; ~15 min read</div>
+    </div>
+  </div>
+</div>
+
+<!-- Endorsements — minimal, no cards -->
+<div class="container" id="praise">
+  <div class="blurbs">
+    <div class="section-label">What Readers Are Saying</div>
+    <div class="blurbs__grid">
+      <div class="blurb">
+        <div class="blurb__text">"A genuinely original framework. No other book answers 'Why 2%?' this way -- connecting the history of money to the specific number that governs modern monetary policy."</div>
+        <div class="blurb__author">-- Reader Review</div>
+      </div>
+      <div class="blurb">
+        <div class="blurb__text">"The three-state framework (asset, currency, wasting) is immediately intuitive. Once you see it, you can't unsee it. This is how money works."</div>
+        <div class="blurb__author">-- Reader Review</div>
+      </div>
+      <div class="blurb">
+        <div class="blurb__text">"The best single explanation of why Bitcoin fails as a currency. Not because of the technology -- the blockchain is excellent -- but because the protocol guarantees deflation."</div>
+        <div class="blurb__author">-- Reader Review</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Graphics Gallery -->
+<div class="container container--wide graphics-section" id="graphics">
+  <div class="section-label">60 Interactive Graphics</div>
+  <div class="graphics-filters" role="group" aria-label="Filter graphics">
+    <button class="filter-btn active" data-filter="all">All (60)</button>
+    <button class="filter-btn" data-filter="part-1">Part I (21)</button>
+    <button class="filter-btn" data-filter="part-2">Part II (7)</button>
+    <button class="filter-btn" data-filter="part-3">Part III (16)</button>
+    <button class="filter-btn" data-filter="part-4">Part IV (11)</button>
+    <button class="filter-btn" data-filter="part-5">Part V (5)</button>
+  </div>
+  <div class="graphics-grid" id="graphicsGrid">
+    <!-- Part I -->
+    <a class="graphic-card" href="assets/graphics/01_atomic_transaction.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 1.1</div><div class="graphic-card__title">The Atomic Transaction</div><div class="graphic-card__part">Part I -- Ch 1</div></a>
+    <a class="graphic-card" href="assets/graphics/02_transaction_to_flow.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 1.2</div><div class="graphic-card__title">Transaction to Flow</div><div class="graphic-card__part">Part I -- Ch 1</div></a>
+    <a class="graphic-card" href="assets/graphics/03_gdp_understates_flow.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 1.3</div><div class="graphic-card__title">GDP Understates Flow</div><div class="graphic-card__part">Part I -- Ch 1</div></a>
+    <a class="graphic-card" href="assets/graphics/04_velocity_of_money.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 1.4</div><div class="graphic-card__title">Velocity of Money</div><div class="graphic-card__part">Part I -- Ch 1</div></a>
+    <a class="graphic-card" href="assets/graphics/05_four_conditions.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 2.1</div><div class="graphic-card__title">Four Conditions</div><div class="graphic-card__part">Part I -- Ch 1</div></a>
+    <a class="graphic-card" href="assets/graphics/06_coerced_flow_spectrum.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 2.2</div><div class="graphic-card__title">Coerced Flow Spectrum</div><div class="graphic-card__part">Part I -- Ch 1</div></a>
+    <a class="graphic-card" href="assets/graphics/07_debt_not_barter.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 2.3</div><div class="graphic-card__title">Debt, Not Barter</div><div class="graphic-card__part">Part I -- Ch 2</div></a>
+    <a class="graphic-card" href="assets/graphics/08_currency_timeline.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 2.4</div><div class="graphic-card__title">Currency Timeline</div><div class="graphic-card__part">Part I -- Ch 2</div></a>
+    <a class="graphic-card" href="assets/graphics/09_cowrie_network.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 2.5</div><div class="graphic-card__title">Cowrie Network</div><div class="graphic-card__part">Part I -- Ch 2</div></a>
+    <a class="graphic-card" href="assets/graphics/10_debasement_cycle.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 3.1</div><div class="graphic-card__title">Debasement Cycle</div><div class="graphic-card__part">Part I -- Ch 3</div></a>
+    <a class="graphic-card" href="assets/graphics/11_electronic_optimum.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 3.2</div><div class="graphic-card__title">Electronic Optimum</div><div class="graphic-card__part">Part I -- Ch 3</div></a>
+    <a class="graphic-card" href="assets/graphics/12_three_states.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 3.3</div><div class="graphic-card__title">Three States</div><div class="graphic-card__part">Part I -- Ch 3</div></a>
+    <a class="graphic-card" href="assets/graphics/13_gold_standard_deflation.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 3.4</div><div class="graphic-card__title">Gold Standard Deflation</div><div class="graphic-card__part">Part I -- Ch 3</div></a>
+    <a class="graphic-card" href="assets/graphics/14_japan_lost_decades.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 3.5</div><div class="graphic-card__title">Japan's Lost Decades</div><div class="graphic-card__part">Part I -- Ch 3</div></a>
+    <a class="graphic-card" href="assets/graphics/15_bitcoin_asset_state.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 3.6</div><div class="graphic-card__title">Bitcoin Asset State</div><div class="graphic-card__part">Part I -- Ch 3</div></a>
+    <a class="graphic-card" href="assets/graphics/16_state_transition_map.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 3.7</div><div class="graphic-card__title">State Transition Map</div><div class="graphic-card__part">Part I -- Ch 3</div></a>
+    <a class="graphic-card" href="assets/graphics/17_protocol_vs_medium.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 4.1</div><div class="graphic-card__title">Protocol vs Medium</div><div class="graphic-card__part">Part I -- Ch 4</div></a>
+    <a class="graphic-card" href="assets/graphics/18_same_medium_diff_protocols.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 4.2</div><div class="graphic-card__title">Same Medium, Different Protocols</div><div class="graphic-card__part">Part I -- Ch 4</div></a>
+    <a class="graphic-card" href="assets/graphics/19_british_pound_timeline.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 4.3</div><div class="graphic-card__title">British Pound Timeline</div><div class="graphic-card__part">Part I -- Ch 4</div></a>
+    <a class="graphic-card" href="assets/graphics/20_media_scorecard.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 4.4</div><div class="graphic-card__title">Media Scorecard</div><div class="graphic-card__part">Part I -- Ch 4</div></a>
+    <a class="graphic-card" href="assets/graphics/21_constraint_chain.html" target="_blank" data-part="part-1"><div class="graphic-card__number">Fig 4.5</div><div class="graphic-card__title">Constraint Chain</div><div class="graphic-card__part">Part I -- Ch 4</div></a>
+    <!-- Part II -->
+    <a class="graphic-card" href="assets/graphics/22_ten_dimensions.html" target="_blank" data-part="part-2"><div class="graphic-card__number">Fig 5.1</div><div class="graphic-card__title">Ten Dimensions</div><div class="graphic-card__part">Part II -- Ch 5</div></a>
+    <a class="graphic-card" href="assets/graphics/23_full_heatmap.html" target="_blank" data-part="part-2"><div class="graphic-card__number">Fig 5.2</div><div class="graphic-card__title">Full Heatmap</div><div class="graphic-card__part">Part II -- Ch 5</div></a>
+    <a class="graphic-card" href="assets/graphics/24_fitness_over_time.html" target="_blank" data-part="part-2"><div class="graphic-card__number">Fig 5.3</div><div class="graphic-card__title">Fitness Over Time</div><div class="graphic-card__part">Part II -- Ch 5</div></a>
+    <a class="graphic-card" href="assets/graphics/25_electronic_optimum_radar.html" target="_blank" data-part="part-2"><div class="graphic-card__number">Fig 5.4</div><div class="graphic-card__title">Electronic Optimum Radar</div><div class="graphic-card__part">Part II -- Ch 5</div></a>
+    <a class="graphic-card" href="assets/graphics/26_inverse_law.html" target="_blank" data-part="part-2"><div class="graphic-card__number">Fig 6.1</div><div class="graphic-card__title">Inverse Law</div><div class="graphic-card__part">Part II -- Ch 6</div></a>
+    <a class="graphic-card" href="assets/graphics/27_greshams_law.html" target="_blank" data-part="part-2"><div class="graphic-card__number">Fig 6.2</div><div class="graphic-card__title">Gresham's Law</div><div class="graphic-card__part">Part II -- Ch 6</div></a>
+    <a class="graphic-card" href="assets/graphics/28_dollar_paradox.html" target="_blank" data-part="part-2"><div class="graphic-card__number">Fig 6.3</div><div class="graphic-card__title">Dollar Paradox</div><div class="graphic-card__part">Part II -- Ch 6</div></a>
+    <!-- Part III -->
+    <a class="graphic-card" href="assets/graphics/29_winner_take_most.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 7.1</div><div class="graphic-card__title">Winner Take Most</div><div class="graphic-card__part">Part III -- Ch 7</div></a>
+    <a class="graphic-card" href="assets/graphics/30_value_per_node.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 7.2</div><div class="graphic-card__title">Value Per Node</div><div class="graphic-card__part">Part III -- Ch 7</div></a>
+    <a class="graphic-card" href="assets/graphics/31_network_flywheel.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 7.3</div><div class="graphic-card__title">Network Flywheel</div><div class="graphic-card__part">Part III -- Ch 7</div></a>
+    <a class="graphic-card" href="assets/graphics/32_five_step_pattern.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 7.4</div><div class="graphic-card__title">Five-Step Pattern</div><div class="graphic-card__part">Part III -- Ch 7</div></a>
+    <a class="graphic-card" href="assets/graphics/33_weimar.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 8.1</div><div class="graphic-card__title">Weimar</div><div class="graphic-card__part">Part III -- Ch 8</div></a>
+    <a class="graphic-card" href="assets/graphics/34_zimbabwe.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 8.2</div><div class="graphic-card__title">Zimbabwe</div><div class="graphic-card__part">Part III -- Ch 8</div></a>
+    <a class="graphic-card" href="assets/graphics/35_venezuela.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 8.3</div><div class="graphic-card__title">Venezuela</div><div class="graphic-card__part">Part III -- Ch 8</div></a>
+    <a class="graphic-card" href="assets/graphics/36_hungary.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 8.4</div><div class="graphic-card__title">Hungary</div><div class="graphic-card__part">Part III -- Ch 8</div></a>
+    <a class="graphic-card" href="assets/graphics/37_five_cases_table.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 8.5</div><div class="graphic-card__title">Five Cases Table</div><div class="graphic-card__part">Part III -- Ch 8</div></a>
+    <a class="graphic-card" href="assets/graphics/38_lifespan_histogram.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 9.1</div><div class="graphic-card__title">Lifespan Histogram</div><div class="graphic-card__part">Part III -- Ch 9</div></a>
+    <a class="graphic-card" href="assets/graphics/39_how_protocols_die.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 9.2</div><div class="graphic-card__title">How Protocols Die</div><div class="graphic-card__part">Part III -- Ch 9</div></a>
+    <a class="graphic-card" href="assets/graphics/40_survival_curve.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 9.3</div><div class="graphic-card__title">Survival Curve</div><div class="graphic-card__part">Part III -- Ch 9</div></a>
+    <a class="graphic-card" href="assets/graphics/41_survivors.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 9.4</div><div class="graphic-card__title">Survivors</div><div class="graphic-card__part">Part III -- Ch 9</div></a>
+    <a class="graphic-card" href="assets/graphics/42_three_paths.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 10.1</div><div class="graphic-card__title">Three Paths</div><div class="graphic-card__part">Part III -- Ch 10</div></a>
+    <a class="graphic-card" href="assets/graphics/43_dollarised_world.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 10.2</div><div class="graphic-card__title">Dollarised World</div><div class="graphic-card__part">Part III -- Ch 10</div></a>
+    <a class="graphic-card" href="assets/graphics/44_dollarisation_paradox.html" target="_blank" data-part="part-3"><div class="graphic-card__number">Fig 10.3</div><div class="graphic-card__title">Dollarisation Paradox</div><div class="graphic-card__part">Part III -- Ch 10</div></a>
+    <!-- Part IV -->
+    <a class="graphic-card" href="assets/graphics/45_how_2pct_global.html" target="_blank" data-part="part-4"><div class="graphic-card__number">Fig 11.1</div><div class="graphic-card__title">How 2% Went Global</div><div class="graphic-card__part">Part IV -- Ch 11</div></a>
+    <a class="graphic-card" href="assets/graphics/46_global_targets.html" target="_blank" data-part="part-4"><div class="graphic-card__number">Fig 11.2</div><div class="graphic-card__title">Global Targets</div><div class="graphic-card__part">Part IV -- Ch 11</div></a>
+    <a class="graphic-card" href="assets/graphics/47_three_arguments.html" target="_blank" data-part="part-4"><div class="graphic-card__number">Fig 11.3</div><div class="graphic-card__title">Three Arguments</div><div class="graphic-card__part">Part IV -- Ch 11</div></a>
+    <a class="graphic-card" href="assets/graphics/48_network_equation.html" target="_blank" data-part="part-4"><div class="graphic-card__number">Fig 12.1</div><div class="graphic-card__title">Network Equation</div><div class="graphic-card__part">Part IV -- Ch 12</div></a>
+    <a class="graphic-card" href="assets/graphics/49_flow_curve.html" target="_blank" data-part="part-4"><div class="graphic-card__number">Fig 12.2</div><div class="graphic-card__title">Flow Curve</div><div class="graphic-card__part">Part IV -- Ch 12</div></a>
+    <a class="graphic-card" href="assets/graphics/50_agent_simulation.html" target="_blank" data-part="part-4"><div class="graphic-card__number">Fig 12.3</div><div class="graphic-card__title">Agent Simulation</div><div class="graphic-card__part">Part IV -- Ch 12</div></a>
+    <a class="graphic-card" href="assets/graphics/51_asymmetry.html" target="_blank" data-part="part-4"><div class="graphic-card__number">Fig 12.4</div><div class="graphic-card__title">Asymmetry</div><div class="graphic-card__part">Part IV -- Ch 12</div></a>
+    <a class="graphic-card" href="assets/graphics/52_deflationary_spiral.html" target="_blank" data-part="part-4"><div class="graphic-card__number">Fig 13.1</div><div class="graphic-card__title">Deflationary Spiral</div><div class="graphic-card__part">Part IV -- Ch 13</div></a>
+    <a class="graphic-card" href="assets/graphics/53_regimes_vs_growth.html" target="_blank" data-part="part-4"><div class="graphic-card__number">Fig 13.2</div><div class="graphic-card__title">Regimes vs Growth</div><div class="graphic-card__part">Part IV -- Ch 13</div></a>
+    <a class="graphic-card" href="assets/graphics/54_holding_cost.html" target="_blank" data-part="part-4"><div class="graphic-card__number">Fig 13.3</div><div class="graphic-card__title">Holding Cost</div><div class="graphic-card__part">Part IV -- Ch 13</div></a>
+    <a class="graphic-card" href="assets/graphics/55_goldilocks_zone.html" target="_blank" data-part="part-4"><div class="graphic-card__number">Fig 13.4</div><div class="graphic-card__title">Goldilocks Zone</div><div class="graphic-card__part">Part IV -- Ch 13</div></a>
+    <a class="graphic-card" href="assets/graphics/56_grand_timeline.html" target="_blank" data-part="part-4"><div class="graphic-card__number">Fig 13.5</div><div class="graphic-card__title">Grand Timeline</div><div class="graphic-card__part">Part IV -- Ch 13</div></a>
+    <!-- Part V -->
+    <a class="graphic-card" href="assets/graphics/57_fixed_vs_adaptive.html" target="_blank" data-part="part-5"><div class="graphic-card__number">Fig 14.1</div><div class="graphic-card__title">Fixed vs Adaptive</div><div class="graphic-card__part">Part V -- Ch 14</div></a>
+    <a class="graphic-card" href="assets/graphics/58_stablecoin_growth.html" target="_blank" data-part="part-5"><div class="graphic-card__number">Fig 14.2</div><div class="graphic-card__title">Stablecoin Growth</div><div class="graphic-card__part">Part V -- Ch 14</div></a>
+    <a class="graphic-card" href="assets/graphics/59_three_scenarios.html" target="_blank" data-part="part-5"><div class="graphic-card__number">Fig 15.1</div><div class="graphic-card__title">Three Scenarios</div><div class="graphic-card__part">Part V -- Ch 15</div></a>
+    <a class="graphic-card" href="assets/graphics/60_cbdc_status.html" target="_blank" data-part="part-5"><div class="graphic-card__number">Fig 15.2</div><div class="graphic-card__title">CBDC Status</div><div class="graphic-card__part">Part V -- Ch 15</div></a>
+  </div>
+</div>
+
+<!-- Author bio — simple text -->
+<section class="author-section" id="author">
+  <div class="author__inner">
+    <div class="author__label">About the Author</div>
+    <div class="author__name">Nick Gogerty</div>
+    <div class="author__bio">
+      Nick Gogerty is a systems thinker working at the intersection of network economics, monetary theory, and technology. His Network Capital framework (SSRN 3281845) analyses 95 currency protocols serving 6 billion people. His work applies complexity science and agent-based modeling to questions that traditional economics treats as settled -- including the question at the heart of this book: why do so many countries target 2% inflation?
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<div class="container">
+  <div class="newsletter" id="newsletter">
+    <div class="newsletter__label">Stay Updated</div>
+    <div class="newsletter__title">Get notified when new chapters or graphics are published</div>
+    <div class="newsletter__desc">No spam. One email when there's something worth reading.</div>
+    <form class="newsletter__form" onsubmit="event.preventDefault(); showToast('Thanks! You will be notified of updates.');">
+      <input class="newsletter__input" type="email" placeholder="your@email.com" aria-label="Email address" required>
+      <button class="newsletter__button" type="submit">Notify Me</button>
+    </form>
+  </div>
+</div>
+
+<!-- CC License -->
+<div class="container" style="margin-top: var(--space-xl);">
+  <div class="cc-license">
+    <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" style="border:none;">
+      <img src="https://licensebuttons.net/l/by-nc/4.0/88x31.png" alt="CC BY-NC 4.0" width="88" height="31">
+    </a>
+    <div class="cc-license__text">
+      <strong>Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)</strong>
+      This work -- text, graphics, and interactive visualisations -- is licensed under
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>.
+      Free to share, adapt, and build upon for non-commercial, academic, and educational purposes with attribution.
+      <br><br>
+      <strong>Attribution:</strong> Gogerty, N. (2026). <em>The Goldilocks Rate.</em>
+      <a href="https://nickgogerty.github.io/the-goldilocks-rate/" target="_blank" rel="noopener noreferrer">nickgogerty.github.io/the-goldilocks-rate</a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- Footer — minimal, single line -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer__inner">
+    <span>&copy; 2026 Nick Gogerty</span>
+    <span class="footer__sep">&middot;</span>
+    <a href="book_v2.html">Read the Book</a>
+    <span class="footer__sep">&middot;</span>
+    <a href="https://github.com/nickgogerty/the-goldilocks-rate" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <span class="footer__sep">&middot;</span>
+    <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3281845" target="_blank" rel="noopener noreferrer">SSRN Paper</a>
+    <span class="footer__sep">&middot;</span>
+    <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  // Toast
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('visible');
+    setTimeout(function(){ t.classList.remove('visible'); }, 2500);
+  }
+  window.showToast = showToast;
+
+  // Dark mode toggle
+  var darkBtn = document.getElementById('darkToggle');
+  var saved = localStorage.getItem('goldilocks-theme');
+  if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    darkBtn.textContent = 'Light';
+  }
+  darkBtn.addEventListener('click', function() {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('goldilocks-theme', 'light');
+      darkBtn.textContent = 'Dark';
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('goldilocks-theme', 'dark');
+      darkBtn.textContent = 'Light';
+    }
+  });
+
+  // Hamburger
+  var hamburger = document.getElementById('hamburger');
+  var nav = document.getElementById('siteNav');
+  hamburger.addEventListener('click', function() {
+    var expanded = nav.classList.toggle('active');
+    hamburger.setAttribute('aria-expanded', expanded);
+  });
+
+  // Graphics filter
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('.graphic-card');
+  filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      filterBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var filter = btn.getAttribute('data-filter');
+      cards.forEach(function(card) {
+        if (filter === 'all' || card.getAttribute('data-part') === filter) {
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

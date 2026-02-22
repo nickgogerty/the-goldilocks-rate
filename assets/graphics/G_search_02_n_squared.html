@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 2.2 — Search Cost Explosion</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  svg { width: 100%; height: auto; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; max-width: 620px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  svg circle:hover, svg rect:hover { opacity: 1 !important; cursor: pointer; }
+  svg circle { transition: opacity 0.2s ease; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px !important; }
+    .subtitle { font-size: 12px !important; }
+    body { padding: 20px 12px !important; }
+    .caption { font-size: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 2.2 · Chapter 2</div>
+  <h1>Search Cost Explosion: N&#xB2; vs N</h1>
+  <p class="subtitle">Barter search pairs grow as N(N&#x2212;1)/2 — quadratic. Currency links grow as N — linear. This is the fundamental scaling argument for why currency is not optional but inevitable.</p>
+
+  <svg viewBox="0 0 700 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line chart comparing N-squared barter pairs growth vs linear currency links growth">
+    <rect width="700" height="430" fill="#fafaf8"/>
+
+    <!-- Y-axis -->
+    <line x1="80" y1="30" x2="80" y2="320" stroke="#1a1a2e" stroke-width="0.5"/>
+    <text x="25" y="175" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" transform="rotate(-90, 25, 175)" text-anchor="middle">Search interfaces required</text>
+
+    <!-- Y-axis tick labels -->
+    <text x="72" y="323" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" text-anchor="end">0</text>
+    <text x="72" y="248" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" text-anchor="end">1,000</text>
+    <text x="72" y="175" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" text-anchor="end">2,000</text>
+    <text x="72" y="103" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" text-anchor="end">3,000</text>
+    <text x="72" y="38" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" text-anchor="end">5,000</text>
+
+    <!-- Gridlines -->
+    <line x1="80" y1="248" x2="640" y2="248" stroke="#e8e8e6" stroke-width="0.5"/>
+    <line x1="80" y1="175" x2="640" y2="175" stroke="#e8e8e6" stroke-width="0.5"/>
+    <line x1="80" y1="103" x2="640" y2="103" stroke="#e8e8e6" stroke-width="0.5"/>
+
+    <!-- X-axis -->
+    <line x1="80" y1="320" x2="640" y2="320" stroke="#1a1a2e" stroke-width="0.5"/>
+    <text x="360" y="355" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Number of actors (N)</text>
+
+    <!-- X-axis labels -->
+    <text x="80" y="338" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">0</text>
+    <text x="192" y="338" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">20</text>
+    <text x="304" y="338" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">40</text>
+    <text x="416" y="338" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">60</text>
+    <text x="528" y="338" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">80</text>
+    <text x="640" y="338" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">100</text>
+
+    <!-- N^2 curve (barter) -->
+    <path d="M80,320 L108,319 L136,316 L164,311 L192,304 L220,295 L248,284 L276,271 L304,256 L332,239 L360,220 L388,199 L416,176 L444,151 L472,124 L500,95 L528,64 L556,31" fill="none" stroke="#E3120B" stroke-width="2.5"/>
+
+    <!-- N curve (currency) -->
+    <path d="M80,320 L640,314" fill="none" stroke="#1a6b3a" stroke-width="2.5"/>
+
+    <!-- Direct labels (no legend needed) -->
+    <text x="565" y="28" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#E3120B">N(N&#x2212;1)/2</text>
+    <text x="565" y="44" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Barter pairs</text>
+
+    <text x="565" y="305" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a6b3a">N</text>
+    <text x="565" y="320" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Currency links</text>
+
+    <!-- Vertical annotation at N=100 -->
+    <line x1="556" y1="31" x2="556" y2="314" stroke="#6b6b73" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+    <!-- Annotation box -->
+    <rect x="360" y="75" width="170" height="55" fill="#fafaf8" stroke="#E3120B" stroke-width="1" rx="3"/>
+    <text x="445" y="93" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">At 100 actors:</text>
+    <text x="445" y="110" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#E3120B">4,950 barter pairs</text>
+    <text x="445" y="124" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#1a6b3a">100 currency links</text>
+
+    <!-- Bottom insight -->
+    <rect x="100" y="375" width="500" height="38" fill="none" stroke="#E3120B" stroke-width="1.5" rx="4"/>
+    <text x="350" y="398" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-style="italic" fill="#E3120B">49.5 : 1 compression ratio. Currency is not convenient — it is <tspan font-weight="600">necessary</tspan>.</text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> The signature graphic of the search function argument. In a barter economy of 100 people, every potential trade requires a unique bilateral search — 4,950 possible pairs. Introduce a single shared currency and you need only 100 links. At a million people, the ratio is 500,000 : 1. Currency does not merely reduce friction; it transforms an intractable combinatorial problem into a trivial one.</p>
+</div>
+<script>
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
+</body>
+</html>

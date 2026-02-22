@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig C.1 — Currency to Credit Evolution</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  svg { width: 100%; height: auto; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; max-width: 620px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  svg rect:hover { opacity: 1 !important; cursor: pointer; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px !important; }
+    .subtitle { font-size: 12px !important; }
+    body { padding: 20px 12px !important; }
+    .caption { font-size: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure C.1 · Credit Chapter</div>
+  <h1>Currency-to-Credit Evolution</h1>
+  <p class="subtitle">Currency evolves from high-redemption commodities to zero-redemption fiat. Credit emerges when network belief in future flow is strong enough to trade against — the temporal extension of the search function.</p>
+
+  <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Evolution timeline from barter through commodity money, fiat, credit, to derivatives">
+    <rect width="700" height="340" fill="#fafaf8"/>
+
+    <defs>
+      <marker id="arrowFw" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#d0d0ce"/>
+      </marker>
+      <linearGradient id="redemptionGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#E3120B"/>
+        <stop offset="50%" stop-color="#3a5a8c"/>
+        <stop offset="100%" stop-color="#1a6b3a"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Five stages -->
+    <rect x="20" y="30" width="115" height="85" rx="5" fill="#fafaf8" stroke="#E3120B" stroke-width="1"/>
+    <text x="77" y="55" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#E3120B">Barter</text>
+    <text x="77" y="72" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">Direct exchange</text>
+    <text x="77" y="88" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">No protocol</text>
+    <text x="77" y="104" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#E3120B" font-style="italic">High search cost</text>
+
+    <line x1="140" y1="72" x2="155" y2="72" stroke="#d0d0ce" stroke-width="1" marker-end="url(#arrowFw)"/>
+
+    <rect x="160" y="30" width="115" height="85" rx="5" fill="#fafaf8" stroke="#A37B00" stroke-width="1"/>
+    <text x="217" y="55" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#A37B00">Commodity $</text>
+    <text x="217" y="72" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">Gold, silver, cattle</text>
+    <text x="217" y="88" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">Redemption > 0</text>
+    <text x="217" y="104" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#A37B00" font-style="italic">Intrinsic value matters</text>
+
+    <line x1="280" y1="72" x2="295" y2="72" stroke="#d0d0ce" stroke-width="1" marker-end="url(#arrowFw)"/>
+
+    <rect x="300" y="30" width="115" height="85" rx="5" fill="#fafaf8" stroke="#3a5a8c" stroke-width="1"/>
+    <text x="357" y="55" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#3a5a8c">Fiat $</text>
+    <text x="357" y="72" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">Paper, electronic</text>
+    <text x="357" y="88" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">Redemption = 0</text>
+    <text x="357" y="104" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#3a5a8c" font-style="italic">100% network belief</text>
+
+    <line x1="420" y1="72" x2="435" y2="72" stroke="#d0d0ce" stroke-width="1" marker-end="url(#arrowFw)"/>
+
+    <rect x="440" y="30" width="115" height="85" rx="5" fill="#fafaf8" stroke="#1a6b3a" stroke-width="1.5"/>
+    <text x="497" y="55" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a6b3a">Credit</text>
+    <text x="497" y="72" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">Forward claim on flow</text>
+    <text x="497" y="88" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">M0 &#215; 9 = M2</text>
+    <text x="497" y="104" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#1a6b3a" font-style="italic">Temporal extension</text>
+
+    <line x1="560" y1="72" x2="575" y2="72" stroke="#d0d0ce" stroke-width="1" marker-end="url(#arrowFw)"/>
+
+    <rect x="580" y="30" width="100" height="85" rx="5" fill="#fafaf8" stroke="#6b3fa0" stroke-width="1"/>
+    <text x="630" y="55" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#6b3fa0">Derivatives</text>
+    <text x="630" y="72" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">Claims on claims</text>
+    <text x="630" y="88" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">~$600T notional</text>
+    <text x="630" y="104" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b3fa0" font-style="italic">Abstraction layer</text>
+
+    <!-- Redemption utility spectrum -->
+    <rect x="50" y="145" width="600" height="26" rx="3" fill="#f0f0ee"/>
+    <text x="60" y="162" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B">High redemption utility</text>
+    <text x="640" y="162" text-anchor="end" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#1a6b3a">Zero redemption, 100% network</text>
+
+    <!-- Gradient bar -->
+    <rect x="50" y="180" width="600" height="8" rx="4" fill="url(#redemptionGrad)"/>
+
+    <!-- Key transition annotation -->
+    <rect x="50" y="210" width="600" height="90" rx="4" fill="none" stroke="#1a6b3a" stroke-width="1" stroke-dasharray="5,3"/>
+    <text x="350" y="235" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a1a2e">The critical insight</text>
+    <text x="350" y="257" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">As redemption utility decays to zero, network information becomes 100% of value.</text>
+    <text x="350" y="277" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Credit emerges when this belief is strong enough to <tspan font-weight="600" fill="#1a6b3a">trade against future states</tspan>.</text>
+    <text x="350" y="293" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" fill="#6b6b73" font-style="italic">P = MAX[R, N + S] — as R &#8594; 0, network capital (N + S) dominates</text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> Credit is not a separate invention from currency — it is the natural extension of a mature currency protocol. Once a network's participants believe strongly enough in future acceptance and flow, they can trade claims on that future flow today. This is why stable currencies (low, predictable inflation) generate deep credit markets, while unstable currencies cannot sustain credit at all.</p>
+</div>
+<script>
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
+</body>
+</html>

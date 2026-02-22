@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 2.7 — Net Utility vs Inflation Rate</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 48px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .container { max-width: 740px; width: 100%; }
+  .fig-label { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #4a4a5a; line-height: 1.55; margin-bottom: 28px; max-width: 620px; }
+  svg { width: 100%; height: auto; }
+  svg text { -webkit-font-smoothing: antialiased; }
+  .caption { margin-top: 24px; font-size: 13px; color: #606068; line-height: 1.65; border-top: 1px solid #e0e0e0; padding-top: 16px; max-width: 620px; }
+  .caption strong { color: #1a1a2e; font-weight: 600; }
+
+  svg circle:hover, svg rect:hover { opacity: 1 !important; cursor: pointer; }
+  svg circle { transition: opacity 0.2s ease; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 20px !important; }
+    .subtitle { font-size: 13px !important; }
+    body { padding: 28px 16px !important; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 18px !important; }
+    .subtitle { font-size: 12px !important; }
+    body { padding: 20px 12px !important; }
+    .caption { font-size: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: white; }
+    svg { page-break-inside: avoid; max-width: 100%; }
+    .caption { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 2.7 · Chapter 2</div>
+  <h1>Net Utility vs Inflation Rate</h1>
+  <p class="subtitle">An inverted-U curve. Deflation kills flow through hoarding. High inflation kills trust through rejection. Peak net holder utility sits at approximately 2% — the rate at which the search function operates optimally.</p>
+
+  <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inverted-U curve showing net holder utility peaking at approximately 2% inflation">
+    <rect width="700" height="440" fill="#fafaf8"/>
+
+    <!-- Y-axis -->
+    <line x1="70" y1="30" x2="70" y2="330" stroke="#1a1a2e" stroke-width="0.5"/>
+    <text x="20" y="180" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" transform="rotate(-90, 20, 180)" text-anchor="middle">Net holder utility (search access &#x2212; holding cost)</text>
+
+    <!-- X-axis -->
+    <line x1="70" y1="330" x2="660" y2="330" stroke="#1a1a2e" stroke-width="0.5"/>
+    <text x="365" y="358" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Inflation rate &#x3C0; &#x2192;</text>
+
+    <!-- X-axis labels -->
+    <text x="100" y="348" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">&#x2212;4%</text>
+    <text x="175" y="348" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">&#x2212;2%</text>
+    <text x="250" y="348" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">0%</text>
+    <text x="330" y="348" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="600" fill="#E3120B">~2%</text>
+    <text x="420" y="348" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">5%</text>
+    <text x="510" y="348" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">10%</text>
+    <text x="600" y="348" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">20%+</text>
+
+    <!-- Goldilocks zone shading -->
+    <rect x="290" y="30" width="90" height="300" fill="#1a6b3a" opacity="0.05"/>
+    <text x="335" y="48" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#1a6b3a" letter-spacing="0.04em">GOLDILOCKS</text>
+
+    <!-- Deflation zone -->
+    <rect x="70" y="30" width="180" height="300" fill="#3a5a8c" opacity="0.03"/>
+    <text x="160" y="48" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#3a5a8c">DEFLATION</text>
+    <text x="160" y="60" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">Hoarding kills flow</text>
+
+    <!-- High inflation zone -->
+    <rect x="450" y="30" width="210" height="300" fill="#E3120B" opacity="0.02"/>
+    <text x="555" y="48" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B">HIGH INFLATION</text>
+    <text x="555" y="60" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">Rejection kills trust</text>
+
+    <!-- Zero line -->
+    <line x1="70" y1="260" x2="660" y2="260" stroke="#6b6b73" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <text x="660" y="255" text-anchor="end" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">Zero utility</text>
+
+    <!-- The inverted-U curve -->
+    <path d="M80,255 C100,240 130,200 170,155 C210,110 260,68 310,48 C340,40 360,42 385,58 C420,85 455,160 490,235 C510,275 540,298 580,310 C610,316 640,320 660,322" fill="none" stroke="#1a1a2e" stroke-width="2.5"/>
+
+    <!-- Peak marker -->
+    <circle cx="330" cy="42" r="5" fill="#E3120B"/>
+    <line x1="330" y1="47" x2="330" y2="330" stroke="#E3120B" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <text x="338" y="78" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">&#x3C0;* &#x2248; g + &#x3B5;</text>
+    <text x="338" y="94" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Net utility maximised</text>
+
+    <!-- Annotations -->
+    <text x="130" y="190" font-family="IBM Plex Sans" font-size="10.5" font-weight="500" fill="#3a5a8c">Gentle slope</text>
+    <text x="130" y="204" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Deflation slowly</text>
+    <text x="130" y="216" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">erodes utility</text>
+
+    <text x="460" y="180" font-family="IBM Plex Sans" font-size="10.5" font-weight="500" fill="#E3120B">Steep cliff</text>
+    <text x="460" y="194" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">High inflation</text>
+    <text x="460" y="206" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">destroys utility fast</text>
+
+    <!-- Bottom equation box -->
+    <rect x="120" y="375" width="460" height="50" fill="#1a1a2e" rx="5"/>
+    <text x="350" y="398" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="white">U(&#x3C0;) = NetworkAccess(&#x3C0;) &#x2212; HoldingCost(&#x3C0;)</text>
+    <text x="350" y="416" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#aaa">Search function utility minus depreciation cost. Maximum at &#x3C0; &#x2248; 2%.</text>
+  </svg>
+
+  <p class="caption"><strong>Key insight:</strong> This curve is the search function's contribution to the Flow Curve (Fig 12.1). It frames inflation not as a macroeconomic variable but as the holding cost of network access. At the peak, the search function operates at maximum efficiency: tokens flow freely enough to enable all trades, yet hold value well enough that network participants do not flee to alternatives.</p>
+</div>
+<script>
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(postHeight); }
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
+</body>
+</html>
