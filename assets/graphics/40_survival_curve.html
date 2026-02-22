@@ -92,5 +92,24 @@
 
   <p class="caption"><strong>Source:</strong> Stylised Kaplan-Meier from 95-currency dataset. The curve's shape mirrors biological survival curves: high infant mortality, declining hazard rate with age. This suggests that currency "fitness" is not fixed at birth but accumulates through network effects, institutional learning, and trust.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

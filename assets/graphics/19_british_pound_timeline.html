@@ -104,5 +104,24 @@
   
   <p class="caption"><strong>Key insight:</strong> The pound has survived five media transitions over 1,100 years. Each time, the physical substrate changed completely — but the protocol persisted. This proves the separation: the pound is not its coins, its notes, or its ledger entries. It is the shared belief system.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

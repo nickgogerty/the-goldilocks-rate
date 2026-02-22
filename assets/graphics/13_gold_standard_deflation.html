@@ -95,5 +95,24 @@
   
   <p class="caption"><strong>Source:</strong> Stylised from Bordo (1999), historical gold production estimates, and Maddison GDP series. The classical gold standard era (1870–1914) saw persistent deflationary episodes, punctuated by panics in 1873, 1893, and 1907 — all driven by insufficient money supply growth relative to real output.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

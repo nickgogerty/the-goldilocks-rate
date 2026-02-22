@@ -93,5 +93,24 @@
 
   <p class="caption"><strong>Key insight:</strong> Every long-lived currency has survived at least one existential crisis. The GBP survived Napoleonic inflation, two world wars, and a 1976 IMF bailout. The JPY survived post-WWII hyperinflation and 30 years of deflation. Survival is not about avoiding crises but about having the institutional capacity to recover from them.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

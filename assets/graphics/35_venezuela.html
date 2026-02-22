@@ -97,5 +97,24 @@
 
   <p class="caption"><strong>Source:</strong> IMF, World Bank, BCV estimates (official statistics became unreliable after 2015). Venezuela illustrates a modern variant: the trigger was not war but resource dependency. Oil funded 95% of export revenue and ~50% of government income. The five-step pattern operated identically.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

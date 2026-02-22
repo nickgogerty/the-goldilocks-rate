@@ -94,5 +94,24 @@
 
   <p class="caption"><strong>Source:</strong> Fisher (1933), Koo (2008). Japan is the canonical example: entering the spiral after the 1989 asset bubble, it experienced 33 years of near-zero growth and intermittent deflation. The spiral is self-reinforcing because falling prices increase the real return on cash, which reduces spending, which causes prices to fall further. The escape requires sustained inflation expectations — precisely what π* ≈ g + ε provides.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

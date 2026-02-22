@@ -111,5 +111,24 @@
   
   <p class="caption"><strong>Key insight:</strong> The flow curve is not symmetric. A 2% deviation toward deflation costs less flow than a 2% deviation toward excess inflation. But the right tail is catastrophic — once the wasting state begins, it self-reinforces. This asymmetry justifies the small upward buffer (ε) in π* ≈ g + ε.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

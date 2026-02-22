@@ -102,5 +102,24 @@
   
   <p class="caption"><strong>Source:</strong> Coinage Act of 1965 (Pub.L. 89–81). Pre-1965 quarters now trade for ~$4–6 based on silver content, 16–24× face value. This is not a historical curiosity — it is the laboratory proof that intrinsic value is a liability for currency. The ideal token has zero exit value.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

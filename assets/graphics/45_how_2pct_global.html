@@ -100,5 +100,24 @@
 
   <p class="caption"><strong>Source:</strong> Hammond (2012), IMF Annual Report on Exchange Arrangements. The 2% target was not discovered — it was adopted by imitation. This book argues the convergence was not accidental: 2% approximates the Goldilocks rate π* ≈ g + ε for developed economies with ~2% trend growth.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

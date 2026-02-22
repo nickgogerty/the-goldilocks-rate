@@ -106,5 +106,24 @@
   
   <p class="caption"><strong>Source:</strong> This relationship is visible in every monetary transition in history. Cattle (high intrinsic value) served tiny networks. The dollar bill (near-zero intrinsic value) serves a global one. Bitcoin's "digital gold" framing — emphasising store-of-value — is precisely why it functions as an asset, not a currency.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

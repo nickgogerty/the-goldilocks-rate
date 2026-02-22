@@ -81,5 +81,24 @@
 
   <p class="caption"><strong>Source:</strong> Analysis of 95 historical and current currencies. Note: monetary union (e.g., eurozone adoption) is a "positive death" — the protocol merges into a larger, more powerful network. Decolonisation deaths are largely symbolic: the new currency often inherits the old protocol's characteristics. Only hyperinflation and war represent true network failures.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

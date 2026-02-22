@@ -127,5 +127,24 @@
 
   <p class="caption"><strong>This is the full argument of the book.</strong> Currency is a network protocol. Networks need flow to survive. Flow is maximised when inflation equals real growth plus a small positive buffer. Central banks found this rate by trial and error over 35 years. This book explains why it works: it is the rate at which money is neither an asset (too valuable to spend) nor a wasting resource (too costly to hold). It is just right.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

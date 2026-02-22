@@ -106,5 +106,24 @@
 
   <p class="caption"><strong>Source:</strong> IMF, World Bank. Ecuador's experience is the clearest proof: GDP per capita rose from $1,300 (2000) to $6,400 (2023) after dollarisation. Panama has maintained USD since 1904 without a single currency crisis. Zimbabwe's cautionary relapse — reintroducing a local currency in 2019 — immediately reignited inflation, confirming that the protocol, not the economy, was the binding constraint.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

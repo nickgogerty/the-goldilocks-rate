@@ -101,5 +101,24 @@
 
   <p class="caption"><strong>Source:</strong> IMF, Central Bank websites, Hammond (2012). The clustering is the empirical fingerprint of π* ≈ g + ε. Advanced economies with ~2% trend growth target ~2%. Emerging markets with higher growth target higher rates. The relationship is not coincidental — it is the network equation at work.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

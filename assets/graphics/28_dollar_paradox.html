@@ -101,5 +101,24 @@
   
   <p class="caption"><strong>Source:</strong> BLS CPI data, BEA real GDP in chained 2017 dollars. The "dollar lost 98% of its value" meme is a category error: it confuses the store-of-value function (where the dollar deliberately underperforms) with the medium-of-exchange function (where it is the most successful protocol in history). The holding cost is the feature, not the bug.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

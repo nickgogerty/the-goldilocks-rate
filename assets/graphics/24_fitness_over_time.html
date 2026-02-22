@@ -115,5 +115,24 @@
   
   <p class="caption"><strong>Note:</strong> Metal scores slightly lower than shells because metal's weight is a portability disadvantage at scale, despite advantages in supply control and uniformity. The overall trend is unambiguous: each era brings net dimensional gain. The electronic jump (+10) is the largest in history.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

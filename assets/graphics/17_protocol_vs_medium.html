@@ -105,5 +105,24 @@
   
   <p class="caption"><strong>Key insight:</strong> Bitcoin and USDC run on the same technological substrate. One is permanently in the asset state; the other is in the currency state. The difference is entirely protocol-level: fixed supply vs. pegged supply. <em>The protocol determines the state; the medium is neutral.</em></p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

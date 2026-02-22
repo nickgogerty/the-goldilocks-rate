@@ -115,5 +115,24 @@
 
   <p class="caption"><strong>Source:</strong> IMF Annual Report on Exchange Arrangements and Exchange Restrictions (2023). Dollarisation is overwhelmingly a bottom-up phenomenon: populations adopt foreign currencies before governments formalise the switch. This confirms that currency networks are voluntary — people choose the protocol with the largest, most stable network.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

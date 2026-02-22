@@ -104,5 +104,24 @@
   
   <p class="caption"><strong>Source:</strong> Data reconstructed from numismatic analysis of surviving denarii. The debasement accelerated during the Crisis of the Third Century (235–284 AD) as military spending spiraled. Diocletian's reform (301 AD) attempted to restore confidence with new currency — the same pattern seen in modern hyperinflation resolutions.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

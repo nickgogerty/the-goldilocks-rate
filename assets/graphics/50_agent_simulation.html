@@ -92,5 +92,24 @@
 
   <p class="caption"><strong>Methodology:</strong> Agent-based simulation with rational agents choosing hold/spend based on expected holding cost (π − g). Agents update expectations adaptively. At π = 2% ≈ g + ε, agents transact at maximum rate because the holding cost is just slightly positive — enough to discourage hoarding but not enough to trigger flight. Results confirm the Flow Curve shape from Figure 12.1.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

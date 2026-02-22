@@ -238,6 +238,201 @@
     color: var(--color-ink-muted);
   }
 
+  /* Graphic embeds — full visibility, no iframe scroll */
+  .graphic-embed {
+    margin: var(--space-xl) calc(-1 * var(--space-xl));
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .graphic-embed iframe {
+    width: 100%;
+    min-height: 520px;
+    border: none;
+    display: block;
+    overflow: hidden;
+  }
+  .graphic-embed__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-sm) var(--space-md);
+    border-top: 1px solid var(--color-border-light);
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+  .graphic-embed__caption {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    color: var(--color-ink-muted);
+    flex: 1;
+    min-width: 0;
+  }
+  .graphic-embed__toolbar {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .graphic-btn {
+    font-family: var(--font-sans);
+    font-size: 0.67rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--color-ink-muted);
+    background: none;
+    border: 1px solid var(--color-border-light);
+    padding: 4px 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all var(--transition);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .graphic-btn:first-child { border-radius: 3px 0 0 3px; }
+  .graphic-btn:last-child { border-radius: 0 3px 3px 0; }
+  .graphic-btn:only-child { border-radius: 3px; }
+  .graphic-btn:hover {
+    color: var(--color-ink);
+    background: var(--color-bg-warm);
+    border-color: var(--color-border);
+  }
+  .graphic-btn.copied {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  /* Toast notification */
+  .graphic-toast {
+    position: fixed;
+    bottom: var(--space-xl);
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: white;
+    background: var(--color-ink);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: 4px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 10000;
+    pointer-events: none;
+  }
+  .graphic-toast.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Embed modal */
+  .embed-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26,26,46,0.6);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .embed-modal-overlay.active { display: flex; }
+  .embed-modal {
+    background: var(--color-surface);
+    border-radius: 4px;
+    padding: var(--space-xl);
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .embed-modal__title {
+    font-family: var(--font-sans);
+    font-size: 0.83rem;
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+  }
+  .embed-modal__code {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: var(--space-md);
+    width: 100%;
+    resize: vertical;
+    min-height: 80px;
+    color: var(--color-ink);
+    line-height: 1.5;
+  }
+  .embed-modal__actions {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    justify-content: flex-end;
+  }
+  .embed-modal__btn {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: var(--space-sm) var(--space-lg);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all var(--transition);
+  }
+  .embed-modal__btn:hover {
+    background: var(--color-bg-warm);
+  }
+  .embed-modal__btn--primary {
+    background: var(--color-ink);
+    color: white;
+    border-color: var(--color-ink);
+  }
+  .embed-modal__btn--primary:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  /* CC License banner */
+  .cc-license {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    padding: var(--space-lg) var(--space-xl);
+    margin: var(--space-2xl) 0 var(--space-xl);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-lg);
+  }
+  .cc-license__icon {
+    flex-shrink: 0;
+    width: 88px;
+    height: 31px;
+  }
+  .cc-license__text {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: var(--color-ink-light);
+    line-height: 1.6;
+  }
+  .cc-license__text a {
+    color: var(--color-ink);
+    border-bottom-color: var(--color-border);
+  }
+  .cc-license__text a:hover {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+  .cc-license__title {
+    font-weight: 600;
+    color: var(--color-ink);
+    display: block;
+    margin-bottom: var(--space-xs);
+  }
+
   @media (max-width: 768px) {
     .gh-nav { display: none; }
     .book-chapter-nav { flex-direction: column; }
@@ -246,6 +441,9 @@
     .back-to-top { bottom: var(--space-md); right: var(--space-md); }
     .book-title-page__title { font-size: 2rem; }
     .part-divider__title { font-size: 1.5rem; }
+    .graphic-embed { margin-left: calc(-1 * var(--space-lg)); margin-right: calc(-1 * var(--space-lg)); }
+    .graphic-embed__footer { flex-direction: column; align-items: flex-start; }
+    .cc-license { flex-direction: column; }
   }
 </style>
 </head>
@@ -378,7 +576,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/01_atomic_transaction.html" loading="lazy" title="Fig 1.1 &mdash; The Atomic Transaction"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 1.1 &mdash; The Atomic Transaction</span>
   </div>
 </div>
@@ -395,14 +593,14 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/02_transaction_to_flow.html" loading="lazy" title="Fig 1.2 &mdash; Transaction to Flow"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 1.2 &mdash; Transaction to Flow</span>
   </div>
 </div>
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/03_gdp_understates_flow.html" loading="lazy" title="Fig 1.3 &mdash; GDP Understates Flow"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 1.3 &mdash; GDP Understates Flow</span>
   </div>
 </div>
@@ -421,7 +619,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/04_velocity_of_money.html" loading="lazy" title="Fig 1.4 &mdash; Velocity of Money"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 1.4 &mdash; Velocity of Money</span>
   </div>
 </div>
@@ -454,7 +652,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/05_four_conditions.html" loading="lazy" title="Fig 2.1 &mdash; Four Conditions for Healthy Flow"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 2.1 &mdash; Four Conditions for Healthy Flow</span>
   </div>
 </div>
@@ -475,7 +673,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/06_coerced_flow_spectrum.html" loading="lazy" title="Fig 2.2 &mdash; Coerced Flow Spectrum"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 2.2 &mdash; Coerced Flow Spectrum</span>
   </div>
 </div>
@@ -514,7 +712,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/07_debt_not_barter.html" loading="lazy" title="Fig 2.3 &mdash; Debt, Not Barter"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 2.3 &mdash; Debt, Not Barter</span>
   </div>
 </div>
@@ -531,7 +729,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/08_currency_timeline.html" loading="lazy" title="Fig 2.4 &mdash; Currency Timeline"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 2.4 &mdash; Currency Timeline</span>
   </div>
 </div>
@@ -548,7 +746,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/09_cowrie_network.html" loading="lazy" title="Fig 2.5 &mdash; Cowrie Network"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 2.5 &mdash; Cowrie Network</span>
   </div>
 </div>
@@ -609,7 +807,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/12_three_states.html" loading="lazy" title="Fig 3.3 &mdash; Three States"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 3.3 &mdash; Three States</span>
   </div>
 </div>
@@ -624,7 +822,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/13_gold_standard_deflation.html" loading="lazy" title="Fig 3.4 &mdash; Gold Standard Deflation"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 3.4 &mdash; Gold Standard Deflation</span>
   </div>
 </div>
@@ -633,7 +831,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/14_japan_lost_decades.html" loading="lazy" title="Fig 3.5 &mdash; Japan's Lost Decades"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 3.5 &mdash; Japan's Lost Decades</span>
   </div>
 </div>
@@ -642,7 +840,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/15_bitcoin_asset_state.html" loading="lazy" title="Fig 3.6 &mdash; Bitcoin Asset State"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 3.6 &mdash; Bitcoin Asset State</span>
   </div>
 </div>
@@ -673,7 +871,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/10_debasement_cycle.html" loading="lazy" title="Fig 3.1 &mdash; Debasement Cycle"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 3.1 &mdash; Debasement Cycle</span>
   </div>
 </div>
@@ -729,14 +927,14 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/11_electronic_optimum.html" loading="lazy" title="Fig 3.2 &mdash; Electronic Optimum"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 3.2 &mdash; Electronic Optimum</span>
   </div>
 </div>
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/16_state_transition_map.html" loading="lazy" title="Fig 3.7 &mdash; State Transition Map"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 3.7 &mdash; State Transition Map</span>
   </div>
 </div>
@@ -769,7 +967,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/17_protocol_vs_medium.html" loading="lazy" title="Fig 4.1 &mdash; Protocol vs Medium"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 4.1 &mdash; Protocol vs Medium</span>
   </div>
 </div>
@@ -784,7 +982,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/18_same_medium_diff_protocols.html" loading="lazy" title="Fig 4.2 &mdash; Same Medium, Different Protocols"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 4.2 &mdash; Same Medium, Different Protocols</span>
   </div>
 </div>
@@ -832,7 +1030,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/19_british_pound_timeline.html" loading="lazy" title="Fig 4.3 &mdash; British Pound Timeline"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 4.3 &mdash; British Pound Timeline</span>
   </div>
 </div>
@@ -964,14 +1162,14 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/20_media_scorecard.html" loading="lazy" title="Fig 4.4 &mdash; Media Scorecard"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 4.4 &mdash; Media Scorecard</span>
   </div>
 </div>
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/21_constraint_chain.html" loading="lazy" title="Fig 4.5 &mdash; Constraint Chain"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 4.5 &mdash; Constraint Chain</span>
   </div>
 </div>
@@ -1007,7 +1205,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/22_ten_dimensions.html" loading="lazy" title="Fig 5.1 &mdash; Ten Dimensions"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 5.1 &mdash; Ten Dimensions</span>
   </div>
 </div>
@@ -1095,7 +1293,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/23_full_heatmap.html" loading="lazy" title="Fig 5.2 &mdash; Full Heatmap"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 5.2 &mdash; Full Heatmap</span>
   </div>
 </div>
@@ -1106,14 +1304,14 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/24_fitness_over_time.html" loading="lazy" title="Fig 5.3 &mdash; Fitness Over Time"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 5.3 &mdash; Fitness Over Time</span>
   </div>
 </div>
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/25_electronic_optimum_radar.html" loading="lazy" title="Fig 5.4 &mdash; Electronic Optimum Radar"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 5.4 &mdash; Electronic Optimum Radar</span>
   </div>
 </div>
@@ -1140,7 +1338,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/26_inverse_law.html" loading="lazy" title="Fig 6.1 &mdash; Inverse Law"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 6.1 &mdash; Inverse Law</span>
   </div>
 </div>
@@ -1155,7 +1353,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/27_greshams_law.html" loading="lazy" title="Fig 6.2 &mdash; Gresham's Law"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 6.2 &mdash; Gresham's Law</span>
   </div>
 </div>
@@ -1170,7 +1368,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/28_dollar_paradox.html" loading="lazy" title="Fig 6.3 &mdash; Dollar Paradox"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 6.3 &mdash; Dollar Paradox</span>
   </div>
 </div>
@@ -1216,14 +1414,14 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/29_winner_take_most.html" loading="lazy" title="Fig 7.1 &mdash; Winner Take Most"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 7.1 &mdash; Winner Take Most</span>
   </div>
 </div>
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/30_value_per_node.html" loading="lazy" title="Fig 7.2 &mdash; Value Per Node"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 7.2 &mdash; Value Per Node</span>
   </div>
 </div>
@@ -1248,14 +1446,14 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/31_network_flywheel.html" loading="lazy" title="Fig 7.3 &mdash; Network Flywheel"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 7.3 &mdash; Network Flywheel</span>
   </div>
 </div>
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/32_five_step_pattern.html" loading="lazy" title="Fig 7.4 &mdash; Five-Step Pattern"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 7.4 &mdash; Five-Step Pattern</span>
   </div>
 </div>
@@ -1302,7 +1500,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/33_weimar.html" loading="lazy" title="Fig 8.1 &mdash; Weimar"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 8.1 &mdash; Weimar</span>
   </div>
 </div>
@@ -1317,7 +1515,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/34_zimbabwe.html" loading="lazy" title="Fig 8.2 &mdash; Zimbabwe"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 8.2 &mdash; Zimbabwe</span>
   </div>
 </div>
@@ -1334,7 +1532,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/35_venezuela.html" loading="lazy" title="Fig 8.3 &mdash; Venezuela"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 8.3 &mdash; Venezuela</span>
   </div>
 </div>
@@ -1349,7 +1547,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/36_hungary.html" loading="lazy" title="Fig 8.4 &mdash; Hungary"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 8.4 &mdash; Hungary</span>
   </div>
 </div>
@@ -1406,7 +1604,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/37_five_cases_table.html" loading="lazy" title="Fig 8.5 &mdash; Five Cases Table"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 8.5 &mdash; Five Cases Table</span>
   </div>
 </div>
@@ -1435,7 +1633,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/38_lifespan_histogram.html" loading="lazy" title="Fig 9.1 &mdash; Lifespan Histogram"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 9.1 &mdash; Lifespan Histogram</span>
   </div>
 </div>
@@ -1454,7 +1652,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/39_how_protocols_die.html" loading="lazy" title="Fig 9.2 &mdash; How Protocols Die"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 9.2 &mdash; How Protocols Die</span>
   </div>
 </div>
@@ -1469,14 +1667,14 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/40_survival_curve.html" loading="lazy" title="Fig 9.3 &mdash; Survival Curve"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 9.3 &mdash; Survival Curve</span>
   </div>
 </div>
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/41_survivors.html" loading="lazy" title="Fig 9.4 &mdash; Survivors"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 9.4 &mdash; Survivors</span>
   </div>
 </div>
@@ -1507,14 +1705,14 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/42_three_paths.html" loading="lazy" title="Fig 10.1 &mdash; Three Paths"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 10.1 &mdash; Three Paths</span>
   </div>
 </div>
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/43_dollarised_world.html" loading="lazy" title="Fig 10.2 &mdash; Dollarised World"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 10.2 &mdash; Dollarised World</span>
   </div>
 </div>
@@ -1529,7 +1727,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/44_dollarisation_paradox.html" loading="lazy" title="Fig 10.3 &mdash; Dollarisation Paradox"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 10.3 &mdash; Dollarisation Paradox</span>
   </div>
 </div>
@@ -1569,14 +1767,14 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/45_how_2pct_global.html" loading="lazy" title="Fig 11.1 &mdash; How 2% Went Global"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 11.1 &mdash; How 2% Went Global</span>
   </div>
 </div>
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/46_global_targets.html" loading="lazy" title="Fig 11.2 &mdash; Global Targets"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 11.2 &mdash; Global Targets</span>
   </div>
 </div>
@@ -1595,7 +1793,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/47_three_arguments.html" loading="lazy" title="Fig 11.3 &mdash; Three Arguments"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 11.3 &mdash; Three Arguments</span>
   </div>
 </div>
@@ -1645,14 +1843,14 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/48_network_equation.html" loading="lazy" title="Fig 12.1 &mdash; Network Equation"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 12.1 &mdash; Network Equation</span>
   </div>
 </div>
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/49_flow_curve.html" loading="lazy" title="Fig 12.2 &mdash; Flow Curve"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 12.2 &mdash; Flow Curve</span>
   </div>
 </div>
@@ -1677,7 +1875,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/50_agent_simulation.html" loading="lazy" title="Fig 12.3 &mdash; Agent Simulation"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 12.3 &mdash; Agent Simulation</span>
   </div>
 </div>
@@ -1696,7 +1894,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/51_asymmetry.html" loading="lazy" title="Fig 12.4 &mdash; Asymmetry"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 12.4 &mdash; Asymmetry</span>
   </div>
 </div>
@@ -1774,14 +1972,14 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/52_deflationary_spiral.html" loading="lazy" title="Fig 13.1 &mdash; Deflationary Spiral"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 13.1 &mdash; Deflationary Spiral</span>
   </div>
 </div>
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/53_regimes_vs_growth.html" loading="lazy" title="Fig 13.2 &mdash; Regimes vs Growth"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 13.2 &mdash; Regimes vs Growth</span>
   </div>
 </div>
@@ -1796,7 +1994,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/54_holding_cost.html" loading="lazy" title="Fig 13.3 &mdash; Holding Cost"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 13.3 &mdash; Holding Cost</span>
   </div>
 </div>
@@ -1813,14 +2011,14 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/55_goldilocks_zone.html" loading="lazy" title="Fig 13.4 &mdash; Goldilocks Zone"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 13.4 &mdash; Goldilocks Zone</span>
   </div>
 </div>
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/56_grand_timeline.html" loading="lazy" title="Fig 13.5 &mdash; Grand Timeline"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 13.5 &mdash; Grand Timeline</span>
   </div>
 </div>
@@ -1860,7 +2058,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/57_fixed_vs_adaptive.html" loading="lazy" title="Fig 14.1 &mdash; Fixed vs Adaptive"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 14.1 &mdash; Fixed vs Adaptive</span>
   </div>
 </div>
@@ -1885,7 +2083,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/58_stablecoin_growth.html" loading="lazy" title="Fig 14.2 &mdash; Stablecoin Growth"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 14.2 &mdash; Stablecoin Growth</span>
   </div>
 </div>
@@ -1920,7 +2118,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/59_three_scenarios.html" loading="lazy" title="Fig 15.1 &mdash; Three Scenarios"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 15.1 &mdash; Three Scenarios</span>
   </div>
 </div>
@@ -1937,7 +2135,7 @@
 
 <div class="graphic-embed">
   <iframe src="assets/graphics/60_cbdc_status.html" loading="lazy" title="Fig 15.2 &mdash; CBDC Status"></iframe>
-  <div class="graphic-embed__footer">
+  <div class="graphic-embed__footer" data-src="">
     <span class="graphic-embed__caption">Fig 15.2 &mdash; CBDC Status</span>
   </div>
 </div>
@@ -2030,40 +2228,211 @@
 <!-- Back to top -->
 <a href="#top" class="back-to-top" id="backToTop">Back to top &uarr;</a>
 
+<!-- Toast -->
+<div class="graphic-toast" id="graphicToast"></div>
+
+<!-- Embed modal -->
+<div class="embed-modal-overlay" id="embedModal">
+  <div class="embed-modal">
+    <div class="embed-modal__title">Embed this graphic</div>
+    <textarea class="embed-modal__code" id="embedCode" readonly></textarea>
+    <div style="font-family:var(--font-sans);font-size:0.72rem;color:var(--color-ink-muted);margin-top:var(--space-sm);line-height:1.5;">
+      Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" style="color:var(--color-ink)">CC BY-NC 4.0</a>. Free for academic &amp; educational use. Attribution required.
+    </div>
+    <div class="embed-modal__actions">
+      <button class="embed-modal__btn" onclick="document.getElementById('embedModal').classList.remove('active')">Close</button>
+      <button class="embed-modal__btn embed-modal__btn--primary" id="copyEmbedBtn">Copy code</button>
+    </div>
+  </div>
+</div>
+
+<!-- CC License -->
+<div class="container">
+  <div class="cc-license" id="license">
+    <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener" style="border:none;flex-shrink:0;">
+      <img class="cc-license__icon" src="https://licensebuttons.net/l/by-nc/4.0/88x31.png" alt="CC BY-NC 4.0" width="88" height="31">
+    </a>
+    <div class="cc-license__text">
+      <span class="cc-license__title">Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)</span>
+      This work &mdash; text, graphics, and interactive visualisations &mdash; is licensed under
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.
+      You are free to share, copy, redistribute, adapt, remix, and build upon this material for
+      <strong>non-commercial purposes</strong>, provided you give appropriate credit, indicate if changes were made,
+      and do not impose additional restrictions. Free for academic, educational, and research use.
+      Derivative works are permitted under the same licence terms.
+      <br><br>
+      <strong>Attribution:</strong> Gogerty, N. (2026). <em>The Goldilocks Rate: Why Currency Networks Converge on 2% Inflation.</em>
+      <a href="https://nickgogerty.github.io/the-goldilocks-rate/" target="_blank">nickgogerty.github.io/the-goldilocks-rate</a>
+    </div>
+  </div>
+</div>
+
 <!-- Footer -->
 <footer class="gh-footer">
   <div class="container">
     &copy; 2026 Network Economics &middot;
     <a href="index.html">Home</a> &middot;
     <a href="https://github.com/nickgogerty/the-goldilocks-rate">Source on GitHub</a> &middot;
+    <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a> &middot;
     JEL: E31, E52, D85, G12
   </div>
 </footer>
 
 <!-- JavaScript -->
 <script>
-  // Reading progress bar
-  (function() {
-    var progressBar = document.getElementById('readingProgress');
-    window.addEventListener('scroll', function() {
-      var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      var progress = (scrollTop / docHeight) * 100;
-      progressBar.style.width = progress + '%';
-    });
-  })();
+(function(){
+  var BASE_URL = 'https://nickgogerty.github.io/the-goldilocks-rate/';
 
-  // Back to top button
-  (function() {
-    var btn = document.getElementById('backToTop');
-    window.addEventListener('scroll', function() {
-      if (window.pageYOffset > 600) {
-        btn.classList.add('visible');
-      } else {
-        btn.classList.remove('visible');
+  // ── Reading progress bar ──
+  var progressBar = document.getElementById('readingProgress');
+  window.addEventListener('scroll', function() {
+    var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    progressBar.style.width = (scrollTop / docHeight) * 100 + '%';
+  });
+
+  // ── Back to top button ──
+  var btn = document.getElementById('backToTop');
+  window.addEventListener('scroll', function() {
+    btn.classList.toggle('visible', window.pageYOffset > 600);
+  });
+
+  // ── Auto-resize iframes via postMessage ──
+  window.addEventListener('message', function(e) {
+    if (e.data && e.data.type === 'graphicHeight' && e.data.height) {
+      var iframes = document.querySelectorAll('.graphic-embed iframe');
+      for (var i = 0; i < iframes.length; i++) {
+        try {
+          if (iframes[i].contentWindow === e.source) {
+            iframes[i].style.height = (e.data.height + 16) + 'px';
+            break;
+          }
+        } catch(err) {}
+      }
+    }
+  });
+
+  // ── Fallback: set generous min-heights after load ──
+  window.addEventListener('load', function() {
+    var iframes = document.querySelectorAll('.graphic-embed iframe');
+    iframes.forEach(function(iframe) {
+      // Try to read content height directly (same-origin)
+      try {
+        var doc = iframe.contentDocument || iframe.contentWindow.document;
+        if (doc && doc.documentElement) {
+          var h = doc.documentElement.scrollHeight;
+          if (h > 100) iframe.style.height = (h + 16) + 'px';
+        }
+      } catch(err) {
+        // Cross-origin: rely on postMessage or min-height
       }
     });
-  })();
+  });
+
+  // ── Build share toolbars for every graphic ──
+  var embeds = document.querySelectorAll('.graphic-embed');
+  embeds.forEach(function(embed) {
+    var iframe = embed.querySelector('iframe');
+    var footer = embed.querySelector('.graphic-embed__footer');
+    if (!iframe || !footer) return;
+
+    var src = iframe.getAttribute('src');
+    var fullUrl = BASE_URL + src;
+    var title = iframe.getAttribute('title') || 'Interactive Graphic';
+
+    // Set data-src for embed modal
+    footer.setAttribute('data-src', src);
+
+    // Build toolbar
+    var toolbar = document.createElement('div');
+    toolbar.className = 'graphic-embed__toolbar';
+
+    // Open fullscreen
+    var openBtn = document.createElement('a');
+    openBtn.className = 'graphic-btn';
+    openBtn.href = src;
+    openBtn.target = '_blank';
+    openBtn.rel = 'noopener';
+    openBtn.innerHTML = '&#x2922; Open';
+    toolbar.appendChild(openBtn);
+
+    // Copy link
+    var copyBtn = document.createElement('button');
+    copyBtn.className = 'graphic-btn';
+    copyBtn.innerHTML = '&#x1f517; Link';
+    copyBtn.addEventListener('click', function() {
+      navigator.clipboard.writeText(fullUrl).then(function() {
+        showToast('Link copied to clipboard');
+        copyBtn.classList.add('copied');
+        setTimeout(function(){ copyBtn.classList.remove('copied'); }, 1500);
+      });
+    });
+    toolbar.appendChild(copyBtn);
+
+    // Embed code
+    var embedBtn = document.createElement('button');
+    embedBtn.className = 'graphic-btn';
+    embedBtn.innerHTML = '&lt;/&gt; Embed';
+    embedBtn.addEventListener('click', function() {
+      var code = '<iframe src="' + fullUrl + '" width="100%" height="600" frameborder="0" style="border:1px solid #e2e2de;border-radius:2px;" title="' + title + '"></iframe>\n<p style="font-size:12px;color:#888;">From <a href="' + BASE_URL + '">The Goldilocks Rate</a> by N. Gogerty (2026). <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>';
+      document.getElementById('embedCode').value = code;
+      document.getElementById('embedModal').classList.add('active');
+    });
+    toolbar.appendChild(embedBtn);
+
+    // Share on X
+    var xBtn = document.createElement('a');
+    xBtn.className = 'graphic-btn';
+    xBtn.target = '_blank';
+    xBtn.rel = 'noopener';
+    xBtn.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(title + ' — from The Goldilocks Rate') + '&url=' + encodeURIComponent(fullUrl);
+    xBtn.textContent = '𝕏';
+    toolbar.appendChild(xBtn);
+
+    // Share on LinkedIn
+    var liBtn = document.createElement('a');
+    liBtn.className = 'graphic-btn';
+    liBtn.target = '_blank';
+    liBtn.rel = 'noopener';
+    liBtn.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(fullUrl);
+    liBtn.textContent = 'in';
+    liBtn.style.fontWeight = '700';
+    toolbar.appendChild(liBtn);
+
+    footer.appendChild(toolbar);
+  });
+
+  // ── Toast helper ──
+  function showToast(msg) {
+    var toast = document.getElementById('graphicToast');
+    toast.textContent = msg;
+    toast.classList.add('visible');
+    setTimeout(function(){ toast.classList.remove('visible'); }, 2000);
+  }
+
+  // ── Copy embed code button ──
+  document.getElementById('copyEmbedBtn').addEventListener('click', function() {
+    var textarea = document.getElementById('embedCode');
+    textarea.select();
+    navigator.clipboard.writeText(textarea.value).then(function() {
+      showToast('Embed code copied');
+      document.getElementById('embedModal').classList.remove('active');
+    });
+  });
+
+  // ── Close modal on overlay click ──
+  document.getElementById('embedModal').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('active');
+  });
+
+  // ── Close modal on Escape ──
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.getElementById('embedModal').classList.remove('active');
+    }
+  });
+
+})();
 </script>
 
 </body>

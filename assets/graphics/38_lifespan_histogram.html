@@ -111,5 +111,24 @@
 
   <p class="caption"><strong>Source:</strong> Analysis of 95 currencies per project dataset (Ada_paper_95_currencies). The distribution mirrors startup survival curves: most die young, a few survive indefinitely. Long survivors (GBP, USD, CHF) share common traits: institutional independence, moderate inflation, and strong network effects.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

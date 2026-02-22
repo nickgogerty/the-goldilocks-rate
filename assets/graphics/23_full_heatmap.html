@@ -184,5 +184,24 @@
   
   <p class="caption"><strong>Reading guide:</strong> The green cells show where each medium excelled. Electronic scores 44/45 on medium dimensions — near-perfect. But Dimension 10 reads "π dependent" across the board. No medium in history has solved the protocol question. That remains the job of central banks, constitutions, and good design.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

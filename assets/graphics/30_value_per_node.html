@@ -148,5 +148,24 @@
   
   <p class="caption"><strong>Source:</strong> Stylised from analysis of 95 currencies, World Bank GDP per capita data, population data (2022). Correlation is not perfect — institutions, geography, and resources matter — but the network-size premium is persistent and significant. Outliers like Switzerland (small population, large international network) confirm that it is <em>network reach</em>, not just domestic population, that drives value per node.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

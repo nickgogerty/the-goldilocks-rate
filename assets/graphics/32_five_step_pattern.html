@@ -99,5 +99,24 @@
 
   <p class="caption"><strong>Key insight:</strong> The pattern is invariant across a century: Weimar (1923), Hungary (1946), Yugoslavia (1994), Zimbabwe (2008), Venezuela (2018). The trigger at Step 1 varies. Steps 2–5 are identical. The feedback loop between Steps 3 and 4 is what makes the process self-accelerating and irreversible once begun.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

@@ -98,5 +98,24 @@
 
   <p class="caption"><strong>Source:</strong> Bitcoin white paper (Nakamoto, 2008); this book's framework. Bitcoin's fixed supply makes it an excellent store of value (asset state) but a poor medium of exchange (currency state). A good currency protocol must be adaptive — matching money supply growth to economic growth — which is precisely what π* ≈ g + ε achieves.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

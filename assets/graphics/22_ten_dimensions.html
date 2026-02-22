@@ -133,5 +133,24 @@
   
   <p class="caption"><strong>Key insight:</strong> The textbook "three functions of money" (store of value, medium of exchange, unit of account) collapse into these ten measurable dimensions. Nine describe physical fitness. The tenth — value stability — is entirely a protocol choice. It is also the only dimension that has killed currencies throughout history.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

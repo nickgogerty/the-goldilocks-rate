@@ -102,5 +102,24 @@
 
   <p class="caption"><strong>Source:</strong> Boskin Commission (1996) for measurement bias, Akerlof et al. (1996) for wage rigidity, Summers (1991) for ZLB. These three arguments emerged independently in different subfields. This book shows they converge on the same equation: π* ≈ g + ε, where g is real growth and ε is a small positive buffer (~0.5–1%).</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>

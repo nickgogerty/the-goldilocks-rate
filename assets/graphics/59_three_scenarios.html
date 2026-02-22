@@ -108,5 +108,24 @@
 
   <p class="caption"><strong>Key insight:</strong> The Goldilocks rate is not "always 2%." It is "always g + ε." If AI accelerates growth to 4%, central banks should target ~4.5%. If demographics push growth to 0.5%, they should target ~1%. The equation is the invariant; the number is the variable. This is the most important policy implication of the book.</p>
 </div>
+<script>
+// Communicate height to parent for iframe auto-resize
+(function(){
+  function postHeight(){
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'graphicHeight',height:h,src:location.href},'*');
+  }
+  postHeight();
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  // Re-post after fonts load
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(postHeight);
+  }
+  // Periodic check for dynamic content
+  setTimeout(postHeight, 500);
+  setTimeout(postHeight, 1500);
+})();
+</script>
 </body>
 </html>
