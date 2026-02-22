@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Goldilocks Rate — Updated Structure (17 Chapters)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: #fafaf8; color: #141414; padding: 40px; max-width: 1100px; margin: 0 auto; }
+  h1 { font-family: Georgia, serif; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #8e8e88; margin-bottom: 32px; }
+  
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 36px; }
+  .stat { text-align: center; padding: 18px 8px; background: #fff; border: 1px solid #e4e4e0; border-radius: 6px; }
+  .stat-num { font-family: Georgia, serif; font-size: 30px; font-weight: 700; color: #2b5a82; }
+  .stat-label { font-size: 10px; color: #8e8e88; margin-top: 2px; letter-spacing: 1px; text-transform: uppercase; }
+
+  .part { margin-bottom: 28px; }
+  .part-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 2px solid #e4e4e0; }
+  .part-num { font-size: 10px; font-weight: 600; color: #8e8e88; letter-spacing: 2px; text-transform: uppercase; }
+  .part-title { font-family: Georgia, serif; font-size: 17px; font-weight: 700; color: #141414; }
+  
+  .chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+  .chapter { padding: 12px 16px; border-radius: 5px; border: 1px solid #e4e4e0; background: #fff; transition: all 0.15s ease; }
+  .chapter:hover { border-color: #ccc; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .chapter.new { border-left: 3px solid #2b5a82; background: #f4f8fb; }
+  .chapter.insertion { border-left: 3px solid #2d6a4f; }
+  
+  .ch-num { font-size: 10px; font-weight: 600; color: #8e8e88; }
+  .ch-title { font-family: Georgia, serif; font-size: 14px; font-weight: 600; margin-top: 2px; }
+  .ch-desc { font-size: 11px; color: #6a6a6a; margin-top: 4px; line-height: 1.5; }
+  .ch-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+  .tag { display: inline-block; font-size: 9px; font-weight: 600; padding: 2px 6px; border-radius: 3px; letter-spacing: 0.3px; }
+  .tag-new { background: #2b5a82; color: #fff; }
+  .tag-ins { background: #2d6a4f; color: #fff; }
+  .tag-prev { background: #e4e4e0; color: #6a6a6a; }
+  .tag-gfx { background: #b8860b22; color: #8a6400; }
+
+  .legend { display: flex; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #6a6a6a; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 2px; }
+  
+  .flow { background: #fff; border: 1px solid #e4e4e0; border-radius: 6px; padding: 24px; margin-bottom: 28px; }
+  .flow-title { font-family: Georgia, serif; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+  .flow-steps { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+  .flow-box { padding: 6px 10px; font-size: 10px; font-weight: 500; border-radius: 3px; white-space: nowrap; }
+  .flow-arrow { color: #8e8e88; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>THE GOLDILOCKS RATE</h1>
+<div class="subtitle">Updated structure · 17 chapters · 5 parts · ~29,000 words · includes new Chapter 2 &amp; 6 insertions</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">17</div><div class="stat-label">Chapters</div></div>
+  <div class="stat"><div class="stat-num">5</div><div class="stat-label">Parts</div></div>
+  <div class="stat"><div class="stat-num">20</div><div class="stat-label">Graphics</div></div>
+  <div class="stat"><div class="stat-num">6</div><div class="stat-label">Insertions</div></div>
+  <div class="stat"><div class="stat-num">~29K</div><div class="stat-label">Words</div></div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#2b5a82;"></div> New chapter</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#2d6a4f;"></div> Has insertion passage</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#e4e4e0;"></div> Existing (renumbered)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#b8860b22; border: 1px solid #b8860b44;"></div> Has graphic(s)</div>
+</div>
+
+<div class="flow">
+  <div class="flow-title">Core Argument Chain (7 propositions)</div>
+  <div class="flow-steps">
+    <div class="flow-box" style="background:#fce4ec;color:#b83a2a;">1. Trade requires search</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box" style="background:#fce4ec;color:#b83a2a;">2. Barter = N²</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box" style="background:#e3f2fd;color:#2b5a82;">3. Currency resolves</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box" style="background:#e3f2fd;color:#2b5a82;">4. Pure information</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box" style="background:#e8f5e9;color:#2d6a4f;">5. + externalities</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box" style="background:#e8f5e9;color:#2d6a4f;">6. Optimal π ≈ 2%</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box" style="background:#f5f5f5;color:#141414;">7. Convergence</div>
+  </div>
+</div>
+
+<!-- PART I -->
+<div class="part">
+  <div class="part-header">
+    <span class="part-num">Part I</span>
+    <span class="part-title">The Nature of Money</span>
+  </div>
+  <div class="chapters">
+    <div class="chapter insertion">
+      <div class="ch-num">Chapter 1</div>
+      <div class="ch-title">What Is an Economy?</div>
+      <div class="ch-desc">Transactions, utility, flow, surplus, velocity. Conditions for flow. Taxation as superordinate goods. Corruption as flow destruction.</div>
+      <div class="ch-tags">
+        <span class="tag tag-ins">INSERTION 1: §1.3</span>
+        <span class="tag tag-gfx">G2 compact</span>
+      </div>
+    </div>
+    <div class="chapter new">
+      <div class="ch-num">Chapter 2</div>
+      <div class="ch-title">The Search Function</div>
+      <div class="ch-desc">Triple coincidence problem. N² scaling. Constraint relaxation. Network state resolution. Currency as information. Positive externalities. The inflation bargain.</div>
+      <div class="ch-tags">
+        <span class="tag tag-new">NEW CHAPTER</span>
+        <span class="tag tag-gfx">G1 G2 G3 G4 G5 G6 G7 G8 G9 G12 G13 G14 G20</span>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="ch-num">Chapter 3</div>
+      <div class="ch-title">Everything Is a Potential Currency</div>
+      <div class="ch-desc">Cattle → cowries → metal → paper → electronic. Deep history of money media. Was Ch 2.</div>
+      <div class="ch-tags"><span class="tag tag-prev">RENUMBERED from Ch 2</span></div>
+    </div>
+    <div class="chapter insertion">
+      <div class="ch-num">Chapter 4</div>
+      <div class="ch-title">The Three States</div>
+      <div class="ch-desc">Asset, currency, wasting. Real Holding Cost = π − g. State transitions. Was Ch 3.</div>
+      <div class="ch-tags">
+        <span class="tag tag-ins">INSERTION 2: §4.1</span>
+        <span class="tag tag-gfx">G11</span>
+        <span class="tag tag-prev">RENUMBERED from Ch 3</span>
+      </div>
+    </div>
+    <div class="chapter insertion">
+      <div class="ch-num">Chapter 5</div>
+      <div class="ch-title">Protocol and Medium</div>
+      <div class="ch-desc">Separability of informational layer from physical substrate. Same protocol, multiple media. Was Ch 4.</div>
+      <div class="ch-tags">
+        <span class="tag tag-ins">INSERTION 3: §5.1</span>
+        <span class="tag tag-prev">RENUMBERED from Ch 4</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PART II -->
+<div class="part">
+  <div class="part-header">
+    <span class="part-num">Part II</span>
+    <span class="part-title">The Dimensions of Currency</span>
+  </div>
+  <div class="chapters">
+    <div class="chapter">
+      <div class="ch-num">Chapter 6</div>
+      <div class="ch-title">The Ten Dimensions</div>
+      <div class="ch-desc">Divisibility through intrinsic value. Historical scoring of all media. Was Ch 5.</div>
+      <div class="ch-tags">
+        <span class="tag tag-gfx">G15</span>
+        <span class="tag tag-prev">RENUMBERED from Ch 5</span>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="ch-num">Chapter 7</div>
+      <div class="ch-title">The Paradox of Zero Intrinsic Value</div>
+      <div class="ch-desc">Gresham's Law, silver coins, why the best money has no inherent worth. Was Ch 6.</div>
+      <div class="ch-tags"><span class="tag tag-prev">RENUMBERED from Ch 6</span></div>
+    </div>
+    <div class="chapter insertion">
+      <div class="ch-num">Chapter 8</div>
+      <div class="ch-title">The Convergence Principle</div>
+      <div class="ch-desc">Winner-take-most dynamics, 27-year lifespan, how nodes choose protocols. Was Ch 7.</div>
+      <div class="ch-tags">
+        <span class="tag tag-ins">INSERTION 4: §8.3</span>
+        <span class="tag tag-gfx">G16 G17</span>
+        <span class="tag tag-prev">RENUMBERED from Ch 7</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PART III -->
+<div class="part">
+  <div class="part-header">
+    <span class="part-num">Part III</span>
+    <span class="part-title">When Protocols Die</span>
+  </div>
+  <div class="chapters">
+    <div class="chapter">
+      <div class="ch-num">Chapter 9</div>
+      <div class="ch-title">Hyperinflation — Five Case Studies</div>
+      <div class="ch-desc">Weimar, Zimbabwe, Venezuela, Hungary. 5-step death pattern. Was Ch 8.</div>
+      <div class="ch-tags"><span class="tag tag-prev">RENUMBERED from Ch 8</span></div>
+    </div>
+    <div class="chapter">
+      <div class="ch-num">Chapter 10</div>
+      <div class="ch-title">The 27-Year Lifespan</div>
+      <div class="ch-desc">Currency mortality, how protocols die, the survival function. Was Ch 9.</div>
+      <div class="ch-tags">
+        <span class="tag tag-gfx">G18</span>
+        <span class="tag tag-prev">RENUMBERED from Ch 9</span>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="ch-num">Chapter 11</div>
+      <div class="ch-title">Crisis Protocols and Dollarisation</div>
+      <div class="ch-desc">What happens when currencies die. Dollarisation paradox. Was Ch 10.</div>
+      <div class="ch-tags"><span class="tag tag-prev">RENUMBERED from Ch 10</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PART IV -->
+<div class="part">
+  <div class="part-header">
+    <span class="part-num">Part IV</span>
+    <span class="part-title">The Goldilocks Rate</span>
+  </div>
+  <div class="chapters">
+    <div class="chapter insertion">
+      <div class="ch-num">Chapter 12</div>
+      <div class="ch-title">The Accidental Target</div>
+      <div class="ch-desc">1988 New Zealand origin. Standard explanations vs. network explanation. Was Ch 11.</div>
+      <div class="ch-tags">
+        <span class="tag tag-ins">INSERTION 5: §12.1</span>
+        <span class="tag tag-gfx">G10</span>
+        <span class="tag tag-prev">RENUMBERED from Ch 11</span>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="ch-num">Chapter 13</div>
+      <div class="ch-title">The Mathematics of Stability</div>
+      <div class="ch-desc">Flow maximisation model, agent-based simulation, deflation asymmetry. Was Ch 12.</div>
+      <div class="ch-tags"><span class="tag tag-prev">RENUMBERED from Ch 12</span></div>
+    </div>
+    <div class="chapter">
+      <div class="ch-num">Chapter 14</div>
+      <div class="ch-title">Why 2% Wins</div>
+      <div class="ch-desc">Comparative record. Why not 0%? Why not 4%? Inflation regime outcomes. Was Ch 13.</div>
+      <div class="ch-tags"><span class="tag tag-prev">RENUMBERED from Ch 13</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PART V -->
+<div class="part">
+  <div class="part-header">
+    <span class="part-num">Part V</span>
+    <span class="part-title">Implications and Futures</span>
+  </div>
+  <div class="chapters">
+    <div class="chapter">
+      <div class="ch-num">Chapter 15</div>
+      <div class="ch-title">The End of Monetary Experimentation</div>
+      <div class="ch-desc">Bitcoin critique, stablecoins, 2000 years of trial and error. Was Ch 14.</div>
+      <div class="ch-tags"><span class="tag tag-prev">RENUMBERED from Ch 14</span></div>
+    </div>
+    <div class="chapter">
+      <div class="ch-num">Chapter 16</div>
+      <div class="ch-title">What Comes After the Goldilocks Rate</div>
+      <div class="ch-desc">AI growth shifts, demographic decline, CBDCs, programmable money. Was Ch 15.</div>
+      <div class="ch-tags"><span class="tag tag-prev">RENUMBERED from Ch 15</span></div>
+    </div>
+    <div class="chapter insertion">
+      <div class="ch-num">Chapter 17</div>
+      <div class="ch-title">The Long View</div>
+      <div class="ch-desc">Evolutionary lens. Four pillars. "The best money is money that is slightly losing value." Was Ch 16.</div>
+      <div class="ch-tags">
+        <span class="tag tag-ins">INSERTION 6: §17.2</span>
+        <span class="tag tag-prev">RENUMBERED from Ch 16</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
