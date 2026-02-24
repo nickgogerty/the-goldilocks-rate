@@ -1,0 +1,3 @@
+title: Fig 7.3 — Metcalfe's Law Applied to Currencies
+label: Figure 7.3 · Chapter 7
+caption: Source: Stylised from cross-sectional GDP and population data for 95 currencies. The exponent k = 1.7 is an empirical estimate. The key finding is that it is reliably greater than 1 (confirming network effects exist) but less than 2 (Metcalfe's theoretical upper bound). This means currency networks exhibit diminishing but still super-linear returns to scale.

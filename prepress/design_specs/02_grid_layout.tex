@@ -1,0 +1,395 @@
+% =============================================================================
+% 02_grid_layout.tex
+% THE GOLDILOCKS RATE — Page Geometry & Baseline Grid
+% Designer: Grid & Layout Architect
+% =============================================================================
+%
+% This file defines the spatial architecture of the book:
+%
+%   1. Trim size: 7 × 10" (178 × 254 mm)
+%   2. Three margin profiles for digital, pre-press, and Amazon KDP
+%   3. Text block dimensions & character count verification
+%   4. Baseline grid at 14.5pt (matching 12/14.5 body leading)
+%   5. Grid-quantized vertical spacing lengths
+%   6. Margin note geometry
+%   7. Multi-column layout for back matter
+%   8. KDP margin note fallback
+%
+% COMPANION FILES (do not duplicate their concerns):
+%   01_typography.tex       — font selection, type scale, leading, microtype
+%   03_chapter_openers.tex  — chapter/section vertical spacing, drop caps
+%   04_graphics.tex         — float placement defaults, figure commands, captions
+%   08_headers_folios.tex   — running head layout, folio positioning
+%   09_prepress.tex         — output mode flags (\ifdigital, \ifprepress, \ifkdp),
+%                             bleed, crop marks, PDF settings, colour management
+%
+% INTEGRATION NOTE:
+%   09_prepress.tex defines the output mode flags (\ifdigital, etc.) and runs
+%   \configuregeometry which sets stock size, trim, trims, and margins.
+%   This file (02) defines the DETAILED margin values and additional grid
+%   infrastructure that 09_prepress.tex calls into.
+%
+%   If 09_prepress.tex is loaded and calls \configuregeometry, that takes
+%   precedence for stock/margin values.  This file provides the reference
+%   specifications and supplementary grid tools.
+%
+%   If this file is loaded standalone (without 09_prepress.tex), it provides
+%   self-contained \setupdigital, \setupprepress, and \setupkdp commands.
+%
+% Paper: 80gsm uncoated cream, perfect bound
+% Target: 180–220pp (at ~250 words/page for 12pt Pagella)
+%
+% Requires: memoir class, 01_typography.tex loaded first
+%
+% Usage:
+%   \input{prepress/design_specs/02_grid_layout}
+%
+% =============================================================================
+
+
+% ---------------------------------------------------------------------------
+%  CONDITIONAL GUARDS
+% ---------------------------------------------------------------------------
+% If 09_prepress.tex has not yet been loaded, we define the output-mode
+% flags ourselves.  The \ifdefined guard prevents double-definition errors
+% when both files are loaded (in any order).
+% ---------------------------------------------------------------------------
+
+% Flags (\ifdigital, \ifprepress, \ifkdp) MUST be defined by the
+% master template BEFORE this file is \input.  See goldilocks_book.tex.
+
+
+% ---------------------------------------------------------------------------
+%  1. TRIM SIZE
+% ---------------------------------------------------------------------------
+% 7 × 10" is a popular format for graphics-heavy nonfiction (cf. O'Reilly,
+% Princeton UP economics titles, Penguin Press large-format).  It offers
+% substantially more real estate than 6×9" while remaining manageable in hand.
+%
+% Metric equivalent: 178 × 254 mm.
+% ---------------------------------------------------------------------------
+
+% Default stock and trim (overridden by format profiles below)
+\setstocksize{10in}{7in}
+\settrimmedsize{10in}{7in}{*}
+
+
+% ---------------------------------------------------------------------------
+%  2. MARGIN SPECIFICATION — DESIGN RATIONALE
+% ---------------------------------------------------------------------------
+% Margin proportions follow the Van de Graaf / Tschichold tradition,
+% adapted for perfect binding (which steals ~3mm of inner margin to glue):
+%
+%   Inner (gutter): 1.0" — compensates for binding pull + thumb zone.
+%     At 200pp in 80gsm stock, the spine is ~12mm thick.  1.0" ensures
+%     the first character of each line is never pulled into the fold.
+%
+%   Outer: 0.85" — comfortable thumb rest for right-hand readers.
+%     Slightly narrower than inner to keep the text block optically
+%     centered on the spread (accounts for binding loss).
+%
+%   Top: 0.85" — headroom for running heads.  The head element
+%     (chapter/book title + hairline) lives in this space, with the
+%     first baseline of text starting below.
+%
+%   Bottom: 1.1" — visual anchor.  A heavier bottom margin prevents
+%     the text block from appearing to "fall off" the page.  The folio
+%     sits comfortably in this space.
+%
+% These proportions yield a text block of approximately:
+%   Width:  7.0 − 1.0 − 0.85 = 5.15" ≈ 31pc ≈ 371pt
+%   Height: 10.0 − 0.85 − 1.1 = 8.05" ≈ 580pt
+%
+% Character count verification at 12pt TeX Gyre Pagella:
+%   Average character width ≈ 5.8pt  →  371 / 5.8 ≈ 64 cpl
+%   Target: 60–70 cpl (Bringhurst §2.1.2)  ✓
+%
+% Lines per page:
+%   580 / 14.5 ≈ 40 lines  →  ~400 words/page before graphics
+% ---------------------------------------------------------------------------
+
+
+% ---------------------------------------------------------------------------
+%  3. FORMAT PROFILES
+% ---------------------------------------------------------------------------
+% Each profile configures stock size, trim, trims, margins, and
+% header/footer geometry.  Call ONE before \begin{document}.
+%
+% If 09_prepress.tex is also loaded, its \configuregeometry will set
+% stock/trim/trims.  These profiles supplement it with the full margin
+% specification.
+% ---------------------------------------------------------------------------
+
+% === DIGITAL PDF ===
+% No bleed, no crop marks.  Stock = trim = 7 × 10".
+% Margins optimized for on-screen reading and print-at-home.
+\newcommand{\setupdigital}{%
+  %
+  % Stock and trim: exact page size
+  \setstocksize{10in}{7in}%
+  \settrimmedsize{10in}{7in}{*}%
+  \settrims{0pt}{0pt}%
+  %
+  % Margins
+  \setlrmarginsandblock{1.0in}{0.85in}{*}%    % inner / outer
+  \setulmarginsandblock{0.85in}{1.1in}{*}%     % top / bottom
+  %
+  % Header/footer geometry
+  \setheadfoot{\baselineskip}{2\baselineskip}%  % head height / foot skip
+  \setheaderspaces{*}{0.35in}{*}%               % space above header
+  %
+  % Marginal notes (outer margin has 0.85" — room for narrow notes)
+  \setmarginnotes{0.12in}{0.55in}{0.08in}%     % sep / width / push
+  %
+  % Finalize memoir layout engine
+  \checkandfixthelayout[fixed]%
+}
+
+% === PRE-PRESS PDF ===
+% Adds 3mm bleed on all four sides.  Stock is larger than trim.
+% Crop marks are handled by 09_prepress.tex or the print house's
+% imposition software.
+\newcommand{\setupprepress}{%
+  %
+  % Bleed: 3mm ≈ 0.118" on each side
+  % Stock = trim + 2 × bleed in each dimension
+  \setstocksize{10.236in}{7.236in}%    % 10" + 6mm,  7" + 6mm
+  \settrimmedsize{10in}{7in}{*}%
+  \settrims{0.118in}{0.118in}%          % 3mm offset from stock edge
+  %
+  % Margins: identical to digital (measured from trim edge, not stock)
+  \setlrmarginsandblock{1.0in}{0.85in}{*}%
+  \setulmarginsandblock{0.85in}{1.1in}{*}%
+  %
+  % Header/footer geometry
+  \setheadfoot{\baselineskip}{2\baselineskip}%
+  \setheaderspaces{*}{0.35in}{*}%
+  %
+  % Marginal notes
+  \setmarginnotes{0.12in}{0.55in}{0.08in}%
+  %
+  % Finalize
+  \checkandfixthelayout[fixed]%
+}
+
+% === AMAZON KDP ===
+% KDP has specific margin requirements that vary with page count.
+%
+% KDP 7×10" minimum margins:
+%   Inner (gutter):  0.375" base + 0.0025" per page (books > 150pp)
+%   Outer:           0.25" minimum
+%   Top:             0.25" minimum
+%   Bottom:          0.25" minimum
+%
+% Calculation for our page count range:
+%   180pp: 0.375 + 0.450 = 0.825"  →  we use 0.95" (generous)
+%   200pp: 0.375 + 0.500 = 0.875"  →  0.95" still safe
+%   220pp: 0.375 + 0.550 = 0.925"  →  0.95" provides 0.025" safety
+%   230pp: 0.375 + 0.575 = 0.950"  →  exact match (upper bound)
+%
+% We use 0.95" inner, which covers up to 230pp comfortably.
+% Outer/top/bottom exceed KDP minimums by 3×–4× for design consistency.
+%
+% KDP stock = trim (no bleed on B&W interior; KDP handles imposition).
+% ---------------------------------------------------------------------------
+\newcommand{\setupkdp}{%
+  %
+  % Stock = trim (KDP receives exact page size)
+  \setstocksize{10in}{7in}%
+  \settrimmedsize{10in}{7in}{*}%
+  \settrims{0pt}{0pt}%
+  %
+  % Margins: wider gutter for perfect binding at scale
+  \setlrmarginsandblock{0.95in}{0.75in}{*}%    % inner / outer
+  \setulmarginsandblock{0.80in}{1.0in}{*}%      % top / bottom
+  %
+  % Header/footer geometry (slightly tighter top to reclaim space)
+  \setheadfoot{\baselineskip}{2\baselineskip}%
+  \setheaderspaces{*}{0.30in}{*}%
+  %
+  % Marginal notes: tighter outer margin — smaller note area
+  \setmarginnotes{0.08in}{0.48in}{0.08in}%
+  %
+  % Finalize
+  \checkandfixthelayout[fixed]%
+}
+
+
+% ---------------------------------------------------------------------------
+%  4. BASELINE GRID
+% ---------------------------------------------------------------------------
+% A strict baseline grid ensures that text on recto and verso pages
+% aligns when held to light — the hallmark of professional typesetting.
+%
+% Grid pitch = 14.5pt (matching the 12/14.5 body text leading from
+% 01_typography.tex).
+%
+% All vertical spacing — section heads, display math, figures, captions,
+% block quotes — should be quantized to multiples of \gridunit.
+%
+% In practice, "strict" grid adherence means:
+%   - Fixed skips (before/after sections, figures) are integer multiples
+%   - Flexible glue (...plus...minus...) allows TeX to land on grid
+%   - Display math may break the grid locally; surrounding text re-syncs
+% ---------------------------------------------------------------------------
+
+\newlength{\gridunit}
+\setlength{\gridunit}{14.5pt}
+
+% Grid-quantized vertical spacing lengths.
+% These are used by downstream spec files (03, 04, 08) for consistent
+% vertical rhythm throughout the book.
+
+\newlength{\presectionskip}       % Space before section headings
+\setlength{\presectionskip}{2\gridunit}      % = 29pt (2 blank lines)
+
+\newlength{\postsectionskip}      % Space after section headings
+\setlength{\postsectionskip}{1\gridunit}     % = 14.5pt (1 blank line)
+
+\newlength{\prefigureskip}        % Space above figures
+\setlength{\prefigureskip}{1\gridunit}       % = 14.5pt
+
+\newlength{\postfigureskip}       % Space below figures (including caption)
+\setlength{\postfigureskip}{1\gridunit}      % = 14.5pt
+
+\newlength{\predisplayskip}       % Space above display equations
+\setlength{\predisplayskip}{1\gridunit}      % = 14.5pt
+
+\newlength{\postdisplayskip}      % Space below display equations
+\setlength{\postdisplayskip}{1\gridunit}     % = 14.5pt
+
+% Helper: snap a vertical length to the nearest grid multiple.
+% Usage: \setlength{\foo}{\snaptogrid{37pt}}  →  rounds to 29pt (2×14.5)
+\newcommand{\snaptogrid}[1]{%
+  \dimexpr\numexpr\dimexpr#1\relax / \gridunit\relax \gridunit\relax
+}
+
+
+% ---------------------------------------------------------------------------
+%  5. MARGIN NOTE CONFIGURATION
+% ---------------------------------------------------------------------------
+% Margin notes sit in the outer margin in condensed sans (from 01_typography).
+% Used sparingly for cross-references, key term callouts, figure pointers.
+%
+% Outer margin (digital):  0.85"  → usable note area ≈ 0.55" + 0.12" sep
+% Outer margin (KDP):      0.75"  → usable note area ≈ 0.48" + 0.08" sep
+% ---------------------------------------------------------------------------
+
+% Override memoir's margin note font using types from 01_typography.tex
+\providecommand*{\marginfont}{}
+\renewcommand*{\marginfont}{%
+  \sanscondensed             % TeX Gyre Heros Cn
+  \labelsize                 % 7.5/9pt
+  \raggedright
+}
+
+% Margin note geometry — set as defaults here, overridden per profile above
+\setlength{\marginparsep}{0.12in}
+\setlength{\marginparwidth}{0.55in}
+
+
+% ---------------------------------------------------------------------------
+%  6. MULTI-COLUMN LAYOUT FOR SPECIAL PAGES
+% ---------------------------------------------------------------------------
+% The main text is single-column.  Some back matter (glossary, index)
+% may benefit from two columns.  We define a clean two-column environment
+% that respects the baseline grid.
+% ---------------------------------------------------------------------------
+
+\RequirePackage{multicol}
+\setlength{\columnsep}{1.5em}         % Gap between columns (~18pt at 12pt)
+\setlength{\columnseprule}{0pt}        % No rule between columns
+
+\newenvironment{twocoltext}{%
+  \begin{multicols}{2}%
+    \small   % 11/13.5pt from 01_typography.tex
+}{%
+  \end{multicols}%
+}
+
+
+% ---------------------------------------------------------------------------
+%  7. KDP MARGIN NOTE FALLBACK
+% ---------------------------------------------------------------------------
+% In KDP mode, outer margins are tighter (0.75").  Notes that would
+% overflow are converted to inline parentheticals.
+% ---------------------------------------------------------------------------
+
+\newcommand{\kdpmarginnote}[1]{%
+  \ifkdp
+    % KDP mode: inline parenthetical in label-size sans
+    \textsf{\labelsize (#1)}%
+  \else
+    \marginpar{#1}%
+  \fi
+}
+
+
+% ---------------------------------------------------------------------------
+%  8. SPREAD-AWARE LAYOUT HELPERS
+% ---------------------------------------------------------------------------
+% In a bound book, recto and verso pages mirror each other.
+% memoir handles this automatically via [twoside], but we provide
+% convenience commands for spread-level design decisions.
+% ---------------------------------------------------------------------------
+
+% Force content to start on a recto (odd/right) page.
+% Inserted automatically by \chapter, but useful for front/back matter.
+\newcommand{\startonsrecto}{%
+  \cleardoublepage
+}
+
+
+% ---------------------------------------------------------------------------
+%  9. GRID DEBUGGING (disabled by default)
+% ---------------------------------------------------------------------------
+% Uncomment the \showgrid call to overlay a visible baseline grid during
+% proofing.  Each line corresponds to one \gridunit (14.5pt).
+% This helps verify that headings, figures, and equations snap to the grid.
+% ---------------------------------------------------------------------------
+
+% \RequirePackage{eso-pic}
+% \newcommand{\showgrid}{%
+%   \AddToShipoutPictureBG{%
+%     \AtTextLowerLeft{%
+%       \multiput(0,0)(0,14.5){42}{%  42 lines ≈ 40-line text block + margin
+%         {\color{red!15}\rule{\textwidth}{0.2pt}}%
+%       }%
+%     }%
+%   }%
+% }
+% \showgrid  % ← uncomment this line to activate
+
+
+% ---------------------------------------------------------------------------
+%  10. GEOMETRY SUMMARY TABLE
+% ---------------------------------------------------------------------------
+%
+%  Parameter          Digital        Pre-press      KDP (200pp)
+%  ─────────────      ──────────     ──────────     ──────────
+%  Stock              7 × 10"        7.236×10.236"  7 × 10"
+%  Trim               7 × 10"        7 × 10"        7 × 10"
+%  Bleed              none           3mm (0.118")   none
+%  Inner margin       1.0"           1.0"           0.95"
+%  Outer margin       0.85"          0.85"          0.75"
+%  Top margin         0.85"          0.85"          0.80"
+%  Bottom margin      1.1"           1.1"           1.0"
+%  Text width         5.15" (371pt)  5.15" (371pt)  5.30" (382pt)
+%  Text height        ~8.05" (580pt) ~8.05" (580pt) ~8.20" (590pt)
+%  Chars/line (avg)   ~64            ~64            ~66
+%  Lines/page         ~40            ~40            ~41
+%  Baseline grid      14.5pt         14.5pt         14.5pt
+%  Grid units/page    40             40             41
+%  Margin note width  0.55"          0.55"          0.48"
+%
+%  Characters per line calculated for 12pt TeX Gyre Pagella (avg char ≈ 5.8pt).
+%  All three formats share the same typography (01), chapter openers (03),
+%  running heads (08), and graphics integration (04).
+%  Only the physical dimensions and PDF production settings (09) differ.
+%
+% ---------------------------------------------------------------------------
+
+
+% =============================================================================
+%  END 02_grid_layout.tex
+% =============================================================================

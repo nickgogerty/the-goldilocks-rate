@@ -1,0 +1,89 @@
+<svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Before and after network diagrams showing mesh topology transforming to star topology via currency hub">
+    <rect width="700" height="400" fill="#fafaf8"/>
+
+    <defs>
+      <marker id="arrowDk" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#1a1a2e"/>
+      </marker>
+    </defs>
+
+    <!-- BEFORE: mesh topology -->
+    <text x="175" y="32" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#E3120B">Before: Unresolved gradients</text>
+    <line x1="85" y1="42" x2="265" y2="42" stroke="#E3120B" stroke-width="0.5" opacity="0.3"/>
+
+    <!-- Mesh edges -->
+    <line x1="100" y1="120" x2="175" y2="80" stroke="#E3120B" stroke-width="0.5" opacity="0.25" stroke-dasharray="3,3"/>
+    <line x1="175" y1="80" x2="250" y2="120" stroke="#E3120B" stroke-width="0.5" opacity="0.25" stroke-dasharray="3,3"/>
+    <line x1="100" y1="120" x2="250" y2="220" stroke="#E3120B" stroke-width="0.5" opacity="0.25" stroke-dasharray="3,3"/>
+    <line x1="175" y1="260" x2="250" y2="120" stroke="#E3120B" stroke-width="0.5" opacity="0.25" stroke-dasharray="3,3"/>
+    <line x1="100" y1="220" x2="175" y2="80" stroke="#E3120B" stroke-width="0.5" opacity="0.25" stroke-dasharray="3,3"/>
+    <line x1="100" y1="220" x2="250" y2="220" stroke="#E3120B" stroke-width="0.5" opacity="0.25" stroke-dasharray="3,3"/>
+    <line x1="175" y1="260" x2="100" y2="120" stroke="#E3120B" stroke-width="0.5" opacity="0.25" stroke-dasharray="3,3"/>
+    <line x1="250" y1="120" x2="250" y2="220" stroke="#E3120B" stroke-width="0.5" opacity="0.25" stroke-dasharray="3,3"/>
+
+    <!-- Node circles -->
+    <circle cx="100" cy="120" r="20" fill="#f0f0ee" stroke="#d0d0ce" stroke-width="1"/>
+    <text x="100" y="124" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b6b73">Apples</text>
+
+    <circle cx="175" cy="80" r="20" fill="#f0f0ee" stroke="#d0d0ce" stroke-width="1"/>
+    <text x="175" y="84" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b6b73">Fish</text>
+
+    <circle cx="250" cy="120" r="20" fill="#f0f0ee" stroke="#d0d0ce" stroke-width="1"/>
+    <text x="250" y="124" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b6b73">Honey</text>
+
+    <circle cx="250" cy="220" r="20" fill="#f0f0ee" stroke="#d0d0ce" stroke-width="1"/>
+    <text x="250" y="224" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b6b73">Cloth</text>
+
+    <circle cx="175" cy="260" r="20" fill="#f0f0ee" stroke="#d0d0ce" stroke-width="1"/>
+    <text x="175" y="264" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b6b73">Tools</text>
+
+    <circle cx="100" cy="220" r="20" fill="#f0f0ee" stroke="#d0d0ce" stroke-width="1"/>
+    <text x="100" y="224" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b6b73">Grain</text>
+
+    <text x="175" y="310" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#E3120B" font-style="italic">High search cost. Low flow.</text>
+    <text x="175" y="326" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">15 pairs, most unresolvable.</text>
+
+    <!-- Transition arrow -->
+    <line x1="310" y1="170" x2="378" y2="170" stroke="#1a1a2e" stroke-width="2" marker-end="url(#arrowDk)"/>
+    <text x="345" y="155" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="600" fill="#1a6b3a">+ $</text>
+
+    <!-- AFTER: star topology -->
+    <text x="525" y="32" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a6b3a">After: State resolved</text>
+    <line x1="435" y1="42" x2="615" y2="42" stroke="#1a6b3a" stroke-width="0.5" opacity="0.3"/>
+
+    <!-- Central hub -->
+    <circle cx="525" cy="170" r="30" fill="#3a5a8c" stroke="none"/>
+    <text x="525" y="175" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="20" font-weight="700" fill="#fff">$</text>
+
+    <!-- Spokes and nodes -->
+    <line x1="525" y1="170" x2="450" y2="90" stroke="#1a6b3a" stroke-width="1" opacity="0.35"/>
+    <circle cx="450" cy="90" r="18" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="1"/>
+    <text x="450" y="94" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" font-weight="500" fill="#555">Apples</text>
+
+    <line x1="525" y1="170" x2="525" y2="75" stroke="#1a6b3a" stroke-width="1" opacity="0.35"/>
+    <circle cx="525" cy="75" r="18" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="1"/>
+    <text x="525" y="79" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" font-weight="500" fill="#555">Fish</text>
+
+    <line x1="525" y1="170" x2="605" y2="95" stroke="#1a6b3a" stroke-width="1" opacity="0.35"/>
+    <circle cx="605" cy="95" r="18" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="1"/>
+    <text x="605" y="99" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" font-weight="500" fill="#555">Honey</text>
+
+    <line x1="525" y1="170" x2="605" y2="245" stroke="#1a6b3a" stroke-width="1" opacity="0.35"/>
+    <circle cx="605" cy="245" r="18" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="1"/>
+    <text x="605" y="249" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" font-weight="500" fill="#555">Cloth</text>
+
+    <line x1="525" y1="170" x2="525" y2="265" stroke="#1a6b3a" stroke-width="1" opacity="0.35"/>
+    <circle cx="525" cy="265" r="18" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="1"/>
+    <text x="525" y="269" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" font-weight="500" fill="#555">Tools</text>
+
+    <line x1="525" y1="170" x2="450" y2="250" stroke="#1a6b3a" stroke-width="1" opacity="0.35"/>
+    <circle cx="450" cy="250" r="18" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="1"/>
+    <text x="450" y="254" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" font-weight="500" fill="#555">Grain</text>
+
+    <text x="525" y="310" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#1a6b3a" font-style="italic">Low search cost. Maximum flow.</text>
+    <text x="525" y="326" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">6 links. All resolvable.</text>
+
+    <!-- Bottom insight -->
+    <rect x="100" y="350" width="500" height="38" fill="none" stroke="#E3120B" stroke-width="1.5" rx="4"/>
+    <text x="350" y="374" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-style="italic" fill="#E3120B">Currency is a hub protocol. It resolves all value gradients <tspan font-weight="600">simultaneously</tspan>.</text>
+  </svg>

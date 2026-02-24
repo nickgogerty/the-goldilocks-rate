@@ -1,0 +1,68 @@
+<svg tabindex="0" role="img" aria-label="The Debasement Cycle: When the king&#39;s stamp guarantees value, what stops the king from reducing the metal content while maintaining the face value? Nothing" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+    
+    <!-- Title for chart -->
+    <text x="55" y="26" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Silver content of the Roman denarius, % by weight</text>
+    
+    <!-- Y-axis -->
+    <text x="42" y="52" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="end">100%</text>
+    <text x="42" y="102" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="end">80%</text>
+    <text x="42" y="152" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="end">60%</text>
+    <text x="42" y="202" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="end">40%</text>
+    <text x="42" y="252" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="end">20%</text>
+    <text x="42" y="302" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="end">0%</text>
+    
+    <!-- Gridlines -->
+    <line x1="50" y1="48" x2="660" y2="48" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="98" x2="660" y2="98" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="148" x2="660" y2="148" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="198" x2="660" y2="198" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="248" x2="660" y2="248" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="298" x2="660" y2="298" stroke="#e2e2e2" stroke-width="0.6"/>
+    
+    <!-- X-axis: years -->
+    <text x="80" y="320" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="middle">50 BC</text>
+    <text x="170" y="320" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="middle">50 AD</text>
+    <text x="290" y="320" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="middle">100</text>
+    <text x="380" y="320" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="middle">150</text>
+    <text x="470" y="320" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="middle">200</text>
+    <text x="560" y="320" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="middle">250</text>
+    <text x="640" y="320" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" text-anchor="middle">270 AD</text>
+    
+    <!-- Area fill for silver content -->
+    <polygon points="80,52 170,52 230,55 290,60 340,65 380,68 420,72 440,78 460,90 480,120 500,155 520,190 540,225 560,248 580,265 600,275 620,285 640,290 640,298 80,298" 
+      fill="#1a1a2e" opacity="0.08"/>
+    
+    <!-- Line: silver content declining -->
+    <polyline 
+      points="80,52 170,52 230,55 290,60 340,65 380,68 420,72 440,78 460,90 480,120 500,155 520,190 540,225 560,248 580,265 600,275 620,285 640,290"
+      fill="none" stroke="#1a1a2e" stroke-width="2.5"/>
+    
+    <!-- Key annotations -->
+    <!-- Augustus -->
+    <circle cx="80" cy="52" r="3" fill="#1a1a2e"/>
+    <text x="85" y="44" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#1a1a2e">Augustus: 98% silver</text>
+    
+    <!-- Nero -->
+    <circle cx="200" cy="54" r="3" fill="#1a1a2e"/>
+    <line x1="200" y1="54" x2="200" y2="72" stroke="#888" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <text x="205" y="82" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Nero: first recorded</text>
+    <text x="205" y="93" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">debasement (~93%)</text>
+    
+    <!-- Septimius Severus -->
+    <circle cx="480" cy="120" r="3" fill="#E3120B"/>
+    <line x1="480" y1="120" x2="480" y2="100" stroke="#E3120B" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <text x="370" y="110" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">Septimius Severus: 50%</text>
+    <text x="370" y="122" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Military spending accelerates</text>
+    
+    <!-- Gallienus - near collapse -->
+    <circle cx="640" cy="290" r="4" fill="#E3120B"/>
+    <line x1="620" y1="280" x2="628" y2="260" stroke="#E3120B" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <text x="560" y="255" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#E3120B">Gallienus: ~5% silver</text>
+    <text x="560" y="267" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">Coin is mostly copper</text>
+    
+    <!-- The pattern -->
+    <line x1="50" y1="345" x2="660" y2="345" stroke="#e0e0e0" stroke-width="0.5"/>
+    
+    <text x="350" y="370" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" fill="#1a1a2e">The pattern repeats across every civilisation that used metal coins:</text>
+    <text x="350" y="392" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-style="italic" fill="#E3120B">fiscal pressure → debase the coin → inflation → loss of trust → new coin</text>
+  </svg>

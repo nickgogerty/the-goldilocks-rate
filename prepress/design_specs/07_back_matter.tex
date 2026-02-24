@@ -1,0 +1,466 @@
+% =============================================================================
+% 07_back_matter.tex
+% THE GOLDILOCKS RATE — Back Matter Design
+% Designer: Back Matter Designer
+% =============================================================================
+%
+% This file defines commands and environments for:
+%   1. Glossary formatting (bold sans term, serif definition)
+%   2. Bibliography / references style (author-date, economics conventions)
+%   3. Further Reading section
+%   4. Acknowledgments page
+%   5. Colophon (typesetting details)
+%   6. About the Author page
+%
+% All are reusable commands that produce formatted pages or environments
+% for use within the back matter section.
+%
+% Requires: memoir class, xcolor, hyperref (optional, for URLs)
+% Depends on colours from 03_chapter_openers.tex (gldDark, gldGold, gldMid, gldRule)
+%
+% Usage: \input{design_specs/07_back_matter} in the main .tex file
+% =============================================================================
+
+
+% ---------------------------------------------------------------------------
+% COLOUR DEPENDENCIES
+% ---------------------------------------------------------------------------
+% Uses gldDark, gldGold, gldMid, gldRule from 03_chapter_openers.tex.
+% If loaded independently, uncomment the following:
+% \definecolor{gldDark}{HTML}{1A1A2E}
+% \definecolor{gldGold}{HTML}{B68D40}
+% \definecolor{gldMid}{HTML}{4A4A5A}
+% \definecolor{gldRule}{HTML}{B68D40}
+
+
+% ---------------------------------------------------------------------------
+% BACK MATTER CHAPTER HEADING HELPER
+% ---------------------------------------------------------------------------
+% Consistent heading style for all back-matter sections.
+% Produces an unnumbered chapter heading with gold rule, added to TOC.
+%
+% \backmatterheading{Title}
+% ---------------------------------------------------------------------------
+
+\newcommand{\backmatterheading}[1]{%
+  \cleardoublepage
+  \thispagestyle{plain}%
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{\MakeUppercase{#1}}{\MakeUppercase{#1}}%
+}
+
+
+% ---------------------------------------------------------------------------
+% BACK MATTER SECTION HEADING HELPER
+% ---------------------------------------------------------------------------
+% For subsections within back-matter chapters (e.g. reference categories).
+% Bold sans, medium size, with subtle gold rule.
+%
+% \backmattersection{Title}
+% ---------------------------------------------------------------------------
+
+\newcommand{\backmattersection}[1]{%
+  \vskip 1.5\baselineskip
+  \noindent{\sffamily\bfseries\large #1}%
+  \par\vskip 4pt
+  {\color{gldRule}\rule{0.15\textwidth}{0.4pt}}%
+  \par\vskip 0.8\baselineskip
+}
+
+
+% ===================================================================
+% 1. GLOSSARY
+% ===================================================================
+%
+% The glossary uses a description-list layout:
+%   Term (bold sans) followed by definition (body serif).
+%
+% Two approaches are provided:
+%   a) \glossterm{term}{definition} — for manual term-by-term entry
+%   b) The 'goldglossary' environment — a styled description list
+%
+% The glossary section is produced by \backmatterGlossary, which wraps
+% the content in the proper heading.
+% ===================================================================
+
+% --- Individual term command ---
+% \glossterm{Term}{Definition text.}
+\newcommand{\glossterm}[2]{%
+  \par\vskip 0.4\baselineskip
+  \noindent{\sffamily\bfseries #1.}\enspace #2%
+}
+
+% --- Glossary environment (description list variant) ---
+\newenvironment{goldglossary}{%
+  \begin{list}{}{%
+    \setlength{\labelwidth}{0pt}%
+    \setlength{\labelsep}{0pt}%
+    \setlength{\leftmargin}{0pt}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\parsep}{0.3\baselineskip}%
+    \setlength{\itemsep}{0.1\baselineskip}%
+    \renewcommand{\makelabel}[1]{%
+      {\sffamily\bfseries ##1.}\enspace
+    }%
+  }%
+}{%
+  \end{list}%
+}
+
+% --- Produce the glossary section ---
+% \backmatterGlossary
+%
+% This command creates the heading.  Follow it with \glossterm entries
+% or the goldglossary environment.
+%
+% Example:
+%   \backmatterGlossary
+%   \glossterm{Asset state}{The condition in which a currency's holders ...}
+%   \glossterm{Clearing}{The process of netting ...}
+%   ...
+% ---------------------------------------------------------------------------
+
+\newcommand{\backmatterGlossary}{%
+  \backmatterheading{Glossary of Key Terms}%
+  % Glossary entries follow this command in the main document.
+}
+
+
+% ===================================================================
+% 2. BIBLIOGRAPHY / REFERENCES
+% ===================================================================
+%
+% Author-date style consistent with economics conventions (AER style).
+%
+% Two options:
+%   a) Manual bibliography using the 'goldreferences' environment
+%   b) BibLaTeX integration (commented template at end of section)
+%
+% For this book, references are organised into a main list and
+% categorised additional references (A through W).
+%
+% \backmatterReferences — produces the heading
+% \backmatterFurtherReading — produces the Further Reading heading
+% ===================================================================
+
+% --- Reference entry command ---
+% \refentry{Author (Year). "Title." Journal, Vol(Issue), Pages.}
+%
+% Produces a hanging-indent paragraph matching economics journal style.
+\newcommand{\refentry}[1]{%
+  \par\noindent\hangindent=1.5em\hangafter=1
+  #1%
+  \par\vskip 0.15\baselineskip
+}
+
+% --- Reference sub-category ---
+% \refcategory{A. Search-Theoretic Monetary Economics}
+\newcommand{\refcategory}[1]{%
+  \vskip 1.0\baselineskip
+  \noindent{\sffamily\bfseries #1}%
+  \par\vskip 3pt
+  {\color{gldRule}\rule{0.12\textwidth}{0.3pt}}%
+  \par\vskip 0.5\baselineskip
+}
+
+% --- Produce the references heading ---
+\newcommand{\backmatterReferences}{%
+  \backmatterheading{References}%
+  % Reference entries follow this command in the main document.
+}
+
+% --- Produce the Further Reading heading ---
+\newcommand{\backmatterFurtherReading}{%
+  \backmatterheading{Further Reading}%
+  % Reading list entries follow this command in the main document.
+}
+
+% --- Further reading entry ---
+% \readingentry{Author (Year). Title. Publisher. --- Annotation.}
+\newcommand{\readingentry}[1]{%
+  \par\noindent\hangindent=1.5em\hangafter=1
+  #1%
+  \par\vskip 0.15\baselineskip
+}
+
+% --- Further reading part header ---
+% \readingpart{Part I: The Nature of Money}
+\newcommand{\readingpart}[1]{%
+  \vskip 1.2\baselineskip
+  \noindent{\sffamily\bfseries\itshape #1}%
+  \par\vskip 0.4\baselineskip
+}
+
+
+% --- BibLaTeX template (uncomment if using .bib file) ---
+%
+% In the preamble of the main document:
+%   \usepackage[
+%     backend=biber,
+%     style=authoryear-comp,
+%     sorting=nyt,
+%     dashed=false,
+%     maxnames=3,
+%     minnames=1,
+%     uniquelist=false,
+%     doi=false,
+%     isbn=false,
+%     url=false,
+%     eprint=false
+%   ]{biblatex}
+%   \addbibresource{goldilocks.bib}
+%
+% Then in the back matter:
+%   \backmatterReferences
+%   \printbibliography[heading=none]
+
+
+% ===================================================================
+% 3. ACKNOWLEDGMENTS
+% ===================================================================
+%
+% \backmatterAcknowledgments{text}
+%
+% Produces an unnumbered chapter with the acknowledgments text.
+% ===================================================================
+
+\newcommand{\backmatterAcknowledgments}[1]{%
+  \backmatterheading{Acknowledgments}%
+  \begingroup
+    \setlength{\parindent}{1.5em}%
+    \setlength{\parskip}{0pt}%
+    #1%
+  \endgroup
+}
+
+
+% ===================================================================
+% 4. COLOPHON
+% ===================================================================
+%
+% \backmatterColophon
+%
+% Produces the final page with typesetting and production details.
+% Traditional in quality book publishing.
+%
+% The colophon sits on the last verso or recto, depending on taste.
+% Content is in a compact block near the bottom of the page.
+% ===================================================================
+
+\newcommand{\backmatterColophon}{%
+  \cleardoublepage
+  \thispagestyle{empty}%
+  \begingroup
+    \centering
+    \vspace*{\stretch{4}}%
+    %
+    % Heading
+    {\sffamily\scshape\large\textls[100]{Colophon}}%
+    \par\vskip 6pt
+    {\color{gldRule}\rule{0.20\textwidth}{0.5pt}}%
+    \par\vskip 1.5\baselineskip
+    %
+    % Body — centred, small
+    \begin{minipage}{0.72\textwidth}%
+      \centering
+      \small
+      \setlength{\parindent}{0pt}%
+      \setlength{\parskip}{0.6\baselineskip}%
+      %
+      This book was typeset using \LaTeX\ with the \textsf{memoir}
+      document class.
+
+      The body text is set in \emph{TeX Gyre Pagella}, a revival of
+      Hermann Zapf's Palatino, chosen for its generous proportions
+      and excellent readability at book-length.  Headings and labels
+      use \emph{TeX Gyre Heros}, a Helvetica-compatible sans-serif
+      that provides clean contrast without competing with the body
+      text.
+
+      Chapter numbers and decorative accents use a muted gold
+      (\texttt{\#B68D40}) inspired by the colour of historical
+      gold-standard coinage --- a quiet allusion to the subject
+      matter.
+
+      All figures were produced as scalable vector graphics from
+      original data and converted to PDF for print.  No raster
+      images appear in this book.
+
+      The trim size is $7 \times 10$ inches.  Text block dimensions
+      follow classical proportions derived from the
+      Jan Tschichold canon.
+
+      Printed and bound by \textit{[printer name]}.
+
+      First edition, 2026.
+    \end{minipage}%
+    \par
+    \vspace*{\stretch{1}}%
+  \endgroup
+  \clearpage
+}
+
+
+% ===================================================================
+% 5. ABOUT THE AUTHOR
+% ===================================================================
+%
+% \backmatterAboutAuthor{bio text}
+%
+% Produces a single page with the author's biographical note.
+% Optional photo placeholder included (commented out by default).
+% ===================================================================
+
+\newcommand{\backmatterAboutAuthor}[1]{%
+  \cleardoublepage
+  \thispagestyle{empty}%
+  \begingroup
+    \centering
+    \vspace*{\stretch{2}}%
+    %
+    % Heading
+    {\sffamily\scshape\Large\textls[100]{About the Author}}%
+    \par\vskip 6pt
+    {\color{gldRule}\rule{0.20\textwidth}{0.5pt}}%
+    \par\vskip 2.0\baselineskip
+    %
+    % Optional author photo (uncomment when available)
+    % \includegraphics[width=1.4in]{assets/author_photo}%
+    % \par\vskip 1.5\baselineskip
+    %
+    % Bio text — centred block
+    \begin{minipage}{0.75\textwidth}%
+      \setlength{\parindent}{1.5em}%
+      \setlength{\parskip}{0pt}%
+      \normalsize
+      #1%
+    \end{minipage}%
+    \par
+    \vspace*{\stretch{3}}%
+  \endgroup
+  \clearpage
+}
+
+
+% ===================================================================
+% 6. NOTES SECTION (OPTIONAL — FOR ENDNOTES)
+% ===================================================================
+%
+% If endnotes are used instead of footnotes, this heading command
+% produces the notes chapter.
+%
+% Requires the 'endnotes' package in the preamble:
+%   \usepackage{endnotes}
+%
+% \backmatterNotes
+% ===================================================================
+
+\newcommand{\backmatterNotes}{%
+  \backmatterheading{Notes}%
+  % If using the endnotes package, call \theendnotes here.
+  % \theendnotes
+}
+
+
+% ===================================================================
+% MASTER COMMAND — PRODUCE ALL BACK MATTER IN ORDER
+% ===================================================================
+%
+% \backmatterAll{acknowledgments text}{author bio text}
+%
+% Convenience command that switches to back matter mode and calls
+% each section in the correct sequence.
+%
+% The glossary entries, reference entries, and further reading entries
+% must be placed in the main document between the heading commands.
+% This master command therefore only handles the sections with fixed
+% content (acknowledgments, about the author, colophon).
+%
+% For the full sequence, use this pattern in the main document:
+%
+%   \backmatter
+%   \backmatterGlossary
+%     \glossterm{...}{...}
+%     ...
+%   \backmatterFurtherReading
+%     \readingpart{Part I: The Nature of Money}
+%     \readingentry{...}
+%     ...
+%   \backmatterReferences
+%     \refentry{...}
+%     \refcategory{A. Search-Theoretic Monetary Economics}
+%     \refentry{...}
+%     ...
+%   \backmatterAcknowledgments{...}
+%   \backmatterAboutAuthor{...}
+%   \backmatterColophon
+% ===================================================================
+
+\newcommand{\backmatterAll}[2]{%
+  % Use \goldilocksback from 08_headers_folios.tex if available;
+  % otherwise fall back to memoir's built-in \backmatter.
+  \@ifundefined{goldilocksback}{%
+    \backmatter
+  }{%
+    \goldilocksback
+  }%
+  % Glossary, Further Reading, and References must be placed manually
+  % because their content varies and is authored in the main document.
+  %
+  % Fixed-content sections:
+  \backmatterAcknowledgments{#1}%
+  \backmatterAboutAuthor{#2}%
+  \backmatterColophon
+}
+
+
+% ---------------------------------------------------------------------------
+% INDEX SUPPORT (OPTIONAL)
+% ---------------------------------------------------------------------------
+%
+% If an index is desired, add to the preamble:
+%   \usepackage{makeidx}
+%   \makeindex
+%
+% Then in the back matter (before colophon):
+%   \backmatterIndex
+%
+% Mark terms in the text with \index{term}.
+% ---------------------------------------------------------------------------
+
+\newcommand{\backmatterIndex}{%
+  \backmatterheading{Index}%
+  \printindex
+}
+
+% --- Index formatting overrides ---
+% Memoir's index uses the standard two-column layout.
+% Customise the heading and item styles here.
+
+% Index item font: normal serif
+% Index sub-item indent: 1.5em
+% These are standard memoir defaults and generally do not need overriding,
+% but they are noted here for documentation.
+
+
+% ---------------------------------------------------------------------------
+% BLANK PAGE COMMAND (UTILITY)
+% ---------------------------------------------------------------------------
+% \backmatterblank
+%
+% Inserts a completely blank page (no headers, no page number).
+% Useful for padding the back matter to end on a verso/recto as needed.
+% ---------------------------------------------------------------------------
+
+\newcommand{\backmatterblank}{%
+  \clearpage
+  \thispagestyle{empty}%
+  \mbox{}%
+  \clearpage
+}
+
+
+% ---------------------------------------------------------------------------
+% END OF 07_back_matter.tex
+% ---------------------------------------------------------------------------

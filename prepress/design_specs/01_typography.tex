@@ -1,0 +1,528 @@
+% =============================================================================
+% 01_typography.tex
+% THE GOLDILOCKS RATE — Typography Specification
+% Designer: Typography Director
+% =============================================================================
+%
+% This file defines the complete typographic system for the book:
+%
+%   1. Font selection via fontspec (XeLaTeX required)
+%   2. Type scale: body, headings h1–h4, captions, footnotes, running heads
+%   3. Leading (baselineskip) for each level
+%   4. Tracking / letterspacing (microtype + fontspec features)
+%   5. Optical margin adjustments (microtype protrusion & expansion)
+%   6. Math & equation display settings (unicode-math + TeX Gyre Pagella Math)
+%   7. Paragraph settings (indent, skip, widow/orphan control)
+%   8. Table typography (booktabs, lining figures)
+%   9. List typography
+%  10. Footnote styling
+%  11. Hyphenation exceptions
+%
+% Fonts used:
+%   Body (serif):  TeX Gyre Pagella  — a Palatino revival with true SC & OSF
+%   Sans-serif:    TeX Gyre Heros    — a Helvetica revival for headings & labels
+%   Sans condensed: TeX Gyre Heros Cn — condensed for figure labels, marginals
+%   Math:          TeX Gyre Pagella Math — harmonizes with body text
+%   Mono:          Latin Modern Mono — fallback for rare code/data snippets
+%
+% COMPANION FILES (do not duplicate their concerns):
+%   02_grid_layout.tex      — page geometry, baseline grid, margins
+%   03_chapter_openers.tex  — chapter/section heading styles, drop caps
+%   04_graphics.tex         — caption styling, figure numbering, float placement
+%   08_headers_folios.tex   — running head typography (8pt Heros)
+%   09_prepress.tex         — output mode flags, colour management, PDF settings
+%
+% Requires: memoir class loaded, XeLaTeX or LuaLaTeX compilation
+%
+% Usage:
+%   \input{prepress/design_specs/01_typography}
+%   (load BEFORE 02_grid_layout so font metrics are available for grid calc)
+%
+% =============================================================================
+
+
+% ---------------------------------------------------------------------------
+%  PACKAGE DEPENDENCIES
+% ---------------------------------------------------------------------------
+
+\RequirePackage{fontspec}         % OpenType font selection (XeLaTeX/LuaLaTeX)
+\RequirePackage{mathtools}        % Extensions to amsmath (load BEFORE unicode-math)
+\RequirePackage{unicode-math}     % OpenType math fonts
+\RequirePackage{microtype}        % Optical margins, protrusion, expansion
+\RequirePackage{letterspace}      % Explicit letterspacing via \textls
+
+
+% ---------------------------------------------------------------------------
+%  1. FONT SELECTION
+% ---------------------------------------------------------------------------
+% TeX Gyre Pagella is a faithful Palatino revival designed by GUST.
+% At 12pt body it yields 60–68 characters per line in a ~31pc text block —
+% ideal for sustained reading of dense economic argument.
+%
+% TeX Gyre Heros is a Helvetica/Arial-class sans with optical metrics
+% tuned to pair cleanly with Pagella at matching x-heights.
+%
+% Font paths resolve automatically via TinyTeX/TeX Live font database:
+%   ~/Library/TinyTeX/texmf-dist/fonts/opentype/public/tex-gyre/
+%   ~/Library/TinyTeX/texmf-dist/fonts/opentype/public/tex-gyre-math/
+% ---------------------------------------------------------------------------
+
+% -- Font paths --
+% TinyTeX fonts are not in the system font cache, so we use explicit paths.
+\def\tgpath{/Users/nickgogerty/Library/TinyTeX/texmf-dist/fonts/opentype/public/tex-gyre/}
+\def\tgmathpath{/Users/nickgogerty/Library/TinyTeX/texmf-dist/fonts/opentype/public/tex-gyre-math/}
+\def\lmpath{/Users/nickgogerty/Library/TinyTeX/texmf-dist/fonts/opentype/public/lm/}
+
+% -- Main text font: TeX Gyre Pagella --
+\setmainfont{texgyrepagella-regular.otf}[
+  Path             = \tgpath,
+  BoldFont         = texgyrepagella-bold.otf,
+  ItalicFont       = texgyrepagella-italic.otf,
+  BoldItalicFont   = texgyrepagella-bolditalic.otf,
+  Ligatures        = TeX,
+  Numbers          = OldStyle,
+  Scale            = 1.0,
+]
+
+% -- Sans-serif font: TeX Gyre Heros --
+\setsansfont{texgyreheros-regular.otf}[
+  Path        = \tgpath,
+  BoldFont    = texgyreheros-bold.otf,
+  ItalicFont  = texgyreheros-italic.otf,
+  BoldItalicFont = texgyreheros-bolditalic.otf,
+  Ligatures   = TeX,
+  Numbers     = Lining,
+  Scale       = MatchLowercase,
+]
+
+% -- Sans-serif condensed: TeX Gyre Heros Cn --
+\newfontfamily\sanscondensed{texgyreheroscn-regular.otf}[
+  Path        = \tgpath,
+  BoldFont    = texgyreheroscn-bold.otf,
+  ItalicFont  = texgyreheroscn-italic.otf,
+  BoldItalicFont = texgyreheroscn-bolditalic.otf,
+  Ligatures   = TeX,
+  Numbers     = Lining,
+  Scale       = MatchLowercase,
+]
+
+% -- Monospace font: Latin Modern Mono (fallback) --
+\setmonofont{lmmonolt10-regular.otf}[
+  Path        = \lmpath,
+  BoldFont    = lmmonolt10-bold.otf,
+  Scale       = MatchLowercase,
+  Ligatures   = NoCommon,
+]
+
+% -- Math font: TeX Gyre Pagella Math --
+% Unicode-math with Pagella Math produces equations that harmonize perfectly
+% with the body text — same stroke weight, terminals, and proportions.
+\setmathfont{texgyrepagella-math.otf}[Path = \tgmathpath]
+
+
+% ---------------------------------------------------------------------------
+%  2. TYPE SCALE
+% ---------------------------------------------------------------------------
+% The scale is based on a 12pt body with a classic typographic progression.
+% Each level is defined as a command for easy reference and consistency.
+%
+%   Level             Size    Leading   Usage
+%   ──────────────    ──────  ────────  ──────────────────────────────────
+%   \partnumsize      72/76   76pt      Part divider roman numerals
+%   \chapnumsize      54/56   56pt      Chapter numbers
+%   \chaptitlesize    22/26   26pt      Chapter titles
+%   \sectionsize      14/18   18pt      Section headings (§1.1)
+%   \subsectionsize   12/14.5 14.5pt    Subsection headings (§1.1.1)
+%   \bodysize         12/14.5 14.5pt    Body text (primary reading size)
+%   \smallbodysize    11/13.5 13.5pt    Block quotes, abstracts
+%   \captionsize      9.5/12  12pt      Figure/table captions
+%   \GRfootnotesize   8.5/11  11pt      Footnotes
+%   \headersize       8/9.6   9.6pt     Running heads, folios
+%   \labelsize        7.5/9   9pt       Axis labels, source lines
+%
+% Design notes:
+%   - The 14.5pt baselineskip at 12pt body yields ~121% leading — generous
+%     enough for readability on uncoated cream stock where ink spread is higher.
+%   - Display sizes (72pt, 54pt) use tighter leading because they appear in
+%     isolation, not in running text.
+%   - The jump from body (12pt) to section (14pt) is a modest 1.17× ratio —
+%     enough for hierarchy without shouting.
+%   - Caption size (9.5pt) is ≈79% of body — clearly subordinate but still
+%     comfortable for multi-sentence captions alongside graphics.
+% ---------------------------------------------------------------------------
+
+% Font-size commands (size/baselineskip)
+% Use \providecommand for names that memoir may already define (\captionsize).
+\providecommand{\partnumsize}{}
+\renewcommand{\partnumsize}{\fontsize{72}{76}\selectfont}
+\providecommand{\chapnumsize}{}
+\renewcommand{\chapnumsize}{\fontsize{54}{56}\selectfont}
+\providecommand{\chaptitlesize}{}
+\renewcommand{\chaptitlesize}{\fontsize{22}{26}\selectfont}
+\providecommand{\sectionsize}{}
+\renewcommand{\sectionsize}{\fontsize{14}{18}\selectfont}
+\providecommand{\subsectionsize}{}
+\renewcommand{\subsectionsize}{\fontsize{12}{14.5}\selectfont}
+\providecommand{\bodysize}{}
+\renewcommand{\bodysize}{\fontsize{12}{14.5}\selectfont}
+\providecommand{\smallbodysize}{}
+\renewcommand{\smallbodysize}{\fontsize{11}{13.5}\selectfont}
+\providecommand{\captionsize}{}
+\renewcommand{\captionsize}{\fontsize{9.5}{12}\selectfont}
+\providecommand{\GRfootnotesize}{}
+\renewcommand{\GRfootnotesize}{\fontsize{8.5}{11}\selectfont}
+\providecommand{\headersize}{}
+\renewcommand{\headersize}{\fontsize{8}{9.6}\selectfont}
+\providecommand{\labelsize}{}
+\renewcommand{\labelsize}{\fontsize{7.5}{9}\selectfont}
+
+% Set the document default to body size.
+% (memoir handles this via class option [12pt], but we reinforce here
+%  to guarantee 14.5pt leading regardless of class option.)
+\renewcommand{\normalsize}{\bodysize}
+
+% Map LaTeX's standard size commands to our scale
+\renewcommand{\small}{\smallbodysize}
+\renewcommand{\footnotesize}{\GRfootnotesize}
+\renewcommand{\scriptsize}{\labelsize}
+\renewcommand{\large}{\sectionsize}
+\renewcommand{\Large}{\chaptitlesize}
+
+
+% ---------------------------------------------------------------------------
+%  3. LEADING (LINE SPACING) ADJUSTMENTS
+% ---------------------------------------------------------------------------
+% The primary baselineskip is 14.5pt (set in \bodysize above).
+% Environments that need different leading override locally.
+%
+% NOTE: The baseline grid pitch of 14.5pt is defined in 02_grid_layout.tex.
+% All vertical spacing should be quantized to multiples of that grid unit.
+% ---------------------------------------------------------------------------
+
+% Block quotes: tighter leading, smaller size
+\AtBeginEnvironment{quote}{%
+  \smallbodysize
+}
+\AtBeginEnvironment{quotation}{%
+  \smallbodysize
+}
+
+% Footnotes: use our defined footnote size
+\renewcommand{\foottextfont}{\GRfootnotesize}
+
+
+% ---------------------------------------------------------------------------
+%  4. TRACKING & LETTERSPACING
+% ---------------------------------------------------------------------------
+% Letterspacing improves readability for small caps and all-caps settings.
+% microtype's \textls adds tracking in 1/1000em units.
+%
+%   Small caps:       +60  (subtle openness without looking loose)
+%   All caps:         +100 (compensates for lost ascender/descender cues)
+%   Chapter label:    +120 (set in 03_chapter_openers.tex for "CHAPTER")
+%   Part label:       +120 (set in 03_chapter_openers.tex for "PART")
+%
+% These values are tuned for TeX Gyre Pagella's small caps, which are
+% slightly tighter than Palatino's originals.  Heros small caps use the
+% same +60 for consistency across serif/sans headings.
+% ---------------------------------------------------------------------------
+
+% Default tracking for \textsc (applied globally via microtype)
+\SetTracking{encoding=*,shape=sc}{60}
+
+% Convenience command for tracked small caps
+\newcommand{\allsc}[1]{\textls[60]{\textsc{#1}}}
+
+% Convenience command for letterspaced all-caps (used in headers, labels)
+\newcommand{\allcaps}[1]{\textls[100]{\MakeUppercase{#1}}}
+
+% Lining figures command — for tables, numbered lists, years in running text
+% where oldstyle figures would look wrong or misalign in columns.
+\newcommand{\liningfigures}[1]{{\addfontfeatures{Numbers=Lining}#1}}
+
+
+% ---------------------------------------------------------------------------
+%  5. OPTICAL MARGIN ADJUSTMENTS — MICROTYPE
+% ---------------------------------------------------------------------------
+% microtype's protrusion pushes small glyphs (hyphens, periods, serifs)
+% slightly into the margin so the text block looks optically flush.
+%
+% Expansion allows ±2% glyph width variation to improve line breaking
+% without visible distortion — fewer hyphenations, better typographic colour.
+%
+% These settings produce the "Hàn Thé Thành effect" — paragraphs that
+% look hand-set.  Essential for the 60–67 cpl measure where every line
+% break counts.
+% ---------------------------------------------------------------------------
+
+\microtypesetup{
+  protrusion = true,            % Enable margin protrusion
+  expansion  = true,            % Enable font expansion for better breaks
+  tracking   = true,            % Enable tracking adjustments
+  kerning    = true,            % Enable pair kerning adjustments
+  spacing    = true,            % Enable word spacing adjustments
+  final,                        % Always apply (even in draft mode)
+}
+
+% Fine-tune protrusion amounts for key boundary characters.
+% Values are in 1/1000 of the character width.
+% Left protrusion = into left margin; right protrusion = into right margin.
+\SetProtrusion{
+  encoding = {*},
+  family   = {*},
+}{
+  {,}  = {  , 500},    % comma protrudes 50% into right margin
+  {.}  = {  , 700},    % period protrudes 70% into right margin
+  {:}  = {  , 500},    % colon
+  {;}  = {  , 500},    % semicolon
+  {-}  = {  , 700},    % hyphen
+  {--} = {  , 500},    % en-dash
+  {---}= {  , 300},    % em-dash (less protrusion — wider glyph)
+  {``} = {700,   },    % open double quote protrudes 70% into left margin
+  {''}  = {  , 700},   % close double quote protrudes 70% into right margin
+  {`}  = {700,   },    % open single quote
+  {'}  = {  , 700},    % close single quote
+}
+
+% Expansion limits: ±2% — visually imperceptible but dramatically improves
+% line breaking.  On uncoated cream stock, even 2% expansion is invisible.
+\SetExpansion{
+  encoding = {*},
+  family   = {*},
+}{
+  stretch = 20,       % max stretch: 2% of character width
+  shrink  = 20,       % max shrink: 2%
+  step    = 1,        % 0.1% increments for fine control
+}
+
+
+% ---------------------------------------------------------------------------
+%  6. MATH & EQUATION DISPLAY SETTINGS
+% ---------------------------------------------------------------------------
+% The book contains ~15 key equations (Fisher equation, quantity theory,
+% network value formulas, Metcalfe's law variants, etc.).
+%
+% Display equations use amsmath environments.  We configure spacing,
+% numbering, and font choices to integrate cleanly with the body text.
+%
+% unicode-math (loaded above) maps all math symbols to Pagella Math glyphs,
+% so equations share the same stroke weight and proportions as body text.
+% ---------------------------------------------------------------------------
+
+% amsmath and mathtools loaded above (before unicode-math)
+% amssymb is NOT loaded — unicode-math provides all AMS symbols
+
+% Equation numbering: (chapter.equation) — e.g., (3.1), (3.2)
+\numberwithin{equation}{chapter}
+
+% Display math spacing — generous vertical space above and below,
+% ideally snapping to the baseline grid (14.5pt ≈ 1 grid unit).
+% The plus/minus glue allows TeX to adjust for grid alignment.
+\AtBeginDocument{%
+  \abovedisplayskip      = 14.5pt plus 3pt minus 3pt
+  \belowdisplayskip      = 14.5pt plus 3pt minus 3pt
+  \abovedisplayshortskip = 8pt  plus 3pt minus 2pt
+  \belowdisplayshortskip = 8pt  plus 3pt minus 2pt
+}
+
+% Named equation environment for the book's key formulas.
+% Usage:
+%   \begin{keyequation}
+%     MV = PQ  \label{eq:quantity-theory}
+%   \end{keyequation}
+%
+% Currently wraps amsmath's equation environment.
+% A descriptive name can be added via \tag*{} inside the equation.
+\newenvironment{keyequation}{%
+  \begin{equation}%
+}{%
+  \end{equation}%
+}
+
+% Upright constants (ISO convention): e, i, d (differential)
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\im}{\mathrm{i}}
+\renewcommand{\d}{\mathrm{d}}
+
+% Economic notation shortcuts — used frequently in equations
+\newcommand{\gdp}{\text{GDP}}
+\newcommand{\cpi}{\text{CPI}}
+\newcommand{\mv}{\text{MV}}
+\newcommand{\pq}{\text{PQ}}
+\newcommand{\nv}{\text{NV}}       % Network value (Metcalfe)
+\newcommand{\txcost}{\text{TC}}   % Transaction cost
+
+
+% ---------------------------------------------------------------------------
+%  7. PARAGRAPH SETTINGS
+% ---------------------------------------------------------------------------
+% Traditional book typography: first-line indent, no paragraph skip.
+% The first paragraph after a heading is unindented (memoir default via
+% \IndentAfterHeading or the default behaviour of \chapter).
+% ---------------------------------------------------------------------------
+
+% Paragraph indent: 1.5em (~18pt at 12pt body) — standard for Palatino
+\setlength{\parindent}{1.5em}
+
+% No extra space between paragraphs (book style, not report style)
+\setlength{\parskip}{0pt plus 1pt}
+
+% Widow and orphan control — strict.
+% Prevent single lines at top or bottom of page.
+\widowpenalty   = 10000
+\clubpenalty    = 10000
+
+% Discourage page breaks inside paragraphs after only 1–2 lines
+\brokenpenalty  = 4991
+
+% Discourage hyphenation at page breaks
+\makeatletter
+\@ifundefined{finalhyphendemerits}{}{%
+  \finalhyphendemerits = 5000
+}
+\makeatother
+
+% Limit consecutive end-of-line hyphens to 2 (Bringhurst recommendation).
+% Minimum fragment lengths: 3 characters before hyphen, 3 after.
+\lefthyphenmin  = 3
+\righthyphenmin = 3
+
+
+% ---------------------------------------------------------------------------
+%  8. TABLE TYPOGRAPHY
+% ---------------------------------------------------------------------------
+% Tables use lining figures (not oldstyle) for columnar alignment.
+% Header row in bold sans; body in regular serif.
+%
+% NOTE: Figure/table numbering and caption styling are handled by
+% 04_graphics.tex (uses memoir's native caption system).
+% This section only handles the typographic treatment of table content.
+% ---------------------------------------------------------------------------
+
+\RequirePackage{booktabs}         % Professional table rules (\toprule, etc.)
+\RequirePackage{array}            % Extended column types
+\RequirePackage{tabularx}         % Flexible-width columns
+
+% Switch to lining figures inside all tabular environments.
+% Oldstyle figures misalign in columns of numbers.
+\AtBeginEnvironment{tabular}{%
+  \addfontfeatures{Numbers=Lining}%
+}
+\AtBeginEnvironment{tabularx}{%
+  \addfontfeatures{Numbers=Lining}%
+}
+
+% Table header command: bold sans at body size
+\newcommand{\tablehead}[1]{\textbf{\textsf{#1}}}
+
+% Table note command: small italic for footnotes below a table
+\newcommand{\tablenote}[1]{%
+  \par\vskip 4pt
+  {\GRfootnotesize\itshape #1}%
+}
+
+% Tighter leading inside tables (1.15× default)
+\renewcommand{\arraystretch}{1.15}
+
+% Default booktabs rule widths — slightly heavier for 80gsm uncoated stock,
+% where thin rules can disappear due to ink absorption.
+\setlength{\heavyrulewidth}{1.0pt}    % \toprule, \bottomrule
+\setlength{\lightrulewidth}{0.5pt}    % \midrule
+\setlength{\cmidrulewidth}{0.4pt}     % \cmidrule
+
+
+% ---------------------------------------------------------------------------
+%  9. LIST TYPOGRAPHY
+% ---------------------------------------------------------------------------
+% Tighter vertical spacing in lists to avoid blowing out page length.
+% Uses memoir's list control.
+% ---------------------------------------------------------------------------
+
+\tightlists   % memoir command: reduces list spacing to body-text leading
+
+
+% ---------------------------------------------------------------------------
+%  10. FOOTNOTE STYLING
+% ---------------------------------------------------------------------------
+% Footnote markers in the text: slightly raised, no period.
+% Footnote markers at bottom: full size, hanging indent.
+% Footnote rule: short (2in), left-aligned, hairline.
+% ---------------------------------------------------------------------------
+
+\makeatletter
+\renewcommand{\@makefnmark}{\hbox{\textsuperscript{\normalfont\@thefnmark}}}
+\makeatother
+
+% Footnote rule: short, left-aligned, 0.4pt hairline
+\renewcommand{\footnoterule}{%
+  \kern -3pt
+  \hrule width 2in height 0.4pt
+  \kern 2.6pt
+}
+
+% Space between consecutive footnotes
+\renewcommand{\footnotesep}{9pt}
+
+
+% ---------------------------------------------------------------------------
+%  11. HYPHENATION EXCEPTIONS
+% ---------------------------------------------------------------------------
+% Words that LaTeX's algorithm handles poorly.
+% Add domain-specific terms as needed during production.
+% ---------------------------------------------------------------------------
+
+\hyphenation{
+  Gold-i-locks
+  Metcalfe
+  bit-coin
+  block-chain
+  crypto-cur-ren-cy
+  crypto-cur-ren-cies
+  macro-eco-nom-ic
+  macro-eco-nom-ics
+  micro-eco-nom-ic
+  micro-eco-nom-ics
+  trans-ac-tion
+  trans-ac-tions
+  net-work
+  net-works
+  in-fla-tion
+  de-fla-tion
+  dis-in-fla-tion
+  mon-e-tary
+  ve-loc-ity
+  equi-lib-ri-um
+  seignior-age
+  de-base-ment
+  hyper-in-fla-tion
+  Bret-ton
+}
+
+
+% =============================================================================
+%  TYPE SPECIMEN — Reference Card (for design review, not compiled)
+% =============================================================================
+%
+%  To verify the type scale, compile a short test document:
+%
+%    \documentclass[12pt, openright, twoside]{memoir}
+%    \input{prepress/design_specs/01_typography}
+%    \begin{document}
+%    {\partnumsize   72/76pt — Part Number: III}         \par\bigskip
+%    {\chapnumsize   54/56pt — Chapter Number: 7}        \par\bigskip
+%    {\chaptitlesize 22/26pt — Chapter Title}             \par\bigskip
+%    {\sectionsize   14/18pt — Section Heading}           \par\bigskip
+%    {\bodysize      12/14.5pt — Body text. The quick...} \par\bigskip
+%    {\smallbodysize 11/13.5pt — Block quote text.}       \par\bigskip
+%    {\captionsize   9.5/12pt — Figure caption text.}     \par\bigskip
+%    {\GRfootnotesize 8.5/11pt — Footnote text.}          \par\bigskip
+%    {\headersize    8/9.6pt — Running head.}             \par\bigskip
+%    {\labelsize     7.5/9pt — Axis label / source.}     \par
+%    \end{document}
+%
+% =============================================================================
+
+
+% =============================================================================
+%  END 01_typography.tex
+% =============================================================================

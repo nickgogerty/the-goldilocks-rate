@@ -1,0 +1,86 @@
+<svg tabindex="0" role="img" aria-label="Japan&#39;s Lost Decades: The Modern Asset State: After the bubble burst in 1991, Japan entered chronic deflation" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+    
+    <!-- Y-axis left: CPI inflation % -->
+    <text x="40" y="22" font-family="IBM Plex Sans" font-size="11.5" fill="#3a5a8c">CPI inflation, %</text>
+    <text x="40" y="70" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">+4%</text>
+    <text x="40" y="115" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">+2%</text>
+    <text x="40" y="160" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">0%</text>
+    <text x="40" y="205" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">−2%</text>
+    
+    <!-- Zero line -->
+    <line x1="50" y1="158" x2="650" y2="158" stroke="#1a1a2e" stroke-width="0.8"/>
+    
+    <!-- Gridlines -->
+    <line x1="50" y1="68" x2="650" y2="68" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="113" x2="650" y2="113" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="203" x2="650" y2="203" stroke="#e2e2e2" stroke-width="0.6"/>
+    
+    <!-- Deflation shading below zero -->
+    <rect x="50" y="158" width="600" height="47" fill="#3a5a8c" opacity="0.04"/>
+    <text x="55" y="193" font-family="IBM Plex Sans" font-size="10" fill="#3a5a8c" opacity="0.5">deflation zone</text>
+    
+    <!-- X-axis: 1988 to 2024 -->
+    <text x="50" y="250" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1988</text>
+    <text x="130" y="250" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1993</text>
+    <text x="215" y="250" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1998</text>
+    <text x="298" y="250" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">2003</text>
+    <text x="382" y="250" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">2008</text>
+    <text x="465" y="250" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">2013</text>
+    <text x="548" y="250" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">2018</text>
+    <text x="625" y="250" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">2024</text>
+    
+    <!-- CPI inflation line - stylised from BOJ data -->
+    <!-- 1988: 3%, 1990: 3.5%, 1992: 1.5%, 1994: 0.5%, 1996: 0.1%, 1998: 0.7%, 1999: -0.3%, 2001: -0.7%, 2003: -0.3%, 2005: -0.3%, 2007: 0%, 2009: -1.4%, 2011: -0.3%, 2013: 0.3%, 2014: 2.7%, 2016: -0.1%, 2018: 1%, 2020: 0%, 2022: 2.5%, 2024: 2.8% -->
+    <polyline points="50,90 67,85 83,98 100,115 117,130 130,142 147,148 163,155 180,152 197,163 215,170 232,175 248,168 265,168 282,172 298,175 315,180 332,185 348,190 365,185 382,185 398,195 415,175 432,170 448,158 465,155 482,105 498,145 515,158 532,148 548,145 565,158 582,148 598,142 615,112 632,110 648,105"
+      fill="none" stroke="#3a5a8c" stroke-width="2"/>
+    
+    <!-- Bubble peak annotation -->
+    <circle cx="67" cy="85" r="3" fill="#E3120B"/>
+    <line x1="67" y1="55" x2="67" y2="80" stroke="#E3120B" stroke-width="0.8" stroke-dasharray="2,2"/>
+    <text x="72" y="48" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">Bubble peak</text>
+    <text x="72" y="60" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1989–91</text>
+    
+    <!-- Deflation era bracket -->
+    <line x1="180" y1="232" x2="560" y2="232" stroke="#3a5a8c" stroke-width="1.5"/>
+    <line x1="180" y1="228" x2="180" y2="236" stroke="#3a5a8c" stroke-width="1.5"/>
+    <line x1="560" y1="228" x2="560" y2="236" stroke="#3a5a8c" stroke-width="1.5"/>
+    <text x="370" y="228" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#3a5a8c">~25 years near or below zero</text>
+    
+    <!-- Abenomics -->
+    <circle cx="465" cy="155" r="3" fill="#1a6b3a"/>
+    <text x="470" y="148" font-family="IBM Plex Sans" font-size="11" fill="#1a6b3a" font-weight="500">Abenomics</text>
+    <text x="470" y="138" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">2013</text>
+    
+    <!-- Recent escape -->
+    <circle cx="648" cy="105" r="3" fill="#1a6b3a"/>
+    <text x="620" y="95" font-family="IBM Plex Sans" font-size="11" fill="#1a6b3a" font-weight="500">Finally ~2–3%</text>
+    
+    <!-- Lower section: What happened -->
+    <line x1="50" y1="270" x2="650" y2="270" stroke="#e0e0e0" stroke-width="0.5"/>
+    
+    <!-- The consequences -->
+    <text x="55" y="295" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#1a1a2e">The consequences of the asset state:</text>
+    
+    <rect x="55" y="308" width="140" height="50" fill="#f0f0ee" rx="3"/>
+    <text x="125" y="328" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="18" font-weight="600" fill="#3a5a8c">0.7%</text>
+    <text x="125" y="348" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Avg annual GDP growth</text>
+    <text x="125" y="358" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1991–2020</text>
+    
+    <rect x="215" y="308" width="140" height="50" fill="#f0f0ee" rx="3"/>
+    <text x="285" y="328" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="18" font-weight="600" fill="#3a5a8c">260%</text>
+    <text x="285" y="348" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Govt debt/GDP</text>
+    <text x="285" y="358" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">highest in developed world</text>
+    
+    <rect x="375" y="308" width="140" height="50" fill="#f0f0ee" rx="3"/>
+    <text x="445" y="328" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="18" font-weight="600" fill="#3a5a8c">−0.1%</text>
+    <text x="445" y="348" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">BoJ rate, 2001–2024</text>
+    <text x="445" y="358" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">negative interest rates</text>
+    
+    <rect x="535" y="308" width="115" height="50" fill="#fdf2f0" rx="3"/>
+    <text x="592" y="328" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="18" font-weight="600" fill="#E3120B">33 yrs</text>
+    <text x="592" y="348" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">to escape deflation</text>
+    <text x="592" y="358" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">trap is sticky</text>
+    
+    <!-- Bottom -->
+    <text x="350" y="390" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#6b6b73">Deflation is not "falling prices." It is an economy where holding cash beats investing.</text>
+  </svg>

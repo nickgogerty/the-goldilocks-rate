@@ -1,0 +1,3 @@
+title: Fig 2.2 — Search Cost Explosion
+label: Figure 2.2 · Chapter 2
+caption: Key insight: The signature graphic of the search function argument. In a barter economy of 100 people, every potential trade requires a unique bilateral search — 4,950 possible pairs. Introduce a single shared currency and you need only 100 links. At a million people, the ratio is 500,000 : 1. Currency does not merely reduce friction; it transforms an intractable combinatorial problem into a trivial one.

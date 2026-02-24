@@ -1,0 +1,59 @@
+<svg role="img" aria-label="Vertical timeline spanning from 600 BC to present showing seven eras of monetary evolution: Pure Commodity Money, Great Debasements, Paper Money Experiments, Classical Gold Standard, Bretton Woods, Great Inflation, and the current Inflation Targeting era at approximately 2 percent, highlighted in green as the longest period of monetary stability in human history" viewBox="0 0 700 480" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="480" fill="#f7f7f5"/>
+
+    <!-- Timeline spine -->
+    <line x1="55" y1="30" x2="55" y2="460" stroke="#1a1a2e" stroke-width="1.5"/>
+
+    <!-- Era 1 -->
+    <circle cx="55" cy="42" r="4" fill="#c9a832"/>
+    <rect x="75" y="28" width="580" height="52" fill="#f5f0ea" rx="4"/>
+    <text x="85" y="48" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#c9a832">~600 BC - AD 1600 -- Pure Commodity Money</text>
+    <text x="85" y="64" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Gold, silver, bronze coins. Protocol = metal content. Supply constrained by geology.</text>
+    <text x="85" y="76" font-family="IBM Plex Sans" font-size="10" fill="#999">Result: deflationary bias. Periodic crises when mines depleted or discovered.</text>
+
+    <!-- Era 2 -->
+    <circle cx="55" cy="100" r="4" fill="#E3120B"/>
+    <rect x="75" y="86" width="580" height="52" fill="#fdf2f0" rx="4"/>
+    <text x="85" y="106" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">AD 200 - 1700 -- The Great Debasements</text>
+    <text x="85" y="122" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Roman emperors, medieval kings reduce metal content. First "monetary policy."</text>
+    <text x="85" y="134" font-family="IBM Plex Sans" font-size="10" fill="#999">Result: Gresham's Law discovered. Bad money drives out good. Networks fracture.</text>
+
+    <!-- Era 3 -->
+    <circle cx="55" cy="158" r="4" fill="#2563eb"/>
+    <rect x="75" y="144" width="580" height="52" fill="#f0f2f8" rx="4"/>
+    <text x="85" y="164" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#2563eb">1024 - 1720 -- Paper Money Experiments</text>
+    <text x="85" y="180" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Song Dynasty, John Law's Banque Royale. Tremendous innovation -- and spectacular failures.</text>
+    <text x="85" y="192" font-family="IBM Plex Sans" font-size="10" fill="#999">Result: medium solved (paper > metal) but protocol unsolved. Hyperinflations follow.</text>
+
+    <!-- Era 4 -->
+    <circle cx="55" cy="216" r="4" fill="#c9a832"/>
+    <rect x="75" y="202" width="580" height="52" fill="#f5f0ea" rx="4"/>
+    <text x="85" y="222" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#c9a832">1821 - 1914 -- Classical Gold Standard</text>
+    <text x="85" y="238" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Fixed protocol: currency = weight of gold. Extraordinary stability. Deflationary tendency.</text>
+    <text x="85" y="250" font-family="IBM Plex Sans" font-size="10" fill="#999">Result: pi approx 0%. Growth constrained. Crises when gold supply mismatches economy.</text>
+
+    <!-- Era 5 -->
+    <circle cx="55" cy="274" r="4" fill="#1a1a2e"/>
+    <rect x="75" y="260" width="580" height="52" fill="#f0f0ee" rx="4"/>
+    <text x="85" y="280" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">1944 - 1971 -- Bretton Woods</text>
+    <text x="85" y="296" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Dollar pegged to gold ($35/oz). Other currencies pegged to dollar. Semi-fixed protocol.</text>
+    <text x="85" y="308" font-family="IBM Plex Sans" font-size="10" fill="#999">Result: stable but rigid. Collapsed when US printed to fund Vietnam + social spending.</text>
+
+    <!-- Era 6 -->
+    <circle cx="55" cy="332" r="4" fill="#E3120B"/>
+    <rect x="75" y="318" width="580" height="52" fill="#fdf2f0" rx="4"/>
+    <text x="85" y="338" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">1971 - 1989 -- The Great Inflation</text>
+    <text x="85" y="354" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">No anchor. Fiat money with no explicit protocol. Inflation reaches 15% in US, UK.</text>
+    <text x="85" y="366" font-family="IBM Plex Sans" font-size="10" fill="#999">Result: Volcker shock (1979-82) re-establishes credibility. Lesson: protocol matters.</text>
+
+    <!-- Era 7 -->
+    <circle cx="55" cy="390" r="5" fill="#1a6b3a"/>
+    <rect x="75" y="376" width="580" height="52" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="1" rx="4"/>
+    <text x="85" y="396" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">1989 - present -- Inflation Targeting = ~2%</text>
+    <text x="85" y="412" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Explicit protocol: target ~2%. Independent central banks. 60+ countries converge.</text>
+    <text x="85" y="424" font-family="IBM Plex Sans" font-size="10" fill="#1a6b3a" font-weight="500">Result: longest period of monetary stability in human history. pi* = g + epsilon discovered.</text>
+
+    <!-- Bottom -->
+    <line x1="40" y1="444" x2="670" y2="444" stroke="#d1d1d1" stroke-width="0.5"/>
+    <text x="55" y="464" font-family="Source Serif 4, Georgia" font-size="12" fill="#1a1a2e">2,600 years of experimentation. One result: <tspan font-weight="600" fill="#1a6b3a">pi* = g + epsilon</tspan>. <tspan font-style="italic" fill="#6b7280">The medium is solved. The protocol was the last frontier.</tspan></text>
+  </svg>

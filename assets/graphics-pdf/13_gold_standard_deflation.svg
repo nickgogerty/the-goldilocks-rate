@@ -1,0 +1,59 @@
+<svg tabindex="0" role="img" aria-label="The Gold Standard&#39;s Deflation Problem: When economic output grows faster than the gold supply, each unit of currency buys more over time" viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg">
+    
+    <!-- Chart -->
+    <text x="55" y="22" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Indexed: 1870 = 100</text>
+    
+    <!-- Y-axis -->
+    <text x="42" y="48" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">350</text>
+    <text x="42" y="108" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">280</text>
+    <text x="42" y="168" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">210</text>
+    <text x="42" y="228" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">140</text>
+    <text x="42" y="280" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">100</text>
+    
+    <!-- Gridlines -->
+    <line x1="50" y1="45" x2="660" y2="45" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="105" x2="660" y2="105" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="165" x2="660" y2="165" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="225" x2="660" y2="225" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="278" x2="660" y2="278" stroke="#e2e2e2" stroke-width="0.6"/>
+    
+    <!-- X-axis -->
+    <text x="50" y="308" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1870</text>
+    <text x="186" y="308" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1880</text>
+    <text x="322" y="308" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1890</text>
+    <text x="458" y="308" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1900</text>
+    <text x="594" y="308" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1910</text>
+    <text x="645" y="308" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1914</text>
+    
+    <!-- The gap between lines = deflationary pressure -->
+    <!-- Fill the gap -->
+    <polygon points="50,278 118,265 186,248 254,232 322,215 390,195 458,170 526,148 594,125 645,110 645,248 594,250 526,255 458,258 390,261 322,264 254,268 186,272 118,275 50,278"
+      fill="#3a5a8c" opacity="0.08"/>
+    
+    <!-- Real GDP line (growing faster) -->
+    <polyline points="50,278 118,265 186,248 254,232 322,215 390,195 458,170 526,148 594,125 645,110"
+      fill="none" stroke="#1a1a2e" stroke-width="2"/>
+    
+    <!-- Gold supply line (growing slower) -->
+    <polyline points="50,278 118,275 186,272 254,268 322,264 390,261 458,258 526,255 594,250 645,248"
+      fill="none" stroke="#c9a832" stroke-width="2" stroke-dasharray="6,3"/>
+    
+    <!-- Gap annotation -->
+    <line x1="526" y1="148" x2="526" y2="255" stroke="#3a5a8c" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="540" y="195" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#3a5a8c">Gap =</text>
+    <text x="540" y="209" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#3a5a8c">deflationary</text>
+    <text x="540" y="223" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#3a5a8c">pressure</text>
+    
+    <!-- Labels on lines -->
+    <text x="660" y="107" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#1a1a2e">Real GDP</text>
+    <text x="660" y="120" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">(~2.5%/yr)</text>
+    
+    <text x="660" y="245" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#c9a832">Gold supply</text>
+    <text x="660" y="258" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">(~1.5%/yr)</text>
+    
+    <!-- Bottom explanation -->
+    <line x1="50" y1="325" x2="660" y2="325" stroke="#e0e0e0" stroke-width="0.5"/>
+    
+    <text x="55" y="348" font-family="Source Serif 4, Georgia" font-size="12" fill="#1a1a2e">The arithmetic is inescapable: if output grows at 2.5% and gold supply at 1.5%,</text>
+    <text x="55" y="366" font-family="Source Serif 4, Georgia" font-size="12" fill="#1a1a2e">prices must fall ~1% per year. Holding cash <tspan font-style="italic" fill="#3a5a8c">pays you</tspan>. Why invest?</text>
+  </svg>

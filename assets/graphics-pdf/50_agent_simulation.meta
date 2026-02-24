@@ -1,0 +1,3 @@
+title: Fig 50 — Agent Simulation: Flow Under Different Regimes
+label: Figure 50
+caption: Methodology: Agent-based simulation with rational agents choosing hold/spend based on expected holding cost (pi - g). At pi = 2% approx g + epsilon, agents transact at maximum rate because the holding cost is just slightly positive -- enough to discourage hoarding but not enough to trigger flight. Results confirm the Flow Curve shape from Figure 49.

@@ -1,0 +1,56 @@
+<svg role="img" aria-label="Pipeline funnel diagram showing CBDC development stages in 2025: approximately 40 countries in research phase, 33 in development, 36 in pilot testing, and 11 with launched CBDCs including Bahamas, Nigeria, Jamaica, and China. Three summary stat boxes show 134 countries exploring, 98 percent of global GDP represented, and 68 in advanced stages. A bottom box connects CBDCs to the book framework as a medium upgrade while the protocol pi-star equals g plus epsilon stays the same." viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="440" fill="#f7f7f5"/>
+
+    <!-- Pipeline funnel showing stages -->
+    <text x="55" y="30" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b7280" letter-spacing="0.05em">CBDC DEVELOPMENT PIPELINE (2025)</text>
+
+    <!-- Stage 1: Research -->
+    <rect x="55" y="45" width="600" height="52" fill="#888" opacity="0.08" stroke="#888" stroke-width="0.5" rx="4"/>
+    <text x="70" y="67" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#6b7280">Research</text>
+    <text x="70" y="86" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">~40 countries studying feasibility</text>
+    <text x="400" y="76" font-family="IBM Plex Sans" font-size="10" fill="#999">US, Argentina, Indonesia, Mexico, Switzerland...</text>
+
+    <!-- Stage 2: Development -->
+    <rect x="55" y="105" width="480" height="52" fill="#2563eb" opacity="0.06" stroke="#2563eb" stroke-width="0.5" rx="4"/>
+    <text x="70" y="127" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#2563eb">Development</text>
+    <text x="70" y="146" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">~33 countries building prototypes</text>
+    <text x="350" y="136" font-family="IBM Plex Sans" font-size="10" fill="#999">Brazil, India, Australia, Turkey, Russia...</text>
+
+    <!-- Stage 3: Pilot -->
+    <rect x="55" y="165" width="340" height="52" fill="#c9a832" opacity="0.08" stroke="#c9a832" stroke-width="0.5" rx="4"/>
+    <text x="70" y="187" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#c9a832">Pilot</text>
+    <text x="70" y="206" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">~36 countries testing with real users</text>
+    <text x="280" y="196" font-family="IBM Plex Sans" font-size="10" fill="#999">China (e-CNY), ECB, South Korea...</text>
+
+    <!-- Stage 4: Launched -->
+    <rect x="55" y="225" width="200" height="52" fill="#1a6b3a" opacity="0.08" stroke="#1a6b3a" stroke-width="1" rx="4"/>
+    <text x="70" y="247" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a6b3a">Launched</text>
+    <text x="70" y="266" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">~11 countries live</text>
+
+    <!-- Launched countries detail -->
+    <rect x="270" y="225" width="385" height="52" fill="#f0f5ee" rx="4"/>
+    <text x="280" y="242" font-family="IBM Plex Sans" font-size="11" fill="#1a6b3a" font-weight="500">Live CBDCs:</text>
+    <text x="280" y="258" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Bahamas (Sand Dollar), Nigeria (eNaira), Jamaica (JAM-DEX),</text>
+    <text x="280" y="272" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Eastern Caribbean, China (e-CNY pilot at scale)...</text>
+
+    <!-- Summary stats -->
+    <line x1="55" y1="292" x2="660" y2="292" stroke="#d1d1d1" stroke-width="0.5"/>
+
+    <rect x="55" y="305" width="155" height="45" fill="#f7f7f5" stroke="#1a1a2e" stroke-width="0.5" rx="3"/>
+    <text x="132" y="326" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="20" font-weight="600" fill="#1a1a2e">134</text>
+    <text x="132" y="343" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">countries exploring</text>
+
+    <rect x="225" y="305" width="155" height="45" fill="#f7f7f5" stroke="#1a1a2e" stroke-width="0.5" rx="3"/>
+    <text x="302" y="326" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="20" font-weight="600" fill="#1a1a2e">98%</text>
+    <text x="302" y="343" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">of global GDP</text>
+
+    <rect x="395" y="305" width="155" height="45" fill="#f7f7f5" stroke="#E3120B" stroke-width="0.5" rx="3"/>
+    <text x="472" y="326" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="20" font-weight="600" fill="#E3120B">68</text>
+    <text x="472" y="343" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">in advanced stage</text>
+
+    <!-- The framework connection -->
+    <rect x="55" y="366" width="600" height="68" fill="none" stroke="#E3120B" stroke-width="0.5" rx="5"/>
+    <text x="355" y="388" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a1a2e">Through this book's lens</text>
+    <text x="355" y="408" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">CBDCs are a <tspan font-weight="500" fill="#1a6b3a">medium upgrade</tspan> (electronic to programmable). The <tspan font-weight="500" fill="#E3120B">protocol</tspan> stays the same:</text>
+    <text x="355" y="425" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#E3120B">pi* = g + epsilon</text>
+  </svg>

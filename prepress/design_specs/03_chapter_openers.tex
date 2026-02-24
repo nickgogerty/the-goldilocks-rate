@@ -1,0 +1,379 @@
+% =============================================================================
+% 03_chapter_openers.tex
+% THE GOLDILOCKS RATE — Chapter Opening & Part Divider Design
+% Designer: Chapter Opener Designer
+% =============================================================================
+%
+% This file defines:
+%   1. Part divider pages (full-page spread with part number, title, summary)
+%   2. Chapter opening style (via memoir chapterstyle)
+%   3. Drop caps for opening paragraphs (lettrine)
+%   4. Epigraph formatting
+%   5. Section and subsection heading styles (numbered: 1.1, 1.2, etc.)
+%
+% Requires: memoir class, lettrine, xcolor, graphicx, fontspec (for XeLaTeX)
+% Fonts: TeX Gyre Pagella (body), TeX Gyre Heros (sans)
+%
+% Usage: \input{design_specs/03_chapter_openers} in the main .tex file
+% =============================================================================
+
+
+% ---------------------------------------------------------------------------
+% PACKAGE DEPENDENCIES
+% ---------------------------------------------------------------------------
+\RequirePackage{lettrine}       % Drop capitals
+\RequirePackage{xcolor}         % Colour definitions
+\RequirePackage{graphicx}       % Graphics handling
+\RequirePackage{calc}           % Arithmetic in length commands
+
+
+% ---------------------------------------------------------------------------
+% COLOUR PALETTE
+% ---------------------------------------------------------------------------
+% Restrained two-colour scheme: warm dark for text, muted gold for accents.
+\definecolor{gldDark}{HTML}{1A1A2E}      % Near-black — body text, rules
+\definecolor{gldGold}{HTML}{B68D40}      % Muted gold — part numbers, accents
+\definecolor{gldMid}{HTML}{4A4A5A}       % Medium grey — section numbers
+\definecolor{gldLight}{HTML}{E8E4DC}     % Warm cream — part divider background tint
+\definecolor{gldRule}{HTML}{B68D40}      % Rule colour (matches gold accent)
+
+
+% ---------------------------------------------------------------------------
+% PART DIVIDER PAGES
+% ---------------------------------------------------------------------------
+% \partdivider{number}{title}{description}
+%
+% Produces a recto page with:
+%   - "PART" label in small caps, centred
+%   - Roman-numeral part number in display size, gold
+%   - Part title in large small-caps
+%   - A thin gold rule
+%   - Italic summary paragraph, centred block
+%   - Verso left blank (thispagestyle empty on next page)
+%
+% Example:
+%   \partdivider{I}{The Nature of Money}{%
+%     What is money? Not what does it look like ...}
+% ---------------------------------------------------------------------------
+
+\newcommand{\partdivider}[3]{%
+  \cleardoublepage
+  \thispagestyle{empty}%
+  \begingroup
+    % Fill the page — no headers, no footers
+    \vspace*{\stretch{2}}%
+    %
+    % "PART" label — small caps, letterspaced
+    \begin{center}%
+      {%
+        \sffamily\scshape\Large
+        \textls[120]{PART}%
+      }%
+      \par\vskip 0.6\baselineskip
+      %
+      % Part number — display size, gold, roman numeral
+      {%
+        \sffamily\bfseries\fontsize{72}{76}\selectfont
+        \color{gldGold}%
+        #1%
+      }%
+      \par\vskip 1.2\baselineskip
+      %
+      % Decorative rule
+      {%
+        \color{gldRule}\rule{0.35\textwidth}{0.6pt}%
+      }%
+      \par\vskip 1.0\baselineskip
+      %
+      % Part title — large small-caps sans
+      {%
+        \sffamily\scshape\LARGE
+        \textls[80]{#2}%
+      }%
+      \par\vskip 2.0\baselineskip
+      %
+      % Summary / description paragraph — italic serif, centred block
+      \begin{minipage}{0.78\textwidth}%
+        \centering
+        \itshape\normalsize
+        \setlength{\parindent}{0pt}%
+        \setlength{\parskip}{0.5\baselineskip}%
+        #3%
+      \end{minipage}%
+    \end{center}%
+    \vspace*{\stretch{3}}%
+  \endgroup
+  \cleardoublepage
+}
+
+
+% ---------------------------------------------------------------------------
+% CHAPTER STYLE — "goldilocks"
+% ---------------------------------------------------------------------------
+% Memoir's chapterstyle mechanism.  The "goldilocks" style produces:
+%   - Chapter number in large gold sans on the right margin
+%   - Chapter title in bold serif, generously sized
+%   - A gold hairline rule below the title
+%   - Followed by the italic introductory paragraph (set manually after
+%     \chapter{} via the \chapterintro command)
+%
+% The opening page uses the "chapter" pagestyle (page number in footer only).
+% ---------------------------------------------------------------------------
+
+\makechapterstyle{goldilocks}{%
+  %
+  % Vertical space before the chapter number
+  \setlength{\beforechapskip}{40pt}%
+  %
+  % Space between chapter number and title
+  \setlength{\midchapskip}{12pt}%
+  %
+  % Space between title and body text
+  \setlength{\afterchapskip}{28pt plus 4pt minus 2pt}%
+  %
+  % "Chapter" label — suppress the word; use only the number
+  \renewcommand*{\chapnamefont}{%
+    \sffamily\fontsize{11}{13}\selectfont\color{gldMid}%
+    \MakeUppercase
+  }%
+  \renewcommand*{\chapnumfont}{%
+    \sffamily\bfseries\fontsize{54}{56}\selectfont\color{gldGold}%
+  }%
+  \renewcommand*{\chaptitlefont}{%
+    \normalfont\fontsize{22}{26}\selectfont\bfseries
+  }%
+  %
+  % Print sequence: number block, then title
+  \renewcommand*{\printchaptername}{%
+    \chapnamefont CHAPTER%
+  }%
+  \renewcommand*{\printchapternum}{%
+    \par\nobreak\vskip 2pt
+    \chapnumfont\thechapter
+    \par\nobreak\vskip\midchapskip
+  }%
+  \renewcommand*{\afterchapternum}{}%
+  %
+  % Title
+  \renewcommand*{\printchaptertitle}[1]{%
+    {\chaptitlefont ##1}%
+    \par\nobreak\vskip 8pt
+    {\color{gldRule}\rule{\textwidth}{0.6pt}}%
+    \par\nobreak\vskip\afterchapskip
+  }%
+}
+
+% Activate the style
+\chapterstyle{goldilocks}
+
+
+% ---------------------------------------------------------------------------
+% CHAPTER INTRODUCTORY PARAGRAPH
+% ---------------------------------------------------------------------------
+% Each chapter opens with an italic summary paragraph (epigraph-style).
+% Use \chapterintro{...} immediately after \chapter{Title}.
+%
+% This produces a block-indented italic paragraph followed by vertical space,
+% before the main text begins with a drop cap.
+%
+% Example:
+%   \chapter{What Is an Economy?}
+%   \chapterintro{In this chapter, we establish the atomic unit of economic
+%     activity --- the voluntary transaction --- and show how millions of
+%     such transactions create economic flow.}
+%   \dropcappar{B}{efore we can understand money...}
+% ---------------------------------------------------------------------------
+
+\newcommand{\chapterintro}[1]{%
+  \begingroup
+    \noindent
+    \begin{adjustwidth}{1.5em}{1.5em}%
+      \itshape\small
+      \setlength{\parindent}{0pt}%
+      #1%
+    \end{adjustwidth}%
+    \par\vskip 1.5\baselineskip
+  \endgroup
+}
+
+
+% ---------------------------------------------------------------------------
+% DROP CAPS — LETTRINE CONFIGURATION
+% ---------------------------------------------------------------------------
+% The first paragraph of each chapter begins with a drop cap.
+% Uses the lettrine package with TeX Gyre Pagella.
+%
+% \dropcappar{L}{etter rest of first word, then paragraph...}
+%
+% The drop cap is 2 lines tall, coloured in gold to match the chapter number.
+% ---------------------------------------------------------------------------
+
+% Global lettrine settings
+\setcounter{DefaultLines}{2}           % Drop cap spans 2 lines
+\renewcommand{\DefaultLoversize}{0.05} % Slight size increase
+\renewcommand{\DefaultLhang}{0.0}      % No hanging into margin
+\renewcommand{\DefaultLraise}{0.0}     % No vertical shift
+
+% Convenience command with gold colouring
+\newcommand{\dropcappar}[2]{%
+  \lettrine[%
+    lines=2,%
+    loversize=0.05,%
+    lhang=0,%
+    findent=0.2em,%
+    nindent=0em%
+  ]{\textcolor{gldGold}{\textrm{#1}}}{#2}%
+}
+
+
+% ---------------------------------------------------------------------------
+% EPIGRAPH FORMATTING
+% ---------------------------------------------------------------------------
+% For quotations at the start of a chapter or section.
+% \chapterepigraph{quote text}{attribution}
+%
+% Placed flush-right in a narrow block with a left rule.
+% Use BEFORE \chapterintro if both are present.
+% ---------------------------------------------------------------------------
+
+\newcommand{\chapterepigraph}[2]{%
+  \begingroup
+    \vskip 0.5\baselineskip
+    \hfill
+    \begin{minipage}{0.65\textwidth}%
+      \raggedright
+      \itshape\small
+      ``#1''%
+      \par\vskip 4pt
+      \upshape\footnotesize
+      \hfill --- #2%
+    \end{minipage}%
+    \par\vskip 1.5\baselineskip
+  \endgroup
+}
+
+% Simpler inline epigraph for sections (no minipage)
+\newcommand{\sectionepigraph}[2]{%
+  \begingroup
+    \vskip 0.3\baselineskip
+    \begin{quote}%
+      \itshape\small ``#1''%
+      \par\vskip 2pt
+      \upshape\footnotesize\hfill --- #2%
+    \end{quote}%
+    \vskip 0.3\baselineskip
+  \endgroup
+}
+
+
+% ---------------------------------------------------------------------------
+% SECTION HEADING STYLES
+% ---------------------------------------------------------------------------
+% Numbered sections: 1.1, 1.2, etc.  Subsections: 1.1.1, 1.1.2, etc.
+%
+% Sections: bold serif, medium size, with the section number in gold sans.
+% Subsections: bold italic serif, normal size.
+% Sub-subsections: italic serif, normal size (run-in).
+%
+% Memoir provides \setsecheadstyle etc.
+% ---------------------------------------------------------------------------
+
+% -- Section (e.g., 1.1 The Simplest Possible Economy) --
+\setsecheadstyle{%
+  \normalfont\large\bfseries
+}
+\setbeforesecskip{-2.5ex plus -1ex minus -0.2ex}
+\setaftersecskip{1.0ex plus 0.2ex}
+
+% Customise the section number appearance
+\setsecnumformat{%
+  {\sffamily\color{gldMid}\csname the#1\endcsname}%
+  \quad
+}
+
+% -- Subsection (e.g., 1.1.1 Utility and Surplus) --
+\setsubsecheadstyle{%
+  \normalfont\normalsize\bfseries\itshape
+}
+\setbeforesubsecskip{-2.0ex plus -0.5ex minus -0.2ex}
+\setaftersubsecskip{0.8ex plus 0.2ex}
+
+% -- Sub-subsection (run-in heading) --
+\setsubsubsecheadstyle{%
+  \normalfont\normalsize\itshape
+}
+\setbeforesubsubsecskip{-1.5ex plus -0.5ex minus -0.1ex}
+\setaftersubsubsecskip{-0.5em}  % Negative = run-in heading
+
+
+% ---------------------------------------------------------------------------
+% PARAGRAPH AND SUBPARAGRAPH STYLES
+% ---------------------------------------------------------------------------
+% Paragraph headings (rarely used, but defined for completeness).
+
+\setparaheadstyle{\normalfont\normalsize\bfseries}
+\setbeforeparaskip{1.0ex plus 0.3ex minus 0.1ex}
+\setafterparaskip{-0.5em}
+
+\setsubparaheadstyle{\normalfont\normalsize\itshape}
+\setbeforesubparaskip{0.8ex plus 0.2ex minus 0.1ex}
+\setaftersubparaskip{-0.5em}
+
+
+% ---------------------------------------------------------------------------
+% NUMBERED CHAPTERS — ensure Part.Chapter.Section numbering
+% ---------------------------------------------------------------------------
+% Sections numbered within chapters: 1.1, 1.2, etc.
+% Subsections: 1.1.1, 1.1.2, etc.
+% Depth: number to subsection level, TOC shows to section level.
+
+\setsecnumdepth{subsection}
+\maxsecnumdepth{subsection}
+\settocdepth{section}
+
+
+% ---------------------------------------------------------------------------
+% STAR SEPARATOR
+% ---------------------------------------------------------------------------
+% Three-star separator for scene breaks or thematic shifts within a chapter.
+% Usage: \starsep
+
+\newcommand{\starsep}{%
+  \par\vskip 1.2\baselineskip
+  \noindent\hfil{\Large *\quad *\quad *}\hfil
+  \par\vskip 1.2\baselineskip
+}
+
+
+% ---------------------------------------------------------------------------
+% UNNUMBERED CHAPTER VARIANT
+% ---------------------------------------------------------------------------
+% For preface, acknowledgments, etc. that use chapter-level headings
+% but should not be numbered.
+%
+% \chapterunnumbered{Title}
+% ---------------------------------------------------------------------------
+
+\newcommand{\chapterunnumbered}[1]{%
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{\MakeUppercase{#1}}{\MakeUppercase{#1}}%
+}
+
+
+% ---------------------------------------------------------------------------
+% PAGE STYLE FOR CHAPTER OPENINGS
+% ---------------------------------------------------------------------------
+% Chapter opening pages get a special pagestyle with the folio centred at
+% the bottom and no running head.  The definitive alias is set in
+% 08_headers_folios.tex (\aliaspagestyle{chapter}{plain-goldilocks}).
+%
+% If 08_headers_folios.tex is NOT loaded, fall back to memoir's plain style:
+\@ifundefined{ps@plain-goldilocks}{%
+  \aliaspagestyle{chapter}{plain}%
+}{}
+
+
+% ---------------------------------------------------------------------------
+% END OF 03_chapter_openers.tex
+% ---------------------------------------------------------------------------

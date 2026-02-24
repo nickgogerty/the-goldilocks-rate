@@ -1,0 +1,3 @@
+title: Fig 57 — Fixed vs. Adaptive: The Thermostat
+label: Figure 57
+caption: Key insight: Bitcoin's fixed supply makes it an excellent store of value (asset state) but a poor medium of exchange (currency state). A good currency protocol must be adaptive -- matching money supply growth to economic growth -- which is precisely what pi* = g + epsilon achieves.

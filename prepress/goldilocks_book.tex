@@ -1,0 +1,574 @@
+% =============================================================================
+% goldilocks_book.tex — CONSOLIDATED TEMPLATE
+% THE GOLDILOCKS RATE by Nick Gogerty
+% =============================================================================
+%
+% A single self-contained file. No design_specs/ includes.
+%
+% COMPILATION (from prepress/):
+%   xelatex "\def\buildmode{digital}\input{goldilocks_book.tex}"
+%   xelatex "\def\buildmode{digital}\input{goldilocks_book.tex}"
+%
+% BUILD MODES: digital | prepress | kdp
+% =============================================================================
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  1. DOCUMENT CLASS
+% ─────────────────────────────────────────────────────────────────────────────
+\documentclass[12pt,openright,twoside,final]{memoir}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  2. BUILD-MODE FLAGS
+% ─────────────────────────────────────────────────────────────────────────────
+\ifdefined\buildmode\else
+  \def\buildmode{digital}%
+\fi
+
+\newif\ifdigital   \digitalfalse
+\newif\ifprepress  \prepressfalse
+\newif\ifkdp       \kdpfalse
+
+% Activate the correct flag
+\expandafter\csname\buildmode true\endcsname
+
+% Draft mode (optional)
+\ifdefined\draftmode
+  \overfullrule=5pt
+\else
+  \overfullrule=0pt
+\fi
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  3. EARLY PACKAGES (order-sensitive)
+% ─────────────────────────────────────────────────────────────────────────────
+\RequirePackage[cmyk,dvipsnames,svgnames]{xcolor}
+\RequirePackage{etoolbox}
+\RequirePackage{calc}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+
+% Graphics path (compiling from prepress/)
+\graphicspath{{../assets/graphics-pdf/}}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  4. PAGE GEOMETRY (memoir native — no geometry package)
+% ─────────────────────────────────────────────────────────────────────────────
+% Trim size: 7 x 10 in = 178 x 254 mm
+
+\ifprepress
+  % Offset/commercial printing: 3mm bleed
+  \setstocksize{260mm}{184mm}
+  \settrimmedsize{254mm}{178mm}{*}
+  \settrims{3mm}{3mm}
+\else
+  % Digital and KDP: no bleed
+  \setstocksize{254mm}{178mm}
+  \settrimmedsize{254mm}{178mm}{*}
+  \settrims{0pt}{0pt}
+\fi
+
+% Margins
+\ifkdp
+  % KDP requires wider gutter
+  \setlrmarginsandblock{25mm}{20mm}{*}
+\else
+  \setlrmarginsandblock{20mm}{17mm}{*}
+\fi
+\setulmarginsandblock{22mm}{28mm}{*}
+
+% Header/footer
+\setheadfoot{14.5pt}{26pt}
+\setheaderspaces{*}{18pt}{*}
+
+% Margin notes (small)
+\setmarginnotes{8pt}{36pt}{6pt}
+
+\checkandfixthelayout[fixed]
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  5. FONTS (XeTeX — file paths)
+% ─────────────────────────────────────────────────────────────────────────────
+\RequirePackage{fontspec}
+\RequirePackage{mathtools}       % BEFORE unicode-math
+\RequirePackage{unicode-math}    % replaces amssymb
+\RequirePackage{microtype}
+
+% Font paths
+\def\tgpath{/Users/nickgogerty/Library/TinyTeX/texmf-dist/fonts/opentype/public/tex-gyre/}
+\def\tgmathpath{/Users/nickgogerty/Library/TinyTeX/texmf-dist/fonts/opentype/public/tex-gyre-math/}
+\def\lmpath{/Users/nickgogerty/Library/TinyTeX/texmf-dist/fonts/opentype/public/lm/}
+
+% Body: TeX Gyre Pagella 12/14.5
+\setmainfont{texgyrepagella-regular.otf}[
+  Path           = \tgpath,
+  BoldFont       = texgyrepagella-bold.otf,
+  ItalicFont     = texgyrepagella-italic.otf,
+  BoldItalicFont = texgyrepagella-bolditalic.otf,
+  Ligatures      = TeX,
+  Numbers        = OldStyle,
+]
+
+% Sans: TeX Gyre Heros (Helvetica clone, scaled to match)
+\setsansfont{texgyreheros-regular.otf}[
+  Path           = \tgpath,
+  BoldFont       = texgyreheros-bold.otf,
+  ItalicFont     = texgyreheros-italic.otf,
+  BoldItalicFont = texgyreheros-bolditalic.otf,
+  Ligatures      = TeX,
+  Numbers        = Lining,
+  Scale          = MatchLowercase,
+]
+
+% Condensed sans (for labels)
+\newfontfamily\condensedsans{texgyreheroscn-regular.otf}[
+  Path           = \tgpath,
+  BoldFont       = texgyreheroscn-bold.otf,
+  ItalicFont     = texgyreheroscn-italic.otf,
+  BoldItalicFont = texgyreheroscn-bolditalic.otf,
+  Ligatures      = TeX,
+  Numbers        = Lining,
+  Scale          = MatchLowercase,
+]
+
+% Mono: Latin Modern Mono Light
+\setmonofont{lmmonolt10-regular.otf}[
+  Path           = \lmpath,
+  BoldFont       = lmmonolt10-bold.otf,
+  Scale          = MatchLowercase,
+  Ligatures      = NoCommon,
+]
+
+% Math: TeX Gyre Pagella Math
+\setmathfont{texgyrepagella-math.otf}[
+  Path = \tgmathpath,
+]
+
+% Leading: 14.5pt for 12pt body
+\linespread{1.208}  % 14.5/12 = 1.208
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  6. COLOUR PALETTE
+% ─────────────────────────────────────────────────────────────────────────────
+\ifprepress
+  % CMYK-safe definitions for print
+  \definecolor{econred}{cmyk}{0.00,0.92,0.95,0.11}
+  \definecolor{darknavy}{cmyk}{0.85,0.85,0.00,0.82}
+  \definecolor{goldaccent}{cmyk}{0.00,0.26,0.67,0.29}
+  \definecolor{warmgray}{cmyk}{0.00,0.03,0.06,0.30}
+  \definecolor{lightgray}{cmyk}{0.00,0.00,0.00,0.10}
+  \definecolor{chapgray}{cmyk}{0.00,0.00,0.00,0.45}
+\else
+  % RGB for digital/KDP
+  \definecolor{econred}{HTML}{E3120B}
+  \definecolor{darknavy}{HTML}{1A1A2E}
+  \definecolor{goldaccent}{HTML}{B68D40}
+  \definecolor{warmgray}{HTML}{B0A89A}
+  \definecolor{lightgray}{HTML}{E8E6E3}
+  \definecolor{chapgray}{HTML}{888888}
+\fi
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  7. HYPERREF, BOOKMARKS, CROSS-REFERENCES
+% ─────────────────────────────────────────────────────────────────────────────
+% Set ALL hyperref options at load time to avoid "already used" warnings.
+\ifdigital
+  \RequirePackage[
+    unicode=true,
+    pdfencoding=auto,
+    breaklinks=true,
+    bookmarksnumbered=true,
+    bookmarksopen=true,
+    bookmarksopenlevel=1,
+    pdflang={en},
+    colorlinks=true,
+    linkcolor=darknavy,
+    citecolor=darknavy,
+    urlcolor=econred,
+    filecolor=darknavy,
+    pdfview=FitH,
+    pdfstartview=FitH,
+    pdfpagemode=UseOutlines,
+    pdfborder={0 0 0},
+    pdftitle={The Goldilocks Rate},
+    pdfauthor={Nick Gogerty},
+    pdfsubject={Network economics of inflation targeting},
+  ]{hyperref}
+\else
+  \RequirePackage[
+    unicode=true,
+    pdfencoding=auto,
+    breaklinks=true,
+    bookmarksnumbered=true,
+    bookmarksopen=true,
+    bookmarksopenlevel=1,
+    pdflang={en},
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black,
+    filecolor=black,
+    pdfview=FitH,
+    pdfstartview=FitH,
+    pdfpagemode=UseNone,
+    pdfborder={0 0 0},
+    pdftitle={The Goldilocks Rate},
+    pdfauthor={Nick Gogerty},
+    pdfsubject={Network economics of inflation targeting},
+  ]{hyperref}
+\fi
+
+\RequirePackage{bookmark}
+\bookmarksetup{open, openlevel=1, numbered=true, depth=3}
+
+\RequirePackage{url}
+\def\UrlBreaks{\do\/\do-\do.\do=\do\_\do?\do\&\do\~}
+\urlstyle{sf}
+
+\RequirePackage[capitalise, noabbrev, nameinlink]{cleveref}
+
+\RequirePackage{makeidx}
+\makeindex
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  8. WIDOW/ORPHAN CONTROL & TYPOGRAPHY
+% ─────────────────────────────────────────────────────────────────────────────
+\widowpenalty=10000
+\clubpenalty=10000
+\brokenpenalty=4991
+\tolerance=1414
+\hbadness=1414
+\emergencystretch=1.5em
+\hfuzz=0.3pt
+\raggedbottom
+
+% Paragraph indent
+\setlength{\parindent}{1.5em}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  9. CHAPTER STYLE
+% ─────────────────────────────────────────────────────────────────────────────
+\makeatletter
+
+\makechapterstyle{goldilocks}{%
+  \setlength{\beforechapskip}{40pt}%
+  \setlength{\midchapskip}{10pt}%
+  \setlength{\afterchapskip}{30pt}%
+  \renewcommand*{\chapnamefont}{\sffamily\small\scshape\color{chapgray}}%
+  \renewcommand*{\chapnumfont}{\sffamily\fontsize{54}{60}\selectfont\color{goldaccent}}%
+  \renewcommand*{\chaptitlefont}{\LARGE\bfseries\color{darknavy}}%
+  \renewcommand*{\printchaptername}{\chapnamefont CHAPTER}%
+  \renewcommand*{\printchapternum}{\vskip 4pt\chapnumfont\thechapter}%
+  \renewcommand*{\afterchapternum}{%
+    \par\nobreak
+    {\color{goldaccent}\rule{\textwidth}{1pt}}%
+    \par\nobreak\vskip 8pt
+  }%
+  \renewcommand*{\printchaptertitle}[1]{%
+    \chaptitlefont ##1\par\nobreak\vskip\afterchapskip
+  }%
+}
+
+\makeatother
+
+\chapterstyle{goldilocks}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  10. SECTION STYLES
+% ─────────────────────────────────────────────────────────────────────────────
+\setsecheadstyle{\Large\bfseries\sffamily\color{darknavy}}
+\setsubsecheadstyle{\large\bfseries\sffamily\color{darknavy}}
+\setsubsubsecheadstyle{\normalsize\bfseries\sffamily\color{darknavy}}
+
+\makeatletter
+\setsecnumformat{\csname the#1\endcsname\quad}
+\makeatother
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  11. RUNNING HEADERS & FOLIOS
+% ─────────────────────────────────────────────────────────────────────────────
+
+% Main pagestyle
+\makepagestyle{goldilocks}
+\makeevenhead{goldilocks}%
+  {\small\thepage}%
+  {}%
+  {\small\sffamily\itshape The Goldilocks Rate}
+\makeoddhead{goldilocks}%
+  {\small\sffamily\itshape\leftmark}%
+  {}%
+  {\small\thepage}
+\makeevenfoot{goldilocks}{}{}{}
+\makeoddfoot{goldilocks}{}{}{}
+
+% Thin rule under header
+\makeheadrule{goldilocks}{\textwidth}{0.4pt}
+
+% Chapter opening pages: folio at bottom center
+\makepagestyle{plain}
+\makeevenhead{plain}{}{}{}
+\makeoddhead{plain}{}{}{}
+\makeevenfoot{plain}{}{\small\thepage}{}
+\makeoddfoot{plain}{}{\small\thepage}{}
+
+% Activate the pagestyle
+\pagestyle{goldilocks}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  12. PART DIVIDERS
+% ─────────────────────────────────────────────────────────────────────────────
+\newcommand{\partdivider}[3]{%
+  % #1 = Roman numeral, #2 = Title, #3 = description
+  \cleardoublepage
+  \thispagestyle{empty}%
+  \vspace*{\stretch{1}}%
+  \begin{center}
+    {\sffamily\small\scshape\color{chapgray} PART}\par
+    \vskip 6pt
+    {\sffamily\fontsize{48}{54}\selectfont\color{goldaccent} #1}\par
+    \vskip 12pt
+    {\color{goldaccent}\rule{0.4\textwidth}{1pt}}\par
+    \vskip 12pt
+    {\LARGE\bfseries\color{darknavy} #2}\par
+  \end{center}
+  \vskip 18pt
+  \begin{quote}
+    \small\itshape\color{darknavy!80} #3
+  \end{quote}
+  \vspace*{\stretch{2}}%
+  \cleardoublepage
+}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  13. CHAPTER INTRO
+% ─────────────────────────────────────────────────────────────────────────────
+\newcommand{\chapterintro}[1]{%
+  \begingroup
+  \small\itshape
+  \noindent #1\par
+  \endgroup
+  \vskip 14pt
+  \noindent\ignorespaces
+}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  14. FIGURE COMMAND
+% ─────────────────────────────────────────────────────────────────────────────
+% Simple figure inclusion -- no \IfFileExists (avoids TeX filesystem overhead).
+% Missing figures produce a LaTeX warning and a placeholder box automatically.
+\newcommand{\bookfigure}[3]{%
+  % #1 = filename (no extension), #2 = caption, #3 = label
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{#1}%
+    \caption{#2}%
+    \label{#3}%
+  \end{figure}%
+}
+
+% Caption style
+\captionnamefont{\small\sffamily\bfseries\color{darknavy}}
+\captiontitlefont{\small}
+\captiondelim{\quad}
+
+% Table caption used standalone (outside float) in body.tex
+\providecommand{\tablecaption}[1]{%
+  \par\vskip 6pt
+  {\small\sffamily\bfseries\color{darknavy} #1}%
+  \par\vskip 6pt
+}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  15. FRONT MATTER PAGES
+% ─────────────────────────────────────────────────────────────────────────────
+\newcommand{\frontmatterAll}[1]{%
+  \frontmatter
+  \pagestyle{empty}%
+  %
+  % -- Half-title --
+  \cleardoublepage
+  \vspace*{\stretch{1}}%
+  \begin{center}
+    {\LARGE\bfseries\color{darknavy} The Goldilocks Rate}%
+  \end{center}
+  \vspace*{\stretch{2}}%
+  \cleardoublepage
+  %
+  % -- Full title page --
+  \vspace*{\stretch{1}}%
+  \begin{center}
+    {\sffamily\small\scshape\color{chapgray} WHY CURRENCY NETWORKS CONVERGE ON 2\% INFLATION}\par
+    \vskip 20pt
+    {\fontsize{30}{36}\selectfont\bfseries\color{darknavy} The Goldilocks Rate}\par
+    \vskip 12pt
+    {\color{goldaccent}\rule{0.35\textwidth}{1.2pt}}\par
+    \vskip 20pt
+    {\Large\itshape Nick Gogerty}\par
+  \end{center}
+  \vspace*{\stretch{2}}%
+  \cleardoublepage
+  %
+  % -- Copyright page --
+  \begingroup
+  \small
+  \noindent\textcopyright\ 2026 Nick Gogerty. All rights reserved.\par
+  \vskip 6pt
+  \noindent No part of this publication may be reproduced, stored in a retrieval
+  system, or transmitted in any form without the prior written permission of the author.\par
+  \vskip 12pt
+  \noindent\textit{First edition, 2026}\par
+  \vskip 6pt
+  \noindent Typeset in TeX Gyre Pagella with XeLaTeX.\par
+  \endgroup
+  \cleardoublepage
+  %
+  % -- Dedication --
+  \vspace*{\stretch{1}}%
+  \begin{center}
+    {\itshape #1}%
+  \end{center}
+  \vspace*{\stretch{2}}%
+  \cleardoublepage
+  %
+  % -- Table of Contents --
+  \pagestyle{goldilocks}%
+  \tableofcontents*%
+  \cleardoublepage
+  %
+  % -- Switch to main matter --
+  \mainmatter
+  \pagestyle{goldilocks}%
+}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  16. BACK MATTER COMMANDS
+% ─────────────────────────────────────────────────────────────────────────────
+
+% --- Glossary ---
+\newcommand{\backmatterGlossary}{%
+  \cleardoublepage
+  \chapter*{Glossary}%
+  \addcontentsline{toc}{chapter}{Glossary}%
+  \markboth{Glossary}{Glossary}%
+}
+
+\newcommand{\glossaryentry}[2]{%
+  \par\noindent
+  \textbf{#1}\quad #2\par
+  \vskip 4pt
+}
+
+% --- Further Reading ---
+\newcommand{\backmatterFurtherReading}{%
+  \cleardoublepage
+  \chapter*{Further Reading}%
+  \addcontentsline{toc}{chapter}{Further Reading}%
+  \markboth{Further Reading}{Further Reading}%
+}
+
+\newcommand{\readingitem}[1]{%
+  \par\noindent\hangindent=1.5em #1\par
+  \vskip 3pt
+}
+
+% --- References ---
+\newcommand{\backmatterReferences}{%
+  \cleardoublepage
+  \chapter*{References}%
+  \addcontentsline{toc}{chapter}{References}%
+  \markboth{References}{References}%
+}
+
+\newcommand{\refsection}[1]{%
+  \vskip 12pt
+  {\large\bfseries\sffamily\color{darknavy} #1}\par
+  \vskip 4pt
+}
+
+\newcommand{\referenceitem}[1]{%
+  \par\noindent\hangindent=1.5em\small #1\par
+  \vskip 2pt
+}
+
+% --- Acknowledgments ---
+\newcommand{\backmatterAcknowledgments}{%
+  \cleardoublepage
+  \chapter*{Acknowledgments}%
+  \addcontentsline{toc}{chapter}{Acknowledgments}%
+  \markboth{Acknowledgments}{Acknowledgments}%
+}
+
+% --- Colophon ---
+\newcommand{\backmatterColophon}{%
+  \cleardoublepage
+  \thispagestyle{empty}%
+  \vspace*{\stretch{1}}%
+  \begin{center}
+    {\sffamily\small\scshape\color{chapgray} COLOPHON}\par
+    \vskip 12pt
+    {\color{goldaccent}\rule{0.25\textwidth}{0.6pt}}\par
+    \vskip 12pt
+    \small
+    This book was typeset using XeLaTeX and the memoir document class.\par
+    The body text is set in TeX Gyre Pagella at 12\,pt on a 14.5\,pt baseline.\par
+    Headings use TeX Gyre Heros. Mathematics use TeX Gyre Pagella Math.\par
+    \vskip 8pt
+    Figures were produced as vector PDF graphics.\par
+    \vskip 8pt
+    \textit{Printed and bound in the United States of America.}\par
+  \end{center}
+  \vspace*{\stretch{2}}%
+}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  17. TOC FORMATTING
+% ─────────────────────────────────────────────────────────────────────────────
+\renewcommand{\cftchapterfont}{\bfseries\color{darknavy}}
+\renewcommand{\cftchapterpagefont}{\bfseries\color{darknavy}}
+\renewcommand{\cftsectionfont}{\color{darknavy}}
+\renewcommand{\cftsectionpagefont}{\color{darknavy}}
+
+
+% ─────────────────────────────────────────────────────────────────────────────
+%  18. UTILITY PACKAGES (safe to load late)
+% ─────────────────────────────────────────────────────────────────────────────
+\RequirePackage{csquotes}
+\RequirePackage{enumitem}
+
+
+% =============================================================================
+%  BEGIN DOCUMENT
+% =============================================================================
+\begin{document}
+
+
+% ── Front Matter ──
+\frontmatterAll{For everyone who wondered why 2\%.}
+
+
+% ── Main Body ──
+\input{body}
+
+
+% ── Back Matter ──
+\backmatter
+\backmatterColophon
+
+
+\end{document}

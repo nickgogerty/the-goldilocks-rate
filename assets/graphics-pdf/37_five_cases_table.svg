@@ -1,0 +1,9 @@
+<svg role="img" aria-label="Summary showing Steps 2 through 5 are common to all five cases" viewBox="0 0 740 56" xmlns="http://www.w3.org/2000/svg">
+    <rect width="740" height="56" fill="#f7f7f5"/>
+    <line x1="30" y1="6" x2="710" y2="6" stroke="#d1d1d1" stroke-width="0.5"/>
+    <text x="30" y="26" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b7280" letter-spacing="0.05em">COMMON TO ALL FIVE CASES</text>
+    <text x="30" y="46" font-family="IBM Plex Sans" font-size="11" fill="#E3120B" font-weight="500">Step 2 </text><text x="72" y="46" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">(tax collapse) &#x2192; </text>
+    <text x="180" y="46" font-family="IBM Plex Sans" font-size="11" fill="#E3120B" font-weight="500">Step 3 </text><text x="222" y="46" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">(monetise debt) &#x2192; </text>
+    <text x="360" y="46" font-family="IBM Plex Sans" font-size="11" fill="#E3120B" font-weight="500">Step 4 </text><text x="402" y="46" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">(expectations break) &#x2192; </text>
+    <text x="570" y="46" font-family="IBM Plex Sans" font-size="11" fill="#E3120B" font-weight="500">Step 5 </text><text x="612" y="46" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">(protocol dies)</text>
+  </svg>

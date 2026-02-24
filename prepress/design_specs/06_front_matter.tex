@@ -1,0 +1,581 @@
+% =============================================================================
+% 06_front_matter.tex
+% THE GOLDILOCKS RATE — Front Matter Design
+% Designer: Front Matter Designer
+% =============================================================================
+%
+% This file defines commands that produce each front-matter page:
+%   1. Half-title page
+%   2. Full title page (title, subtitle, author)
+%   3. Copyright page (ISBN placeholder, license placeholder)
+%   4. Dedication page
+%   5. Table of contents styling (with part groupings, dotted leaders)
+%   6. Abstract page
+%   7. "How to Read This Book" section
+%   8. "Key Equations Reference" section
+%
+% All commands are self-contained page producers.
+% Usage: \input{design_specs/06_front_matter} then call each command in order.
+%
+% Requires: memoir class, xcolor (loaded by 03_chapter_openers),
+%           fontspec (for XeLaTeX), amsmath (for equations)
+% =============================================================================
+
+
+% ---------------------------------------------------------------------------
+% COLOUR DEPENDENCIES
+% ---------------------------------------------------------------------------
+% Uses gldDark, gldGold, gldMid, gldRule from 03_chapter_openers.tex.
+% If loaded independently, uncomment the following:
+% \definecolor{gldDark}{HTML}{1A1A2E}
+% \definecolor{gldGold}{HTML}{B68D40}
+% \definecolor{gldMid}{HTML}{4A4A5A}
+% \definecolor{gldRule}{HTML}{B68D40}
+
+
+% ---------------------------------------------------------------------------
+% 1. HALF-TITLE PAGE
+% ---------------------------------------------------------------------------
+% Minimal recto page with title only. Traditional in trade publishing.
+% \frontmatterHalfTitle
+% ---------------------------------------------------------------------------
+
+\newcommand{\frontmatterHalfTitle}{%
+  \cleardoublepage
+  \thispagestyle{empty}%
+  \begingroup
+    \centering
+    \vspace*{\stretch{3}}%
+    {%
+      \fontsize{24}{28}\selectfont\scshape
+      \textls[100]{The Goldilocks Rate}%
+    }%
+    \par
+    \vspace*{\stretch{5}}%
+  \endgroup
+  \cleardoublepage
+}
+
+
+% ---------------------------------------------------------------------------
+% 2. FULL TITLE PAGE
+% ---------------------------------------------------------------------------
+% Recto page with title, subtitle, author.  Publisher-neutral (no imprint).
+% \frontmatterTitlePage
+% ---------------------------------------------------------------------------
+
+\newcommand{\frontmatterTitlePage}{%
+  \cleardoublepage
+  \thispagestyle{empty}%
+  \begingroup
+    \centering
+    \vspace*{\stretch{2}}%
+    %
+    % Title — large, bold, small-caps
+    {%
+      \fontsize{32}{36}\selectfont\bfseries\scshape
+      \textls[80]{The Goldilocks Rate}%
+    }%
+    \par\vskip 1.5\baselineskip
+    %
+    % Decorative rule
+    {\color{gldRule}\rule{0.30\textwidth}{0.6pt}}%
+    \par\vskip 1.5\baselineskip
+    %
+    % Subtitle — medium italic serif
+    {%
+      \fontsize{15}{19}\selectfont\itshape
+      How a Made-Up Number Became\\[3pt]
+      the Most Important Rule in Economics%
+    }%
+    \par\vskip 3.0\baselineskip
+    %
+    % Author — sans-serif, small-caps, letterspaced
+    {%
+      \sffamily\fontsize{14}{17}\selectfont\scshape
+      \textls[120]{Nick Gogerty}%
+    }%
+    \par
+    \vspace*{\stretch{3}}%
+    %
+    % Optional publisher line (placeholder)
+    {%
+      \footnotesize\color{gldMid}%
+      % Publisher name or imprint here when ready
+    }%
+    \par\vskip 2\baselineskip
+  \endgroup
+  \cleardoublepage
+}
+
+
+% ---------------------------------------------------------------------------
+% 3. COPYRIGHT PAGE
+% ---------------------------------------------------------------------------
+% Verso page (appears on the back of the title page).
+% Includes ISBN placeholder, copyright notice, license placeholder,
+% edition line, and typesetting credits.
+%
+% \frontmatterCopyright
+% ---------------------------------------------------------------------------
+
+\newcommand{\frontmatterCopyright}{%
+  % Copyright page traditionally sits on a verso (left) page.
+  % After \cleardoublepage from title page, we are on a recto.
+  % Insert a blank recto if needed, then place copyright on verso.
+  % In practice the title page command ends with \cleardoublepage,
+  % so this page lands correctly as the verso after the title.
+  \thispagestyle{empty}%
+  \begingroup
+    \small
+    \raggedright
+    \setlength{\parindent}{0pt}%
+    \setlength{\parskip}{0.7\baselineskip}%
+    %
+    \vspace*{0pt}% Push to top of text block
+    %
+    {\bfseries The Goldilocks Rate}\\
+    {\itshape How a Made-Up Number Became the Most Important Rule in Economics}%
+
+    \vskip 1.5\baselineskip
+
+    Copyright \textcopyright\ 2026 Nick Gogerty.
+
+    All rights reserved. No part of this publication may be reproduced,
+    distributed, or transmitted in any form or by any means, including
+    photocopying, recording, or other electronic or mechanical methods,
+    without the prior written permission of the author, except in the
+    case of brief quotations embodied in critical reviews and certain
+    other non-commercial uses permitted by copyright law.
+
+    % --- License placeholder ---
+    % Uncomment and edit one of the following as appropriate:
+    %
+    % This work is licensed under the Creative Commons
+    % Attribution-NonCommercial-ShareAlike 4.0 International License
+    % (CC BY-NC-SA 4.0).  To view a copy, visit
+    % \url{https://creativecommons.org/licenses/by-nc-sa/4.0/}.
+    %
+    % This work is licensed under the Creative Commons
+    % Attribution 4.0 International License (CC BY 4.0).
+
+    \vskip 0.5\baselineskip
+
+    Based on research first published as ``Network Capital''
+    (SSRN Working Paper 3281845).
+
+    \vskip 0.5\baselineskip
+
+    ISBN 000-0-000000-00-0 \quad\textit{(placeholder)}\\
+    ISBN 000-0-000000-00-0 (ebook) \quad\textit{(placeholder)}
+
+    \vskip 0.5\baselineskip
+
+    First edition, 2026.
+
+    \vfill
+
+    {\footnotesize\color{gldMid}%
+      Typeset in TeX Gyre Pagella and TeX Gyre Heros.\\
+      Figures rendered as vector graphics from original data.\\
+      Printed and bound by \textit{[printer]}.%
+    }%
+  \endgroup
+  \cleardoublepage
+}
+
+
+% ---------------------------------------------------------------------------
+% 4. DEDICATION PAGE
+% ---------------------------------------------------------------------------
+% Recto page, vertically centred, italic.
+% \frontmatterDedication{text}
+% ---------------------------------------------------------------------------
+
+\newcommand{\frontmatterDedication}[1]{%
+  \cleardoublepage
+  \thispagestyle{empty}%
+  \begingroup
+    \centering
+    \vspace*{\stretch{3}}%
+    {%
+      \large\itshape
+      #1%
+    }%
+    \par
+    \vspace*{\stretch{5}}%
+  \endgroup
+  \cleardoublepage
+}
+
+
+% ---------------------------------------------------------------------------
+% 5. TABLE OF CONTENTS STYLING
+% ---------------------------------------------------------------------------
+% Clean, with part groupings, dotted leaders, and right-aligned page numbers.
+% Memoir provides extensive TOC customisation via \cftXXX commands.
+%
+% Structure:
+%   PART I  THE NATURE OF MONEY            (no page number, bold sans)
+%     1  What Is an Economy?  ..........  3 (chapter: bold serif)
+%       1.1  The Simplest Possible Economy ...  4 (section: normal serif)
+%
+% \frontmatterTOC produces the TOC.
+% ---------------------------------------------------------------------------
+
+% --- Part entries ---
+% Parts appear as bold sans-serif headings with extra vertical space.
+\renewcommand{\cftpartfont}{\sffamily\bfseries\scshape}
+\renewcommand{\cftpartleader}{}           % No leader dots for parts
+\renewcommand{\cftpartformatpnum}[1]{}    % No page number for parts
+\setlength{\cftbeforepartskip}{2.0\baselineskip}
+\renewcommand{\cftpartafterpnum}{\cftparfillskip}
+
+% --- Chapter entries ---
+\renewcommand{\cftchapterfont}{\normalfont\bfseries}
+\renewcommand{\cftchapterpagefont}{\normalfont\bfseries}
+\renewcommand{\cftchapterleader}{\normalfont\cftdotfill{\cftchapterdotsep}}
+\renewcommand{\cftchapterdotsep}{\cftdotsep}  % Use standard dot separation
+\setlength{\cftbeforechapterskip}{0.6\baselineskip}
+\setlength{\cftchapterindent}{1.5em}
+\setlength{\cftchapternumwidth}{2.0em}
+
+% --- Section entries ---
+\renewcommand{\cftsectionfont}{\normalfont}
+\renewcommand{\cftsectionpagefont}{\normalfont}
+\renewcommand{\cftsectionleader}{\normalfont\cftdotfill{\cftsectiondotsep}}
+\renewcommand{\cftsectiondotsep}{\cftdotsep}
+\setlength{\cftbeforesectionskip}{0.15\baselineskip}
+\setlength{\cftsectionindent}{3.5em}
+\setlength{\cftsectionnumwidth}{2.8em}
+
+% --- Subsection entries (hidden from TOC by default; tocdepth = section) ---
+\setlength{\cftsubsectionindent}{6.3em}
+\setlength{\cftsubsectionnumwidth}{3.6em}
+
+% --- Dotted leaders ---
+\renewcommand{\cftdotsep}{2.5}  % Dot spacing
+
+% --- TOC title ---
+% Override the TOC title to match book style.
+\renewcommand{\contentsname}{Contents}
+\renewcommand{\printtoctitle}[1]{%
+  \centering
+  {\sffamily\scshape\LARGE\textls[100]{#1}}%
+  \par\vskip 6pt
+  {\color{gldRule}\rule{0.25\textwidth}{0.6pt}}%
+  \par\vskip 1.5\baselineskip
+}
+
+% --- Command to produce the TOC ---
+\newcommand{\frontmatterTOC}{%
+  \cleardoublepage
+  \pagestyle{plain}%
+  \tableofcontents*%
+  \cleardoublepage
+}
+
+
+% ---------------------------------------------------------------------------
+% 6. ABSTRACT PAGE
+% ---------------------------------------------------------------------------
+% \frontmatterAbstract
+%
+% Produces a single page with the abstract.  The abstract text is embedded
+% directly because it is a fixed, known text for this book.
+% ---------------------------------------------------------------------------
+
+\newcommand{\frontmatterAbstract}{%
+  \cleardoublepage
+  \thispagestyle{plain}%
+  \begingroup
+    % Heading
+    \begin{center}%
+      {\sffamily\scshape\Large\textls[100]{Abstract}}%
+      \par\vskip 6pt
+      {\color{gldRule}\rule{0.25\textwidth}{0.6pt}}%
+    \end{center}%
+    \par\vskip 1.5\baselineskip
+    %
+    \noindent\textbf{Bottom line:} The 2\% inflation target was plucked
+    from thin air by a New Zealand finance minister on live television in
+    1988.  Yet more than 60 countries now use it.  This book explains why
+    the number works using network theory, not monetary orthodoxy.
+    \par\medskip
+
+    \noindent Currency is a search-function optimiser.  Trade requires
+    solving a triple coincidence problem --- right counterparty, right
+    time, right value --- and the search cost of barter scales
+    quadratically with network size ($N$-squared matching pairs).
+    Currency collapses this search space to~$N$ by creating a universal
+    intermediate good, transforming the network from a dense mesh into a
+    star topology.  Currency value is therefore entirely informational:
+    the shared expectation of future acceptance across a network of nodes.
+    \par\medskip
+
+    \noindent Currency exists in one of three states --- \emph{asset},
+    \emph{currency}, or \emph{wasting} --- determined by the inflation
+    rate relative to real growth.  Every currency has two separable
+    traits: a \emph{protocol} (the informational unit) and a
+    \emph{medium} (its physical or electronic expression).  Media have
+    ten dimensions with optimal states that drive convergence toward
+    dominant protocol\,+\,medium combinations through winner-take-most
+    network dynamics.
+    \par\medskip
+
+    \noindent An agent-based simulation shows the flow-maximising
+    inflation rate equals real productivity growth plus a small buffer:
+    $\pi^* = g + \varepsilon$.  For developed economies where
+    $g \approx 2\%$, this yields $\pi^* \approx 2\text{--}2.5\%$.
+    The mechanism is simple: real growth is inherently deflationary
+    because more goods chase the same tokens.  The optimal inflation
+    rate offsets this deflation to keep tokens in the currency state,
+    where network flow is maximised.
+    \par\medskip
+
+    \noindent The 2\% target, arrived at by accident, corresponds to
+    the evolutionary equilibrium that maximises protocol fitness ---
+    and the tripartite social equilibrium at which bankers, politicians,
+    and the populace all accept the deal.
+
+    \vskip 1.5\baselineskip
+    \noindent{\small\color{gldMid}%
+      JEL Classification: E31, E52, D85, G12%
+    }%
+  \endgroup
+  \cleardoublepage
+}
+
+
+% ---------------------------------------------------------------------------
+% 7. HOW TO READ THIS BOOK
+% ---------------------------------------------------------------------------
+% \frontmatterHowToRead
+%
+% Structured reader's guide describing the five parts and offering three
+% reading paths (impatient, sceptical, curious).
+% ---------------------------------------------------------------------------
+
+\newcommand{\frontmatterHowToRead}{%
+  \cleardoublepage
+  \thispagestyle{plain}%
+  \begingroup
+    % Heading
+    \begin{center}%
+      {\sffamily\scshape\Large\textls[100]{How to Read This Book}}%
+      \par\vskip 6pt
+      {\color{gldRule}\rule{0.25\textwidth}{0.6pt}}%
+    \end{center}%
+    \par\vskip 1.5\baselineskip
+
+    \noindent This book makes a single argument: the 2\% inflation
+    target that most of the world's central banks have converged upon
+    is not an arbitrary policy choice.  It is an evolutionary
+    equilibrium --- the inflation rate at which currency networks
+    maximise the flow of voluntary transactions between their
+    participants.
+    \par\medskip
+
+    \noindent The argument is built in five parts, each depending on
+    the ones before it.
+    \par\medskip
+
+    \noindent\textbf{Part~I (Chapters~1--5): The Nature of Money.}
+    Establishes the foundation.  Currency as search-function optimiser,
+    the three states, protocol versus medium.
+    \par\smallskip
+
+    \noindent\textbf{Part~II (Chapters~6--8): The Dimensions of Currency.}
+    The ten dimensions of currency media, the paradox of zero intrinsic
+    value, and convergence dynamics.
+    \par\smallskip
+
+    \noindent\textbf{Part~III (Chapters~9--13): When Protocols Die.}
+    Hyperinflation case studies, the 27-year lifespan, dollarisation,
+    and two chapters on credit as both accelerant and vulnerability.
+    \par\smallskip
+
+    \noindent\textbf{Part~IV (Chapters~14--16): The Goldilocks Rate.}
+    The accidental discovery, the mathematics of flow maximisation,
+    and why 2\% beats both 0\% and~4\%.
+    \par\smallskip
+
+    \noindent\textbf{Part~V (Chapters~17--19): Implications and Futures.}
+    Bitcoin, stablecoins, AI, demographics, CBDCs, and the long view.
+    \par\bigskip
+
+    % Reading paths
+    {\color{gldRule}\rule{\textwidth}{0.4pt}}%
+    \par\vskip 0.8\baselineskip
+
+    \noindent\textbf{For the impatient reader:}\enspace
+    Chapters~2, 4, 12, and~15 carry the core argument.  Read those four
+    and you will have the thesis.  Everything else is evidence, history,
+    and implication.
+    \par\smallskip
+
+    \noindent\textbf{For the sceptical reader:}\enspace
+    Chapters~9 and~13 provide the empirical grounding.  Five
+    hyperinflation case studies, the credit crisis cascade, and the
+    historical resolution data test the framework against reality.
+    \par\smallskip
+
+    \noindent\textbf{For the curious reader:}\enspace
+    Read cover to cover.  The argument is cumulative, and each chapter
+    builds on the last.
+  \endgroup
+  \cleardoublepage
+}
+
+
+% ---------------------------------------------------------------------------
+% 8. KEY EQUATIONS REFERENCE
+% ---------------------------------------------------------------------------
+% \frontmatterKeyEquations
+%
+% A reference card listing the seven key equations used throughout the book.
+% Each equation gets a numbered label, the formula, and a one-line gloss.
+% ---------------------------------------------------------------------------
+
+\newcommand{\frontmatterKeyEquations}{%
+  \cleardoublepage
+  \thispagestyle{plain}%
+  \begingroup
+    % Heading
+    \begin{center}%
+      {\sffamily\scshape\Large\textls[100]{Key Equations Reference}}%
+      \par\vskip 6pt
+      {\color{gldRule}\rule{0.25\textwidth}{0.6pt}}%
+    \end{center}%
+    \par\vskip 1.5\baselineskip
+
+    % --- Equation 1 ---
+    \noindent{\sffamily\bfseries\color{gldMid} Equation 1\enspace}%
+    {\bfseries Real Holding Cost}%
+    \par\vskip 4pt
+    \begin{equation*}
+      \mathrm{RHC} = \pi - g
+    \end{equation*}
+    \noindent\small Where $\pi$ is the nominal inflation rate and $g$ is
+    real productivity growth.  Near zero = currency state.
+    Negative = asset state.  Positive = wasting state.
+    \par\vskip 1.0\baselineskip
+
+    % --- Equation 2 ---
+    \noindent{\sffamily\bfseries\color{gldMid} Equation 2\enspace}%
+    {\bfseries The Goldilocks Rate}%
+    \par\vskip 4pt
+    \begin{equation*}
+      \pi^* = g + \varepsilon
+    \end{equation*}
+    \noindent\small Where $\pi^*$ is the optimal inflation rate,
+    $g \approx 2\%$ for developed economies, and
+    $\varepsilon \approx 0\text{--}0.5\%$ accounts for measurement error
+    and asymmetric deflation risk.
+    \par\vskip 1.0\baselineskip
+
+    % --- Equation 3 ---
+    \noindent{\sffamily\bfseries\color{gldMid} Equation 3\enspace}%
+    {\bfseries Barter Search Space}%
+    \par\vskip 4pt
+    \begin{equation*}
+      S_{\mathrm{barter}} = \frac{N(N-1)}{2}
+    \end{equation*}
+    \noindent\small Bilateral matching pairs in a barter economy with
+    $N$ actors.  Quadratic growth.
+    \par\vskip 1.0\baselineskip
+
+    % --- Equation 4 ---
+    \noindent{\sffamily\bfseries\color{gldMid} Equation 4\enspace}%
+    {\bfseries Currency Search Space}%
+    \par\vskip 4pt
+    \begin{equation*}
+      S_{\mathrm{currency}} = N
+    \end{equation*}
+    \noindent\small Linear growth.  Currency compresses the search space
+    by a factor of $(N-1)/2$.
+    \par\vskip 1.0\baselineskip
+
+    % --- Equation 5 ---
+    \noindent{\sffamily\bfseries\color{gldMid} Equation 5\enspace}%
+    {\bfseries Network Capital Formula}%
+    \par\vskip 4pt
+    \begin{equation*}
+      P = \max\!\bigl[R,\; N + S\bigr]
+    \end{equation*}
+    \noindent\small $P$ = protocol value, $R$ = redemption value,
+    $N$ = network value, $S$ = speculative premium.
+    For mature fiat currencies, $R \to 0$ and $N$ dominates.
+    \par\vskip 1.0\baselineskip
+
+    % --- Equation 6 ---
+    \noindent{\sffamily\bfseries\color{gldMid} Equation 6\enspace}%
+    {\bfseries Credit Multiplier}%
+    \par\vskip 4pt
+    \begin{equation*}
+      M_2 = M_0 \times m
+    \end{equation*}
+    \noindent\small Where $m \approx 9$ for the US.  Each dollar of base
+    money supports $\sim\!m$ dollars of credit-created money.
+    \par\vskip 1.0\baselineskip
+
+    % --- Equation 7 ---
+    \noindent{\sffamily\bfseries\color{gldMid} Equation 7\enspace}%
+    {\bfseries Flow Maximisation}%
+    \par\vskip 4pt
+    \begin{equation*}
+      F(\pi) = \text{inverted-U with peak at } \pi = g + \varepsilon
+    \end{equation*}
+    \noindent\small Total network flow $F$ is maximised when inflation
+    equals the growth rate plus a small buffer.  The function is
+    asymmetric: deflation destroys more flow than equivalent mild
+    excess inflation.
+  \endgroup
+  \cleardoublepage
+}
+
+
+% ---------------------------------------------------------------------------
+% MASTER COMMAND — PRODUCE ALL FRONT MATTER IN ORDER
+% ---------------------------------------------------------------------------
+% \frontmatterAll{dedication text}
+%
+% Convenience command that calls everything in the correct sequence.
+% The dedication text is the only variable input.
+% ---------------------------------------------------------------------------
+
+\newcommand{\frontmatterAll}[1]{%
+  % Use \goldilocksfront from 08_headers_folios.tex if available;
+  % otherwise fall back to memoir's built-in \frontmatter.
+  \@ifundefined{goldilocksfront}{%
+    \frontmatter
+  }{%
+    \goldilocksfront
+  }%
+  \pagestyle{empty}%         % No headers/footers for initial pages
+  \frontmatterHalfTitle
+  \frontmatterTitlePage
+  \frontmatterCopyright
+  \frontmatterDedication{#1}%
+  % Switch to page-numbered style for TOC onward
+  \@ifundefined{ps@goldilocks}{%
+    \pagestyle{plain}%
+  }{%
+    \pagestyle{goldilocks}%
+  }%
+  \frontmatterTOC
+  \frontmatterAbstract
+  \frontmatterHowToRead
+  \frontmatterKeyEquations
+  % Switch to main matter (arabic numerals, chapter numbering)
+  \@ifundefined{goldilocksmain}{%
+    \mainmatter
+  }{%
+    \goldilocksmain
+  }%
+}
+
+
+% ---------------------------------------------------------------------------
+% END OF 06_front_matter.tex
+% ---------------------------------------------------------------------------

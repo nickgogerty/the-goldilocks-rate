@@ -1,0 +1,511 @@
+%% ==========================================================================
+%% 10_accessibility.tex
+%% The Goldilocks Rate — Accessibility & Digital Specialist Layer
+%% ==========================================================================
+%%
+%% Purpose:   PDF bookmarks, tagged PDF, metadata, hyperlinks, alt text,
+%%            cross-reference formatting, index framework.
+%%
+%% Usage:     \input{prepress/design_specs/10_accessibility.tex}
+%%            in the main document preamble (after memoir class is loaded,
+%%            before \begin{document}).
+%%
+%% Requires:  memoir class, xelatex engine
+%% ==========================================================================
+
+
+%% --------------------------------------------------------------------------
+%% 0. OUTPUT MODE TOGGLE
+%% --------------------------------------------------------------------------
+%% Set \digitaltrue for screen PDF (coloured links, metadata).
+%% Set \digitalfalse (or comment out) for pre-press / KDP (black links).
+%% The main template should define this before \input-ing this file;
+%% we provide a default so the file compiles standalone.
+
+\newif\ifdigital
+\digitaltrue  % default: digital/screen PDF
+
+
+%% --------------------------------------------------------------------------
+%% 1. HYPERREF — metadata, link colours, back-references
+%% --------------------------------------------------------------------------
+%% hyperref must load late; bookmark supersedes its bookmark code.
+%% We load hyperref here and bookmark immediately after.
+
+\usepackage{xcolor}  % needed for named colours below
+
+%% Brand colours (Economist red for URLs, dark navy for internal)
+\definecolor{econred}{HTML}{E3120B}      % The Economist masthead red
+\definecolor{darknavy}{HTML}{1B2A4A}     % dark navy for internal refs
+\definecolor{linkblack}{HTML}{000000}    % pre-press: all links black
+
+\usepackage[
+    unicode=true,
+    pdfencoding=auto,
+    % ------ metadata ------
+    pdftitle={The Goldilocks Rate: Why Currency Networks Converge on 2\% Inflation},
+    pdfauthor={Nick Gogerty},
+    pdfsubject={Network economics of inflation targeting — protocol states, medium dimensions, and agent-based flow optimisation},
+    pdfkeywords={%
+        inflation targeting, 2 percent, monetary policy, network economics,
+        currency protocol, medium of exchange, search theory, flow optimisation,
+        hyperinflation, dollarisation, central banking, Goldilocks rate,
+        agent-based model, Metcalfe's law, Gresham's law%
+    },
+    pdfcreator={XeLaTeX with hyperref/bookmark},
+    pdfproducer={The Goldilocks Rate — Pre-press Pipeline},
+    pdflang={en},
+    % ------ link behaviour ------
+    breaklinks=true,
+    bookmarksnumbered=true,
+    bookmarksopen=true,
+    bookmarksopenlevel=1,  % parts expanded, chapters collapsed
+    % ------ back-references from bibliography ------
+    backref=page,
+    % ------ link style: set conditionally below ------
+]{hyperref}
+
+%% Conditional link colours: digital = coloured, print = black
+\ifdigital
+    \hypersetup{
+        colorlinks=true,
+        linkcolor=darknavy,    % internal cross-refs (chapters, figures, eqs)
+        citecolor=darknavy,    % citation links
+        urlcolor=econred,      % external URLs
+        filecolor=darknavy,    % file links
+        menucolor=darknavy,    % Acrobat menu items
+        anchorcolor=darknavy,
+    }
+\else
+    \hypersetup{
+        colorlinks=true,
+        linkcolor=linkblack,
+        citecolor=linkblack,
+        urlcolor=linkblack,
+        filecolor=linkblack,
+        menucolor=linkblack,
+        anchorcolor=linkblack,
+    }
+\fi
+
+
+%% --------------------------------------------------------------------------
+%% 2. BOOKMARK PACKAGE — PDF outline / bookmark tree
+%% --------------------------------------------------------------------------
+%% The bookmark package writes bookmarks in a single pass (faster, more
+%% reliable than hyperref's own bookmark code). We configure it for the
+%% five-part, 19-chapter structure.
+
+\usepackage{bookmark}
+
+%% Default: open the outline to level 1 (parts expanded, chapters visible).
+\bookmarksetup{
+    open,
+    openlevel=1,
+    numbered=true,
+    depth=3,        % bookmark depth: 0=part, 1=chapter, 2=section, 3=subsection
+}
+
+%% --- Manual bookmark helpers ---
+%% Use these only if automatic sectioning bookmarks need supplementing.
+%%
+%% \partbookmark{title}       — level 0 (parts)
+%% \chapterbookmark{title}    — level 1 (chapters)
+%% \sectionbookmark{title}    — level 2 (sections)
+%%
+\newcommand{\partbookmark}[1]{%
+    \pdfbookmark[0]{#1}{bm:part:\detokenize{#1}}%
+}
+\newcommand{\chapterbookmark}[1]{%
+    \pdfbookmark[1]{#1}{bm:ch:\detokenize{#1}}%
+}
+\newcommand{\sectionbookmark}[1]{%
+    \pdfbookmark[2]{#1}{bm:sec:\detokenize{#1}}%
+}
+
+%% --- Front matter bookmarks ---
+%% These are placed manually because front matter items use \chapter*
+%% and do not auto-generate numbered bookmarks.
+%% Call these at the appropriate point in the document body.
+
+\newcommand{\frontmatterbookmarks}{%
+    % Front matter items appear at level 1 (same depth as chapters).
+    % They will be placed by the main template when each section begins.
+    % We provide helper macros for each front-matter item:
+}
+
+\newcommand{\bkmTitle}{\pdfbookmark[1]{Title Page}{bm:titlepage}}
+\newcommand{\bkmCopyright}{\pdfbookmark[1]{Copyright}{bm:copyright}}
+\newcommand{\bkmDedication}{\pdfbookmark[1]{Dedication}{bm:dedication}}
+\newcommand{\bkmTOC}{\pdfbookmark[1]{Table of Contents}{bm:toc}}
+\newcommand{\bkmAbstract}{\pdfbookmark[1]{Abstract}{bm:abstract}}
+\newcommand{\bkmHowToRead}{\pdfbookmark[1]{How to Read This Book}{bm:howtoread}}
+\newcommand{\bkmKeyEquations}{\pdfbookmark[1]{Key Equations Reference}{bm:keyeqs}}
+
+%% --- Back matter bookmarks ---
+\newcommand{\bkmGlossary}{\pdfbookmark[1]{Glossary of Key Terms}{bm:glossary}}
+\newcommand{\bkmReferences}{\pdfbookmark[1]{References}{bm:references}}
+\newcommand{\bkmFurtherReading}{\pdfbookmark[1]{Further Reading}{bm:furtherreading}}
+\newcommand{\bkmAcknowledgments}{\pdfbookmark[1]{Acknowledgments}{bm:acknowledgments}}
+\newcommand{\bkmIndex}{\pdfbookmark[1]{Index}{bm:index}}
+
+
+%% --------------------------------------------------------------------------
+%% 3. TAGGED PDF / ACCESSIBILITY
+%% --------------------------------------------------------------------------
+%% XeLaTeX support for tagged (accessible) PDF is evolving.
+%% We use the accessibility package where available; it adds /MarkInfo
+%% and basic structure tags. On older TeX Live installs where the package
+%% is absent, we fall back to manual PDF catalogue entries.
+%%
+%% NOTE: Full PDF/UA compliance requires LuaLaTeX + tagpdf (2024+).
+%% The settings below provide the best accessibility XeLaTeX can manage.
+
+\IfFileExists{accessibility.sty}{%
+    \usepackage[tagged, highstructure]{accessibility}%
+}{%
+    % Manual fallback: mark the PDF as tagged in the catalogue
+    \AtBeginDocument{%
+        \special{pdf:docinfo <<
+            /MarkInfo << /Marked true >>
+        >>}%
+    }%
+}
+
+%% Language tagging — ensure PDF /Lang is set to English
+%% (hyperref's pdflang=en handles this, but we reinforce it)
+\AtBeginDocument{%
+    \special{pdf:docinfo << /Lang (en) >>}%
+}
+
+
+%% --------------------------------------------------------------------------
+%% 4. FIGURE ALT TEXT — \bookfigure and \bookfigurealt
+%% --------------------------------------------------------------------------
+%% Two commands for inserting figures:
+%%
+%%   \bookfigure{file}{caption}{label}
+%%       — Standard figure (alt text = caption by default).
+%%
+%%   \bookfigurealt{file}{caption}{alt}{label}
+%%       — Figure with explicit alt text distinct from caption.
+%%         The alt text is embedded as /Alt in the PDF structure
+%%         and as a pdftooltip for screen readers.
+%%
+%% Both produce a standard memoir figure environment with label and caption.
+
+\usepackage{pdfcomment}  % provides \pdftooltip for alt text
+
+\newcommand{\bookfigure}[3]{%
+    % #1 = file path, #2 = caption, #3 = label
+    \begin{figure}[htbp]
+        \centering
+        \pdftooltip{%
+            \includegraphics[width=\linewidth]{#1}%
+        }{#2}%
+        \caption{#2}%
+        \label{#3}%
+    \end{figure}%
+}
+
+\newcommand{\bookfigurealt}[4]{%
+    % #1 = file path, #2 = caption, #3 = alt text, #4 = label
+    \begin{figure}[htbp]
+        \centering
+        \pdftooltip{%
+            \includegraphics[width=\linewidth]{#1}%
+        }{#3}%
+        \caption{#2}%
+        \label{#4}%
+    \end{figure}%
+}
+
+%% Full-width variant for Tufte-style margin layouts
+\newcommand{\bookfigurewide}[3]{%
+    % #1 = file path, #2 = caption, #3 = label
+    \begin{figure*}[htbp]
+        \centering
+        \pdftooltip{%
+            \includegraphics[width=\linewidth]{#1}%
+        }{#2}%
+        \caption{#2}%
+        \label{#3}%
+    \end{figure*}%
+}
+
+\newcommand{\bookfigurewidealt}[4]{%
+    % #1 = file path, #2 = caption, #3 = alt text, #4 = label
+    \begin{figure*}[htbp]
+        \centering
+        \pdftooltip{%
+            \includegraphics[width=\linewidth]{#1}%
+        }{#3}%
+        \caption{#2}%
+        \label{#4}%
+    \end{figure*}%
+}
+
+
+%% --------------------------------------------------------------------------
+%% 5. CROSS-REFERENCE FORMATTING — cleveref
+%% --------------------------------------------------------------------------
+%% cleveref MUST load AFTER hyperref. It provides \cref{} and \Cref{}
+%% for automatic, capitalised cross-reference names.
+%%
+%% Convention: always use \Cref{} at sentence start (capitalised),
+%% \cref{} mid-sentence. Both produce "Chapter 1", "Figure 1.1", etc.
+
+\usepackage[capitalise, noabbrev, nameinlink]{cleveref}
+
+%% Force capitalisation even for \cref (mid-sentence) — house style
+%% requires "Chapter 1" not "chapter 1" everywhere.
+\crefname{chapter}{Chapter}{Chapters}
+\Crefname{chapter}{Chapter}{Chapters}
+
+\crefname{section}{Section}{Sections}
+\Crefname{section}{Section}{Sections}
+
+\crefname{subsection}{Section}{Sections}
+\Crefname{subsection}{Section}{Sections}
+
+\crefname{figure}{Figure}{Figures}
+\Crefname{figure}{Figure}{Figures}
+
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+
+\crefname{equation}{Equation}{Equations}
+\Crefname{equation}{Equation}{Equations}
+
+\crefname{page}{page}{pages}
+\Crefname{page}{Page}{Pages}
+
+%% Part references (memoir defines \part at level -1)
+\crefname{part}{Part}{Parts}
+\Crefname{part}{Part}{Parts}
+
+%% Appendix references
+\crefname{appendix}{Appendix}{Appendices}
+\Crefname{appendix}{Appendix}{Appendices}
+
+%% Range and list formatting
+\crefrangeformat{chapter}{Chapters~#3#1#4--#5#2#6}
+\crefrangeformat{figure}{Figures~#3#1#4--#5#2#6}
+\crefrangeformat{equation}{Equations~#3#1#4--#5#2#6}
+
+%% Multi-reference conjunction
+\newcommand{\crefpairconjunction}{ and }
+\newcommand{\creflastconjunction}{, and }
+
+
+%% --------------------------------------------------------------------------
+%% 6. TABLE OF CONTENTS — hyperlinked entries
+%% --------------------------------------------------------------------------
+%% memoir's ToC is automatically hyperlinked by hyperref once both are
+%% loaded. We configure depth and formatting here.
+
+%% ToC depth: show down to sections (not subsections) to keep it manageable
+\setcounter{tocdepth}{2}
+%% Numbering depth: number down to subsections in the body text
+\setcounter{secnumdepth}{3}
+
+%% Ensure ToC page numbers are also hyperlinked (hyperref default, but
+%% we make it explicit for clarity)
+\hypersetup{linktocpage=false}  % link the title text, not just page number
+
+
+%% --------------------------------------------------------------------------
+%% 7. BACK-REFERENCE FORMATTING (bibliography → citation locations)
+%% --------------------------------------------------------------------------
+%% hyperref's backref option adds "(cited on p. X)" after each bib entry.
+%% We customise the format for readability.
+
+\renewcommand*{\backref}[1]{}  % suppress default
+\renewcommand*{\backrefalt}[4]{%
+    \ifcase #1 %
+        (Not cited.)%
+    \or
+        (Cited on page~#2.)%
+    \else
+        (Cited on pages~#2.)%
+    \fi
+}
+
+
+%% --------------------------------------------------------------------------
+%% 8. URL HANDLING
+%% --------------------------------------------------------------------------
+%% Allow line breaks in URLs at sensible points.
+
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do.\do=\do_\do?\do\&\do\#\do\%\do\~}
+
+%% Style URLs in sans-serif at slightly reduced size
+\urlstyle{sf}
+
+
+%% --------------------------------------------------------------------------
+%% 9. INDEX FRAMEWORK
+%% --------------------------------------------------------------------------
+%% Prepare the index infrastructure. Entries are added in-line with
+%% \index{term} or \index{term!subterm}. The index is generated by
+%% makeindex or xindy.
+%%
+%% The index is not populated yet; this sets up the framework so authors
+%% can add \index{} commands incrementally.
+
+\usepackage{makeidx}
+\makeindex
+
+%% Convenience macros for common index patterns in this book:
+
+%% Index a term and print it in the text
+\newcommand{\indexterm}[1]{#1\index{#1}}
+
+%% Index a term with a bold page number (definition/key occurrence)
+\newcommand{\indexdef}[1]{#1\index{#1|textbf}}
+
+%% Index a term under a parent category
+%% Usage: \indexsub{network effects}{Metcalfe's law}
+%%   → prints nothing, adds "network effects!Metcalfe's law" to index
+\newcommand{\indexsub}[2]{\index{#1!#2}}
+
+%% Index a person's name (Last, First format)
+%% Usage: \indexname{Friedman}{Milton}
+\newcommand{\indexname}[2]{\index{#1, #2}}
+
+%% --- Pre-populated index categories ---
+%% These are the major index categories anticipated for the book.
+%% Authors can use \indexsub{category}{term} to file entries.
+%%
+%%   inflation         — inflation targeting, 2%, optimal rate, hyperinflation
+%%   currency          — protocol, medium, states, dimensions
+%%   network           — effects, Metcalfe, flow, nodes, search
+%%   monetary policy   — central banks, interest rates, QE
+%%   history           — Weimar, Zimbabwe, Venezuela, Hungary, NZ
+%%   theory            — Friedman rule, quantity theory, MMT, Austrian
+%%   mathematics       — equations, models, simulations
+%%   people            — economists, policymakers
+
+
+%% --------------------------------------------------------------------------
+%% 10. CHAPTER LABEL SYSTEM
+%% --------------------------------------------------------------------------
+%% Standardised label prefixes for the 19-chapter structure.
+%% Authors should use these prefixes for all \label{} commands:
+%%
+%%   Part:       \label{part:nature-of-money}
+%%   Chapter:    \label{ch:what-is-an-economy}
+%%   Section:    \label{sec:simplest-economy}
+%%   Figure:     \label{fig:atomic-transaction}
+%%   Table:      \label{tab:five-cases}
+%%   Equation:   \label{eq:flow-maximisation}
+%%   Glossary:   \label{gls:protocol}
+%%
+%% The prefixes are not enforced by LaTeX but serve as the project
+%% naming convention. cleveref will format the output correctly
+%% regardless of prefix.
+
+%% For reference, the complete label map:
+%%
+%% FRONT MATTER
+%%   \label{fm:abstract}
+%%   \label{fm:howtoread}
+%%   \label{fm:keyeqs}
+%%
+%% PART I — The Nature of Money (Chapters 1–5)
+%%   \label{part:nature-of-money}
+%%   \label{ch:what-is-an-economy}          Ch 1
+%%   \label{ch:search-function}             Ch 2
+%%   \label{ch:everything-is-currency}      Ch 3
+%%   \label{ch:three-states}                Ch 4
+%%   \label{ch:protocol-and-medium}         Ch 5
+%%
+%% PART II — The Dimensions of Currency (Chapters 6–8)
+%%   \label{part:dimensions-of-currency}
+%%   \label{ch:ten-dimensions}              Ch 6
+%%   \label{ch:paradox-zero-value}          Ch 7
+%%   \label{ch:convergence-principle}       Ch 8
+%%
+%% PART III — When Protocols Die (Chapters 9–13)
+%%   \label{part:when-protocols-die}
+%%   \label{ch:hyperinflation}              Ch 9
+%%   \label{ch:27-year-lifespan}            Ch 10
+%%   \label{ch:crisis-dollarisation}        Ch 11
+%%   \label{ch:credit-emergent}             Ch 12
+%%   \label{ch:credit-fails}               Ch 13
+%%
+%% PART IV — The Goldilocks Rate (Chapters 14–16)
+%%   \label{part:goldilocks-rate}
+%%   \label{ch:accidental-target}           Ch 14
+%%   \label{ch:mathematics-of-stability}    Ch 15
+%%   \label{ch:why-2-percent}               Ch 16
+%%
+%% PART V — Implications and Futures (Chapters 17–19)
+%%   \label{part:implications-futures}
+%%   \label{ch:end-experimentation}         Ch 17
+%%   \label{ch:what-comes-after}            Ch 18
+%%   \label{ch:long-view}                   Ch 19
+%%
+%% BACK MATTER
+%%   \label{bm:glossary}
+%%   \label{bm:references}
+%%   \label{bm:acknowledgments}
+%%   \label{bm:index}
+
+
+%% --------------------------------------------------------------------------
+%% 11. PDF/A METADATA (OPTIONAL — for archival digital PDF)
+%% --------------------------------------------------------------------------
+%% If the pdfx or colorprofiles package is loaded by the main template,
+%% these XMP metadata fields will be picked up. Otherwise they are inert.
+
+\AtBeginDocument{%
+    \@ifpackageloaded{hyperxmp}{%
+        \hypersetup{
+            pdfcopyright={Copyright 2026 Nick Gogerty. All rights reserved.},
+            pdflicenseurl={},
+            pdfcontactcity={},
+            pdfcontactcountry={},
+            pdfcontactemail={},
+            pdfcontacturl={},
+            pdftype={Text},
+        }%
+    }{}%
+}
+
+
+%% --------------------------------------------------------------------------
+%% 12. READING ORDER HINTS
+%% --------------------------------------------------------------------------
+%% Provide a \readingorder command that screen readers can use to
+%% determine logical reading order on pages with margin notes or figures.
+%% This is a best-effort approach under XeLaTeX.
+
+\newcommand{\readingordernote}[1]{%
+    % Insert an invisible annotation indicating reading order.
+    % Screen readers that parse PDF annotations will pick this up.
+    \pdftooltip{\phantom{.}}{Reading order: #1}%
+}
+
+
+%% --------------------------------------------------------------------------
+%% 13. PRINT MODE OVERRIDES
+%% --------------------------------------------------------------------------
+%% When \digitalfalse is set (pre-press or KDP), suppress features
+%% that only make sense on screen.
+
+\ifdigital\else
+    %% Remove coloured link borders entirely
+    \hypersetup{
+        hidelinks,         % no colour, no border
+        pdfborder={0 0 0}, % reinforce: zero-width border
+    }
+    %% Suppress back-references in bibliography (save space in print)
+    \renewcommand*{\backrefalt}[4]{}
+\fi
+
+
+%% ==========================================================================
+%% END 10_accessibility.tex
+%% ==========================================================================

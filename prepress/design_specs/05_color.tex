@@ -1,0 +1,449 @@
+% =============================================================================
+% 05_color.tex
+% THE GOLDILOCKS RATE — Color Definitions, Print Profiles & Styled Environments
+% Designer: Color & Print Specialist
+% =============================================================================
+%
+% This file defines:
+%   1. The book's colour palette (CMYK-safe, tested for uncoated cream stock)
+%   2. Conditional colour profiles: digital (RGB) vs. print (CMYK)
+%   3. Callout box environment (highlighted asides)
+%   4. Equation box environment (key formulae on tinted background)
+%   5. Key-insight box environment (chapter takeaways)
+%   6. Warning box environment (economic warnings / cautionary notes)
+%   7. Print-safety notes and ink density guidance
+%
+% Requires: xcolor (with CMYK model), memoir class, tcolorbox (optional)
+% Fonts:    TeX Gyre Heros (sans), TeX Gyre Pagella (body) — set in main doc
+%
+% Usage: \input{prepress/design_specs/05_color} in the main .tex file
+%
+% IMPORTANT — PRINT SAFETY NOTES:
+%   - All CMYK values are designed for offset printing on UNCOATED cream stock.
+%   - Total ink density stays below 280% (FOGRA29 / uncoated profiles).
+%   - Avoid pure cyan (100,0,0,0) or pure magenta (0,100,0,0) — they appear
+%     garish on uncoated paper and cause drying problems.
+%   - Rich black uses a controlled undercolour: C40 M30 Y30 K100 (200% TID).
+%   - Background tints are kept below 15% to avoid show-through on cream stock.
+%   - For Amazon KDP (digital print), RGB fallbacks are provided — KDP's
+%     pipeline converts RGB to its own CMYK profile automatically.
+% =============================================================================
+
+
+% ---------------------------------------------------------------------------
+% PACKAGE DEPENDENCIES
+% ---------------------------------------------------------------------------
+\RequirePackage[cmyk,usenames,dvipsnames,svgnames]{xcolor}
+
+
+% ---------------------------------------------------------------------------
+% CONDITIONAL COLOUR MODE
+% ---------------------------------------------------------------------------
+% This file reads the output-mode flags defined by 02_grid_layout.tex or
+% 09_prepress.tex:
+%
+%   \ifdigital   — Screen PDF (RGB colour, hyperlinks active)
+%   \ifprepress  — Offset print (CMYK colour, crop marks)
+%   \ifkdp       — Amazon KDP (RGB — KDP converts to its own CMYK)
+%
+% If none are defined yet, we define them defaulting to false (= print mode).
+% The derived flag \ifprintmode is true when NEITHER \digital NOR \kdp is set.
+%
+% Usage in main .tex:
+%   \digitaltrue   % or \prepresstrue  or \kdptrue
+%   \input{prepress/design_specs/05_color}
+
+% Flags (\ifdigital, \ifprepress, \ifkdp) MUST be defined by the
+% master template BEFORE this file is \input.  See goldilocks_book.tex.
+
+% Derived flag: \ifprintmode is true when output is for offset press.
+% Digital and KDP both use RGB (KDP's pipeline handles CMYK conversion).
+\newif\ifprintmode
+\printmodetrue
+\ifdigital\printmodefalse\fi
+\ifkdp\printmodefalse\fi
+
+% Helper: define a colour with both CMYK and RGB values.
+% In print mode, use CMYK.  In digital / KDP mode, use RGB (HTML).
+% Usage: \dualcolor{name}{C,M,Y,K}{RRGGBB}
+\newcommand{\dualcolor}[3]{%
+  \ifprintmode
+    \definecolor{#1}{cmyk}{#2}%
+  \else
+    \definecolor{#1}{HTML}{#3}%
+  \fi
+}
+
+
+% ---------------------------------------------------------------------------
+% PRIMARY PALETTE
+% ---------------------------------------------------------------------------
+% These are the five core colours used throughout the book.
+% Each is defined with CMYK values tuned for uncoated cream paper.
+%
+% CMYK values have been adjusted from pure conversion to account for:
+%   - Cream paper tint (shifts whites toward warm)
+%   - Uncoated dot gain (~22% at 50%)
+%   - Total ink density limits (max 280%)
+%   - Visual matching to the intended brand colours
+
+% --- Economist Red ---
+% Brand reference: #E3120B (The Economist's signature red)
+% Offset print: A warm red that reads as authoritative, not aggressive.
+% On cream stock, this holds its warmth without turning orange.
+% TID: 0 + 96 + 100 + 5 = 201%  (well under 280%)
+\dualcolor{gldRed}{0.00,0.96,1.00,0.05}{E3120B}
+
+% --- Dark Navy ---
+% Brand reference: #1A1A2E (near-black with blue undertone)
+% Used for: body text, rules, primary headings.
+% This is NOT a registration black. The blue undertone gives text warmth
+% on cream paper compared to pure K100.
+% TID: 80 + 70 + 40 + 85 = 275%  (within 280% limit)
+\dualcolor{gldNavy}{0.80,0.70,0.40,0.85}{1A1A2E}
+
+% --- Muted Gold ---
+% Brand reference: #B68D40 (warm gold, used in chapter openers)
+% Carried forward from 03_chapter_openers.tex for consistency.
+% On cream stock, this reads as a warm amber — sophisticated, not brassy.
+% TID: 10 + 30 + 80 + 15 = 135%
+\dualcolor{gldGold}{0.10,0.30,0.80,0.15}{B68D40}
+
+% --- Warm Gray ---
+% Brand reference: #7A7A85 (cool-warm gray for secondary text)
+% Used for: secondary text, footnotes, source lines, figure annotations.
+% Warmer than a pure neutral gray to harmonise with cream stock.
+% TID: 25 + 20 + 18 + 35 = 98%
+\dualcolor{gldGray}{0.25,0.20,0.18,0.35}{7A7A85}
+
+% --- Cream Background ---
+% Brand reference: #F5F0E8 (warm cream for highlighted boxes)
+% On white digital screens, this provides a subtle warm tint.
+% On cream paper stock, this is nearly invisible — which is correct.
+% We use it at low opacity for box backgrounds so it reads as a gentle
+% warmth rather than an obvious colour block.
+% TID: 2 + 3 + 8 + 0 = 13%
+\dualcolor{gldCream}{0.02,0.03,0.08,0.00}{F5F0E8}
+
+
+% ---------------------------------------------------------------------------
+% SECONDARY / UTILITY COLOURS
+% ---------------------------------------------------------------------------
+% Additional colours for specific elements. All print-safe.
+
+% --- Medium Gray (rules, dividers) ---
+% Lighter than gldGray, for decorative rules and dividers.
+% TID: 12 + 10 + 10 + 20 = 52%
+\dualcolor{gldMidGray}{0.12,0.10,0.10,0.20}{A0A0A5}
+
+% --- Rich Black (for high-contrast elements like part dividers) ---
+% NOT for body text. Only for display type and heavy rules.
+% The controlled undercolour prevents "hollow" blacks on press.
+% TID: 40 + 30 + 30 + 100 = 200%
+\dualcolor{gldBlack}{0.40,0.30,0.30,1.00}{000000}
+
+% --- Light Red Tint (for warning boxes) ---
+% A very pale red for warning/caution box backgrounds.
+% Must be subtle on cream stock — no aggressive red backgrounds.
+% TID: 0 + 8 + 8 + 0 = 16%
+\dualcolor{gldRedTint}{0.00,0.08,0.08,0.00}{F8E8E6}
+
+% --- Light Gold Tint (for equation/highlight boxes) ---
+% Pale gold for equation box backgrounds.
+% TID: 2 + 5 + 12 + 0 = 19%
+\dualcolor{gldGoldTint}{0.02,0.05,0.12,0.00}{F5EFE0}
+
+% --- Blue-Gray (for hyperlinks in digital mode, footnote URLs) ---
+% Print mode: renders as gldGray (links not clickable on paper).
+% Digital mode: a muted steel blue that signals "link" without screaming.
+\ifprintmode
+  \colorlet{gldLink}{gldGray}
+\else
+  \definecolor{gldLink}{HTML}{3D6B8E}
+\fi
+
+
+% ---------------------------------------------------------------------------
+% COLOUR ALIASES (backward compatibility with 03_chapter_openers.tex)
+% ---------------------------------------------------------------------------
+% 03_chapter_openers.tex defines gldDark, gldMid, gldLight, gldRule.
+% We ensure those names resolve correctly if this file loads after it.
+% If 03_ already loaded, these are harmless redefinitions.
+% If 05_ loads first, these provide the expected names.
+
+\providecolor{gldDark}{cmyk}{0.80,0.70,0.40,0.85}   % = gldNavy
+\providecolor{gldMid}{cmyk}{0.25,0.20,0.18,0.35}     % = gldGray
+\providecolor{gldLight}{cmyk}{0.02,0.03,0.08,0.00}    % = gldCream
+\providecolor{gldRule}{cmyk}{0.10,0.30,0.80,0.15}     % = gldGold
+
+
+% ---------------------------------------------------------------------------
+% BOX ENVIRONMENTS — tcolorbox (preferred) or fallback
+% ---------------------------------------------------------------------------
+% We attempt to load tcolorbox for polished boxes. If unavailable,
+% we define simpler environments using memoir's adjustwidth and rules.
+
+\IfFileExists{tcolorbox.sty}{%
+  \RequirePackage[most]{tcolorbox}
+  \tcbuselibrary{breakable,skins}
+
+  % -----------------------------------------------------------------------
+  % CALLOUT BOX — for asides, digressions, historical colour
+  % -----------------------------------------------------------------------
+  % Cream background, thin gold left rule, no frame elsewhere.
+  % Breakable across pages for longer asides.
+  %
+  % Usage:
+  %   \begin{calloutbox}{Optional Title}
+  %     Body text here...
+  %   \end{calloutbox}
+
+  \newtcolorbox{calloutbox}[1][]{%
+    enhanced,
+    breakable,
+    colback=gldCream,
+    colframe=gldGold,
+    coltitle=gldNavy,
+    fonttitle=\sffamily\bfseries\small,
+    title={#1},
+    attach boxed title to top left={yshift=-2mm,xshift=4mm},
+    boxed title style={%
+      colback=gldCream,
+      colframe=gldCream,
+      sharp corners,
+    },
+    left=10pt,
+    right=10pt,
+    top=8pt,
+    bottom=8pt,
+    boxrule=0pt,
+    borderline west={2.5pt}{0pt}{gldGold},
+    sharp corners,
+    before skip=\baselineskip plus 4pt,
+    after skip=\baselineskip plus 4pt,
+  }
+
+  % -----------------------------------------------------------------------
+  % EQUATION BOX — for key equations and formulae
+  % -----------------------------------------------------------------------
+  % Light gold background, centered, with a thin gold frame.
+  % NOT breakable — equations should fit on one page.
+  %
+  % Usage:
+  %   \begin{equationbox}{The Network Value Equation}
+  %     \begin{equation}
+  %       V = k \cdot N^{1.5} \cdot f(v)
+  %     \end{equation}
+  %     Where $N$ is the number of network nodes and $v$ is velocity.
+  %   \end{equationbox}
+
+  \newtcolorbox{equationbox}[1][]{%
+    enhanced,
+    colback=gldGoldTint,
+    colframe=gldGold,
+    coltitle=gldNavy,
+    fonttitle=\sffamily\bfseries\small,
+    title={#1},
+    boxrule=0.5pt,
+    arc=0pt,
+    left=12pt,
+    right=12pt,
+    top=10pt,
+    bottom=10pt,
+    before skip=\baselineskip plus 4pt,
+    after skip=\baselineskip plus 4pt,
+  }
+
+  % -----------------------------------------------------------------------
+  % KEY INSIGHT BOX — for chapter takeaways
+  % -----------------------------------------------------------------------
+  % Navy left rule, very light cream background.
+  % Breakable for longer insights.
+  %
+  % Usage:
+  %   \begin{insightbox}
+  %     Currency is not a thing. It is a protocol.
+  %   \end{insightbox}
+
+  \newtcolorbox{insightbox}{%
+    enhanced,
+    breakable,
+    colback=gldCream,
+    colframe=gldNavy,
+    boxrule=0pt,
+    borderline west={3pt}{0pt}{gldNavy},
+    left=12pt,
+    right=10pt,
+    top=8pt,
+    bottom=8pt,
+    arc=0pt,
+    fontupper=\itshape,
+    before skip=\baselineskip plus 4pt,
+    after skip=\baselineskip plus 4pt,
+  }
+
+  % -----------------------------------------------------------------------
+  % WARNING BOX — for economic warnings and cautionary examples
+  % -----------------------------------------------------------------------
+  % Pale red background, red left rule.
+  % Used sparingly — hyperinflation cases, policy failures.
+  %
+  % Usage:
+  %   \begin{warningbox}{Hyperinflation Warning}
+  %     When a currency loses its network...
+  %   \end{warningbox}
+
+  \newtcolorbox{warningbox}[1][]{%
+    enhanced,
+    breakable,
+    colback=gldRedTint,
+    colframe=gldRed,
+    coltitle=gldRed,
+    fonttitle=\sffamily\bfseries\small,
+    title={#1},
+    boxrule=0pt,
+    borderline west={2.5pt}{0pt}{gldRed},
+    left=10pt,
+    right=10pt,
+    top=8pt,
+    bottom=8pt,
+    arc=0pt,
+    before skip=\baselineskip plus 4pt,
+    after skip=\baselineskip plus 4pt,
+  }
+
+}{%
+  % =====================================================================
+  % FALLBACK: tcolorbox not available — use simple memoir environments
+  % =====================================================================
+
+  % --- Callout box fallback ---
+  \newenvironment{calloutbox}[1][]{%
+    \par\vskip\baselineskip
+    \noindent
+    \begin{adjustwidth}{0.5em}{0em}%
+    \begingroup
+    \setlength{\parindent}{0pt}%
+    \hspace{-0.5em}%
+    {\color{gldGold}\vrule width 2.5pt\hspace{8pt}}%
+    \begin{minipage}[t]{\dimexpr\linewidth-14pt}%
+    \ifx\\#1\\\else{\sffamily\bfseries\small\color{gldNavy}#1\par\vskip 4pt}\fi
+  }{%
+    \end{minipage}%
+    \endgroup
+    \end{adjustwidth}%
+    \par\vskip\baselineskip
+  }
+
+  % --- Equation box fallback ---
+  \newenvironment{equationbox}[1][]{%
+    \par\vskip\baselineskip
+    \noindent
+    \fboxsep=10pt
+    \colorbox{gldGoldTint}{%
+    \begin{minipage}{\dimexpr\textwidth-24pt}%
+    \ifx\\#1\\\else{\sffamily\bfseries\small\color{gldNavy}#1\par\vskip 6pt}\fi
+  }{%
+    \end{minipage}%
+    }%
+    \par\vskip\baselineskip
+  }
+
+  % --- Insight box fallback ---
+  \newenvironment{insightbox}{%
+    \par\vskip\baselineskip
+    \noindent
+    \hspace{-0.5em}%
+    {\color{gldNavy}\vrule width 3pt\hspace{10pt}}%
+    \begin{minipage}[t]{\dimexpr\linewidth-16pt}%
+    \itshape
+  }{%
+    \end{minipage}%
+    \par\vskip\baselineskip
+  }
+
+  % --- Warning box fallback ---
+  \newenvironment{warningbox}[1][]{%
+    \par\vskip\baselineskip
+    \noindent
+    \hspace{-0.5em}%
+    {\color{gldRed}\vrule width 2.5pt\hspace{8pt}}%
+    \begin{minipage}[t]{\dimexpr\linewidth-14pt}%
+    \ifx\\#1\\\else{\sffamily\bfseries\small\color{gldRed}#1\par\vskip 4pt}\fi
+  }{%
+    \end{minipage}%
+    \par\vskip\baselineskip
+  }
+
+}  % end \IfFileExists{tcolorbox.sty}
+
+
+% ---------------------------------------------------------------------------
+% INLINE COLOUR COMMANDS
+% ---------------------------------------------------------------------------
+% Convenience macros for colouring text inline.
+
+% Emphasise key terms in red (first occurrence in a chapter)
+\newcommand{\keyterm}[1]{{\color{gldRed}\textbf{#1}}}
+
+% Gold accent for numbers, percentages, monetary amounts
+\newcommand{\goldnum}[1]{{\color{gldGold}\textbf{#1}}}
+
+% Gray for parenthetical/secondary information
+\newcommand{\secondary}[1]{{\color{gldGray}#1}}
+
+% Navy for cross-references and structural markers
+\newcommand{\structref}[1]{{\color{gldNavy}\textsf{#1}}}
+
+
+% ---------------------------------------------------------------------------
+% HYPERREF COLOUR CONFIGURATION
+% ---------------------------------------------------------------------------
+% If hyperref is loaded (digital PDF only), set link colours.
+% For print, hyperref should be loaded with hidelinks.
+
+\AtBeginDocument{%
+  \@ifpackageloaded{hyperref}{%
+    \ifprintmode
+      \hypersetup{hidelinks}%
+    \else
+      \hypersetup{%
+        colorlinks=true,
+        linkcolor=gldNavy,
+        citecolor=gldNavy,
+        urlcolor=gldLink,
+        filecolor=gldNavy,
+      }%
+    \fi
+  }{}%
+}
+
+
+% ---------------------------------------------------------------------------
+% PRINT SAFETY REFERENCE TABLE
+% ---------------------------------------------------------------------------
+% Total Ink Density (TID) for each colour on uncoated stock:
+%
+%   Colour          CMYK                 TID    Use
+%   ---------------------------------------------------------------
+%   gldRed          0/96/100/5           201%   Accent, key terms
+%   gldNavy         80/70/40/85          275%   Body text, rules
+%   gldGold         10/30/80/15          135%   Chapter numbers, rules
+%   gldGray         25/20/18/35           98%   Secondary text
+%   gldCream        2/3/8/0               13%   Box backgrounds
+%   gldMidGray      12/10/10/20           52%   Dividers, light rules
+%   gldBlack        40/30/30/100         200%   Display type only
+%   gldRedTint      0/8/8/0               16%   Warning box bg
+%   gldGoldTint     2/5/12/0              19%   Equation box bg
+%
+%   Maximum safe TID for uncoated stock: 280% (FOGRA29)
+%   All values are within specification.
+%
+%   AVOID: Pure cyan (100/0/0/0), pure magenta (0/100/0/0),
+%          registration black (100/100/100/100).
+%          These cause drying issues and colour shift on uncoated paper.
+
+
+% =============================================================================
+% END OF 05_color.tex
+% =============================================================================

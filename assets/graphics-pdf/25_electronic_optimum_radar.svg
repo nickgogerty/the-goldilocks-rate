@@ -1,0 +1,93 @@
+<svg tabindex="0" role="img" aria-label="The Electronic Optimum: All Media Compared: Historical media show jagged, uneven profiles — each strong in some dimensions, weak in others" viewBox="0 0 700 480" xmlns="http://www.w3.org/2000/svg">
+    
+    <!-- Radar chart centre -->
+    <!-- cx=320, cy=210, max radius=170 -->
+    <!-- 9 dimensions (D1-D9), angles = 0, 40, 80, 120, 160, 200, 240, 280, 320 degrees -->
+    
+    <!-- Grid rings -->
+    <!-- Ring 5 (outer) -->
+    <circle cx="320" cy="210" r="170" fill="none" stroke="#e8e8e4" stroke-width="0.5"/>
+    <!-- Ring 4 -->
+    <circle cx="320" cy="210" r="136" fill="none" stroke="#e8e8e4" stroke-width="0.5"/>
+    <!-- Ring 3 -->
+    <circle cx="320" cy="210" r="102" fill="none" stroke="#e8e8e4" stroke-width="0.5"/>
+    <!-- Ring 2 -->
+    <circle cx="320" cy="210" r="68" fill="none" stroke="#e8e8e4" stroke-width="0.5"/>
+    <!-- Ring 1 -->
+    <circle cx="320" cy="210" r="34" fill="none" stroke="#e8e8e4" stroke-width="0.5"/>
+    
+    <!-- Axis spokes - 9 dimensions at 40° intervals -->
+    <!-- D1 at 0° (right): 320+170, 210 -->
+    <line x1="320" y1="210" x2="490" y2="210" stroke="#e0e0e0" stroke-width="0.5"/>
+    <!-- D2 at 40°: 320+170*cos(40°), 210-170*sin(40°) = 320+130, 210-109 -->
+    <line x1="320" y1="210" x2="450" y2="101" stroke="#e0e0e0" stroke-width="0.5"/>
+    <!-- D3 at 80°: 320+170*cos(80°), 210-170*sin(80°) = 320+30, 210-167 -->
+    <line x1="320" y1="210" x2="350" y2="43" stroke="#e0e0e0" stroke-width="0.5"/>
+    <!-- D4 at 120°: 320+170*cos(120°), 210-170*sin(120°) = 320-85, 210-147 -->
+    <line x1="320" y1="210" x2="235" y2="63" stroke="#e0e0e0" stroke-width="0.5"/>
+    <!-- D5 at 160°: 320-160, 210-58 -->
+    <line x1="320" y1="210" x2="160" y2="152" stroke="#e0e0e0" stroke-width="0.5"/>
+    <!-- D6 at 200°: 320-160, 210+58 -->
+    <line x1="320" y1="210" x2="160" y2="268" stroke="#e0e0e0" stroke-width="0.5"/>
+    <!-- D7 at 240°: 320-85, 210+147 -->
+    <line x1="320" y1="210" x2="235" y2="357" stroke="#e0e0e0" stroke-width="0.5"/>
+    <!-- D8 at 280°: 320+30, 210+167 -->
+    <line x1="320" y1="210" x2="350" y2="377" stroke="#e0e0e0" stroke-width="0.5"/>
+    <!-- D9 at 320°: 320+130, 210+109 -->
+    <line x1="320" y1="210" x2="450" y2="319" stroke="#e0e0e0" stroke-width="0.5"/>
+    
+    <!-- Axis labels -->
+    <text x="498" y="214" font-family="IBM Plex Sans" font-size="11" fill="#555">Divisibility</text>
+    <text x="455" y="95" font-family="IBM Plex Sans" font-size="11" fill="#555">Portability</text>
+    <text x="340" y="35" font-family="IBM Plex Sans" font-size="11" fill="#555">Durability</text>
+    <text x="190" y="55" font-family="IBM Plex Sans" font-size="11" fill="#555" text-anchor="end">Uniformity</text>
+    <text x="142" y="148" font-family="IBM Plex Sans" font-size="11" fill="#555" text-anchor="end">Verifiability</text>
+    <text x="142" y="275" font-family="IBM Plex Sans" font-size="11" fill="#555" text-anchor="end">Supply ctrl</text>
+    <text x="190" y="368" font-family="IBM Plex Sans" font-size="11" fill="#555" text-anchor="end">Network reach</text>
+    <text x="358" y="392" font-family="IBM Plex Sans" font-size="11" fill="#555">Tx speed</text>
+    <text x="458" y="328" font-family="IBM Plex Sans" font-size="11" fill="#555">Low intrinsic</text>
+    
+    <!-- Metal polygon (score: 3,2,5,4,3,2,3,3,2) - grey dashed -->
+    <!-- For each dimension: radius = score/5 * 170 -->
+    <!-- D1(3)=102, D2(2)=68, D3(5)=170, D4(4)=136, D5(3)=102, D6(2)=68, D7(3)=102, D8(3)=102, D9(2)=68 -->
+    <polygon points="422,210 372,137 326,43 252,93 224,175 224,244 252,328 326,377 372,283"
+      fill="#c9a832" fill-opacity="0.08" stroke="#c9a832" stroke-width="1" stroke-dasharray="4,3"/>
+    
+    <!-- Paper polygon (score: 4,4,3,4,3,4,4,3,5) -->
+    <!-- D1(4)=136, D2(4)=136, D3(3)=102, D4(4)=136, D5(3)=102, D6(4)=136, D7(4)=136, D8(3)=102, D9(5)=170 -->
+    <polygon points="456,210 424,123 338,108 252,93 224,175 224,245 252,328 350,310 450,319"
+      fill="#3a5a8c" fill-opacity="0.06" stroke="#3a5a8c" stroke-width="1" stroke-dasharray="4,3"/>
+    
+    <!-- Electronic polygon (score: 5,5,5,5,4,5,5,5,5) -->
+    <!-- D1(5)=170, D2(5)=170, D3(5)=170, D4(5)=170, D5(4)=136, D6(5)=170, D7(5)=170, D8(5)=170, D9(5)=170 -->
+    <polygon points="490,210 450,101 350,43 235,63 224,175 160,268 235,357 350,377 450,319"
+      fill="#E3120B" fill-opacity="0.08" stroke="#E3120B" stroke-width="2"/>
+    
+    <!-- Legend -->
+    <line x1="550" y1="40" x2="580" y2="40" stroke="#c9a832" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="585" y="44" font-family="IBM Plex Sans" font-size="11.5" fill="#c9a832">Metal coin</text>
+    
+    <line x1="550" y1="58" x2="580" y2="58" stroke="#3a5a8c" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="585" y="62" font-family="IBM Plex Sans" font-size="11.5" fill="#3a5a8c">Paper</text>
+    
+    <line x1="550" y1="76" x2="580" y2="76" stroke="#E3120B" stroke-width="2"/>
+    <text x="585" y="80" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#E3120B">Electronic</text>
+    
+    <!-- Bottom comparison bars -->
+    <line x1="50" y1="420" x2="650" y2="420" stroke="#e0e0e0" stroke-width="0.5"/>
+    
+    <text x="55" y="445" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Metal (27/45)</text>
+    <rect x="180" y="434" width="290" height="14" fill="#c9a832" opacity="0.2" rx="2"/>
+    <rect x="180" y="434" width="174" height="14" fill="#c9a832" opacity="0.5" rx="2"/>
+    <text x="360" y="445" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">60%</text>
+    
+    <text x="55" y="465" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Paper (34/45)</text>
+    <rect x="180" y="454" width="290" height="14" fill="#3a5a8c" opacity="0.2" rx="2"/>
+    <rect x="180" y="454" width="219" height="14" fill="#3a5a8c" opacity="0.5" rx="2"/>
+    <text x="405" y="465" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">76%</text>
+    
+    <text x="55" y="485" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#E3120B">Electronic (44/45)</text>
+    <rect x="180" y="474" width="290" height="14" fill="#E3120B" opacity="0.15" rx="2"/>
+    <rect x="180" y="474" width="283" height="14" fill="#E3120B" opacity="0.35" rx="2"/>
+    <text x="470" y="485" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">98%</text>
+  </svg>

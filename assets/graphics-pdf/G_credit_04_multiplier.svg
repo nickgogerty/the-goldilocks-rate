@@ -1,0 +1,46 @@
+<svg viewBox="0 0 700 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visual comparison of M0 base money versus M2 credit-expanded money supply">
+    <rect width="700" height="370" fill="#fafaf8"/>
+
+    <defs>
+      <marker id="arrowMult" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#1a6b3a"/>
+      </marker>
+    </defs>
+
+    <!-- M0 block -->
+    <rect x="40" y="40" width="180" height="100" rx="5" fill="#f0f0ee" stroke="#3a5a8c" stroke-width="1"/>
+    <text x="130" y="68" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#3a5a8c">M0 Base</text>
+    <text x="130" y="88" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Physical currency</text>
+    <text x="130" y="108" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="20" font-weight="700" fill="#3a5a8c">~$2.3T</text>
+    <text x="130" y="128" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Notes + coins in circulation</text>
+
+    <!-- Arrow -->
+    <line x1="230" y1="90" x2="290" y2="90" stroke="#1a6b3a" stroke-width="1.5" marker-end="url(#arrowMult)"/>
+    <text x="260" y="78" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="700" fill="#1a6b3a">&#215; 9</text>
+
+    <!-- M2 block (larger) -->
+    <rect x="300" y="20" width="370" height="140" rx="5" fill="#E8F5E9" stroke="#1a6b3a" stroke-width="1.5"/>
+    <text x="485" y="52" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a6b3a">M0 + Credit = M2</text>
+    <text x="485" y="73" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#555">Deposits + credit + money market</text>
+    <text x="485" y="100" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="28" font-weight="700" fill="#1a6b3a">~$21T</text>
+    <text x="485" y="122" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#1a6b3a" font-weight="500">~9&#215; multiplier on base money</text>
+    <text x="485" y="142" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Every $1 of M0 supports ~$9 of effective money</text>
+
+    <!-- Flow capacity comparison -->
+    <text x="350" y="195" font-family="IBM Plex Sans" font-size="10.5" font-weight="500" fill="#6b6b73" letter-spacing="0.04em">FLOW CAPACITY COMPARISON</text>
+
+    <!-- M0-only flow bar -->
+    <rect x="40" y="210" width="60" height="35" rx="3" fill="#3a5a8c" opacity="0.2"/>
+    <text x="70" y="232" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#3a5a8c">1&#215;</text>
+    <text x="115" y="232" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Cash-only flow capacity</text>
+
+    <!-- M2 flow bar -->
+    <rect x="40" y="260" width="540" height="35" rx="3" fill="#1a6b3a" opacity="0.12"/>
+    <text x="310" y="282" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#1a6b3a">~9&#215; flow capacity</text>
+    <text x="595" y="282" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Credit-enhanced</text>
+
+    <!-- Bottom insight -->
+    <rect x="40" y="315" width="620" height="42" fill="none" stroke="#E3120B" stroke-width="1.5" rx="4"/>
+    <text x="350" y="337" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-style="italic" fill="#E3120B">Credit does not just add to the money supply — it <tspan font-weight="600">multiplies</tspan> the network's flow capacity.</text>
+    <text x="350" y="352" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#555">Without credit, the US economy would have ~$2.3T to support $28T of GDP.</text>
+  </svg>

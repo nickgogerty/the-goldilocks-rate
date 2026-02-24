@@ -1,0 +1,73 @@
+<svg role="img" aria-label="Fan chart showing three diverging growth scenarios from 2025 to 2050. Scenario A: AI acceleration pushes g to 4-5 percent requiring a higher inflation target. Scenario B: baseline muddling through keeps g at 1.5-2 percent with the current 2 percent target correct. Scenario C: demographic decline drops g to 0-1 percent requiring a lower target. A red-bordered box below states the critical implication: if g changes, pi-star must change with it." viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="440" fill="#f7f7f5"/>
+
+    <!-- Fan chart showing three scenarios diverging from present -->
+    <text x="55" y="25" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Trend real GDP growth (g)</text>
+
+    <text x="42" y="70" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">5%</text>
+    <text x="42" y="120" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">3%</text>
+    <text x="42" y="170" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">2%</text>
+    <text x="42" y="220" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">1%</text>
+    <text x="42" y="270" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">0%</text>
+
+    <line x1="50" y1="68" x2="500" y2="68" stroke="#e8e8e6" stroke-width="0.5"/>
+    <line x1="50" y1="118" x2="500" y2="118" stroke="#e8e8e6" stroke-width="0.5"/>
+    <line x1="50" y1="168" x2="500" y2="168" stroke="#e8e8e6" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <line x1="50" y1="218" x2="500" y2="218" stroke="#e8e8e6" stroke-width="0.5"/>
+    <line x1="50" y1="268" x2="500" y2="268" stroke="#e8e8e6" stroke-width="0.5"/>
+
+    <line x1="50" y1="290" x2="500" y2="290" stroke="#1a1a2e" stroke-width="0.5"/>
+    <text x="55" y="308" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">2025</text>
+    <text x="200" y="308" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">2035</text>
+    <text x="350" y="308" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">2045</text>
+    <text x="480" y="308" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">2050</text>
+
+    <!-- Current: g = 2% -->
+    <circle cx="55" cy="168" r="4" fill="#1a1a2e"/>
+
+    <!-- Scenario A: AI acceleration (green, up) -->
+    <path d="M 55,168 C 150,155 250,120 350,88 C 400,72 450,62 490,58"
+      fill="none" stroke="#1a6b3a" stroke-width="2"/>
+    <circle cx="490" cy="58" r="4" fill="#1a6b3a"/>
+
+    <!-- Scenario B: Baseline (grey, flat) -->
+    <path d="M 55,168 C 150,168 250,172 350,175 C 400,178 450,180 490,182"
+      fill="none" stroke="#888" stroke-width="1" stroke-dasharray="6,4"/>
+
+    <!-- Scenario C: Demographic decline (blue, down) -->
+    <path d="M 55,168 C 150,185 250,215 350,240 C 400,255 450,262 490,265"
+      fill="none" stroke="#2563eb" stroke-width="2"/>
+    <circle cx="490" cy="265" r="4" fill="#2563eb"/>
+
+    <!-- Scenario labels and details (right side) -->
+    <!-- A: AI acceleration -->
+    <rect x="510" y="30" width="175" height="85" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="0.5" rx="4"/>
+    <text x="520" y="50" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">A. AI acceleration</text>
+    <text x="520" y="68" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">g rises to 4-5%</text>
+    <text x="520" y="84" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">pi* rises to 4-5%</text>
+    <text x="520" y="100" font-family="IBM Plex Sans" font-size="11" fill="#1a6b3a" font-weight="500">Higher target needed</text>
+    <text x="520" y="112" font-family="IBM Plex Sans" font-size="10" fill="#999">India-like dynamics for OECD</text>
+
+    <!-- B: Baseline -->
+    <rect x="510" y="135" width="175" height="70" fill="#f0f0ee" rx="4"/>
+    <text x="520" y="155" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#6b7280">B. Muddling through</text>
+    <text x="520" y="173" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">g stays ~1.5-2%</text>
+    <text x="520" y="189" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">pi* stays ~2%</text>
+    <text x="520" y="203" font-family="IBM Plex Sans" font-size="10" fill="#999">Current regime is correct</text>
+
+    <!-- C: Demographic decline -->
+    <rect x="510" y="225" width="175" height="90" fill="#f0f2f8" stroke="#2563eb" stroke-width="0.5" rx="4"/>
+    <text x="520" y="245" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#2563eb">C. Demographic decline</text>
+    <text x="520" y="263" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">g falls to 0-1%</text>
+    <text x="520" y="279" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">pi* falls to 0.5-1.5%</text>
+    <text x="520" y="295" font-family="IBM Plex Sans" font-size="11" fill="#2563eb" font-weight="500">Lower target needed</text>
+    <text x="520" y="311" font-family="IBM Plex Sans" font-size="10" fill="#999">Japan-like dynamics for West</text>
+
+    <!-- Bottom insight -->
+    <line x1="30" y1="340" x2="680" y2="340" stroke="#d1d1d1" stroke-width="0.5"/>
+
+    <rect x="55" y="355" width="590" height="78" fill="none" stroke="#E3120B" stroke-width="0.5" rx="4"/>
+    <text x="350" y="378" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#E3120B">The critical implication</text>
+    <text x="350" y="400" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">If g changes, pi* must change with it. A 2% target is not sacred -- it is correct</text>
+    <text x="350" y="418" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b7280"><tspan font-style="italic">only for economies growing at ~2%</tspan>. The equation pi* = g + epsilon adapts. The number does not.</text>
+  </svg>

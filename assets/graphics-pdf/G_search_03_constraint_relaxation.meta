@@ -1,0 +1,3 @@
+title: Fig 2.3 — Constraint Relaxation
+label: Figure 2.3 · Chapter 2
+caption: Key insight: Currency does not relax these constraints one at a time. It relaxes all three at once, which is what makes it an emergent protocol rather than a mere convenience. No single invention in human history has done more to compress search costs than the adoption of a shared medium of exchange.

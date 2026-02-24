@@ -1,0 +1,89 @@
+<svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four crisis resolution paths: austerity, restructuring, redistribution, debasement">
+    <rect width="700" height="440" fill="#fafaf8"/>
+
+    <!-- Crisis node at top -->
+    <rect x="250" y="15" width="200" height="40" rx="5" fill="#E3120B" opacity="0.1" stroke="#E3120B" stroke-width="1.5"/>
+    <text x="350" y="40" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#E3120B">CREDIT CRISIS</text>
+
+    <!-- Four branch lines -->
+    <line x1="250" y1="55" x2="90" y2="90" stroke="#1a1a2e" stroke-width="0.5"/>
+    <line x1="310" y1="55" x2="265" y2="90" stroke="#A37B00" stroke-width="0.5"/>
+    <line x1="390" y1="55" x2="435" y2="90" stroke="#6b3fa0" stroke-width="0.5"/>
+    <line x1="450" y1="55" x2="610" y2="90" stroke="#3a5a8c" stroke-width="0.5"/>
+
+    <!-- Path 1: Austerity -->
+    <circle cx="90" cy="78" r="14" fill="#1a1a2e" opacity="0.08"/>
+    <text x="90" y="83" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="700" fill="#1a1a2e">1</text>
+    <rect x="15" y="100" width="155" height="170" rx="5" fill="#fafaf8" stroke="#1a1a2e" stroke-width="1"/>
+    <text x="92" y="122" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a1a2e">Austerity</text>
+    <text x="92" y="142" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">Choke network flow.</text>
+    <text x="92" y="157" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">Cut spending. Accept deflation.</text>
+    <line x1="35" y1="168" x2="150" y2="168" stroke="#e0e0e0" stroke-width="0.5"/>
+    <text x="92" y="186" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#6b6b73" font-style="italic">Slow. Painful. Deepens</text>
+    <text x="92" y="200" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#6b6b73" font-style="italic">crisis short-term.</text>
+    <text x="92" y="222" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#1a1a2e" font-weight="500">Greece 2010&#x2013;18: GDP &#x2212;25%</text>
+    <text x="92" y="240" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#E3120B">Recovery: 8&#x2013;20 years</text>
+    <text x="92" y="260" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">Populace bears cost</text>
+
+    <!-- Path 2: Restructuring -->
+    <circle cx="265" cy="78" r="14" fill="#A37B00" opacity="0.08"/>
+    <text x="265" y="83" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="700" fill="#A37B00">2</text>
+    <rect x="187" y="100" width="155" height="170" rx="5" fill="#fafaf8" stroke="#A37B00" stroke-width="1"/>
+    <text x="264" y="122" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#A37B00">Restructuring</text>
+    <text x="264" y="142" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">Extend &amp; pretend.</text>
+    <text x="264" y="157" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">Renegotiate terms. Defer losses.</text>
+    <line x1="207" y1="168" x2="322" y2="168" stroke="#e0e0e0" stroke-width="0.5"/>
+    <text x="264" y="186" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#6b6b73" font-style="italic">Delays reckoning. Distorts</text>
+    <text x="264" y="200" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#6b6b73" font-style="italic">future credit signals.</text>
+    <text x="264" y="222" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#1a1a2e" font-weight="500">Japan 1990&#x2013;2010: zombie banks</text>
+    <text x="264" y="240" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#E3120B">Recovery: 15&#x2013;20 years</text>
+    <text x="264" y="260" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">Banks and savers bear cost</text>
+
+    <!-- Path 3: Redistribution -->
+    <circle cx="435" cy="78" r="14" fill="#6b3fa0" opacity="0.08"/>
+    <text x="435" y="83" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="700" fill="#6b3fa0">3</text>
+    <rect x="358" y="100" width="155" height="170" rx="5" fill="#fafaf8" stroke="#6b3fa0" stroke-width="1"/>
+    <text x="435" y="122" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#6b3fa0">Redistribution</text>
+    <text x="435" y="142" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">Tax productive nodes to cover</text>
+    <text x="435" y="157" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">failed credit claims.</text>
+    <line x1="378" y1="168" x2="493" y2="168" stroke="#e0e0e0" stroke-width="0.5"/>
+    <text x="435" y="186" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#6b6b73" font-style="italic">Politically explosive.</text>
+    <text x="435" y="200" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#6b6b73" font-style="italic">Moral hazard.</text>
+    <text x="435" y="222" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#1a1a2e" font-weight="500">TARP 2008, EU bank bailouts</text>
+    <text x="435" y="240" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#E3120B">Recovery: 4&#x2013;8 years</text>
+    <text x="435" y="260" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">Taxpayers bear cost</text>
+
+    <!-- Path 4: Debasement -->
+    <circle cx="610" cy="78" r="14" fill="#3a5a8c" opacity="0.08"/>
+    <text x="610" y="83" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-weight="700" fill="#3a5a8c">4</text>
+    <rect x="530" y="100" width="155" height="170" rx="5" fill="#fafaf8" stroke="#3a5a8c" stroke-width="1"/>
+    <text x="607" y="122" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#3a5a8c">Debasement</text>
+    <text x="607" y="142" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">Dilute entire protocol.</text>
+    <text x="607" y="157" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#555">Print money. Inflate away debt.</text>
+    <line x1="550" y1="168" x2="665" y2="168" stroke="#e0e0e0" stroke-width="0.5"/>
+    <text x="607" y="186" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#6b6b73" font-style="italic">Fastest recovery.</text>
+    <text x="607" y="200" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#6b6b73" font-style="italic">Socialises losses via inflation.</text>
+    <text x="607" y="222" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#1a1a2e" font-weight="500">Fed: $800B &#8594; $9T (2008&#x2013;20)</text>
+    <text x="607" y="240" text-anchor="middle" font-family="IBM Plex Sans" font-size="9.5" fill="#1a6b3a" font-weight="500">Recovery: 1.5&#x2013;6 years</text>
+    <text x="607" y="260" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#6b6b73">All holders bear cost</text>
+
+    <!-- Recovery speed comparison -->
+    <text x="50" y="305" font-family="IBM Plex Sans" font-size="10.5" font-weight="500" fill="#6b6b73" letter-spacing="0.04em">RECOVERY SPEED</text>
+    <rect x="50" y="315" width="600" height="8" rx="4" fill="#f0f0ee"/>
+    <text x="50" y="338" font-family="IBM Plex Sans" font-size="9" fill="#1a1a2e">Austerity: 8&#x2013;20 yr</text>
+    <text x="200" y="338" font-family="IBM Plex Sans" font-size="9" fill="#A37B00">Restructure: 15&#x2013;20 yr</text>
+    <text x="380" y="338" font-family="IBM Plex Sans" font-size="9" fill="#6b3fa0">Redistribution: 4&#x2013;8 yr</text>
+    <text x="560" y="338" font-family="IBM Plex Sans" font-size="9" fill="#3a5a8c" font-weight="500">Debase: 1.5&#x2013;6 yr</text>
+
+    <!-- Speed markers on bar -->
+    <circle cx="650" cy="319" r="4" fill="#3a5a8c"/>
+    <circle cx="480" cy="319" r="4" fill="#6b3fa0"/>
+    <circle cx="180" cy="319" r="4" fill="#A37B00"/>
+    <circle cx="80" cy="319" r="4" fill="#1a1a2e"/>
+
+    <!-- Bottom insight -->
+    <rect x="50" y="360" width="600" height="60" fill="none" stroke="#E3120B" stroke-width="1.5" rx="4"/>
+    <text x="350" y="382" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a1a2e">Most crises use a blend</text>
+    <text x="350" y="400" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#555">The 2008 GFC used all four. Debasement was dominant.</text>
+    <text x="350" y="414" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#555">The <tspan font-style="italic" fill="#E3120B">political power balance</tspan> at the moment of crisis determines who bears the losses.</text>
+  </svg>

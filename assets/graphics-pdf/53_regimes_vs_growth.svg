@@ -1,0 +1,60 @@
+<svg role="img" aria-label="Bar chart showing average real GDP growth by inflation regime band: below 0 percent inflation yields 1.2 percent growth, 0-1 percent yields 2.0 percent, 1-4 percent yields the peak of 3.8 percent growth highlighted with a green border, 4-10 percent yields 2.5 percent, 10-40 percent yields 1.4 percent, and above 40 percent yields only 0.3 percent, with a dashed inverted-U envelope curve" viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="360" fill="#f7f7f5"/>
+
+    <text x="15" y="155" font-family="IBM Plex Sans" font-size="11" fill="#6b7280" transform="rotate(-90, 15, 155)" text-anchor="middle">Average real GDP growth (%)</text>
+
+    <text x="42" y="52" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">5%</text>
+    <text x="42" y="102" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">4%</text>
+    <text x="42" y="152" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">3%</text>
+    <text x="42" y="202" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">2%</text>
+    <text x="42" y="252" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">1%</text>
+    <text x="42" y="290" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">0%</text>
+
+    <line x1="50" y1="50" x2="620" y2="50" stroke="#e8e8e6" stroke-width="0.5"/>
+    <line x1="50" y1="100" x2="620" y2="100" stroke="#e8e8e6" stroke-width="0.5"/>
+    <line x1="50" y1="150" x2="620" y2="150" stroke="#e8e8e6" stroke-width="0.5"/>
+    <line x1="50" y1="200" x2="620" y2="200" stroke="#e8e8e6" stroke-width="0.5"/>
+    <line x1="50" y1="250" x2="620" y2="250" stroke="#e8e8e6" stroke-width="0.5"/>
+
+    <line x1="50" y1="290" x2="620" y2="290" stroke="#1a1a2e" stroke-width="0.5"/>
+
+    <text x="100" y="310" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">< 0%</text>
+    <text x="200" y="310" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">0-1%</text>
+    <text x="300" y="310" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">1-4%</text>
+    <text x="400" y="310" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">4-10%</text>
+    <text x="500" y="310" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">10-40%</text>
+    <text x="580" y="310" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">40%+</text>
+    <text x="350" y="330" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">Average inflation band</text>
+
+    <!-- Bars -->
+    <rect x="70" y="232" width="60" height="58" fill="#2563eb" opacity="0.3" rx="3"/>
+    <text x="100" y="225" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#2563eb">1.2%</text>
+
+    <rect x="170" y="200" width="60" height="90" fill="#2563eb" opacity="0.2" rx="3"/>
+    <text x="200" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">2.0%</text>
+
+    <!-- Peak: 1-4% -->
+    <rect x="270" y="72" width="60" height="218" fill="#1a6b3a" opacity="0.2" rx="3"/>
+    <rect x="270" y="72" width="60" height="218" fill="none" stroke="#1a6b3a" stroke-width="1.5" rx="3"/>
+    <text x="300" y="63" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a6b3a">3.8%</text>
+
+    <rect x="370" y="165" width="60" height="125" fill="#c9a832" opacity="0.25" rx="3"/>
+    <text x="400" y="158" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#c9a832">2.5%</text>
+
+    <rect x="470" y="220" width="60" height="70" fill="#E3120B" opacity="0.15" rx="3"/>
+    <text x="500" y="213" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#E3120B">1.4%</text>
+
+    <rect x="550" y="278" width="60" height="12" fill="#E3120B" opacity="0.3" rx="3"/>
+    <text x="580" y="273" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#E3120B">0.3%</text>
+
+    <!-- Inverted-U envelope -->
+    <path d="M 100,232 C 150,215 200,150 300,72 C 380,110 420,150 500,220 C 540,250 560,270 580,278"
+      fill="none" stroke="#1a1a2e" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+    <!-- Peak annotation -->
+    <text x="360" y="55" font-family="Source Serif 4, Georgia" font-size="11" fill="#1a6b3a" font-weight="600">Peak growth in the Goldilocks zone</text>
+
+    <!-- Bottom -->
+    <line x1="50" y1="342" x2="620" y2="342" stroke="#d1d1d1" stroke-width="0.5"/>
+    <text x="55" y="360" font-family="Source Serif 4, Georgia" font-size="12" fill="#1a1a2e">The empirical Flow Curve. The inverted-U is not theoretical -- it is <tspan font-style="italic" fill="#E3120B">measured</tspan>.</text>
+  </svg>

@@ -1,0 +1,40 @@
+<svg viewBox="0 0 700 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-panel comparison showing that 100% of dollar value comes from network information, not physical substrate or legal claim">
+    <rect width="700" height="370" fill="#fafaf8"/>
+
+    <!-- Panel 1: Physical substrate -->
+    <rect x="30" y="30" width="190" height="210" rx="6" fill="#f0f0ee" stroke="#e0e0e0" stroke-width="0.5"/>
+    <text x="125" y="58" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" font-weight="500" fill="#6b6b73" letter-spacing="0.04em">PHYSICAL SUBSTRATE</text>
+    <text x="125" y="78" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555">Paper, cotton, ink</text>
+    <text x="125" y="140" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="36" font-weight="700" fill="#1a1a2e">$0.12</text>
+    <text x="125" y="165" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73" font-style="italic">Cost to produce a $100 bill</text>
+    <text x="125" y="188" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">0.12% of face value</text>
+    <rect x="55" y="208" width="140" height="8" rx="2" fill="#d4d4d0"/>
+    <rect x="55" y="208" width="1" height="8" rx="2" fill="#E3120B"/>
+
+    <!-- Panel 2: Legal claim -->
+    <rect x="250" y="30" width="190" height="210" rx="6" fill="#f0f0ee" stroke="#e0e0e0" stroke-width="0.5"/>
+    <text x="345" y="58" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" font-weight="500" fill="#6b6b73" letter-spacing="0.04em">LEGAL CLAIM</text>
+    <text x="345" y="78" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555">Redeemable for... taxes</text>
+    <text x="345" y="140" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="36" font-weight="700" fill="#1a1a2e">&#8776; $0</text>
+    <text x="345" y="165" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73" font-style="italic">No gold backing since 1971</text>
+    <text x="345" y="188" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">No intrinsic redemption value</text>
+    <rect x="275" y="208" width="140" height="8" rx="2" fill="#d4d4d0"/>
+
+    <!-- Panel 3: Network information (dark, emphasized) -->
+    <rect x="470" y="30" width="200" height="210" rx="6" fill="#1a1a2e" stroke="none"/>
+    <text x="570" y="58" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" font-weight="500" fill="#7a8aab" letter-spacing="0.04em">NETWORK INFORMATION</text>
+    <text x="570" y="78" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="rgba(255,255,255,0.6)">330M nodes &#215; expectations</text>
+    <text x="570" y="140" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="36" font-weight="700" fill="#ffffff">$100</text>
+    <text x="570" y="165" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="rgba(255,255,255,0.5)" font-style="italic">Acceptance &#215; flow &#215; stability</text>
+    <text x="570" y="188" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="rgba(255,255,255,0.5)">99.88% of face value</text>
+    <rect x="500" y="208" width="140" height="8" rx="2" fill="#333"/>
+    <rect x="500" y="208" width="139" height="8" rx="2" fill="#E3120B" opacity="0.8"/>
+
+    <!-- Bottom insight -->
+    <rect x="50" y="268" width="600" height="45" fill="none" stroke="#E3120B" stroke-width="1.5" rx="4"/>
+    <text x="350" y="290" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#1a1a2e">100% of value is network belief</text>
+    <text x="350" y="306" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555">Not the paper. Not the law. The <tspan font-style="italic" fill="#E3120B">shared expectation that others will accept it</tspan>.</text>
+
+    <!-- Equation -->
+    <text x="350" y="345" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" fill="#6b6b73">P = MAX[R, N + S] where R &#8594; 0 and N + S &#8594; $100</text>
+  </svg>

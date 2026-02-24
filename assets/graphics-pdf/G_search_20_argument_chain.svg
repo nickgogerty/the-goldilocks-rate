@@ -1,0 +1,69 @@
+<svg viewBox="0 0 700 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seven-step argument chain showing the logical flow from search problem to convergence">
+    <rect width="700" height="520" fill="#fafaf8"/>
+
+    <!-- Step 1 -->
+    <circle cx="55" cy="42" r="18" fill="#E3120B" opacity="0.1"/>
+    <text x="55" y="47" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="700" fill="#E3120B">1</text>
+    <rect x="85" y="22" width="560" height="42" rx="4" fill="#fafaf8" stroke="#E3120B" stroke-width="1"/>
+    <text x="100" y="40" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#E3120B">Trade requires search</text>
+    <text x="100" y="56" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Finding counterparty + time + value match demands triple coincidence</text>
+
+    <line x1="350" y1="64" x2="350" y2="80" stroke="#e0e0e0" stroke-width="1"/>
+
+    <!-- Step 2 -->
+    <circle cx="55" cy="102" r="18" fill="#E3120B" opacity="0.1"/>
+    <text x="55" y="107" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="700" fill="#E3120B">2</text>
+    <rect x="85" y="82" width="560" height="42" rx="4" fill="#fafaf8" stroke="#E3120B" stroke-width="1"/>
+    <text x="100" y="100" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#E3120B">Barter search cost scales as N&#xB2;</text>
+    <text x="100" y="116" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">100 people = 4,950 bilateral pairs. Scales impossibly with network size.</text>
+
+    <line x1="350" y1="124" x2="350" y2="140" stroke="#e0e0e0" stroke-width="1"/>
+
+    <!-- Step 3 -->
+    <circle cx="55" cy="162" r="18" fill="#3a5a8c" opacity="0.1"/>
+    <text x="55" y="167" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="700" fill="#3a5a8c">3</text>
+    <rect x="85" y="142" width="560" height="42" rx="4" fill="#fafaf8" stroke="#3a5a8c" stroke-width="1"/>
+    <text x="100" y="160" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#3a5a8c">Currency emerges as the solution</text>
+    <text x="100" y="176" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Relaxes all three constraints simultaneously. N links instead of N&#xB2; pairs.</text>
+
+    <line x1="350" y1="184" x2="350" y2="200" stroke="#e0e0e0" stroke-width="1"/>
+
+    <!-- Step 4 -->
+    <circle cx="55" cy="222" r="18" fill="#3a5a8c" opacity="0.1"/>
+    <text x="55" y="227" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="700" fill="#3a5a8c">4</text>
+    <rect x="85" y="202" width="560" height="42" rx="4" fill="#fafaf8" stroke="#3a5a8c" stroke-width="1"/>
+    <text x="100" y="220" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#3a5a8c">Currency is an information protocol</text>
+    <text x="100" y="236" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Zero intrinsic value. 100% network belief. $0.12 paper carries $100 information.</text>
+
+    <line x1="350" y1="244" x2="350" y2="260" stroke="#e0e0e0" stroke-width="1"/>
+
+    <!-- Step 5 -->
+    <circle cx="55" cy="282" r="18" fill="#1a6b3a" opacity="0.1"/>
+    <text x="55" y="287" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="700" fill="#1a6b3a">5</text>
+    <rect x="85" y="262" width="560" height="42" rx="4" fill="#fafaf8" stroke="#1a6b3a" stroke-width="1"/>
+    <text x="100" y="280" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a6b3a">Positive network externalities</text>
+    <text x="100" y="296" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">More users &#8594; more utility &#8594; more users. Self-reinforcing flywheel. V &#8733; N&#xB2;.</text>
+
+    <line x1="350" y1="304" x2="350" y2="320" stroke="#e0e0e0" stroke-width="1"/>
+
+    <!-- Step 6 -->
+    <circle cx="55" cy="342" r="18" fill="#1a6b3a" opacity="0.1"/>
+    <text x="55" y="347" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="700" fill="#1a6b3a">6</text>
+    <rect x="85" y="322" width="560" height="42" rx="4" fill="#fafaf8" stroke="#1a6b3a" stroke-width="1"/>
+    <text x="100" y="340" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a6b3a">Optimal depreciation is approximately 2%</text>
+    <text x="100" y="356" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Keeps tokens flowing without destroying trust. The Goldilocks Rate: &#x3C0;* = g + &#x3B5;.</text>
+
+    <line x1="350" y1="364" x2="350" y2="380" stroke="#e0e0e0" stroke-width="1"/>
+
+    <!-- Step 7 -->
+    <circle cx="55" cy="402" r="18" fill="#1a1a2e" opacity="0.1"/>
+    <text x="55" y="407" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="16" font-weight="700" fill="#1a1a2e">7</text>
+    <rect x="85" y="382" width="560" height="42" rx="4" fill="#fafaf8" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="100" y="400" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a1a2e">Protocol fitness drives convergence</text>
+    <text x="100" y="416" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Winner-take-most. Power-law distribution. Median protocol lifespan: 27 years.</text>
+
+    <!-- Bottom framing -->
+    <rect x="85" y="445" width="560" height="55" fill="none" stroke="#E3120B" stroke-width="1.5" rx="4"/>
+    <text x="365" y="468" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a1a2e">The logical chain is unbroken</text>
+    <text x="365" y="488" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#555">Each step follows necessarily from the one before it. Accept step 1, and step 7 follows.</text>
+  </svg>

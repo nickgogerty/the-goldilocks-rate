@@ -1,0 +1,3 @@
+title: Fig 17.1 — The Four Pillars of Currency Fitness
+label: Figure 17.1 · Chapter 17
+caption: Key insight: This diagram synthesises the entire book. A currency protocol's survival depends on four pillars: it must resolve the search problem (Ch 2), generate network externalities (Ch 2, 8), achieve dimensional fitness across ten scoring criteria (Ch 6-7), and maintain the Goldilocks Rate that keeps tokens in the currency state (Ch 4, 12-14). No protocol that fails on any pillar has survived. Every protocol that excels on all four has converged toward dominance.

@@ -1,0 +1,251 @@
+% =============================================================================
+% 08_headers_folios.tex
+% Running Headers & Folios for "The Goldilocks Rate" by Nick Gogerty
+% =============================================================================
+%
+% This file defines the custom memoir pagestyle "goldilocks" which governs
+% running headers and page numbers (folios) throughout the book.
+%
+% Conventions:
+%   Verso (left/even page) running head  → Book title in small caps
+%   Recto (right/odd page) running head  → Current chapter title
+%   Folios on ordinary pages             → Outer margin (left on verso, right on recto)
+%   Folios on chapter-opening pages      → Centered at bottom
+%   Headers suppressed on                → Chapter openers, part dividers, blank pages
+%   Front matter                         → Roman numerals (i, ii, iii, ...)
+%   Body / back matter                   → Arabic numerals (1, 2, 3, ...)
+%
+% Typeface: TeX Gyre Heros (sans-serif) at 8pt for running heads
+% Rule: 0.4pt hairline below running heads
+%
+% Usage: \input{prepress/design_specs/08_headers_folios.tex}
+%        Then use \pagestyle{goldilocks} after \begin{document}
+%
+% Requires: memoir class, fontspec (for TeX Gyre Heros)
+% =============================================================================
+
+
+% ---------------------------------------------------------------------------
+%  Font command for running heads
+% ---------------------------------------------------------------------------
+% TeX Gyre Heros at 8pt, used for all header text.
+% We define a dedicated command so changes propagate everywhere.
+
+\newcommand{\headerfont}{%
+  \fontsize{8pt}{9.6pt}\selectfont
+  \sffamily % TeX Gyre Heros should be set as \setsansfont in the main template
+}
+
+
+% ---------------------------------------------------------------------------
+%  Book title (verso running head)
+% ---------------------------------------------------------------------------
+% Stored as a macro so it can be changed in one place.
+
+\newcommand{\booktitlehead}{\textsc{The Goldilocks Rate}}
+
+
+% ---------------------------------------------------------------------------
+%  Custom pagestyle: goldilocks
+% ---------------------------------------------------------------------------
+
+\makepagestyle{goldilocks}
+
+% --- Header widths match text block ---
+\makerunningwidth{goldilocks}{\textwidth}
+
+% --- Thin rule under running heads (0.4pt) ---
+% memoir uses \makeheadrule{<style>}{<width>}{<thickness>}
+\makeheadrule{goldilocks}{\textwidth}{0.4pt}
+
+
+% --- Even (verso) header: book title in small caps, left-aligned ---
+\makeevenhead{goldilocks}%
+  {\headerfont\booktitlehead}%   left position
+  {}%                            center (empty)
+  {}%                            right position (empty)
+
+% --- Odd (recto) header: chapter title, right-aligned ---
+\makeoddhead{goldilocks}%
+  {}%                            left position (empty)
+  {}%                            center (empty)
+  {\headerfont\leftmark}%        right position — chapter title via \leftmark
+
+
+% --- Even (verso) folio: outer margin = left ---
+\makeevenfoot{goldilocks}%
+  {\headerfont\thepage}%         left position
+  {}%                            center (empty)
+  {}%                            right position (empty)
+
+% --- Odd (recto) folio: outer margin = right ---
+\makeoddfoot{goldilocks}%
+  {}%                            left position (empty)
+  {}%                            center (empty)
+  {\headerfont\thepage}%         right position
+
+
+% ---------------------------------------------------------------------------
+%  Chapter-opening pagestyle: plain-goldilocks
+% ---------------------------------------------------------------------------
+% On chapter-opening pages, suppress the running head entirely and
+% place the folio centered at the bottom.
+
+\makepagestyle{plain-goldilocks}
+
+\makerunningwidth{plain-goldilocks}{\textwidth}
+
+% No header rule on chapter openers
+\makeheadrule{plain-goldilocks}{\textwidth}{0pt}
+
+% No running heads
+\makeevenhead{plain-goldilocks}{}{}{}
+\makeoddhead{plain-goldilocks}{}{}{}
+
+% Centered folio at bottom
+\makeevenfoot{plain-goldilocks}%
+  {}%
+  {\headerfont\thepage}%
+  {}
+
+\makeoddfoot{plain-goldilocks}%
+  {}%
+  {\headerfont\thepage}%
+  {}
+
+
+% ---------------------------------------------------------------------------
+%  Part-divider pagestyle: partpage-goldilocks
+% ---------------------------------------------------------------------------
+% Part title pages have no header and no folio at all.
+
+\makepagestyle{partpage-goldilocks}
+\makerunningwidth{partpage-goldilocks}{\textwidth}
+\makeheadrule{partpage-goldilocks}{\textwidth}{0pt}
+\makeevenhead{partpage-goldilocks}{}{}{}
+\makeoddhead{partpage-goldilocks}{}{}{}
+\makeevenfoot{partpage-goldilocks}{}{}{}
+\makeoddfoot{partpage-goldilocks}{}{}{}
+
+
+% ---------------------------------------------------------------------------
+%  Blank-page pagestyle (for \cleardoublepage insertions)
+% ---------------------------------------------------------------------------
+% memoir's \cleardoublepage inserts blank verso pages; these should carry
+% neither headers nor folios.
+
+\makepagestyle{cleared}
+\makerunningwidth{cleared}{\textwidth}
+\makeheadrule{cleared}{\textwidth}{0pt}
+\makeevenhead{cleared}{}{}{}
+\makeoddhead{cleared}{}{}{}
+\makeevenfoot{cleared}{}{}{}
+\makeoddfoot{cleared}{}{}{}
+
+% Tell memoir to use this style for blank pages inserted by \cleardoublepage
+\makepsmarks{cleared}{}
+
+
+% ---------------------------------------------------------------------------
+%  Mark commands: control what \leftmark and \rightmark contain
+% ---------------------------------------------------------------------------
+% memoir's \makepsmarks lets us redefine the mark-setting commands
+% for our pagestyle so that \leftmark holds the chapter title and
+% \rightmark holds the section title (we use only \leftmark).
+
+\makepsmarks{goldilocks}{%
+  \nouppercaseheads                              % prevent SHOUTING headers
+  \createmark{chapter}{left}{shownumber}{}{.\ }  % "1. Chapter Title"
+  \createmark{section}{right}{nonumber}{}{}       % section in \rightmark (unused)
+  \createplainmark{toc}{\leftmark}{Contents}
+  \createplainmark{lof}{\leftmark}{List of Figures}
+  \createplainmark{lot}{\leftmark}{List of Tables}
+  \createplainmark{bib}{\leftmark}{References}
+  \createplainmark{index}{\leftmark}{Index}
+}
+
+
+% ---------------------------------------------------------------------------
+%  Wire up chapter openers and part pages
+% ---------------------------------------------------------------------------
+% memoir calls \chapterstyle to set the pagestyle for the first page of
+% each chapter. We override the chapter pagestyle:
+
+\aliaspagestyle{chapter}{plain-goldilocks}
+\aliaspagestyle{part}{partpage-goldilocks}
+\aliaspagestyle{title}{cleared}
+\aliaspagestyle{afterpart}{cleared}
+
+
+% ---------------------------------------------------------------------------
+%  Front matter / main matter numbering helpers
+% ---------------------------------------------------------------------------
+% Call these at the appropriate points in the main document.
+%
+% Usage:
+%   \frontmatter   (built into memoir — switches to roman numerals)
+%   \mainmatter    (built into memoir — switches to arabic numerals)
+%
+% Both \frontmatter and \mainmatter already reset the page counter and
+% set the numeral style. We just need to ensure our pagestyle persists:
+
+\newcommand{\goldilocksfront}{%
+  \frontmatter
+  \pagestyle{goldilocks}%
+  \aliaspagestyle{chapter}{plain-goldilocks}%
+}
+
+\newcommand{\goldilocksmain}{%
+  \mainmatter
+  \pagestyle{goldilocks}%
+  \aliaspagestyle{chapter}{plain-goldilocks}%
+}
+
+\newcommand{\goldilocksback}{%
+  \backmatter
+  \pagestyle{goldilocks}%
+  \aliaspagestyle{chapter}{plain-goldilocks}%
+}
+
+
+% ---------------------------------------------------------------------------
+%  Header content formatting: chapter number + title
+% ---------------------------------------------------------------------------
+% By default \createmark{chapter}{left}{shownumber}{}{.\ } produces
+% marks like "1. What Is an Economy?". If you prefer chapter titles
+% without the number in running heads, change shownumber → nonumber:
+%
+%   \createmark{chapter}{left}{nonumber}{}{}
+%
+% The current setting includes the chapter number for navigability in a
+% 19-chapter book.
+
+
+% ---------------------------------------------------------------------------
+%  Spacing: vertical position of header rule
+% ---------------------------------------------------------------------------
+% Adjust the gap between the header text and the rule.
+% memoir's \makeheadposition controls header/footer alignment.
+
+\makeheadposition{goldilocks}{flushright}{flushleft}{flushright}{flushleft}
+
+
+% ---------------------------------------------------------------------------
+%  Safety: suppress headers on empty/blank pages
+% ---------------------------------------------------------------------------
+% This catches edge cases where memoir might place a header on an
+% otherwise-empty page (e.g., between parts).
+
+\renewcommand{\cleardoublepage}{%
+  \clearpage
+  \ifodd\c@page\else
+    \thispagestyle{cleared}%
+    \hbox{}\newpage
+    \if@twocolumn\hbox{}\newpage\fi
+  \fi
+}
+
+
+% =============================================================================
+%  END 08_headers_folios.tex
+% =============================================================================

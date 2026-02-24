@@ -1,0 +1,65 @@
+<svg tabindex="0" role="img" aria-label="The Dollar&#39;s Paradox: Sound-money critics say the dollar has &quot;lost 98% of its value&quot; since 1913" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+    
+    <!-- Y-axis left: Purchasing power (inverted, declining) -->
+    <text x="40" y="22" font-family="IBM Plex Sans" font-size="11.5" fill="#E3120B">Dollar purchasing power (1913 = $1.00)</text>
+    <text x="40" y="55" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">$1.00</text>
+    <text x="40" y="125" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">$0.50</text>
+    <text x="40" y="195" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">$0.20</text>
+    <text x="40" y="248" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">$0.05</text>
+    <text x="40" y="268" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">$0.03</text>
+    
+    <!-- Y-axis right: Real GDP (log scale) -->
+    <text x="665" y="22" font-family="IBM Plex Sans" font-size="11.5" fill="#1a6b3a">Real GDP ($T, 2017 dollars)</text>
+    <text x="668" y="262" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">$0.5T</text>
+    <text x="668" y="195" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">$2T</text>
+    <text x="668" y="125" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">$8T</text>
+    <text x="668" y="55" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">$22T</text>
+    
+    <!-- Gridlines -->
+    <line x1="50" y1="52" x2="650" y2="52" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="122" x2="650" y2="122" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="192" x2="650" y2="192" stroke="#e2e2e2" stroke-width="0.6"/>
+    <line x1="50" y1="262" x2="650" y2="262" stroke="#e2e2e2" stroke-width="0.6"/>
+    
+    <!-- X-axis -->
+    <text x="50" y="295" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1913</text>
+    <text x="200" y="295" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1945</text>
+    <text x="350" y="295" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">1971</text>
+    <text x="500" y="295" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">2000</text>
+    <text x="640" y="295" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">2024</text>
+    
+    <!-- Purchasing power line (declining, red) -->
+    <!-- 1913: $1.00 → y=52, 1945: $0.42 → y=135, 1971: $0.18 → y=205, 2000: $0.07 → y=242, 2024: $0.03 → y=265 -->
+    <polyline points="50,52 120,75 200,135 280,178 350,205 430,228 500,242 570,255 640,265"
+      fill="none" stroke="#E3120B" stroke-width="2"/>
+    
+    <!-- Real GDP line (rising, green) -->
+    <!-- 1913: $0.5T → y=262, 1945: $2T → y=195, 1971: $5T → y=150, 2000: $13T → y=90, 2024: $22T → y=55 -->
+    <polyline points="50,262 120,240 200,195 280,168 350,150 430,120 500,90 570,70 640,55"
+      fill="none" stroke="#1a6b3a" stroke-width="2.5"/>
+    
+    <!-- Shaded area to show divergence -->
+    <polygon points="50,52 120,75 200,135 280,178 350,205 430,228 500,242 570,255 640,265 640,55 570,70 500,90 430,120 350,150 280,168 200,195 120,240 50,262"
+      fill="#1a6b3a" opacity="0.04"/>
+    
+    <!-- Labels -->
+    <text x="640" y="260" font-family="IBM Plex Sans" font-size="11.5" fill="#E3120B" font-weight="500" text-anchor="end">Purchasing power</text>
+    <text x="640" y="48" font-family="IBM Plex Sans" font-size="11.5" fill="#1a6b3a" font-weight="500" text-anchor="end">Real GDP</text>
+    
+    <!-- The numbers callout -->
+    <rect x="150" y="80" width="200" height="55" fill="#f7f7f5" stroke="#1a1a2e" stroke-width="1" rx="3"/>
+    <text x="250" y="98" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" fill="#E3120B">−98%  <tspan font-size="11" fill="#6b6b73">purchasing power</tspan></text>
+    <text x="250" y="120" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" fill="#1a6b3a">+2,100%  <tspan font-size="11" fill="#6b6b73">real GDP per capita</tspan></text>
+    
+    <!-- Nixon shock marker -->
+    <line x1="350" y1="38" x2="350" y2="285" stroke="#888" stroke-width="0.5" stroke-dasharray="3,3"/>
+    <text x="355" y="38" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">Nixon ends gold convertibility</text>
+    
+    <!-- Bottom resolution -->
+    <line x1="50" y1="312" x2="650" y2="312" stroke="#e0e0e0" stroke-width="0.5"/>
+    
+    <text x="55" y="338" font-family="Source Serif 4, Georgia" font-size="13" fill="#1a1a2e">Resolution: The dollar didn't "fail." It <tspan font-style="italic">worked</tspan>.</text>
+    <text x="55" y="358" font-family="IBM Plex Sans" font-size="11" fill="#555">Mild inflation at ~2–3% was the holding cost that kept the dollar circulating.</text>
+    <text x="55" y="375" font-family="IBM Plex Sans" font-size="11" fill="#555">Circulation drove transactions. Transactions drove growth. Growth made everyone richer.</text>
+    <text x="55" y="395" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#E3120B">A currency that loses 2% a year but enables 3% real growth is a good deal.</text>
+  </svg>

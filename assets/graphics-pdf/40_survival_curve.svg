@@ -1,0 +1,53 @@
+<svg role="img" aria-label="Kaplan-Meier survival curve for 95 currencies showing survival probability declining steeply from 100% to 50% by year 27, then flattening after year 50, with annotations for the danger zone and survivor region" viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="320" fill="#f7f7f5"/>
+
+    <text x="15" y="145" font-family="IBM Plex Sans" font-size="11" fill="#6b7280" transform="rotate(-90, 15, 145)" text-anchor="middle">Survival probability (%)</text>
+    <text x="42" y="52" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">100%</text>
+    <text x="42" y="102" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">75%</text>
+    <text x="42" y="152" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">50%</text>
+    <text x="42" y="202" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">25%</text>
+    <text x="42" y="252" font-family="IBM Plex Sans" font-size="10" fill="#6b7280" text-anchor="end">0%</text>
+
+    <line x1="50" y1="50" x2="640" y2="50" stroke="#e8e8e6" stroke-width="0.5"/>
+    <line x1="50" y1="100" x2="640" y2="100" stroke="#e8e8e6" stroke-width="0.5"/>
+    <line x1="50" y1="150" x2="640" y2="150" stroke="#e8e8e6" stroke-width="0.5" stroke-dasharray="4,4"/>
+    <line x1="50" y1="200" x2="640" y2="200" stroke="#e8e8e6" stroke-width="0.5"/>
+    <line x1="50" y1="250" x2="640" y2="250" stroke="#1a1a2e" stroke-width="0.5"/>
+
+    <text x="50" y="270" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">0</text>
+    <text x="108" y="270" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">10</text>
+    <text x="170" y="270" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">20</text>
+    <text x="228" y="270" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">30</text>
+    <text x="285" y="270" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">50</text>
+    <text x="370" y="270" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">75</text>
+    <text x="460" y="270" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">100</text>
+    <text x="550" y="270" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">200</text>
+    <text x="620" y="270" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">500+</text>
+    <text x="350" y="290" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">Years since issuance</text>
+
+    <!-- Shaded area under curve -->
+    <polygon points="50,50 108,82 170,118 228,150 285,178 370,198 460,215 550,228 620,238 640,240 640,250 50,250"
+      fill="#E3120B" opacity="0.04"/>
+
+    <!-- Step-function survival curve -->
+    <polyline points="50,50 50,50 108,50 108,82 170,82 170,118 228,118 228,150 285,150 285,178 370,178 370,198 460,198 460,215 550,215 550,228 620,228 620,238 640,238"
+      fill="none" stroke="#E3120B" stroke-width="2"/>
+
+    <!-- 50% line intersection -->
+    <line x1="50" y1="150" x2="228" y2="150" stroke="#E3120B" stroke-width="0.5" stroke-dasharray="3,3"/>
+    <line x1="228" y1="150" x2="228" y2="250" stroke="#E3120B" stroke-width="0.5" stroke-dasharray="3,3"/>
+    <circle cx="228" cy="150" r="3.5" fill="#E3120B"/>
+    <text x="233" y="145" font-family="Source Serif 4, Georgia" font-size="11" font-weight="600" fill="#E3120B">Median: ~27 yrs</text>
+
+    <!-- Danger zone -->
+    <rect x="50" y="38" width="178" height="6" fill="#E3120B" opacity="0.15" rx="2"/>
+    <text x="139" y="35" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" font-weight="500" fill="#E3120B">DANGER ZONE: 57% die here</text>
+
+    <!-- Survivors annotation -->
+    <text x="460" y="208" font-family="IBM Plex Sans" font-size="9" fill="#1a6b3a" font-weight="500">SURVIVORS</text>
+    <text x="460" y="220" font-family="IBM Plex Sans" font-size="9" fill="#6b7280">Flattening curve = increasing</text>
+    <text x="460" y="232" font-family="IBM Plex Sans" font-size="9" fill="#6b7280">conditional survival odds</text>
+
+    <line x1="50" y1="303" x2="640" y2="303" stroke="#d1d1d1" stroke-width="0.5"/>
+    <text x="55" y="318" font-family="Source Serif 4, Georgia" font-size="12" fill="#1a1a2e">The curve flattens after ~50 years. <tspan font-style="italic" fill="#E3120B">Survival breeds survival</tspan>: institutional trust compounds.</text>
+  </svg>

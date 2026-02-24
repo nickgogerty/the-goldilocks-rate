@@ -1,0 +1,75 @@
+<svg tabindex="0" role="img" aria-label="The State Transition Map: The three states plotted against real holding cost (π − g)" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+    
+    <!-- Zone shading -->
+    <!-- Asset zone (left) -->
+    <rect x="60" y="40" width="180" height="260" fill="#e8edf2" opacity="0.5"/>
+    <text x="150" y="60" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#3a5a8c" letter-spacing="0.05em">ASSET STATE</text>
+    
+    <!-- Currency zone (middle, narrow) -->
+    <rect x="240" y="40" width="100" height="260" fill="#eef5ec" opacity="0.6"/>
+    <text x="290" y="60" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#1a6b3a" letter-spacing="0.05em">CURRENCY</text>
+    
+    <!-- Wasting zone (right) -->
+    <rect x="340" y="40" width="300" height="260" fill="#fdf2f0" opacity="0.4"/>
+    <text x="490" y="60" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" font-weight="500" fill="#E3120B" letter-spacing="0.05em">WASTING STATE</text>
+    
+    <!-- Y-axis: Network Flow -->
+    <text x="12" y="180" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" transform="rotate(-90, 12, 180)" text-anchor="middle">Network Flow (GDP)</text>
+    <text x="42" y="80" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">High</text>
+    <text x="42" y="290" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73" text-anchor="end">Low</text>
+    
+    <!-- X-axis: Real Holding Cost -->
+    <line x1="60" y1="300" x2="640" y2="300" stroke="#1a1a2e" stroke-width="1"/>
+    <text x="60" y="320" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">−4%</text>
+    <text x="150" y="320" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">−2%</text>
+    <text x="240" y="320" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">0%</text>
+    <text x="340" y="320" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">+2%</text>
+    <text x="430" y="320" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">+5%</text>
+    <text x="530" y="320" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">+10%</text>
+    <text x="620" y="320" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">+50%+</text>
+    
+    <text x="350" y="340" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Real Holding Cost (π − g) →</text>
+    
+    <!-- The Flow Curve - asymmetric inverted U -->
+    <path d="M 60,215 C 100,195 150,140 200,100 C 230,82 260,74 290,72 C 310,73 330,78 350,95 C 380,120 410,170 440,220 C 470,255 510,275 560,285 C 600,290 630,292 640,293"
+      fill="none" stroke="#1a1a2e" stroke-width="2.5"/>
+    
+    <!-- Peak marker -->
+    <circle cx="290" cy="72" r="4" fill="#1a6b3a"/>
+    <line x1="290" y1="56" x2="290" y2="66" stroke="#1a6b3a" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="290" y="50" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="11" font-weight="600" fill="#1a6b3a">π* ≈ g</text>
+    
+    <!-- Annotations on the curve -->
+    <!-- Left: slow decline -->
+    <text x="100" y="165" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#3a5a8c">Hoarding</text>
+    <text x="100" y="177" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#3a5a8c">suppresses flow</text>
+    <text x="100" y="195" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">(gradual)</text>
+    
+    <!-- Right: steep cliff -->
+    <text x="420" y="168" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">Panic spending</text>
+    <text x="420" y="180" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">then acceptance</text>
+    <text x="420" y="192" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">collapses</text>
+    <text x="420" y="208" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73">(sudden, self-reinforcing)</text>
+    
+    <!-- Protocol death -->
+    <text x="590" y="272" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">Protocol death</text>
+    
+    <!-- Asymmetry callout -->
+    <rect x="100" y="352" width="500" height="34" fill="none" stroke="#E3120B" stroke-width="1" rx="3" stroke-dasharray="4,3"/>
+    <text x="350" y="372" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" fill="#E3120B">Critical asymmetry: the left slope is gentle; the right cliff is vertical.</text>
+    <text x="350" y="386" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">This is why ε (the small buffer above g) exists — better to err slightly left of centre.</text>
+    
+    <!-- Specific examples placed on curve -->
+    <circle cx="120" cy="178" r="3" fill="#3a5a8c"/>
+    <text x="125" y="212" font-family="IBM Plex Sans" font-size="10" fill="#3a5a8c">Japan</text>
+    <text x="125" y="222" font-family="IBM Plex Sans" font-size="10" fill="#3a5a8c">1990s–2010s</text>
+    
+    <circle cx="75" cy="208" r="3" fill="#f7931a"/>
+    <text x="68" y="235" font-family="IBM Plex Sans" font-size="10" fill="#f7931a">Bitcoin</text>
+    
+    <circle cx="300" cy="74" r="3" fill="#1a6b3a"/>
+    <text x="320" y="88" font-family="IBM Plex Sans" font-size="10" fill="#1a6b3a">USD at 2%</text>
+    
+    <circle cx="560" cy="285" r="3" fill="#E3120B"/>
+    <text x="555" y="260" font-family="IBM Plex Sans" font-size="10" fill="#E3120B">Zimbabwe</text>
+  </svg>

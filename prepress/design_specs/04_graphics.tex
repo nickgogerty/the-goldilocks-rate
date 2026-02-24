@@ -1,0 +1,447 @@
+% =============================================================================
+% 04_graphics.tex
+% THE GOLDILOCKS RATE — Figure Placement, Captions & Graphics Integration
+% Designer: Graphics Integration Lead
+% =============================================================================
+%
+% This file defines:
+%   1. Package loading and graphics path configuration
+%   2. Figure numbering (chapter-based: 1.1, 1.2, 2.1, etc.)
+%   3. Caption styling (bold sans label, italic serif text)
+%   4. Float placement defaults and \FloatBarrier per section
+%   5. Convenience commands:
+%        \bookfigure{file}{caption}{label}        — standard inline figure
+%        \bookfigureW{file}{caption}{label}{width} — custom-width figure
+%        \fullpagefigure{file}{caption}{label}     — full-page figure
+%        \twofigures{f1}{c1}{f2}{c2}               — side-by-side pair
+%        \marginfigure{file}{caption}               — margin note figure
+%   6. Sub-figure support
+%   7. List of Figures formatting
+%
+% Requires: memoir class, graphicx, caption (or memoir's built-in), placeins
+% Fonts:    TeX Gyre Heros (sans), TeX Gyre Pagella (body) — set in main doc
+%
+% Usage: \input{prepress/design_specs/04_graphics} in the main .tex file
+% =============================================================================
+
+
+% ---------------------------------------------------------------------------
+% PACKAGE DEPENDENCIES
+% ---------------------------------------------------------------------------
+\RequirePackage{graphicx}         % \includegraphics
+\RequirePackage{placeins}         % \FloatBarrier
+\RequirePackage{adjustbox}        % Scaling and clipping utilities
+\RequirePackage{wrapfig}          % Wrap text around small figures
+
+
+% ---------------------------------------------------------------------------
+% GRAPHICS PATH
+% ---------------------------------------------------------------------------
+% All figures live in assets/graphics-pdf/ as {stem}.pdf files.
+% The path is relative to the main .tex document's directory.
+% Adjust if the main .tex lives in a subdirectory of the project root.
+
+\graphicspath{{assets/graphics-pdf/}}
+
+
+% ---------------------------------------------------------------------------
+% FIGURE NUMBERING — Chapter-Based
+% ---------------------------------------------------------------------------
+% Figures are numbered within chapters: Figure 1.1, 1.2, ..., 2.1, 2.2, etc.
+% memoir provides \counterwithin for this purpose.
+
+\counterwithin{figure}{chapter}
+
+
+% ---------------------------------------------------------------------------
+% CAPTION STYLE
+% ---------------------------------------------------------------------------
+% Label:   "Figure 1.1" in bold sans-serif (TeX Gyre Heros)
+% Text:    Caption body in italic serif (TeX Gyre Pagella)
+% Separator: em-dash with thin spaces
+%
+% memoir's \captionnamefont, \captiontitlefont, and \captiondelim
+% control each piece of the caption independently.
+
+% Bold sans for "Figure 1.1"
+\captionnamefont{\sffamily\bfseries\small}
+
+% Italic serif for the caption text
+\captiontitlefont{\itshape\small}
+
+% Separator between label and text: spaced em-dash
+\captiondelim{\enspace---\enspace}
+
+% Caption width: slightly narrower than text block for visual inset
+\captionwidth{0.92\textwidth}
+\changecaptionwidth
+
+% Hang the caption label so multiline captions indent cleanly
+\hangcaption
+
+% Vertical space between figure and caption
+\setlength{\abovecaptionskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowcaptionskip}{4pt plus 2pt minus 1pt}
+
+
+% ---------------------------------------------------------------------------
+% FLOAT PLACEMENT DEFAULTS
+% ---------------------------------------------------------------------------
+% Default placement: here-top-bottom-page.  Generous allowances so LaTeX
+% does not defer too many floats in a graphics-heavy book.
+
+\setcounter{topnumber}{3}            % Max floats at top of page
+\setcounter{bottomnumber}{2}         % Max floats at bottom
+\setcounter{totalnumber}{5}          % Max floats per page total
+\renewcommand{\topfraction}{0.85}    % Top float can use 85% of page
+\renewcommand{\bottomfraction}{0.70} % Bottom float can use 70%
+\renewcommand{\textfraction}{0.10}   % At least 10% text on a mixed page
+\renewcommand{\floatpagefraction}{0.75} % Float page must be 75% full
+
+% Vertical spacing around floats
+\setlength{\floatsep}{14pt plus 4pt minus 3pt}        % Between floats
+\setlength{\textfloatsep}{18pt plus 6pt minus 4pt}    % Between float and text
+\setlength{\intextsep}{14pt plus 4pt minus 3pt}       % For [h] floats
+
+
+% ---------------------------------------------------------------------------
+% FLOATBARRIER AT EVERY SECTION
+% ---------------------------------------------------------------------------
+% In a graphics-heavy book, figures must not drift past their section.
+% We patch \section to insert \FloatBarrier before each one.
+% This uses memoir's hook mechanism.
+
+\let\oldsection\section
+\renewcommand{\section}{%
+  \FloatBarrier
+  \oldsection
+}
+
+% Also barrier before subsections to keep figures even tighter
+\let\oldsubsection\subsection
+\renewcommand{\subsection}{%
+  \FloatBarrier
+  \oldsubsection
+}
+
+
+% ---------------------------------------------------------------------------
+% CONVENIENCE COMMAND: \bookfigure
+% ---------------------------------------------------------------------------
+% Standard inline figure at 0.9\textwidth.
+%
+% Arguments:
+%   #1 — filename stem (without .pdf extension, without path)
+%   #2 — caption text
+%   #3 — label for cross-referencing (e.g., fig:atomic-transaction)
+%
+% Example:
+%   \bookfigure{01_atomic_transaction}
+%     {Trade does not require agreement on value — it requires disagreement.}
+%     {fig:atomic-transaction}
+
+\newcommand{\bookfigure}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{#1}%
+    \caption{#2}%
+    \label{#3}%
+  \end{figure}%
+}
+
+
+% ---------------------------------------------------------------------------
+% CONVENIENCE COMMAND: \bookfigureW (custom width)
+% ---------------------------------------------------------------------------
+% Same as \bookfigure but with an explicit width argument.
+%
+% Arguments:
+%   #1 — filename stem
+%   #2 — caption text
+%   #3 — label
+%   #4 — width (e.g., \textwidth, 0.75\textwidth, 4in)
+%
+% Example:
+%   \bookfigureW{09_cowrie_network}
+%     {Cowrie shells as a network currency across the Indian Ocean.}
+%     {fig:cowrie-network}
+%     {0.7\textwidth}
+
+\newcommand{\bookfigureW}[4]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=#4]{#1}%
+    \caption{#2}%
+    \label{#3}%
+  \end{figure}%
+}
+
+
+% ---------------------------------------------------------------------------
+% CONVENIENCE COMMAND: \fullpagefigure
+% ---------------------------------------------------------------------------
+% A figure that occupies a full page (float page).
+% The image is centred both horizontally and vertically.
+% Caption appears below the image on the same page.
+%
+% Arguments:
+%   #1 — filename stem
+%   #2 — caption text
+%   #3 — label
+%
+% Example:
+%   \fullpagefigure{23_full_heatmap}
+%     {Ten-dimensional fitness heatmap across 4{,}000 years of currency.}
+%     {fig:full-heatmap}
+
+\newcommand{\fullpagefigure}[3]{%
+  \begin{figure}[p]
+    \centering
+    \vspace*{\stretch{1}}%
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{#1}%
+    \vspace*{\stretch{0.3}}%
+    \caption{#2}%
+    \label{#3}%
+    \vspace*{\stretch{0.5}}%
+  \end{figure}%
+}
+
+
+% ---------------------------------------------------------------------------
+% CONVENIENCE COMMAND: \twofigures (side-by-side)
+% ---------------------------------------------------------------------------
+% Two figures placed side by side, each at roughly 47% text width.
+% Each gets its own caption and label.  Both share one figure environment
+% for consistent vertical placement.
+%
+% Arguments:
+%   #1 — filename stem (left figure)
+%   #2 — caption text (left)
+%   #3 — filename stem (right figure)
+%   #4 — caption text (right)
+%
+% Labels are auto-generated from filenames: fig:#1 and fig:#3.
+% For custom labels, use \twofiguresL instead.
+%
+% Example:
+%   \twofigures{33_weimar}{The Weimar hyperinflation spiral.}
+%              {34_zimbabwe}{Zimbabwe's dollarisation path.}
+
+\newcommand{\twofigures}[4]{%
+  \begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.47\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{#1}%
+      \caption{#2}%
+      \label{fig:#1}%
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.47\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{#3}%
+      \caption{#4}%
+      \label{fig:#3}%
+    \end{minipage}%
+  \end{figure}%
+}
+
+
+% ---------------------------------------------------------------------------
+% CONVENIENCE COMMAND: \twofiguresL (side-by-side, custom labels)
+% ---------------------------------------------------------------------------
+% Same as \twofigures but with explicit label arguments.
+%
+% Arguments:
+%   #1 — filename (left)   #2 — caption (left)   #3 — label (left)
+%   #4 — filename (right)  #5 — caption (right)  #6 — label (right)
+
+\newcommand{\twofiguresL}[6]{%
+  \begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.47\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{#1}%
+      \caption{#2}%
+      \label{#3}%
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.47\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{#4}%
+      \caption{#5}%
+      \label{#6}%
+    \end{minipage}%
+  \end{figure}%
+}
+
+
+% ---------------------------------------------------------------------------
+% MARGIN FIGURE — for small annotations in the margin
+% ---------------------------------------------------------------------------
+% memoir provides \marginpar; we wrap it with scaling for small figures.
+% Margin figures are unnumbered annotations — no caption counter increment.
+%
+% Arguments:
+%   #1 — filename stem
+%   #2 — short annotation (small italic text below image)
+%
+% Note: The margin width on a 7x10 trim is modest (~1.2in usable).
+% Only use for small icons, sparklines, or annotation graphics.
+%
+% Example:
+%   \marginfigure{icon_network}{Network topology icon}
+
+\newcommand{\marginfigure}[2]{%
+  \marginpar{%
+    \centering
+    \includegraphics[width=\marginparwidth]{#1}%
+    \\[4pt]
+    {\itshape\scriptsize #2}%
+  }%
+}
+
+
+% ---------------------------------------------------------------------------
+% INLINE MARGIN NOTE — text-only annotation in margin
+% ---------------------------------------------------------------------------
+% For small textual asides that relate to a nearby figure.
+%
+% #1 — note text
+%
+% Example:
+%   \figurenote{See also Figure~\ref{fig:cowrie-network} for the physical
+%     distribution of cowrie shells.}
+
+\newcommand{\figurenote}[1]{%
+  \marginpar{%
+    \raggedright
+    \footnotesize\itshape
+    #1%
+  }%
+}
+
+
+% ---------------------------------------------------------------------------
+% LANDSCAPE FIGURE — for extra-wide diagrams (e.g., timelines)
+% ---------------------------------------------------------------------------
+% Rotates a figure 90 degrees to use the full page height as width.
+% Requires the rotating package (loaded conditionally).
+%
+% Arguments:
+%   #1 — filename stem
+%   #2 — caption
+%   #3 — label
+
+\IfFileExists{rotating.sty}{%
+  \RequirePackage{rotating}
+  \newcommand{\landscapefigure}[3]{%
+    \begin{sidewaysfigure}
+      \centering
+      \includegraphics[width=\textheight,keepaspectratio]{#1}%
+      \caption{#2}%
+      \label{#3}%
+    \end{sidewaysfigure}%
+  }%
+}{%
+  % Fallback: if rotating.sty unavailable, use a full-page figure instead
+  \newcommand{\landscapefigure}[3]{%
+    \fullpagefigure{#1}{#2}{#3}%
+  }%
+}
+
+
+% ---------------------------------------------------------------------------
+% FIGURE SOURCE NOTE — for attribution below caption
+% ---------------------------------------------------------------------------
+% A small note below the caption for data sources, credits, etc.
+% Use inside a figure environment, after \caption.
+%
+% #1 — source/attribution text
+%
+% Example:
+%   \bookfigure{...}{...}{...}    % cannot use this inside; see below
+%
+% Direct usage inside a figure environment:
+%   \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=0.9\textwidth]{10_debasement_cycle}
+%     \caption{The Roman debasement cycle, 27 BC -- 301 AD.}
+%     \label{fig:debasement}
+%     \figuresource{Data reconstructed from numismatic analysis of surviving denarii.}
+%   \end{figure}
+
+\newcommand{\figuresource}[1]{%
+  \par\vskip 2pt
+  {\centering\footnotesize\upshape\textsf{Source:}\enspace #1\par}%
+}
+
+
+% ---------------------------------------------------------------------------
+% FIGURE GROUP ENVIRONMENT — for thematically grouped figures
+% ---------------------------------------------------------------------------
+% When several figures form a visual argument (e.g., the five hyperinflation
+% case studies, Figures 33--37), wrap them in a figuregroup to keep them
+% together with a shared preamble or postscript.
+%
+% This is simply a barrier-fenced region; it does not alter numbering.
+%
+% Usage:
+%   \begin{figuregroup}
+%     \bookfigure{33_weimar}{...}{fig:weimar}
+%     \bookfigure{34_zimbabwe}{...}{fig:zimbabwe}
+%     ...
+%   \end{figuregroup}
+
+\newenvironment{figuregroup}{%
+  \FloatBarrier
+  \vskip 0.5\baselineskip
+}{%
+  \vskip 0.5\baselineskip
+  \FloatBarrier
+}
+
+
+% ---------------------------------------------------------------------------
+% LIST OF FIGURES FORMATTING
+% ---------------------------------------------------------------------------
+% Keep LoF entries compact — no excessive indentation.
+% memoir provides \cftsetindents for this.
+
+\cftsetindents{figure}{0em}{3.5em}  % No indent, 3.5em for "Figure 12.1 "
+
+% Dot leaders between figure title and page number
+\renewcommand{\cftfiguredotsep}{\cftdotsep}
+
+% LoF title style: match chapter heading style
+\renewcommand{\lofheadstart}{\vspace*{-\beforechapskip}}
+
+
+% ---------------------------------------------------------------------------
+% CROSS-REFERENCE FORMATTING
+% ---------------------------------------------------------------------------
+% Convenience commands for referring to figures in text.
+% These produce "Figure 1.1" or "Figures 1.1 and 1.2" with correct
+% capitalisation and non-breaking spaces.
+
+\newcommand{\figref}[1]{Figure~\ref{#1}}
+\newcommand{\Figref}[1]{Figure~\ref{#1}}          % Sentence-initial
+\newcommand{\figsref}[2]{Figures~\ref{#1} and~\ref{#2}}
+
+
+% ---------------------------------------------------------------------------
+% SAFETY: CLEAR ALL FLOATS AT CHAPTER END
+% ---------------------------------------------------------------------------
+% Ensure no figure drifts into the next chapter.
+% We hook into memoir's \chapter command.
+
+\let\oldchapter\chapter
+\renewcommand{\chapter}{%
+  \FloatBarrier
+  \oldchapter
+}
+
+
+% ---------------------------------------------------------------------------
+% END OF 04_graphics.tex
+% ---------------------------------------------------------------------------

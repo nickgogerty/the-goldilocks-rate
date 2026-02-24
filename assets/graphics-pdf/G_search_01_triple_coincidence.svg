@@ -1,0 +1,39 @@
+<svg viewBox="0 0 700 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn diagram showing three overlapping circles for Counterparty, Time, and Value Match, with trade possible only at their intersection">
+    <rect width="700" height="460" fill="#fafaf8"/>
+
+    <!-- Three overlapping circles -->
+    <circle cx="280" cy="175" r="120" fill="#3a5a8c" opacity="0.06" stroke="#3a5a8c" stroke-width="1"/>
+    <circle cx="420" cy="175" r="120" fill="#E3120B" opacity="0.06" stroke="#E3120B" stroke-width="1"/>
+    <circle cx="350" cy="290" r="120" fill="#1a6b3a" opacity="0.06" stroke="#1a6b3a" stroke-width="1"/>
+
+    <!-- Circle labels -->
+    <text x="195" y="112" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#3a5a8c">Counterparty</text>
+    <text x="195" y="130" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Must want what you have</text>
+    <text x="195" y="144" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">and have what you want</text>
+
+    <text x="505" y="112" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#E3120B">Value Match</text>
+    <text x="505" y="130" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Must agree on</text>
+    <text x="505" y="144" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">the exchange ratio</text>
+
+    <text x="350" y="385" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#1a6b3a">Time</text>
+    <text x="350" y="403" text-anchor="middle" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Must coincide in the same moment</text>
+
+    <!-- Pairwise intersection labels -->
+    <text x="350" y="142" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" font-style="italic">Right person,</text>
+    <text x="350" y="155" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" font-style="italic">right price</text>
+
+    <text x="250" y="265" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" font-style="italic">Right person,</text>
+    <text x="250" y="278" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" font-style="italic">right time</text>
+
+    <text x="450" y="265" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" font-style="italic">Right price,</text>
+    <text x="450" y="278" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b6b73" font-style="italic">right time</text>
+
+    <!-- Central intersection — where trade happens -->
+    <circle cx="350" cy="215" r="32" fill="#1a1a2e" opacity="0.07"/>
+    <text x="350" y="210" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a1a2e">Trade</text>
+    <text x="350" y="228" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#E3120B" font-style="italic">Vanishingly rare</text>
+
+    <!-- Probability callout -->
+    <rect x="150" y="420" width="400" height="32" fill="none" stroke="#E3120B" stroke-width="1" rx="3" stroke-dasharray="5,3"/>
+    <text x="350" y="441" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#E3120B">P(trade) = P(match) x P(time) x P(value) <tspan font-weight="600"> &#8594; 0</tspan> as N grows</text>
+  </svg>

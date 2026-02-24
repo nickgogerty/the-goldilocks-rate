@@ -1,0 +1,148 @@
+<svg tabindex="0" role="img" aria-label="Scoring Historical Media: The Full Picture: Six dominant media scored across all ten dimensions" viewBox="0 0 740 480" xmlns="http://www.w3.org/2000/svg">
+    
+    <!-- Colour scale functions -->
+    <!-- 1: #eee4e0  2: #e0d8d0  3: #d6d6cc  4: #c8dac2  5: #a8d0a0 -->
+    
+    <!-- Column headers (media) -->
+    <text x="250" y="20" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="11" font-weight="600" fill="#1a1a2e">Cattle</text>
+    <text x="250" y="32" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">9000 BC</text>
+    
+    <text x="330" y="20" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="11" font-weight="600" fill="#1a1a2e">Grain</text>
+    <text x="330" y="32" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">3000 BC</text>
+    
+    <text x="410" y="20" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="11" font-weight="600" fill="#1a1a2e">Shells</text>
+    <text x="410" y="32" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">1200 BC</text>
+    
+    <text x="490" y="20" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="11" font-weight="600" fill="#1a1a2e">Metal</text>
+    <text x="490" y="32" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">650 BC</text>
+    
+    <text x="570" y="20" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="11" font-weight="600" fill="#1a1a2e">Paper</text>
+    <text x="570" y="32" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">1694</text>
+    
+    <text x="650" y="20" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="11" font-weight="600" fill="#E3120B">Electronic</text>
+    <text x="650" y="32" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#aaa">1960s</text>
+    
+    <line x1="20" y1="40" x2="720" y2="40" stroke="#1a1a2e" stroke-width="1.5"/>
+    
+    <!-- Row height: 34px, starting at y=44 -->
+    <!-- Row labels + cells -->
+    
+    <!-- D1: Divisibility -->
+    <text x="25" y="65" font-family="IBM Plex Sans" font-size="11" fill="#1a1a2e">1. Divisibility</text>
+    <rect x="220" y="48" width="60" height="30" fill="#eee4e0" rx="2"/><text x="250" y="68" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">1</text>
+    <rect x="300" y="48" width="60" height="30" fill="#d6d6cc" rx="2"/><text x="330" y="68" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="380" y="48" width="60" height="30" fill="#e0d8d0" rx="2"/><text x="410" y="68" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">2</text>
+    <rect x="460" y="48" width="60" height="30" fill="#d6d6cc" rx="2"/><text x="490" y="68" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="540" y="48" width="60" height="30" fill="#c8dac2" rx="2"/><text x="570" y="68" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="620" y="48" width="60" height="30" fill="#a8d0a0" rx="2"/><text x="650" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#1a6b3a">5</text>
+    
+    <!-- D2: Portability -->
+    <text x="25" y="99" font-family="IBM Plex Sans" font-size="11" fill="#1a1a2e">2. Portability</text>
+    <rect x="220" y="82" width="60" height="30" fill="#d6d6cc" rx="2"/><text x="250" y="102" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="300" y="82" width="60" height="30" fill="#eee4e0" rx="2"/><text x="330" y="102" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">1</text>
+    <rect x="380" y="82" width="60" height="30" fill="#c8dac2" rx="2"/><text x="410" y="102" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="460" y="82" width="60" height="30" fill="#e0d8d0" rx="2"/><text x="490" y="102" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">2</text>
+    <rect x="540" y="82" width="60" height="30" fill="#c8dac2" rx="2"/><text x="570" y="102" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="620" y="82" width="60" height="30" fill="#a8d0a0" rx="2"/><text x="650" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="#1a6b3a">5</text>
+    
+    <!-- D3: Durability -->
+    <text x="25" y="133" font-family="IBM Plex Sans" font-size="11" fill="#1a1a2e">3. Durability</text>
+    <rect x="220" y="116" width="60" height="30" fill="#e0d8d0" rx="2"/><text x="250" y="136" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">2</text>
+    <rect x="300" y="116" width="60" height="30" fill="#eee4e0" rx="2"/><text x="330" y="136" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">1</text>
+    <rect x="380" y="116" width="60" height="30" fill="#a8d0a0" rx="2"/><text x="410" y="136" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">5</text>
+    <rect x="460" y="116" width="60" height="30" fill="#a8d0a0" rx="2"/><text x="490" y="136" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">5</text>
+    <rect x="540" y="116" width="60" height="30" fill="#d6d6cc" rx="2"/><text x="570" y="136" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="620" y="116" width="60" height="30" fill="#a8d0a0" rx="2"/><text x="650" y="136" text-anchor="middle" font-size="12" font-weight="600" fill="#1a6b3a">5</text>
+    
+    <!-- D4: Uniformity -->
+    <text x="25" y="167" font-family="IBM Plex Sans" font-size="11" fill="#1a1a2e">4. Uniformity</text>
+    <rect x="220" y="150" width="60" height="30" fill="#eee4e0" rx="2"/><text x="250" y="170" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">1</text>
+    <rect x="300" y="150" width="60" height="30" fill="#d6d6cc" rx="2"/><text x="330" y="170" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="380" y="150" width="60" height="30" fill="#d6d6cc" rx="2"/><text x="410" y="170" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="460" y="150" width="60" height="30" fill="#c8dac2" rx="2"/><text x="490" y="170" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="540" y="150" width="60" height="30" fill="#c8dac2" rx="2"/><text x="570" y="170" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="620" y="150" width="60" height="30" fill="#a8d0a0" rx="2"/><text x="650" y="170" text-anchor="middle" font-size="12" font-weight="600" fill="#1a6b3a">5</text>
+    
+    <!-- D5: Verifiability -->
+    <text x="25" y="201" font-family="IBM Plex Sans" font-size="11" fill="#1a1a2e">5. Verifiability</text>
+    <rect x="220" y="184" width="60" height="30" fill="#c8dac2" rx="2"/><text x="250" y="204" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="300" y="184" width="60" height="30" fill="#d6d6cc" rx="2"/><text x="330" y="204" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="380" y="184" width="60" height="30" fill="#d6d6cc" rx="2"/><text x="410" y="204" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="460" y="184" width="60" height="30" fill="#d6d6cc" rx="2"/><text x="490" y="204" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="540" y="184" width="60" height="30" fill="#d6d6cc" rx="2"/><text x="570" y="204" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="620" y="184" width="60" height="30" fill="#c8dac2" rx="2"/><text x="650" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#1a6b3a">4</text>
+    
+    <!-- D6: Supply control -->
+    <text x="25" y="235" font-family="IBM Plex Sans" font-size="11" fill="#1a1a2e">6. Supply control</text>
+    <rect x="220" y="218" width="60" height="30" fill="#eee4e0" rx="2"/><text x="250" y="238" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">1</text>
+    <rect x="300" y="218" width="60" height="30" fill="#e0d8d0" rx="2"/><text x="330" y="238" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">2</text>
+    <rect x="380" y="218" width="60" height="30" fill="#eee4e0" rx="2"/><text x="410" y="238" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">1</text>
+    <rect x="460" y="218" width="60" height="30" fill="#e0d8d0" rx="2"/><text x="490" y="238" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">2</text>
+    <rect x="540" y="218" width="60" height="30" fill="#c8dac2" rx="2"/><text x="570" y="238" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="620" y="218" width="60" height="30" fill="#a8d0a0" rx="2"/><text x="650" y="238" text-anchor="middle" font-size="12" font-weight="600" fill="#1a6b3a">5</text>
+    
+    <!-- D7: Network reach -->
+    <text x="25" y="269" font-family="IBM Plex Sans" font-size="11" fill="#1a1a2e">7. Network reach</text>
+    <rect x="220" y="252" width="60" height="30" fill="#eee4e0" rx="2"/><text x="250" y="272" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">1</text>
+    <rect x="300" y="252" width="60" height="30" fill="#eee4e0" rx="2"/><text x="330" y="272" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">1</text>
+    <rect x="380" y="252" width="60" height="30" fill="#d6d6cc" rx="2"/><text x="410" y="272" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="460" y="252" width="60" height="30" fill="#d6d6cc" rx="2"/><text x="490" y="272" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="540" y="252" width="60" height="30" fill="#c8dac2" rx="2"/><text x="570" y="272" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="620" y="252" width="60" height="30" fill="#a8d0a0" rx="2"/><text x="650" y="272" text-anchor="middle" font-size="12" font-weight="600" fill="#1a6b3a">5</text>
+    
+    <!-- D8: Transaction speed -->
+    <text x="25" y="303" font-family="IBM Plex Sans" font-size="11" fill="#1a1a2e">8. Transaction speed</text>
+    <rect x="220" y="286" width="60" height="30" fill="#e0d8d0" rx="2"/><text x="250" y="306" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">2</text>
+    <rect x="300" y="286" width="60" height="30" fill="#e0d8d0" rx="2"/><text x="330" y="306" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">2</text>
+    <rect x="380" y="286" width="60" height="30" fill="#d6d6cc" rx="2"/><text x="410" y="306" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="460" y="286" width="60" height="30" fill="#d6d6cc" rx="2"/><text x="490" y="306" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="540" y="286" width="60" height="30" fill="#d6d6cc" rx="2"/><text x="570" y="306" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">3</text>
+    <rect x="620" y="286" width="60" height="30" fill="#a8d0a0" rx="2"/><text x="650" y="306" text-anchor="middle" font-size="12" font-weight="600" fill="#1a6b3a">5</text>
+    
+    <!-- D9: Intrinsic value (lower is better for currency) -->
+    <text x="25" y="337" font-family="IBM Plex Sans" font-size="11" fill="#1a1a2e">9. Intrinsic value</text>
+    <text x="130" y="337" font-family="IBM Plex Sans" font-size="10" fill="#aaa">(low = better)</text>
+    <rect x="220" y="320" width="60" height="30" fill="#eee4e0" rx="2"/><text x="250" y="340" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">1</text>
+    <rect x="300" y="320" width="60" height="30" fill="#e0d8d0" rx="2"/><text x="330" y="340" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">2</text>
+    <rect x="380" y="320" width="60" height="30" fill="#c8dac2" rx="2"/><text x="410" y="340" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">4</text>
+    <rect x="460" y="320" width="60" height="30" fill="#e0d8d0" rx="2"/><text x="490" y="340" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">2</text>
+    <rect x="540" y="320" width="60" height="30" fill="#a8d0a0" rx="2"/><text x="570" y="340" text-anchor="middle" font-size="12" font-weight="500" fill="#1a1a2e">5</text>
+    <rect x="620" y="320" width="60" height="30" fill="#a8d0a0" rx="2"/><text x="650" y="340" text-anchor="middle" font-size="12" font-weight="600" fill="#1a6b3a">5</text>
+    
+    <!-- D10: Value stability (protocol dependent - highlighted) -->
+    <rect x="15" y="354" width="710" height="34" fill="#fdf8f5"/>
+    <text x="25" y="375" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">10. Value stability</text>
+    <rect x="220" y="358" width="60" height="26" fill="#f5ece8" rx="2"/><text x="250" y="376" text-anchor="middle" font-size="11.5" fill="#E3120B">π dep.</text>
+    <rect x="300" y="358" width="60" height="26" fill="#f5ece8" rx="2"/><text x="330" y="376" text-anchor="middle" font-size="11.5" fill="#E3120B">π dep.</text>
+    <rect x="380" y="358" width="60" height="26" fill="#f5ece8" rx="2"/><text x="410" y="376" text-anchor="middle" font-size="11.5" fill="#E3120B">π dep.</text>
+    <rect x="460" y="358" width="60" height="26" fill="#f5ece8" rx="2"/><text x="490" y="376" text-anchor="middle" font-size="11.5" fill="#E3120B">π dep.</text>
+    <rect x="540" y="358" width="60" height="26" fill="#f5ece8" rx="2"/><text x="570" y="376" text-anchor="middle" font-size="11.5" fill="#E3120B">π dep.</text>
+    <rect x="620" y="358" width="60" height="26" fill="#f5ece8" rx="2"/><text x="650" y="376" text-anchor="middle" font-size="11.5" fill="#E3120B">π dep.</text>
+    
+    <line x1="20" y1="392" x2="720" y2="392" stroke="#1a1a2e" stroke-width="1.5"/>
+    
+    <!-- Totals row -->
+    <text x="25" y="415" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a1a2e">Medium total (D1–9)</text>
+    <text x="250" y="415" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#6b6b73">16</text>
+    <text x="330" y="415" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#6b6b73">18</text>
+    <text x="410" y="415" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#6b6b73">28</text>
+    <text x="490" y="415" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#6b6b73">27</text>
+    <text x="570" y="415" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#1a1a2e">34</text>
+    <text x="650" y="415" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="15" font-weight="600" fill="#E3120B">44</text>
+    
+    <!-- Max possible -->
+    <text x="720" y="415" font-family="IBM Plex Sans" font-size="11" fill="#aaa">/45</text>
+    
+    <!-- Advancement arrow -->
+    <line x1="250" y1="432" x2="650" y2="432" stroke="#1a6b3a" stroke-width="1.5"/>
+    <polygon points="644,428 656,432 644,436" fill="#1a6b3a"/>
+    <text x="450" y="450" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#1a6b3a">Monotonic improvement across 11,000 years</text>
+    
+    <!-- Scale -->
+    <text x="25" y="475" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Scale: 1 = poor → 5 = optimal</text>
+    <rect x="170" y="465" width="14" height="11" fill="#eee4e0" rx="1"/><text x="189" y="475" font-size="10" fill="#6b6b73">1</text>
+    <rect x="200" y="465" width="14" height="11" fill="#e0d8d0" rx="1"/><text x="219" y="475" font-size="10" fill="#6b6b73">2</text>
+    <rect x="230" y="465" width="14" height="11" fill="#d6d6cc" rx="1"/><text x="249" y="475" font-size="10" fill="#6b6b73">3</text>
+    <rect x="260" y="465" width="14" height="11" fill="#c8dac2" rx="1"/><text x="279" y="475" font-size="10" fill="#6b6b73">4</text>
+    <rect x="290" y="465" width="14" height="11" fill="#a8d0a0" rx="1"/><text x="309" y="475" font-size="10" fill="#6b6b73">5</text>
+  </svg>

@@ -1,0 +1,79 @@
+<svg role="img" aria-label="Regional map of dollarised countries: Americas with full USD adoption including Ecuador, El Salvador, Panama; Europe and Africa with EUR adoption in Kosovo, Montenegro and USD in Zimbabwe; Pacific and Asia with USD in East Timor, Palau, and AUD zone countries" viewBox="0 0 700 460" xmlns="http://www.w3.org/2000/svg">
+    <rect width="700" height="460" fill="#f7f7f5"/>
+
+    <!-- Americas column -->
+    <text x="130" y="30" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b7280" letter-spacing="0.05em">AMERICAS</text>
+
+    <rect x="30" y="42" width="200" height="200" fill="#E3120B" opacity="0.03" stroke="#E3120B" stroke-width="0.5" rx="4"/>
+
+    <text x="45" y="65" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">Full USD adoption</text>
+    <circle cx="45" cy="82" r="3" fill="#E3120B"/><text x="55" y="86" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Ecuador (2000)</text>
+    <circle cx="45" cy="100" r="3" fill="#E3120B"/><text x="55" y="104" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">El Salvador (2001)</text>
+    <circle cx="45" cy="118" r="3" fill="#E3120B"/><text x="55" y="122" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Panama (1904)</text>
+    <circle cx="45" cy="136" r="3" fill="#E3120B"/><text x="55" y="140" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Puerto Rico (territory)</text>
+    <circle cx="45" cy="154" r="3" fill="#E3120B"/><text x="55" y="158" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">US Virgin Islands</text>
+    <circle cx="45" cy="172" r="3" fill="#E3120B"/><text x="55" y="176" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">British Virgin Islands</text>
+    <circle cx="45" cy="190" r="3" fill="#E3120B"/><text x="55" y="194" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Turks and Caicos</text>
+
+    <text x="45" y="218" font-family="Source Serif 4, Georgia" font-size="11" font-weight="500" fill="#c9a832">De facto / partial</text>
+    <circle cx="45" cy="234" r="3" fill="#c9a832"/><text x="55" y="238" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Argentina (parallel)</text>
+    <circle cx="45" cy="252" r="3" fill="#c9a832"/><text x="55" y="256" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Venezuela (de facto)</text>
+    <circle cx="45" cy="270" r="3" fill="#c9a832"/><text x="55" y="274" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Cuba (parallel)</text>
+
+    <!-- Europe/Africa column -->
+    <text x="380" y="30" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b7280" letter-spacing="0.05em">EUROPE / AFRICA</text>
+
+    <rect x="260" y="42" width="240" height="200" fill="#2563eb" opacity="0.03" stroke="#2563eb" stroke-width="0.5" rx="4"/>
+
+    <text x="275" y="65" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#2563eb">EUR adoption (non-eurozone)</text>
+    <circle cx="275" cy="82" r="3" fill="#2563eb"/><text x="285" y="86" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Kosovo (2002)</text>
+    <circle cx="275" cy="100" r="3" fill="#2563eb"/><text x="285" y="104" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Montenegro (2002)</text>
+    <circle cx="275" cy="118" r="3" fill="#2563eb"/><text x="285" y="122" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Andorra</text>
+    <circle cx="275" cy="136" r="3" fill="#2563eb"/><text x="285" y="140" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Monaco</text>
+    <circle cx="275" cy="154" r="3" fill="#2563eb"/><text x="285" y="158" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">San Marino</text>
+    <circle cx="275" cy="172" r="3" fill="#2563eb"/><text x="285" y="176" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Vatican City</text>
+
+    <text x="275" y="200" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">USD adoption</text>
+    <circle cx="275" cy="216" r="3" fill="#E3120B"/><text x="285" y="220" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Zimbabwe (2009)</text>
+    <circle cx="275" cy="234" r="3" fill="#E3120B"/><text x="285" y="238" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Liberia (de facto)</text>
+
+    <!-- Pacific / Asia column -->
+    <text x="600" y="30" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#6b7280" letter-spacing="0.05em">PACIFIC / ASIA</text>
+
+    <rect x="520" y="42" width="160" height="200" fill="#1a6b3a" opacity="0.03" stroke="#1a6b3a" stroke-width="0.5" rx="4"/>
+
+    <text x="535" y="65" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">USD adoption</text>
+    <circle cx="535" cy="82" r="3" fill="#E3120B"/><text x="545" y="86" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">East Timor (2000)</text>
+    <circle cx="535" cy="100" r="3" fill="#E3120B"/><text x="545" y="104" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Palau</text>
+    <circle cx="535" cy="118" r="3" fill="#E3120B"/><text x="545" y="122" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Marshall Islands</text>
+    <circle cx="535" cy="136" r="3" fill="#E3120B"/><text x="545" y="140" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Micronesia</text>
+
+    <text x="535" y="168" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">AUD / NZD zone</text>
+    <circle cx="535" cy="184" r="3" fill="#1a6b3a"/><text x="545" y="188" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Kiribati (AUD)</text>
+    <circle cx="535" cy="202" r="3" fill="#1a6b3a"/><text x="545" y="206" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Nauru (AUD)</text>
+    <circle cx="535" cy="220" r="3" fill="#1a6b3a"/><text x="545" y="224" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">Tuvalu (AUD)</text>
+
+    <!-- Summary stats -->
+    <line x1="30" y1="290" x2="680" y2="290" stroke="#d1d1d1" stroke-width="0.5"/>
+
+    <rect x="30" y="302" width="200" height="58" fill="#fdf2f0" rx="4"/>
+    <text x="130" y="325" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="22" font-weight="600" fill="#E3120B">~15</text>
+    <text x="130" y="345" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">countries/territories use USD</text>
+    <text x="130" y="358" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">as primary legal tender</text>
+
+    <rect x="250" y="302" width="200" height="58" fill="#f0f2f8" rx="4"/>
+    <text x="350" y="325" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="22" font-weight="600" fill="#2563eb">~10</text>
+    <text x="350" y="345" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">use EUR outside the eurozone</text>
+    <text x="350" y="358" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">(official or de facto)</text>
+
+    <rect x="470" y="302" width="210" height="58" fill="#f0f5ee" rx="4"/>
+    <text x="575" y="325" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="22" font-weight="600" fill="#1a6b3a">~10+</text>
+    <text x="575" y="345" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#6b7280">use other foreign currencies</text>
+    <text x="575" y="358" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">(AUD, NZD, ZAR, INR)</text>
+
+    <!-- Bottom insight -->
+    <rect x="30" y="380" width="650" height="70" fill="none" stroke="#E3120B" stroke-width="0.5" rx="4" stroke-dasharray="4,3"/>
+    <text x="355" y="402" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" fill="#1a1a2e">The pattern is clear: when a local protocol fails, people join</text>
+    <text x="355" y="420" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" fill="#1a1a2e">the <tspan font-weight="600" fill="#E3120B">largest available network</tspan>, not the nearest one.</text>
+    <text x="355" y="440" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#6b7280">East Timor adopted the USD, not the Indonesian rupiah. Kosovo adopted the EUR, not the Serbian dinar.</text>
+  </svg>
