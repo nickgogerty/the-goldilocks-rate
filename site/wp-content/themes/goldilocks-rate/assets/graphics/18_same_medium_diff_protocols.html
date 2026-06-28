@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 4.2 — Same Medium, Different Protocols</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 40px 20px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 28px; max-width: 600px; }
+  .caption { margin-top: 20px; font-size: 12px; color: #888; line-height: 1.6; border-top: 1px solid #e0e0e0; padding-top: 12px; }
+  .caption strong { color: #555; font-weight: 500; }
+  
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #888; text-align: left; padding: 10px 12px; border-bottom: 2px solid #1a1a2e; }
+  td { font-size: 12px; padding: 12px; border-bottom: 1px solid #ebebeb; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .protocol-name { font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; font-weight: 600; }
+  .state-tag { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 10px; font-weight: 500; letter-spacing: 0.03em; }
+  .asset { background: #e8edf2; color: #3a5a8c; }
+  .currency { background: #eef5ec; color: #1a6b3a; }
+  .wasting { background: #fdf2f0; color: #E3120B; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 4.2 · Chapter 4</div>
+  <h2>Same Medium, Different Protocols, Different States</h2>
+  <p class="subtitle">The blockchain medium hosts multiple protocols simultaneously. Same technology. Radically different monetary designs. The protocol — not the medium — determines which state the currency occupies.</p>
+  
+  <table>
+    <thead>
+      <tr>
+        <th>Protocol</th>
+        <th>Medium</th>
+        <th>Supply rule</th>
+        <th>Inflation</th>
+        <th>State</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="protocol-name" style="color: #f7931a;">Bitcoin</span></td>
+        <td>Blockchain</td>
+        <td>Hard cap: 21M tokens. Halvings every ~4 years reduce new supply to zero.</td>
+        <td>Currently ~1.7%/yr, falling to 0%</td>
+        <td><span class="state-tag asset">ASSET</span></td>
+      </tr>
+      <tr>
+        <td><span class="protocol-name" style="color: #627eea;">Ethereum</span></td>
+        <td>Blockchain</td>
+        <td>Post-merge: net issuance near zero. Burns offset new supply. Slightly deflationary.</td>
+        <td>~0% (net deflationary some periods)</td>
+        <td><span class="state-tag asset">ASSET</span></td>
+      </tr>
+      <tr>
+        <td><span class="protocol-name" style="color: #2775ca;">USDC</span></td>
+        <td>Blockchain</td>
+        <td>1:1 peg to USD. Supply expands/contracts with demand. Reserves in T-bills + cash.</td>
+        <td>~2% (inherits USD inflation)</td>
+        <td><span class="state-tag currency">CURRENCY</span></td>
+      </tr>
+      <tr>
+        <td><span class="protocol-name" style="color: #26a17b;">USDT</span></td>
+        <td>Blockchain</td>
+        <td>1:1 peg to USD. Supply demand-driven. Reserve composition less transparent.</td>
+        <td>~2% (inherits USD inflation)</td>
+        <td><span class="state-tag currency">CURRENCY</span></td>
+      </tr>
+      <tr style="background: #fdf8f0;">
+        <td><span class="protocol-name" style="color: #888;">Terra/UST ✝</span></td>
+        <td>Blockchain</td>
+        <td>Algorithmic peg to USD. No real reserves. Collapsed May 2022.</td>
+        <td>∞ (depegged → worthless)</td>
+        <td><span class="state-tag wasting">DEAD</span></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <svg viewBox="0 0 700 80" xmlns="http://www.w3.org/2000/svg"><title>Same Medium, Different Protocols, Different States</title>
+    <rect width="700" height="80" fill="#fafaf8"/>
+    <rect x="60" y="15" width="580" height="50" fill="none" stroke="#E3120B" stroke-width="1" rx="3" stroke-dasharray="4,3"/>
+    <text x="350" y="38" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" fill="#1a1a2e">Five protocols. One medium. Three different states.</text>
+    <text x="350" y="56" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-style="italic" fill="#E3120B">The medium is innocent. The protocol is everything.</text>
+  </svg>
+  
+  <p class="caption"><strong>Key insight:</strong> This table is the clearest proof that monetary success is a protocol question, not a technology question. Bitcoin and USDC use the same blockchain. One hoards; one circulates. The difference? Supply rules. Terra proved that even the currency state can't be faked without real reserves.</p>
+</div>
+</body>
+</html>

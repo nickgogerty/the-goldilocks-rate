@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 13.1 — Inflation Regimes vs. Growth</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 40px 20px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 28px; max-width: 620px; }
+  .caption { margin-top: 20px; font-size: 12px; color: #888; line-height: 1.6; border-top: 1px solid #e0e0e0; padding-top: 12px; }
+  .caption strong { color: #555; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 13.1 · Chapter 13</div>
+  <h2>Inflation Regimes vs. Growth</h2>
+  <p class="subtitle">Grouping country-decades by their average inflation band reveals a clear inverted-U. The highest average GDP growth occurs in the 1–4% inflation band — precisely where π* ≈ g + ε predicts the optimum.</p>
+
+  <svg viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg"><title>Inflation Regimes vs. Growth</title>
+    <rect width="700" height="360" fill="#fafaf8"/>
+
+    <text x="15" y="155" font-family="IBM Plex Sans" font-size="10" fill="#888" transform="rotate(-90, 15, 155)" text-anchor="middle">Average real GDP growth (%)</text>
+
+    <text x="42" y="52" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">5%</text>
+    <text x="42" y="102" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">4%</text>
+    <text x="42" y="152" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">3%</text>
+    <text x="42" y="202" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">2%</text>
+    <text x="42" y="252" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">1%</text>
+    <text x="42" y="290" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">0%</text>
+
+    <line x1="50" y1="50" x2="620" y2="50" stroke="#ebebeb" stroke-width="0.5"/>
+    <line x1="50" y1="100" x2="620" y2="100" stroke="#ebebeb" stroke-width="0.5"/>
+    <line x1="50" y1="150" x2="620" y2="150" stroke="#ebebeb" stroke-width="0.5"/>
+    <line x1="50" y1="200" x2="620" y2="200" stroke="#ebebeb" stroke-width="0.5"/>
+    <line x1="50" y1="250" x2="620" y2="250" stroke="#ebebeb" stroke-width="0.5"/>
+
+    <line x1="50" y1="290" x2="620" y2="290" stroke="#1a1a2e" stroke-width="1"/>
+
+    <!-- X-axis: inflation bands -->
+    <text x="100" y="310" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#888">&lt; 0%</text>
+    <text x="200" y="310" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#888">0–1%</text>
+    <text x="300" y="310" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B">1–4%</text>
+    <text x="400" y="310" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#888">4–10%</text>
+    <text x="500" y="310" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#888">10–40%</text>
+    <text x="580" y="310" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#888">40%+</text>
+    <text x="350" y="330" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#888">Average inflation band →</text>
+
+    <!-- Bars -->
+    <!-- <0%: avg growth ~1.2% -->
+    <rect x="70" y="232" width="60" height="58" fill="#3a5a8c" opacity="0.4" rx="3"/>
+    <text x="100" y="225" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#3a5a8c">1.2%</text>
+
+    <!-- 0-1%: avg growth ~2.0% -->
+    <rect x="170" y="200" width="60" height="90" fill="#3a5a8c" opacity="0.3" rx="3"/>
+    <text x="200" y="193" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#888">2.0%</text>
+
+    <!-- 1-4%: avg growth ~3.8% — the peak -->
+    <rect x="270" y="72" width="60" height="218" fill="#1a6b3a" opacity="0.25" rx="3"/>
+    <rect x="270" y="72" width="60" height="218" fill="none" stroke="#1a6b3a" stroke-width="2" rx="3"/>
+    <text x="300" y="63" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="#1a6b3a">3.8%</text>
+
+    <!-- 4-10%: avg growth ~2.5% -->
+    <rect x="370" y="165" width="60" height="125" fill="#c9a832" opacity="0.3" rx="3"/>
+    <text x="400" y="158" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#c9a832">2.5%</text>
+
+    <!-- 10-40%: avg growth ~1.4% -->
+    <rect x="470" y="220" width="60" height="70" fill="#E3120B" opacity="0.2" rx="3"/>
+    <text x="500" y="213" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">1.4%</text>
+
+    <!-- 40%+: avg growth ~0.3% -->
+    <rect x="550" y="278" width="60" height="12" fill="#E3120B" opacity="0.4" rx="3"/>
+    <text x="580" y="273" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" fill="#E3120B">0.3%</text>
+
+    <!-- Inverted-U envelope -->
+    <path d="M 100,232 C 150,215 200,150 300,72 C 380,110 420,150 500,220 C 540,250 560,270 580,278"
+      fill="none" stroke="#1a1a2e" stroke-width="1" stroke-dasharray="4,4"/>
+
+    <!-- Peak annotation -->
+    <text x="360" y="55" font-family="Source Serif 4, Georgia" font-size="11" fill="#1a6b3a" font-weight="600">Peak growth in the Goldilocks zone</text>
+
+    <!-- Bottom -->
+    <line x1="50" y1="342" x2="620" y2="342" stroke="#e0e0e0" stroke-width="0.5"/>
+    <text x="55" y="360" font-family="Source Serif 4, Georgia" font-size="12" fill="#1a1a2e">The empirical Flow Curve. The inverted-U is not theoretical — it is <tspan font-style="italic" fill="#E3120B">measured</tspan>.</text>
+  </svg>
+
+  <p class="caption"><strong>Source:</strong> Stylised from Bruno &amp; Easterly (1998), Barro (1996), and cross-country panel regressions from IMF WEO data. The 1–4% band consistently outperforms both deflationary and high-inflation regimes across 50+ years of data. The shape matches the theoretical Flow Curve from Figure 12.1.</p>
+</div>
+</body>
+</html>

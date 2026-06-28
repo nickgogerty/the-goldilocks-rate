@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 7.2 — Currency Value Per Node: 95 Currencies</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 40px 20px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 28px; max-width: 620px; }
+  .caption { margin-top: 20px; font-size: 12px; color: #888; line-height: 1.6; border-top: 1px solid #e0e0e0; padding-top: 12px; }
+  .caption strong { color: #555; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 7.2 · Chapter 7</div>
+  <h2>Currency Value Per Node: 95 Currencies</h2>
+  <p class="subtitle">When you normalise each currency's total network value by its population (nodes), a clear pattern emerges: currencies with larger networks generate more value per node. This is the network dividend — and it is non-linear.</p>
+  
+  <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg"><title>Currency Value Per Node: 95 Currencies</title>
+    <rect width="700" height="420" fill="#fafaf8"/>
+    
+    <!-- Y-axis: Value per node (GDP per capita, proxy) -->
+    <text x="15" y="185" font-family="IBM Plex Sans" font-size="10" fill="#888" transform="rotate(-90, 15, 185)" text-anchor="middle">GDP per capita (log scale, $)</text>
+    <text x="42" y="45" font-family="IBM Plex Sans" font-size="8" fill="#888" text-anchor="end">$100k</text>
+    <text x="42" y="105" font-family="IBM Plex Sans" font-size="8" fill="#888" text-anchor="end">$30k</text>
+    <text x="42" y="165" font-family="IBM Plex Sans" font-size="8" fill="#888" text-anchor="end">$10k</text>
+    <text x="42" y="225" font-family="IBM Plex Sans" font-size="8" fill="#888" text-anchor="end">$3k</text>
+    <text x="42" y="280" font-family="IBM Plex Sans" font-size="8" fill="#888" text-anchor="end">$1k</text>
+    <text x="42" y="330" font-family="IBM Plex Sans" font-size="8" fill="#888" text-anchor="end">$300</text>
+    
+    <!-- Gridlines -->
+    <line x1="50" y1="42" x2="660" y2="42" stroke="#ebebeb" stroke-width="0.5"/>
+    <line x1="50" y1="102" x2="660" y2="102" stroke="#ebebeb" stroke-width="0.5"/>
+    <line x1="50" y1="162" x2="660" y2="162" stroke="#ebebeb" stroke-width="0.5"/>
+    <line x1="50" y1="222" x2="660" y2="222" stroke="#ebebeb" stroke-width="0.5"/>
+    <line x1="50" y1="277" x2="660" y2="277" stroke="#ebebeb" stroke-width="0.5"/>
+    <line x1="50" y1="327" x2="660" y2="327" stroke="#ebebeb" stroke-width="0.5"/>
+    
+    <!-- X-axis: Network size (users, log scale) -->
+    <text x="360" y="380" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#888">Currency network size (population using, log scale) →</text>
+    <text x="80" y="365" font-family="IBM Plex Sans" font-size="8" fill="#888">100k</text>
+    <text x="180" y="365" font-family="IBM Plex Sans" font-size="8" fill="#888">1M</text>
+    <text x="290" y="365" font-family="IBM Plex Sans" font-size="8" fill="#888">10M</text>
+    <text x="400" y="365" font-family="IBM Plex Sans" font-size="8" fill="#888">100M</text>
+    <text x="510" y="365" font-family="IBM Plex Sans" font-size="8" fill="#888">500M</text>
+    <text x="610" y="365" font-family="IBM Plex Sans" font-size="8" fill="#888">1.4B</text>
+    
+    <!-- Baseline -->
+    <line x1="50" y1="350" x2="660" y2="350" stroke="#1a1a2e" stroke-width="1"/>
+    <line x1="50" y1="42" x2="50" y2="350" stroke="#1a1a2e" stroke-width="1"/>
+    
+    <!-- Trend line (upward, log-log) -->
+    <line x1="70" y1="275" x2="640" y2="85" stroke="#E3120B" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5"/>
+    
+    <!-- Scatter dots - stylised from 95 currency dataset -->
+    <!-- Top performers (large network, high GDP) -->
+    <circle cx="580" cy="72" r="4.5" fill="#E3120B" opacity="0.7"/><!-- USD -->
+    <circle cx="500" cy="68" r="4" fill="#3a5a8c" opacity="0.7"/><!-- EUR -->
+    <circle cx="410" cy="48" r="3.5" fill="#c9a832" opacity="0.7"/><!-- CHF (small pop, very high GDP) -->
+    <circle cx="440" cy="60" r="3.5" fill="#888" opacity="0.5"/><!-- JPY -->
+    <circle cx="470" cy="78" r="3.5" fill="#888" opacity="0.5"/><!-- GBP -->
+    <circle cx="360" cy="55" r="3" fill="#888" opacity="0.5"/><!-- AUD -->
+    <circle cx="340" cy="52" r="3" fill="#888" opacity="0.5"/><!-- SGD -->
+    <circle cx="380" cy="65" r="3" fill="#888" opacity="0.5"/><!-- CAD -->
+    <circle cx="320" cy="80" r="3" fill="#888" opacity="0.5"/><!-- NZD -->
+    <circle cx="420" cy="85" r="3" fill="#888" opacity="0.5"/><!-- KRW -->
+    
+    <!-- Mid-tier -->
+    <circle cx="430" cy="135" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="380" cy="142" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="350" cy="148" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="400" cy="155" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="320" cy="140" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="300" cy="158" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="340" cy="165" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="370" cy="170" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="290" cy="155" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="310" cy="175" r="2.5" fill="#888" opacity="0.4"/>
+    
+    <!-- Emerging -->
+    <circle cx="560" cy="168" r="3" fill="#888" opacity="0.4"/><!-- CNY -->
+    <circle cx="530" cy="195" r="3" fill="#888" opacity="0.4"/><!-- INR -->
+    <circle cx="420" cy="198" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="380" cy="205" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="330" cy="210" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="310" cy="215" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="350" cy="220" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="290" cy="225" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="260" cy="215" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="280" cy="235" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="340" cy="232" r="2.5" fill="#888" opacity="0.4"/>
+    <circle cx="300" cy="240" r="2.5" fill="#888" opacity="0.4"/>
+    
+    <!-- Lower tier -->
+    <circle cx="250" cy="245" r="2" fill="#888" opacity="0.3"/>
+    <circle cx="230" cy="252" r="2" fill="#888" opacity="0.3"/>
+    <circle cx="270" cy="255" r="2" fill="#888" opacity="0.3"/>
+    <circle cx="240" cy="260" r="2" fill="#888" opacity="0.3"/>
+    <circle cx="210" cy="262" r="2" fill="#888" opacity="0.3"/>
+    <circle cx="220" cy="268" r="2" fill="#888" opacity="0.3"/>
+    <circle cx="190" cy="265" r="2" fill="#888" opacity="0.3"/>
+    <circle cx="200" cy="275" r="2" fill="#888" opacity="0.3"/>
+    <circle cx="180" cy="280" r="2" fill="#888" opacity="0.3"/>
+    
+    <!-- Smallest/poorest -->
+    <circle cx="150" cy="290" r="2" fill="#888" opacity="0.3"/>
+    <circle cx="130" cy="295" r="2" fill="#888" opacity="0.3"/>
+    <circle cx="120" cy="302" r="2" fill="#888" opacity="0.3"/>
+    <circle cx="140" cy="308" r="2" fill="#888" opacity="0.3"/>
+    <circle cx="110" cy="310" r="2" fill="#888" opacity="0.3"/>
+    <circle cx="100" cy="318" r="2" fill="#888" opacity="0.3"/>
+    <circle cx="90" cy="325" r="2" fill="#888" opacity="0.3"/>
+    <circle cx="80" cy="330" r="2" fill="#888" opacity="0.3"/>
+    
+    <!-- Labels for key currencies -->
+    <text x="585" y="65" font-family="IBM Plex Sans" font-size="9" font-weight="500" fill="#E3120B">USD</text>
+    <text x="505" y="62" font-family="IBM Plex Sans" font-size="9" font-weight="500" fill="#3a5a8c">EUR</text>
+    <text x="418" y="42" font-family="IBM Plex Sans" font-size="8" fill="#c9a832">CHF</text>
+    <text x="448" y="55" font-family="IBM Plex Sans" font-size="8" fill="#888">JPY</text>
+    <text x="475" y="72" font-family="IBM Plex Sans" font-size="8" fill="#888">GBP</text>
+    <text x="565" y="162" font-family="IBM Plex Sans" font-size="8" fill="#888">CNY</text>
+    <text x="535" y="190" font-family="IBM Plex Sans" font-size="8" fill="#888">INR</text>
+    
+    <!-- Trend annotation -->
+    <text x="525" y="118" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B">Network premium:</text>
+    <text x="525" y="132" font-family="IBM Plex Sans" font-size="10" fill="#888">Larger networks →</text>
+    <text x="525" y="146" font-family="IBM Plex Sans" font-size="10" fill="#888">more value per node</text>
+    
+    <!-- Bottom -->
+    <text x="360" y="405" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#E3120B">The network dividend: every additional node makes every existing node wealthier.</text>
+  </svg>
+  
+  <p class="caption"><strong>Source:</strong> Stylised from analysis of 95 currencies, World Bank GDP per capita data, population data (2022). Correlation is not perfect — institutions, geography, and resources matter — but the network-size premium is persistent and significant. Outliers like Switzerland (small population, large international network) confirm that it is <em>network reach</em>, not just domestic population, that drives value per node.</p>
+</div>
+</body>
+</html>

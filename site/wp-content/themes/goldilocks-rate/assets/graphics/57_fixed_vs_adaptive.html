@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 14.2 — Fixed vs. Adaptive: The Thermostat</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 40px 20px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 28px; max-width: 620px; }
+  .caption { margin-top: 20px; font-size: 12px; color: #888; line-height: 1.6; border-top: 1px solid #e0e0e0; padding-top: 12px; }
+  .caption strong { color: #555; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 14.2 · Chapter 14</div>
+  <h2>Fixed vs. Adaptive: The Thermostat</h2>
+  <p class="subtitle">Bitcoin uses a fixed supply schedule (21 million cap). Central banks use an adaptive protocol (target ~2%). This is the difference between a heater set to "always on" and a thermostat that responds to conditions.</p>
+
+  <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg"><title>Fixed vs. Adaptive: The Thermostat</title>
+    <rect width="700" height="420" fill="#fafaf8"/>
+
+    <!-- Two columns -->
+    <!-- LEFT: Fixed supply (Bitcoin) -->
+    <rect x="30" y="20" width="310" height="330" fill="#fafaf8" stroke="#c9a832" stroke-width="1.5" rx="6"/>
+    <rect x="30" y="20" width="310" height="38" fill="#c9a832" rx="6 6 0 0"/>
+    <text x="185" y="44" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="white">Fixed Supply Protocol</text>
+
+    <text x="50" y="82" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#c9a832">Bitcoin / Gold Standard</text>
+
+    <!-- Supply line: flat/capped -->
+    <text x="50" y="105" font-family="IBM Plex Sans" font-size="9" fill="#888">Supply schedule (fixed)</text>
+    <rect x="50" y="112" width="270" height="40" fill="#f5f0ea" rx="3"/>
+    <line x1="60" y1="142" x2="160" y2="118" stroke="#c9a832" stroke-width="2"/>
+    <line x1="160" y1="118" x2="310" y2="116" stroke="#c9a832" stroke-width="2"/>
+    <text x="240" y="130" font-family="IBM Plex Sans" font-size="8" fill="#c9a832">cap: 21M BTC</text>
+
+    <text x="50" y="172" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#1a1a2e">When economy grows:</text>
+    <text x="50" y="190" font-family="IBM Plex Sans" font-size="10" fill="#555">Same money, more goods</text>
+    <text x="50" y="206" font-family="IBM Plex Sans" font-size="10" fill="#3a5a8c" font-weight="500">→ Prices fall (deflation)</text>
+    <text x="50" y="222" font-family="IBM Plex Sans" font-size="10" fill="#555">→ Holding rewarded → hoarding</text>
+
+    <text x="50" y="250" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#1a1a2e">When economy shrinks:</text>
+    <text x="50" y="268" font-family="IBM Plex Sans" font-size="10" fill="#555">Same money, fewer goods</text>
+    <text x="50" y="284" font-family="IBM Plex Sans" font-size="10" fill="#E3120B" font-weight="500">→ Prices rise (inflation)</text>
+    <text x="50" y="300" font-family="IBM Plex Sans" font-size="10" fill="#555">→ Procyclical: amplifies crises</text>
+
+    <rect x="50" y="315" width="270" height="26" fill="#fdf2f0" rx="3"/>
+    <text x="185" y="333" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#E3120B">No thermostat. Heater always on or always off.</text>
+
+    <!-- RIGHT: Adaptive (Central bank) -->
+    <rect x="360" y="20" width="310" height="330" fill="#fafaf8" stroke="#1a6b3a" stroke-width="1.5" rx="6"/>
+    <rect x="360" y="20" width="310" height="38" fill="#1a6b3a" rx="6 6 0 0"/>
+    <text x="515" y="44" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="14" font-weight="600" fill="white">Adaptive Protocol</text>
+
+    <text x="380" y="82" font-family="Source Serif 4, Georgia" font-size="13" font-weight="600" fill="#1a6b3a">Inflation Targeting (~2%)</text>
+
+    <!-- Supply line: responsive -->
+    <text x="380" y="105" font-family="IBM Plex Sans" font-size="9" fill="#888">Supply schedule (responsive)</text>
+    <rect x="380" y="112" width="270" height="40" fill="#f0f5ee" rx="3"/>
+    <polyline points="390,135 420,128 450,132 480,125 510,130 540,128 570,132 600,126 630,130 640,128"
+      fill="none" stroke="#1a6b3a" stroke-width="2"/>
+    <text x="550" y="148" font-family="IBM Plex Sans" font-size="8" fill="#1a6b3a">adjusts to conditions</text>
+
+    <text x="380" y="172" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#1a1a2e">When economy grows:</text>
+    <text x="380" y="190" font-family="IBM Plex Sans" font-size="10" fill="#555">Supply expands to match</text>
+    <text x="380" y="206" font-family="IBM Plex Sans" font-size="10" fill="#1a6b3a" font-weight="500">→ Prices stable at π* ≈ g + ε</text>
+    <text x="380" y="222" font-family="IBM Plex Sans" font-size="10" fill="#555">→ Flow maintained, growth enabled</text>
+
+    <text x="380" y="250" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#1a1a2e">When economy shrinks:</text>
+    <text x="380" y="268" font-family="IBM Plex Sans" font-size="10" fill="#555">Supply adjusts (rates cut, easing)</text>
+    <text x="380" y="284" font-family="IBM Plex Sans" font-size="10" fill="#1a6b3a" font-weight="500">→ Counter-cyclical cushion</text>
+    <text x="380" y="300" font-family="IBM Plex Sans" font-size="10" fill="#555">→ Dampens crises, preserves flow</text>
+
+    <rect x="380" y="315" width="270" height="26" fill="#f0f5ee" rx="3"/>
+    <text x="515" y="333" text-anchor="middle" font-family="IBM Plex Sans" font-size="11" font-weight="500" fill="#1a6b3a">Thermostat: responds to temperature changes.</text>
+
+    <!-- Bottom verdict -->
+    <line x1="30" y1="365" x2="670" y2="365" stroke="#e0e0e0" stroke-width="0.5"/>
+    <rect x="55" y="378" width="590" height="36" fill="none" stroke="#1a1a2e" stroke-width="1" rx="4"/>
+    <text x="350" y="400" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" fill="#1a1a2e">Bitcoin solves the <tspan fill="#c9a832">medium</tspan> problem brilliantly. It does not solve the <tspan fill="#E3120B">protocol</tspan> problem.</text>
+  </svg>
+
+  <p class="caption"><strong>Source:</strong> Bitcoin white paper (Nakamoto, 2008); this book's framework. Bitcoin's fixed supply makes it an excellent store of value (asset state) but a poor medium of exchange (currency state). A good currency protocol must be adaptive — matching money supply growth to economic growth — which is precisely what π* ≈ g + ε achieves.</p>
+</div>
+</body>
+</html>

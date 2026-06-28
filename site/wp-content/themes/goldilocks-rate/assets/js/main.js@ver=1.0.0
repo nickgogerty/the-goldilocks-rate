@@ -1,0 +1,369 @@
+/**
+ * The Goldilocks Rate — Theme JavaScript
+ * Navigation, reading progress, shareable graphics (PNG/embed/link)
+ */
+
+(function () {
+  'use strict';
+
+  // ============================================
+  // MOBILE MENU (D.1)
+  // ============================================
+
+  var toggle = document.querySelector('.menu-toggle');
+  var nav = document.querySelector('.main-nav');
+
+  function openMenu() {
+    if (!toggle || !nav) return;
+    toggle.setAttribute('aria-expanded', 'true');
+    nav.classList.add('active');
+    var firstLink = nav.querySelector('a');
+    if (firstLink) {
+      setTimeout(function () { firstLink.focus(); }, 50);
+    }
+  }
+
+  function closeMenu(returnFocus) {
+    if (!toggle || !nav) return;
+    toggle.setAttribute('aria-expanded', 'false');
+    nav.classList.remove('active');
+    if (returnFocus) {
+      toggle.focus();
+    }
+  }
+
+  function isMenuOpen() {
+    return toggle && toggle.getAttribute('aria-expanded') === 'true';
+  }
+
+  if (toggle && nav) {
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (isMenuOpen()) {
+        closeMenu(false);
+      } else {
+        openMenu();
+      }
+    });
+
+    // Close on link click
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        closeMenu(false);
+      });
+    });
+
+    // Escape key closes menu and returns focus to toggle
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isMenuOpen()) {
+        closeMenu(true);
+      }
+    });
+
+    // Click outside the nav and toggle closes the menu
+    document.addEventListener('click', function (e) {
+      if (!isMenuOpen()) return;
+      if (nav.contains(e.target) || toggle.contains(e.target)) return;
+      closeMenu(false);
+    });
+  }
+
+  // ============================================
+  // READING PROGRESS BAR (D.14)
+  // ============================================
+
+  var progressBar = document.getElementById('reading-progress');
+  var chapterContent = document.querySelector('.chapter-content');
+
+  if (progressBar) {
+    window.addEventListener('scroll', function () {
+      var progress = 0;
+      if (chapterContent) {
+        var rect = chapterContent.getBoundingClientRect();
+        var totalHeight = chapterContent.offsetHeight;
+        var viewport = window.innerHeight;
+        // Distance scrolled past the top of the chapter, capped to its height
+        var scrolled = Math.max(0, -rect.top);
+        var scrollable = Math.max(1, totalHeight - viewport);
+        progress = Math.min(100, (scrolled / scrollable) * 100);
+      } else {
+        var scrollTop = window.scrollY;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      }
+      progressBar.style.width = Math.min(progress, 100) + '%';
+    }, { passive: true });
+  }
+
+  // ============================================
+  // AUTO-RESIZE IFRAMES (D.3)
+  // ============================================
+
+  document.querySelectorAll('.graphic-embed iframe').forEach(function (iframe) {
+    iframe.addEventListener('load', function () {
+      var frame = this;
+      requestAnimationFrame(function () {
+        try {
+          var doc = frame.contentDocument || frame.contentWindow.document;
+          var height = doc.documentElement.scrollHeight;
+          if (height > 0) {
+            frame.style.minHeight = height + 'px';
+          }
+        } catch (e) {
+          // Cross-origin; keep default height
+        }
+      });
+    });
+
+    // Optional: ResizeObserver on inner doc when same-origin
+    try {
+      var doc = iframe.contentDocument;
+      if (doc && 'ResizeObserver' in window) {
+        var ro = new ResizeObserver(function () {
+          requestAnimationFrame(function () {
+            try {
+              var h = iframe.contentDocument.documentElement.scrollHeight;
+              if (h > 0) iframe.style.minHeight = h + 'px';
+            } catch (e) {}
+          });
+        });
+        ro.observe(doc.documentElement);
+      }
+    } catch (e) {
+      // Ignore — likely cross-origin
+    }
+  });
+
+  // ============================================
+  // TOAST NOTIFICATION
+  // ============================================
+
+  var toastEl = null;
+  var toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'graphic-toast';
+      document.body.appendChild(toastEl);
+    }
+    clearTimeout(toastTimer);
+    toastEl.textContent = message;
+    toastEl.classList.add('visible');
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('visible');
+    }, 2200);
+  }
+
+  // ============================================
+  // GRAPHIC SHARING TOOLBAR (D.9, D.15)
+  // ============================================
+
+  var HTML2CANVAS_LOCAL = '/wp-content/themes/goldilocks-rate/assets/js/vendor/html2canvas.min.js';
+  var html2canvasLoaded = false;
+  var html2canvasLoading = null;
+
+  function loadHtml2CanvasOnce() {
+    if (window.html2canvas) {
+      html2canvasLoaded = true;
+      return Promise.resolve(window.html2canvas);
+    }
+    if (html2canvasLoading) return html2canvasLoading;
+    html2canvasLoading = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = HTML2CANVAS_LOCAL;
+      s.async = true;
+      s.onload = function () {
+        html2canvasLoaded = true;
+        resolve(window.html2canvas);
+      };
+      s.onerror = function () {
+        html2canvasLoading = null;
+        reject(new Error('html2canvas failed to load'));
+      };
+      document.head.appendChild(s);
+    });
+    return html2canvasLoading;
+  }
+
+  // D.15 — graphic toolbar visibility on touch (CSS handles hover/focus)
+  document.querySelectorAll('.graphic-embed').forEach(function (figure) {
+    figure.addEventListener('touchstart', function () {
+      figure.classList.toggle('toolbar-visible');
+    }, { passive: true });
+  });
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.graphic-btn');
+    if (!btn) return;
+
+    var action = btn.dataset.action;
+    if (!action) return; // It's the fullscreen link, let it navigate
+
+    e.preventDefault();
+
+    // --- COPY EMBED CODE ---
+    if (action === 'embed') {
+      var embed = btn.dataset.embed;
+      navigator.clipboard.writeText(embed).then(function () {
+        showToast('Embed code copied');
+        btn.classList.add('copied');
+        setTimeout(function () { btn.classList.remove('copied'); }, 2000);
+      });
+    }
+
+    // --- COPY LINK ---
+    if (action === 'link') {
+      var url = btn.dataset.url;
+      navigator.clipboard.writeText(url).then(function () {
+        showToast('Link copied');
+        btn.classList.add('copied');
+        setTimeout(function () { btn.classList.remove('copied'); }, 2000);
+      });
+    }
+
+    // --- SAVE AS PNG ---
+    if (action === 'png') {
+      var targetId = btn.dataset.target;
+      var figure = document.getElementById(targetId);
+      if (!figure) return;
+
+      var iframe = figure.querySelector('iframe');
+      if (!iframe) return;
+
+      btn.textContent = 'Capturing…';
+
+      try {
+        var iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+        var body = iframeDoc.body || iframeDoc.documentElement;
+
+        loadHtml2CanvasOnce()
+          .then(function (h2c) {
+            doCapture(h2c, body, targetId, btn);
+          })
+          .catch(function () {
+            window.open(iframe.src, '_blank');
+            resetPngButton(btn);
+            showToast('Opened in new tab — right-click to save');
+          });
+      } catch (crossOriginError) {
+        window.open(iframe.src, '_blank');
+        resetPngButton(btn);
+        showToast('Opened in new tab — right-click to save as image');
+      }
+    }
+  });
+
+  function resetPngButton(btn) {
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> PNG';
+  }
+
+  function doCapture(h2c, element, targetId, btn) {
+    h2c(element, {
+      backgroundColor: '#fafaf8',
+      scale: 2,
+      useCORS: true,
+      logging: false
+    }).then(function (canvas) {
+      var link = document.createElement('a');
+      var file = targetId.replace('graphic-', '').replace(/-html$/, '');
+      link.download = 'goldilocks-rate-' + file + '.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      resetPngButton(btn);
+      showToast('PNG saved');
+    }).catch(function () {
+      var fig = document.getElementById(targetId);
+      var ifr = fig ? fig.querySelector('iframe') : null;
+      if (ifr) window.open(ifr.src, '_blank');
+      resetPngButton(btn);
+      showToast('Opened in new tab');
+    });
+  }
+
+  // ============================================
+  // SMOOTH SCROLL (D.8)
+  // ============================================
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      var href = this.getAttribute('href');
+      // Guard against bare '#' or empty selector
+      if (!href || href === '#' || href.length < 2) return;
+      var target;
+      try {
+        target = document.querySelector(href);
+      } catch (err) {
+        return;
+      }
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ============================================
+  // NEWSLETTER (D.2)
+  // ============================================
+
+  var form = document.getElementById('newsletter-form');
+  var msg = document.getElementById('newsletter-message');
+
+  // Set ARIA live region attributes early
+  if (msg) {
+    msg.setAttribute('role', 'status');
+    msg.setAttribute('aria-live', 'polite');
+  }
+
+  if (form) {
+    var actionAttr = form.getAttribute('action') || '';
+    var hasRealAction = actionAttr && actionAttr !== '#';
+
+    form.addEventListener('submit', function (e) {
+      // Honeypot: silently fail if filled (likely a bot)
+      var hp = this.querySelector('input[name="hp_field"]');
+      if (hp && hp.value) {
+        e.preventDefault();
+        return;
+      }
+
+      if (!hasRealAction) {
+        e.preventDefault();
+        if (msg) {
+          msg.style.display = 'block';
+          msg.textContent = 'Newsletter signup coming soon';
+        }
+        return;
+      }
+
+      // Real action exists — allow native submit, but try fetch hijack for nicer UX
+      if (window.fetch) {
+        e.preventDefault();
+        var emailInput = this.querySelector('input[name="email"]');
+        var email = emailInput ? emailInput.value : '';
+        var formData = new FormData(this);
+        if (msg) {
+          msg.style.display = 'block';
+          msg.textContent = 'Subscribing…';
+        }
+        fetch(actionAttr, {
+          method: form.getAttribute('method') || 'POST',
+          body: formData,
+          mode: 'no-cors'
+        }).then(function () {
+          if (msg) {
+            msg.textContent = 'Thanks — we\'ll be in touch at ' + email;
+          }
+          form.reset();
+        }).catch(function () {
+          if (msg) {
+            msg.textContent = 'Something went wrong. Please try again.';
+          }
+        });
+      }
+      // else: native submit fires
+    });
+  }
+
+})();

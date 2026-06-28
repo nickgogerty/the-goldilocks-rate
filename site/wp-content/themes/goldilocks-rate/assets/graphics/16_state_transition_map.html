@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 3.5 — The State Transition Map</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 40px 20px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 28px; max-width: 600px; }
+  .caption { margin-top: 20px; font-size: 12px; color: #888; line-height: 1.6; border-top: 1px solid #e0e0e0; padding-top: 12px; }
+  .caption strong { color: #555; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 3.5 · Chapter 3</div>
+  <h2>The State Transition Map</h2>
+  <p class="subtitle">The three states plotted against real holding cost (π − g). The currency state is a narrow band. The transition to wasting is sudden and self-reinforcing. Deflation is a slow trap. The asymmetry is critical.</p>
+  
+  <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg"><title>The State Transition Map</title>
+    <rect width="700" height="400" fill="#fafaf8"/>
+    
+    <!-- Zone shading -->
+    <!-- Asset zone (left) -->
+    <rect x="60" y="40" width="180" height="260" fill="#e8edf2" opacity="0.5"/>
+    <text x="150" y="60" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#3a5a8c" letter-spacing="0.05em">ASSET STATE</text>
+    
+    <!-- Currency zone (middle, narrow) -->
+    <rect x="240" y="40" width="100" height="260" fill="#eef5ec" opacity="0.6"/>
+    <text x="290" y="60" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#1a6b3a" letter-spacing="0.05em">CURRENCY</text>
+    
+    <!-- Wasting zone (right) -->
+    <rect x="340" y="40" width="300" height="260" fill="#fdf2f0" opacity="0.4"/>
+    <text x="490" y="60" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" font-weight="500" fill="#E3120B" letter-spacing="0.05em">WASTING STATE</text>
+    
+    <!-- Y-axis: Network Flow -->
+    <text x="12" y="180" font-family="IBM Plex Sans" font-size="10" fill="#888" transform="rotate(-90, 12, 180)" text-anchor="middle">Network Flow (GDP)</text>
+    <text x="42" y="80" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">High</text>
+    <text x="42" y="290" font-family="IBM Plex Sans" font-size="9" fill="#888" text-anchor="end">Low</text>
+    
+    <!-- X-axis: Real Holding Cost -->
+    <line x1="60" y1="300" x2="640" y2="300" stroke="#1a1a2e" stroke-width="1"/>
+    <text x="60" y="320" font-family="IBM Plex Sans" font-size="9" fill="#888">−4%</text>
+    <text x="150" y="320" font-family="IBM Plex Sans" font-size="9" fill="#888">−2%</text>
+    <text x="240" y="320" font-family="IBM Plex Sans" font-size="9" fill="#888">0%</text>
+    <text x="340" y="320" font-family="IBM Plex Sans" font-size="9" fill="#888">+2%</text>
+    <text x="430" y="320" font-family="IBM Plex Sans" font-size="9" fill="#888">+5%</text>
+    <text x="530" y="320" font-family="IBM Plex Sans" font-size="9" fill="#888">+10%</text>
+    <text x="620" y="320" font-family="IBM Plex Sans" font-size="9" fill="#888">+50%+</text>
+    
+    <text x="350" y="340" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#888">Real Holding Cost (π − g) →</text>
+    
+    <!-- The Flow Curve - asymmetric inverted U -->
+    <path d="M 60,215 C 100,195 150,140 200,100 C 230,82 260,74 290,72 C 310,73 330,78 350,95 C 380,120 410,170 440,220 C 470,255 510,275 560,285 C 600,290 630,292 640,293"
+      fill="none" stroke="#1a1a2e" stroke-width="2.5"/>
+    
+    <!-- Peak marker -->
+    <circle cx="290" cy="72" r="4" fill="#1a6b3a"/>
+    <line x1="290" y1="56" x2="290" y2="66" stroke="#1a6b3a" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="290" y="50" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="11" font-weight="600" fill="#1a6b3a">π* ≈ g</text>
+    
+    <!-- Annotations on the curve -->
+    <!-- Left: slow decline -->
+    <text x="100" y="165" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#3a5a8c">Hoarding</text>
+    <text x="100" y="177" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#3a5a8c">suppresses flow</text>
+    <text x="100" y="195" text-anchor="middle" font-family="IBM Plex Sans" font-size="8" fill="#888">(gradual)</text>
+    
+    <!-- Right: steep cliff -->
+    <text x="420" y="168" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#E3120B">Panic spending</text>
+    <text x="420" y="180" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#E3120B">then acceptance</text>
+    <text x="420" y="192" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#E3120B">collapses</text>
+    <text x="420" y="208" text-anchor="middle" font-family="IBM Plex Sans" font-size="8" fill="#888">(sudden, self-reinforcing)</text>
+    
+    <!-- Protocol death -->
+    <text x="590" y="272" text-anchor="middle" font-family="IBM Plex Sans" font-size="9" fill="#E3120B">Protocol death</text>
+    
+    <!-- Asymmetry callout -->
+    <rect x="100" y="352" width="500" height="34" fill="none" stroke="#E3120B" stroke-width="1" rx="3" stroke-dasharray="4,3"/>
+    <text x="350" y="372" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" fill="#E3120B">Critical asymmetry: the left slope is gentle; the right cliff is vertical.</text>
+    <text x="350" y="386" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="#888">This is why ε (the small buffer above g) exists — better to err slightly left of centre.</text>
+    
+    <!-- Specific examples placed on curve -->
+    <circle cx="120" cy="178" r="3" fill="#3a5a8c"/>
+    <text x="125" y="212" font-family="IBM Plex Sans" font-size="8" fill="#3a5a8c">Japan</text>
+    <text x="125" y="222" font-family="IBM Plex Sans" font-size="8" fill="#3a5a8c">1990s–2010s</text>
+    
+    <circle cx="75" cy="208" r="3" fill="#f7931a"/>
+    <text x="68" y="235" font-family="IBM Plex Sans" font-size="8" fill="#f7931a">Bitcoin</text>
+    
+    <circle cx="300" cy="74" r="3" fill="#1a6b3a"/>
+    <text x="320" y="88" font-family="IBM Plex Sans" font-size="8" fill="#1a6b3a">USD at 2%</text>
+    
+    <circle cx="560" cy="285" r="3" fill="#E3120B"/>
+    <text x="555" y="260" font-family="IBM Plex Sans" font-size="8" fill="#E3120B">Zimbabwe</text>
+  </svg>
+  
+  <p class="caption"><strong>Key insight:</strong> The flow curve is not symmetric. A 2% deviation toward deflation costs less flow than a 2% deviation toward excess inflation. But the right tail is catastrophic — once the wasting state begins, it self-reinforces. This asymmetry justifies the small upward buffer (ε) in π* ≈ g + ε.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fig 14.1 — 2,000 Years of Monetary Evolution</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #fafaf8; color: #1a1a2e; display: flex; justify-content: center; padding: 40px 20px; }
+  .container { max-width: 720px; width: 100%; }
+  .fig-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #E3120B; margin-bottom: 6px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 28px; max-width: 620px; }
+  .caption { margin-top: 20px; font-size: 12px; color: #888; line-height: 1.6; border-top: 1px solid #e0e0e0; padding-top: 12px; }
+  .caption strong { color: #555; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="fig-label">Figure 14.1 · Chapter 14</div>
+  <h2>2,000 Years of Monetary Evolution</h2>
+  <p class="subtitle">Humanity has experimented with every possible monetary regime. Each failure taught the same lesson: the protocol must maintain stable value to preserve the network. We arrived at π* ≈ g + ε by exhaustive trial and error.</p>
+
+  <svg viewBox="0 0 700 480" xmlns="http://www.w3.org/2000/svg"><title>2,000 Years of Monetary Evolution</title>
+    <rect width="700" height="480" fill="#fafaf8"/>
+
+    <!-- Timeline spine -->
+    <line x1="55" y1="30" x2="55" y2="460" stroke="#1a1a2e" stroke-width="2"/>
+
+    <!-- Era 1: Pure commodity -->
+    <circle cx="55" cy="42" r="5" fill="#c9a832"/>
+    <rect x="75" y="28" width="580" height="52" fill="#f5f0ea" rx="4"/>
+    <text x="85" y="48" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#c9a832">~600 BC – AD 1600 · Pure Commodity Money</text>
+    <text x="85" y="64" font-family="IBM Plex Sans" font-size="10" fill="#555">Gold, silver, bronze coins. Protocol = metal content. Supply constrained by geology.</text>
+    <text x="85" y="76" font-family="IBM Plex Sans" font-size="9" fill="#888">Result: deflationary bias. Periodic crises when mines depleted or discovered.</text>
+
+    <!-- Era 2: Debasement era -->
+    <circle cx="55" cy="100" r="5" fill="#E3120B"/>
+    <rect x="75" y="86" width="580" height="52" fill="#fdf2f0" rx="4"/>
+    <text x="85" y="106" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">AD 200 – 1700 · The Great Debasements</text>
+    <text x="85" y="122" font-family="IBM Plex Sans" font-size="10" fill="#555">Roman emperors, medieval kings reduce metal content. First "monetary policy."</text>
+    <text x="85" y="134" font-family="IBM Plex Sans" font-size="9" fill="#888">Result: Gresham's Law discovered. Bad money drives out good. Networks fracture.</text>
+
+    <!-- Era 3: Paper money experiments -->
+    <circle cx="55" cy="158" r="5" fill="#3a5a8c"/>
+    <rect x="75" y="144" width="580" height="52" fill="#f0f2f8" rx="4"/>
+    <text x="85" y="164" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#3a5a8c">1024 – 1720 · Paper Money Experiments</text>
+    <text x="85" y="180" font-family="IBM Plex Sans" font-size="10" fill="#555">Song Dynasty, John Law's Banque Royale. Tremendous innovation — and spectacular failures.</text>
+    <text x="85" y="192" font-family="IBM Plex Sans" font-size="9" fill="#888">Result: medium solved (paper > metal) but protocol unsolved. Hyperinflations follow.</text>
+
+    <!-- Era 4: Gold standard -->
+    <circle cx="55" cy="216" r="5" fill="#c9a832"/>
+    <rect x="75" y="202" width="580" height="52" fill="#f5f0ea" rx="4"/>
+    <text x="85" y="222" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#c9a832">1821 – 1914 · Classical Gold Standard</text>
+    <text x="85" y="238" font-family="IBM Plex Sans" font-size="10" fill="#555">Fixed protocol: currency = weight of gold. Extraordinary stability. Deflationary tendency.</text>
+    <text x="85" y="250" font-family="IBM Plex Sans" font-size="9" fill="#888">Result: π ≈ 0%. Growth constrained. Crises when gold supply mismatches economy.</text>
+
+    <!-- Era 5: Bretton Woods -->
+    <circle cx="55" cy="274" r="5" fill="#1a1a2e"/>
+    <rect x="75" y="260" width="580" height="52" fill="#f0f0ee" rx="4"/>
+    <text x="85" y="280" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a1a2e">1944 – 1971 · Bretton Woods</text>
+    <text x="85" y="296" font-family="IBM Plex Sans" font-size="10" fill="#555">Dollar pegged to gold ($35/oz). Other currencies pegged to dollar. Semi-fixed protocol.</text>
+    <text x="85" y="308" font-family="IBM Plex Sans" font-size="9" fill="#888">Result: stable but rigid. Collapsed when US printed to fund Vietnam + social spending.</text>
+
+    <!-- Era 6: Great Inflation -->
+    <circle cx="55" cy="332" r="5" fill="#E3120B"/>
+    <rect x="75" y="318" width="580" height="52" fill="#fdf2f0" rx="4"/>
+    <text x="85" y="338" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#E3120B">1971 – 1989 · The Great Inflation</text>
+    <text x="85" y="354" font-family="IBM Plex Sans" font-size="10" fill="#555">No anchor. Fiat money with no explicit protocol. Inflation reaches 15% in US, UK.</text>
+    <text x="85" y="366" font-family="IBM Plex Sans" font-size="9" fill="#888">Result: Volcker shock (1979–82) re-establishes credibility. Lesson: protocol matters.</text>
+
+    <!-- Era 7: Inflation targeting -->
+    <circle cx="55" cy="390" r="6" fill="#1a6b3a"/>
+    <rect x="75" y="376" width="580" height="52" fill="#f0f5ee" stroke="#1a6b3a" stroke-width="1.5" rx="4"/>
+    <text x="85" y="396" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">1989 – present · Inflation Targeting ≈ 2%</text>
+    <text x="85" y="412" font-family="IBM Plex Sans" font-size="10" fill="#555">Explicit protocol: target ~2%. Independent central banks. 60+ countries converge.</text>
+    <text x="85" y="424" font-family="IBM Plex Sans" font-size="9" fill="#1a6b3a" font-weight="500">Result: longest period of monetary stability in human history. π* ≈ g + ε discovered.</text>
+
+    <!-- Bottom -->
+    <line x1="40" y1="444" x2="670" y2="444" stroke="#e0e0e0" stroke-width="0.5"/>
+    <text x="55" y="464" font-family="Source Serif 4, Georgia" font-size="12" fill="#1a1a2e">2,600 years of experimentation. One result: <tspan font-weight="600" fill="#1a6b3a">π* ≈ g + ε</tspan>. <tspan font-style="italic" fill="#888">The medium is solved. The protocol was the last frontier.</tspan></text>
+  </svg>
+
+  <p class="caption"><strong>The arc of monetary history:</strong> humanity perfected the medium first (cattle → shells → metal → paper → electronic) and the protocol second (commodity → debasement → gold standard → fiat → inflation targeting). The Goldilocks rate is the end of the protocol search — not by decree, but by convergent evolution.</p>
+</div>
+</body>
+</html>
