@@ -4,3 +4,8 @@ __pycache__
 node_modules/
 .env
 *.log
+
+# Editor backup files
+*.bak.em
+*.bak
+*.broken.bak
