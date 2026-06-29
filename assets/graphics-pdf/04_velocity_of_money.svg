@@ -58,5 +58,5 @@
     
     <!-- "Not constant" annotation -->
     <rect x="100" y="370" width="560" height="22" fill="none"/>
-    <text x="350" y="386" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#6b6b73">Velocity fell 43% from peak to COVID trough — the Quantity Theory's "constant" is anything but</text>
+    <text x="350" y="386" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#6b6b73">Velocity fell 43% from peak to COVID trough, the Quantity Theory's "constant" is anything but</text>
   </svg>

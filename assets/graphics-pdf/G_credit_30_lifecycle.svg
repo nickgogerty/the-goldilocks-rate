@@ -61,7 +61,7 @@
     <rect x="40" y="426" width="620" height="48" rx="4" fill="#fafaf8" stroke="#1a6b3a" stroke-width="1.5"/>
     <circle cx="65" cy="450" r="14" fill="#1a6b3a" opacity="0.1"/>
     <text x="65" y="455" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="13" font-weight="700" fill="#1a6b3a">8</text>
-    <text x="90" y="444" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">Recovery — cycle restarts</text>
+    <text x="90" y="444" font-family="Source Serif 4, Georgia" font-size="12" font-weight="600" fill="#1a6b3a">Recovery, cycle restarts</text>
     <text x="90" y="462" font-family="IBM Plex Sans" font-size="10.5" fill="#6b6b73">Protocol survives if Goldilocks holds. Credit re-emerges. Return to step 1.</text>
 
     <!-- Cycle arrow back -->

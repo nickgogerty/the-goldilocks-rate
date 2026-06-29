@@ -83,5 +83,5 @@
 
     <!-- Bottom insight -->
     <rect x="40" y="430" width="626" height="38" fill="none" stroke="#E3120B" stroke-width="1.5" rx="4"/>
-    <text x="350" y="454" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12.5" font-style="italic" fill="#1a1a2e">The analogy is not metaphorical. Currency <tspan font-weight="600" fill="#E3120B">is</tspan> a protocol — for value, not data.</text>
+    <text x="350" y="454" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12.5" font-style="italic" fill="#1a1a2e">The analogy is not metaphorical. Currency <tspan font-weight="600" fill="#E3120B">is</tspan> a protocol, for value, not data.</text>
   </svg>

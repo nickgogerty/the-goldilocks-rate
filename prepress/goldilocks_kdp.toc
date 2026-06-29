@@ -1,0 +1,130 @@
+\contentsline {chapter}{\chapternumberline {1}What Is an Economy?}{3}{chapter.1}%
+\contentsline {section}{\numberline {1.1}The Simplest Possible Economy}{3}{section.1.1}%
+\contentsline {section}{\numberline {1.2}From Transactions to Flow}{7}{section.1.2}%
+\contentsline {section}{\numberline {1.3}The Conditions for Flow}{8}{section.1.3}%
+\contentsline {section}{\numberline {1.4}The Anatomy of Surplus}{9}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Induced and Coerced Flow}{10}{section.1.5}%
+\contentsline {subsection}{Beneficial Coerced Flow: Taxation and Superordinate Goods}{10}{section*.2}%
+\contentsline {subsection}{Destructive Coerced Flow: Corruption and Extortion}{11}{section*.3}%
+\contentsline {section}{\numberline {1.6}The Flow Imperative}{12}{section.1.6}%
+\contentsline {chapter}{\chapternumberline {2}The Search Function}{13}{chapter.2}%
+\contentsline {section}{\numberline {2.1}The Problem Nobody Solved}{13}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Why Search Does Not Scale}{14}{section.2.2}%
+\contentsline {section}{\numberline {2.3}How Currency Resolves the Search}{20}{section.2.3}%
+\contentsline {section}{\numberline {2.4}The Network Resolves Its State}{21}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Currency as Information}{22}{section.2.5}%
+\contentsline {section}{\numberline {2.6}The Rarest of Things: Positive Externalities}{23}{section.2.6}%
+\contentsline {section}{\numberline {2.7}The Cost of the Search Function}{24}{section.2.7}%
+\contentsline {section}{\numberline {2.8}From Search Resolution to the Goldilocks Rate}{25}{section.2.8}%
+\contentsline {chapter}{\chapternumberline {3}Everything Is a Potential Currency}{27}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Before Money: The Barter Myth}{27}{section.3.1}%
+\contentsline {section}{\numberline {3.2}The First Currencies: Cattle, Grain, and the Problem of Perishability}{28}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Shells: The First True Network Currency}{31}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Metal: The Dimensional Leap}{32}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Paper: The Medium Vanishes}{33}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Electronics: The Final Medium?}{34}{section.3.6}%
+\contentsline {chapter}{\chapternumberline {4}The Three States of a Currency Protocol}{37}{chapter.4}%
+\contentsline {section}{\numberline {4.1}The Central Insight}{37}{section.4.1}%
+\contentsline {section}{\numberline {4.2}State 1: The Asset State}{41}{section.4.2}%
+\contentsline {section}{\numberline {4.3}State 2: The Currency State}{42}{section.4.3}%
+\contentsline {section}{\numberline {4.4}State 3: The Wasting State}{43}{section.4.4}%
+\contentsline {section}{\numberline {4.5}The State Transition Map}{44}{section.4.5}%
+\contentsline {chapter}{\chapternumberline {5}Protocol and Medium}{47}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Currency Is Information Expressed Through Matter}{47}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Why the Separation Matters for Inflation}{49}{section.5.2}%
+\contentsline {section}{\numberline {5.3}The Same Protocol, Multiple Media}{50}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Different Protocols, Same Medium}{51}{section.5.4}%
+\contentsline {section}{\numberline {5.5}The Evolution of Media}{52}{section.5.5}%
+\contentsline {chapter}{\chapternumberline {6}The Ten Dimensions}{57}{chapter.6}%
+\contentsline {section}{\numberline {6.1}What Makes Good Money?}{57}{section.6.1}%
+\contentsline {section}{\numberline {6.2}The Dimension Map}{58}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Scoring Historical Media}{62}{section.6.3}%
+\contentsline {chapter}{\chapternumberline {7}The Paradox of Zero Intrinsic Value}{65}{chapter.7}%
+\contentsline {section}{\numberline {7.1}The Gold Bug's Error}{65}{section.7.1}%
+\contentsline {subsection}{How Currency Network Value Actually Scales}{66}{section*.4}%
+\contentsline {section}{\numberline {7.2}The Mechanism: Gresham's Law as State Transition}{67}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Why Fiat Works (Counter-Intuitively)}{69}{section.7.3}%
+\contentsline {section}{\numberline {7.4}The Paradox Stated}{70}{section.7.4}%
+\contentsline {chapter}{\chapternumberline {8}The Convergence Principle}{71}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Winner-Take-Most Dynamics}{71}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Dimensional Selection in Action}{72}{section.8.2}%
+\contentsline {section}{\numberline {8.3}How Nodes Choose}{77}{section.8.3}%
+\contentsline {chapter}{\chapternumberline {9}Hyperinflation, Five Case Studies}{83}{chapter.9}%
+\contentsline {section}{\numberline {9.1}What All Hyperinflations Have in Common}{83}{section.9.1}%
+\contentsline {subsection}{Reframing the Institutional Prerequisite Claim}{84}{section*.5}%
+\contentsline {section}{\numberline {9.2}Weimar Germany (1921--1923): The Reparations Death Spiral}{88}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Zimbabwe (2007--2009): Mugabe's Land Reform}{89}{section.9.3}%
+\contentsline {section}{\numberline {9.4}Venezuela (2016--Present): The Petro-State Collapse}{89}{section.9.4}%
+\contentsline {section}{\numberline {9.5}Hungary (1945--1946): The All-Time Record}{90}{section.9.5}%
+\contentsline {section}{\numberline {9.6}The Common Pattern}{91}{section.9.6}%
+\contentsline {chapter}{\chapternumberline {10}The 27-Year Lifespan}{93}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Currencies Are Mortal}{93}{section.10.1}%
+\contentsline {section}{\numberline {10.2}How Protocols Die}{94}{section.10.2}%
+\contentsline {section}{\numberline {10.3}The Survival Function}{97}{section.10.3}%
+\contentsline {chapter}{\chapternumberline {11}Crisis Protocols and Dollarisation}{99}{chapter.11}%
+\contentsline {section}{\numberline {11.1}What Happens When Your Currency Dies}{99}{section.11.1}%
+\contentsline {section}{\numberline {11.2}The Dollarisation Paradox}{100}{section.11.2}%
+\contentsline {subsection}{The Friedman Rule and Its Discontents}{102}{section*.6}%
+\contentsline {subsection}{How Central Banks Actually Hit the Target}{105}{section*.7}%
+\contentsline {subsection}{Why Independence Matters for the Goldilocks Rate}{106}{section*.8}%
+\contentsline {chapter}{\chapternumberline {12}Credit as Emergent Network Property}{109}{chapter.12}%
+\contentsline {section}{\numberline {12.1}The Settlement Gap: Where Credit Begins}{109}{section.12.1}%
+\contentsline {section}{\numberline {12.2}The Credit Ladder}{113}{section.12.2}%
+\contentsline {section}{\numberline {12.3}From Merchant Ledger to Central Bank}{114}{section.12.3}%
+\contentsline {section}{\numberline {12.4}From Redemption to Forward Claim}{115}{section.12.4}%
+\contentsline {section}{\numberline {12.5}What Credit Actually Is}{116}{section.12.5}%
+\contentsline {section}{\numberline {12.6}The Four Preconditions for Credit}{117}{section.12.6}%
+\contentsline {section}{\numberline {12.7}The Credit Multiplier: Expanding Effective Currency}{119}{section.12.7}%
+\contentsline {section}{\numberline {12.8}Credit as Dynamic Supply-Demand Shifter}{120}{section.12.8}%
+\contentsline {section}{\numberline {12.9}The Credit-to-GDP Trajectory}{120}{section.12.9}%
+\contentsline {section}{\numberline {12.10}Good Credit and Bad Credit}{121}{section.12.10}%
+\contentsline {section}{\numberline {12.11}Wright's Law: The Deflationary Engine}{122}{section.12.11}%
+\contentsline {chapter}{\chapternumberline {13}When Credit Fails, Crisis and the Four Resolutions}{125}{chapter.13}%
+\contentsline {section}{\numberline {13.1}The Credit Cycle}{125}{section.13.1}%
+\contentsline {section}{\numberline {13.2}The Crisis Cascade}{127}{section.13.2}%
+\contentsline {section}{\numberline {13.3}The Four Resolutions}{129}{section.13.3}%
+\contentsline {section}{\numberline {13.4}The Blend: How Crises Actually Resolve}{132}{section.13.4}%
+\contentsline {section}{\numberline {13.5}The Tripartite Power Structure}{133}{section.13.5}%
+\contentsline {section}{\numberline {13.6}Power Determines the Path}{135}{section.13.6}%
+\contentsline {section}{\numberline {13.7}The Central Bank as Buffer}{135}{section.13.7}%
+\contentsline {section}{\numberline {13.8}The Complete Credit Lifecycle}{136}{section.13.8}%
+\contentsline {subsection}{The Distributional Question}{137}{section*.9}%
+\contentsline {subsection}{What the Austrians Get Right, and What They Miss}{139}{section*.10}%
+\contentsline {subsection}{Inflation's Uneven Burden}{141}{section*.11}%
+\contentsline {chapter}{\chapternumberline {14}The Accidental Target}{145}{chapter.14}%
+\contentsline {section}{\numberline {14.1}A Number from Nowhere}{145}{section.14.1}%
+\contentsline {section}{\numberline {14.2}The Standard Explanations}{147}{section.14.2}%
+\contentsline {subsection}{Correcting the "60 Central Banks" Claim}{149}{section*.12}%
+\contentsline {subsection}{The MMT Challenge}{150}{section*.13}%
+\contentsline {section}{\numberline {14.3}The Network Explanation}{152}{section.14.3}%
+\contentsline {chapter}{\chapternumberline {15}The Mathematics of Stability}{155}{chapter.15}%
+\contentsline {section}{\numberline {15.1}The Flow Maximisation Model}{155}{section.15.1}%
+\contentsline {section}{\numberline {15.2}The Agent-Based Simulation}{156}{section.15.2}%
+\contentsline {subsection}{Why the Buffer Exists}{160}{section*.14}%
+\contentsline {subsection}{Model Specification and Robustness}{162}{section*.15}%
+\contentsline {section}{\numberline {15.3}Why Deflation Is Worse Than Mild Inflation}{163}{section.15.3}%
+\contentsline {subsection}{Expectations, Feedback, and the Lucas Critique}{164}{section*.16}%
+\contentsline {chapter}{\chapternumberline {16}Why 2\% Wins}{167}{chapter.16}%
+\contentsline {section}{\numberline {16.1}The Comparative Record}{167}{section.16.1}%
+\contentsline {subsection}{Testing pi* = g across countries and time}{168}{section*.17}%
+\contentsline {subsection}{The Framework Beyond Developed Economies}{170}{section*.18}%
+\contentsline {section}{\numberline {16.2}Why Not 0\%?}{172}{section.16.2}%
+\contentsline {section}{\numberline {16.3}Why Not 4\%?}{174}{section.16.3}%
+\contentsline {subsection}{The 2021--2023 Inflation Surge}{175}{section*.19}%
+\contentsline {subsection}{The Goldilocks Rate Is Necessary but Not Sufficient}{176}{section*.20}%
+\contentsline {chapter}{\chapternumberline {17}The End of Monetary Experimentation}{181}{chapter.17}%
+\contentsline {section}{\numberline {17.1}Two Thousand Years of Trial and Error}{181}{section.17.1}%
+\contentsline {section}{\numberline {17.2}What Bitcoin Got Right and Wrong}{182}{section.17.2}%
+\contentsline {subsection}{What Bitcoin Contributed to Monetary Technology}{185}{section*.21}%
+\contentsline {section}{\numberline {17.3}The Stablecoin Experiment}{187}{section.17.3}%
+\contentsline {chapter}{\chapternumberline {18}What Comes After the Goldilocks Rate}{189}{chapter.18}%
+\contentsline {section}{\numberline {18.1}Could the Optimal Rate Change?}{189}{section.18.1}%
+\contentsline {section}{\numberline {18.2}Central Bank Digital Currencies}{192}{section.18.2}%
+\contentsline {chapter}{\chapternumberline {19}The Long View}{193}{chapter.19}%
+\contentsline {section}{\numberline {19.1}The Evolutionary Lens}{193}{section.19.1}%
+\contentsline {section}{\numberline {19.2}What the Economy Tells Us About Itself}{194}{section.19.2}%
+\contentsline {section}{\numberline {19.3}Conclusion}{195}{section.19.3}%
+\contentsline {chapter}{Glossary}{197}{chapter*.23}%
+\contentsline {chapter}{Further Reading}{203}{chapter*.25}%
+\contentsline {chapter}{References}{207}{chapter*.32}%
+\contentsline {chapter}{Acknowledgments}{219}{chapter*.34}%

@@ -66,5 +66,5 @@
     <text x="282" y="451" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">Metal coin (~650 BC)</text>
     
     <!-- Bottom annotation -->
-    <text x="350" y="486" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#6b6b73">The medium is solved. The protocol question — the inflation rate — is what remains.</text>
+    <text x="350" y="486" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#6b6b73">The medium is solved. The protocol question, the inflation rate, is what remains.</text>
   </svg>

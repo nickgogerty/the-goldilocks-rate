@@ -57,7 +57,7 @@
     <!-- Asymmetry callout -->
     <rect x="100" y="352" width="500" height="34" fill="none" stroke="#E3120B" stroke-width="1" rx="3" stroke-dasharray="4,3"/>
     <text x="350" y="372" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" fill="#E3120B">Critical asymmetry: the left slope is gentle; the right cliff is vertical.</text>
-    <text x="350" y="386" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">This is why ε (the small buffer above g) exists — better to err slightly left of centre.</text>
+    <text x="350" y="386" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">This is why ε (the small buffer above g) exists, better to err slightly left of centre.</text>
     
     <!-- Specific examples placed on curve -->
     <circle cx="120" cy="178" r="3" fill="#3a5a8c"/>

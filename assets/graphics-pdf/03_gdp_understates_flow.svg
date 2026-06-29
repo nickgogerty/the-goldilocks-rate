@@ -45,7 +45,7 @@
     <!-- Bottom annotation -->
     <line x1="60" y1="310" x2="660" y2="310" stroke="#e0e0e0" stroke-width="0.5"/>
     <text x="60" y="332" font-family="IBM Plex Sans" font-size="11" fill="#6b6b73">
-      <tspan x="60">GDP measures final output. Total payments measure every intermediate transaction —</tspan>
-      <tspan x="60" dy="16">every wholesale purchase, every FX conversion, every settlement — that makes final output possible.</tspan>
+      <tspan x="60">GDP measures final output. Total payments measure every intermediate transaction,</tspan>
+      <tspan x="60" dy="16">every wholesale purchase, every FX conversion, every settlement, that makes final output possible.</tspan>
     </text>
   </svg>

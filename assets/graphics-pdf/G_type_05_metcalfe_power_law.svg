@@ -2,12 +2,12 @@
     <rect width="700" height="420" fill="#fafaf8"/>
 
     <!-- Y-axis -->
-    <text x="20" y="185" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" transform="rotate(-90, 20, 185)" text-anchor="middle">Network Value V(N) — log scale</text>
+    <text x="20" y="185" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73" transform="rotate(-90, 20, 185)" text-anchor="middle">Network Value V(N), log scale</text>
     <line x1="65" y1="30" x2="65" y2="340" stroke="#1a1a2e" stroke-width="0.5"/>
 
     <!-- X-axis -->
     <line x1="65" y1="340" x2="660" y2="340" stroke="#1a1a2e" stroke-width="0.5"/>
-    <text x="360" y="370" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Number of Users N — log scale</text>
+    <text x="360" y="370" text-anchor="middle" font-family="IBM Plex Sans" font-size="11.5" fill="#6b6b73">Number of Users N, log scale</text>
 
     <!-- Grid -->
     <line x1="65" y1="70" x2="660" y2="70" stroke="#eee" stroke-width="0.5"/>
@@ -55,5 +55,5 @@
 
     <!-- Bottom insight -->
     <rect x="80" y="385" width="540" height="28" fill="none" stroke="#E3120B" stroke-width="1" rx="3"/>
-    <text x="350" y="404" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#1a1a2e">Currency value grows faster than linearly but slower than N<tspan baseline-shift="super" font-size="9">2</tspan> — the <tspan fill="#E3120B">super-linear premium</tspan>.</text>
+    <text x="350" y="404" text-anchor="middle" font-family="Source Serif 4, Georgia" font-size="12" font-style="italic" fill="#1a1a2e">Currency value grows faster than linearly but slower than N<tspan baseline-shift="super" font-size="9">2</tspan>, the <tspan fill="#E3120B">super-linear premium</tspan>.</text>
   </svg>

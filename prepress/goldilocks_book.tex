@@ -14,6 +14,27 @@
 
 
 % ─────────────────────────────────────────────────────────────────────────────
+%  0. DOCUMENT METADATA (PDF/UA-2, tagged PDF)
+% ─────────────────────────────────────────────────────────────────────────────
+% Tagged-PDF / PDF/UA-2 support requires LaTeX 2024-11+ kernel and l3pdfmeta.
+% Wrapped in \IfFileExists so older TeX Live installs build without error.
+\IfFileExists{l3pdfmeta.sty}{%
+  \DocumentMetadata{%
+    lang        = en-GB,%
+    pdfstandard = ua-2,%
+    pdfversion  = 2.0,%
+    testphase   = {phase-III,table,math,sec-latex,firstaid}%
+  }%
+}{%
+  % Fallback for older TeX Live: leave document untagged but raise minor version.
+  \ifdefined\pdfminorversion \pdfminorversion=7 \fi
+  \ifdefined\pdfobjcompresslevel \pdfobjcompresslevel=2 \fi
+  \ifdefined\pdfvariable
+    \pdfvariable compresslevel 9
+  \fi
+}
+
+% ─────────────────────────────────────────────────────────────────────────────
 %  1. DOCUMENT CLASS
 % ─────────────────────────────────────────────────────────────────────────────
 \documentclass[12pt,openright,twoside,final]{memoir}
@@ -97,6 +118,35 @@
 \RequirePackage{mathtools}       % BEFORE unicode-math
 \RequirePackage{unicode-math}    % replaces amssymb
 \RequirePackage{microtype}
+
+% Tighter optical alignment in production builds (skipped under \draftmode).
+% Note: under XeTeX only protrusion is available — kerning/spacing/expansion
+% are pdftex-only and would raise package errors. Engine-aware setup below.
+\ifdefined\draftmode\else
+  \ifdefined\XeTeXversion
+    % XeTeX path: protrusion only (expansion/kerning/spacing are pdftex-only).
+    \microtypesetup{%
+      activate={true,nocompatibility},%
+      final,%
+      protrusion=true,%
+      expansion=false,%
+      tracking=false,%
+      kerning=false,%
+      spacing=false%
+    }
+  \else
+    % pdfTeX path: full microtype suite.
+    \microtypesetup{%
+      activate={true,nocompatibility},%
+      final,%
+      kerning=true,%
+      spacing=true,%
+      factor=1100,%
+      stretch=10,%
+      shrink=10%
+    }
+  \fi
+\fi
 
 % Font paths
 \def\tgpath{/Users/nickgogerty/Library/TinyTeX/texmf-dist/fonts/opentype/public/tex-gyre/}
@@ -186,7 +236,7 @@
     bookmarksnumbered=true,
     bookmarksopen=true,
     bookmarksopenlevel=1,
-    pdflang={en},
+    pdflang={en-GB},
     colorlinks=true,
     linkcolor=darknavy,
     citecolor=darknavy,
@@ -196,9 +246,12 @@
     pdfstartview=FitH,
     pdfpagemode=UseOutlines,
     pdfborder={0 0 0},
-    pdftitle={The Goldilocks Rate},
+    pdftitle={The Goldilocks Rate: Why Currency Networks Converge on 2\% Inflation},
     pdfauthor={Nick Gogerty},
-    pdfsubject={Network economics of inflation targeting},
+    pdfsubject={Monetary economics, network theory, inflation targeting},
+    pdfkeywords={inflation, monetary policy, network economics, currency, central banking, 2 percent inflation, Goldilocks Rate},
+    pdfcreator={XeLaTeX},
+    pdfproducer={XeLaTeX with memoir + hyperref},
   ]{hyperref}
 \else
   \RequirePackage[
@@ -208,7 +261,7 @@
     bookmarksnumbered=true,
     bookmarksopen=true,
     bookmarksopenlevel=1,
-    pdflang={en},
+    pdflang={en-GB},
     colorlinks=true,
     linkcolor=black,
     citecolor=black,
@@ -218,14 +271,21 @@
     pdfstartview=FitH,
     pdfpagemode=UseNone,
     pdfborder={0 0 0},
-    pdftitle={The Goldilocks Rate},
+    pdftitle={The Goldilocks Rate: Why Currency Networks Converge on 2\% Inflation},
     pdfauthor={Nick Gogerty},
-    pdfsubject={Network economics of inflation targeting},
+    pdfsubject={Monetary economics, network theory, inflation targeting},
+    pdfkeywords={inflation, monetary policy, network economics, currency, central banking, 2 percent inflation, Goldilocks Rate},
+    pdfcreator={XeLaTeX},
+    pdfproducer={XeLaTeX with memoir + hyperref},
   ]{hyperref}
 \fi
 
 \RequirePackage{bookmark}
-\bookmarksetup{open, openlevel=1, numbered=true, depth=3}
+\bookmarksetup{open, openlevel=1, numbered=true, depth=2}
+
+% Optional accessibility helpers — only loaded if installed (older TeX Live skips).
+\IfFileExists{accsupp.sty}{\RequirePackage{accsupp}}{}
+\IfFileExists{accessibility.sty}{\RequirePackage{accessibility}}{}
 
 \RequirePackage{url}
 \def\UrlBreaks{\do\/\do-\do.\do=\do\_\do?\do\&\do\~}
@@ -298,6 +358,10 @@
 %  11. RUNNING HEADERS & FOLIOS
 % ─────────────────────────────────────────────────────────────────────────────
 
+% Memoir does not provide \nouppercase (fancyhdr does). Define a no-op shim so
+% the running head can opt out of upcasing without breaking on plain memoir.
+\providecommand{\nouppercase}[1]{#1}
+
 % Main pagestyle
 \makepagestyle{goldilocks}
 \makeevenhead{goldilocks}%
@@ -305,7 +369,7 @@
   {}%
   {\small\sffamily\itshape The Goldilocks Rate}
 \makeoddhead{goldilocks}%
-  {\small\sffamily\itshape\leftmark}%
+  {\small\sffamily\itshape\nouppercase{\leftmark}}%
   {}%
   {\small\thepage}
 \makeevenfoot{goldilocks}{}{}{}
@@ -370,12 +434,16 @@
 % Simple figure inclusion -- no \IfFileExists (avoids TeX filesystem overhead).
 % Missing figures produce a LaTeX warning and a placeholder box automatically.
 \newcommand{\bookfigure}[3]{%
-  % #1 = filename (no extension), #2 = caption, #3 = label
+  % #1 = filename (no extension), #2 = caption text already includes "Fig X.Y -- Title"
+  % #3 = label. Use \caption*{} so memoir does not prepend "Figure X.Y:" -- the body
+  % text already contains "Fig X.Y --" so an auto label would duplicate.
   \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{#1}%
-    \caption{#2}%
-    \label{#3}%
+    \refstepcounter{figure}\label{#3}%
+    \caption*{#2}%
+    % Surface in \listoffigures (digital edition only — see frontmatterAll).
+    \addcontentsline{lof}{figure}{\protect\numberline{\thefigure}#2}%
   \end{figure}%
 }
 
@@ -448,6 +516,12 @@
   \pagestyle{goldilocks}%
   \tableofcontents*%
   \cleardoublepage
+  %
+  % -- List of Figures (digital edition only — print/KDP omits) --
+  \ifdigital
+    \listoffigures
+    \cleardoublepage
+  \fi
   %
   % -- Switch to main matter --
   \mainmatter
