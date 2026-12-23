@@ -1,12 +1,29 @@
 # The Goldilocks Rate
 
-**Why Currency Networks Converge on 2% Inflation**
+A book in progress by Nick Gogerty about why central banks aim for a little inflation, and whether 2% is the right number.
 
-Working paper — expanded edition with 15 chapters and 60 interactive graphics.
+Site: https://nickgogerty.github.io/the-goldilocks-rate/ (served from `index.html` on `main`, so a merge publishes it)
 
-π* ≈ g + ε
+## Editing the site
 
-## Structure
+| To do this | Edit this |
+|---|---|
+| Turn on email signup | `substack` in `assets/site/config.js` |
+| Turn on the sample chapter links | put the text in `sample/index.html`, then set `sample` in `assets/site/config.js` |
+| Change the words | `index.html` |
+| Change the look | `assets/site/site.css` |
+| Change the charts | `assets/site/site.js` |
+| Change the inflation targets | `data/inflation-targets.csv` and the matching list in `assets/site/site.js` |
+
+Fonts are Schibsted Grotesk and Source Serif 4, both under the SIL Open Font License, served from this repository.
+
+## Claims
+
+The link between the best inflation rate and growth is the author's hypothesis. The February 2026 drafts (`book.html`, `book_v2.html`, `docs/`, the PDFs) contain numbers with no source, including a 27-year currency lifespan, a count of 95 currencies, a growth comparison and simulation results. Do not reuse them.
+
+## Older material
+
+### Structure
 
 ```
 ├── theme/goldilocks-rate/    WordPress custom theme (v3)
@@ -23,7 +40,7 @@ Working paper — expanded edition with 15 chapters and 60 interactive graphics.
     └── goldilocks_book.md           Full manuscript
 ```
 
-## Deploy to WordPress.com
+### Deploy to WordPress.com
 
 See `deploy/DEPLOY-TO-WPCOM.md` for full instructions.
 
@@ -32,10 +49,10 @@ See `deploy/DEPLOY-TO-WPCOM.md` for full instructions.
 2. Upload `deploy/goldilocks-rate-export.xml`
 3. Set homepage under Settings → Reading
 
-## Graphics on GitHub Pages
+### Graphics on GitHub Pages
 
 Enable GitHub Pages on the `assets/graphics` folder to host interactive visualisations.
 
-## JEL Classification
+### JEL Classification
 
 E31, E52, D85, G12

@@ -1,570 +1,264 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Goldilocks Rate — Why Currency Networks Converge on 2% Inflation</title>
-<meta name="description" content="Working paper: Protocol States, Medium Dimensions, and Agent-Based Flow Optimisation. 15 chapters, 60 interactive graphics.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme/goldilocks-rate/style.css">
-<style>
-  /* GitHub Pages overrides — no WP header/footer needed */
-  body { background: var(--color-bg); }
-  .gh-header {
-    padding: var(--space-lg) 0;
-    border-bottom: 1px solid var(--color-border);
-    background: var(--color-surface);
-  }
-  .gh-header .container {
-    max-width: var(--max-width);
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-  }
-  .gh-header__title {
-    font-family: var(--font-serif);
-    font-size: 1.1rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--color-ink);
-    text-decoration: none;
-    border: none;
-  }
-  .gh-header__title:hover { color: var(--color-accent); }
-  .gh-nav {
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
-    display: flex;
-    gap: var(--space-lg);
-  }
-  .gh-nav a {
-    color: var(--color-ink-light);
-    border: none;
-    transition: color var(--transition);
-  }
-  .gh-nav a:hover { color: var(--color-accent); }
-
-  /* Graphics gallery */
-  .graphics-section { margin-top: var(--space-2xl); }
-  .graphics-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1px;
-    background: var(--color-border);
-    margin: var(--space-lg) 0 var(--space-2xl);
-  }
-  .graphic-card {
-    background: var(--color-surface);
-    padding: var(--space-lg);
-    display: block;
-    border: none;
-    transition: background var(--transition);
-  }
-  .graphic-card:hover {
-    background: var(--color-bg-warm);
-    color: var(--color-ink);
-  }
-  .graphic-card__number {
-    font-family: var(--font-sans);
-    font-size: 0.67rem;
-    font-weight: 500;
-    color: var(--color-accent);
-    letter-spacing: 0.08em;
-    margin-bottom: var(--space-xs);
-  }
-  .graphic-card__title {
-    font-size: 0.89rem;
-    font-weight: 600;
-    color: var(--color-ink);
-    transition: color var(--transition);
-  }
-  .graphic-card:hover .graphic-card__title { color: var(--color-accent); }
-
-  /* Share actions row on graphic cards */
-  .graphic-card__actions {
-    display: flex;
-    gap: 4px;
-    margin-top: var(--space-sm);
-    padding-top: var(--space-sm);
-    border-top: 1px solid var(--color-border-light);
-    opacity: 0;
-    transition: opacity var(--transition);
-  }
-  .graphic-card:hover .graphic-card__actions { opacity: 1; }
-  .gc-btn {
-    font-family: var(--font-sans);
-    font-size: 0.61rem;
-    font-weight: 500;
-    color: var(--color-ink-muted);
-    background: none;
-    border: 1px solid var(--color-border-light);
-    padding: 3px 8px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    border-radius: 2px;
-    transition: all var(--transition);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .gc-btn:hover { color: var(--color-ink); background: var(--color-bg); border-color: var(--color-border); }
-  .gc-btn.copied { color: var(--color-accent); border-color: var(--color-accent); }
-
-  /* Toast */
-  .graphic-toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
-    font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500;
-    color: white; background: #1a1a2e; padding: 8px 24px; border-radius: 4px;
-    opacity: 0; transition: all 0.3s ease; z-index: 10000; pointer-events: none;
-  }
-  .graphic-toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  /* Footer */
-  .gh-footer {
-    border-top: 1px solid var(--color-border);
-    padding: var(--space-xl) 0;
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    color: var(--color-ink-muted);
-    text-align: center;
-  }
-  .gh-footer a { color: var(--color-ink-muted); }
-  .gh-footer a:hover { color: var(--color-accent); }
-
-  @media (max-width: 768px) {
-    .gh-nav { display: none; }
-    .graphics-grid { grid-template-columns: 1fr; }
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Goldilocks Rate: why central banks aim for 2% inflation</title>
+<meta name="description" content="Central banks are asked to keep money stable, yet most aim for prices to rise a little every year. A book by Nick Gogerty on where 2% came from, who pays for it, and why it may suit an economy that runs on exchange.">
+<link rel="canonical" href="https://nickgogerty.github.io/the-goldilocks-rate/">
+<link rel="icon" href="assets/site/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffcb05">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Why do central banks want your money to lose value?">
+<meta property="og:description" content="The Goldilocks Rate, a book by Nick Gogerty on where the 2% inflation target came from and whether it is the right number.">
+<meta property="og:url" content="https://nickgogerty.github.io/the-goldilocks-rate/">
+<meta property="og:image" content="https://nickgogerty.github.io/the-goldilocks-rate/assets/site/share.png">
+<meta property="og:image:alt" content="Why do central banks want your money to lose value? The Goldilocks Rate, a book by Nick Gogerty.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/site/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Book","name":"The Goldilocks Rate","url":"https://nickgogerty.github.io/the-goldilocks-rate/","inLanguage":"en","about":["Inflation targeting","Monetary policy","Network economics"],"author":{"@type":"Person","name":"Nick Gogerty"}}
+</script>
 </head>
 <body>
-
-<!-- Header -->
-<header class="gh-header">
-  <div class="container">
-    <a href="./" class="gh-header__title">The Goldilocks Rate</a>
-    <nav class="gh-nav">
-      <a href="book.html">Read the Book</a>
-      <a href="#abstract">Abstract</a>
-      <a href="#contents">Contents</a>
-      <a href="#graphics">Graphics</a>
-      <a href="https://github.com/nickgogerty/the-goldilocks-rate" target="_blank">GitHub</a>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="./">The Goldilocks Rate</a>
+    <nav aria-label="Main">
+      <a href="#argument">The argument</a>
+      <a href="#evidence">The evidence</a>
+      <a class="keep" href="#book">The book</a>
+      <a class="keep" href="#author">Author</a>
     </nav>
   </div>
 </header>
 
-<!-- Hero -->
-<div class="hero-cover">
-  <div class="hero-cover__inner">
-    <div class="hero-cover__text">
-      <div class="hero__label">Working Paper — Expanded Edition</div>
-      <h1 class="hero__title">The Goldilocks Rate</h1>
-      <p class="hero__subtitle">Why Currency Networks Converge on 2% Inflation</p>
-      <p class="hero__meta">Protocol States, Medium Dimensions, and Agent-Based Flow Optimisation &middot; February 2026</p>
-      <div class="hero__equation">&pi;* &asymp; g + &epsilon;</div>
-      <a href="book.html" class="hero__cta">Read the book &rarr;</a>
-    </div>
-    <div class="hero-cover__image">
-      <img src="assets/book-cover.png" alt="The Goldilocks Rate — Book Cover" width="400" height="600" loading="eager">
-    </div>
-  </div>
-</div>
-
-<!-- Abstract -->
-<div class="container" id="abstract">
-  <div class="abstract">
-    <div class="abstract__label">Abstract</div>
-    <div class="abstract__text">
-      <strong>Bottom line:</strong> The 2% inflation target was plucked from thin air by a New Zealand finance minister in 1988. Yet 60+ countries now use it. We explain why it works using network theory. Currency exists in one of three states&mdash;asset, currency, or wasting consumable&mdash;determined by the inflation rate relative to real growth. Every currency has two separable traits: protocol (the informational unit) and medium (its physical expression). An agent-based simulation shows the flow-maximising inflation rate equals real productivity growth plus a small buffer: <em>&pi;* &asymp; g + &epsilon;</em>. For developed economies at <em>g &asymp; 2%</em>, this yields <em>&pi;* &asymp; 2&ndash;2.5%</em>.
-    </div>
-    <div class="abstract__meta">
-      JEL: E31, E52, D85, G12 &middot; 15 Chapters &middot; 60 Interactive Graphics
-    </div>
-  </div>
-</div>
-
-<!-- Contents -->
-<div class="container" id="contents">
-  <div class="section-label">Contents</div>
-</div>
-
-<div class="container container--wide">
-  <div class="parts-grid">
-    <div class="part-card">
-      <div class="part-card__number">Part I</div>
-      <div class="part-card__title">The Nature of Money</div>
-      <div class="part-card__desc">What economies are, why everything is a potential currency, the three states of a currency protocol, and the separability of protocol from medium.</div>
-      <div class="part-card__chapters">Chapters 1–4 &middot; 21 graphics</div>
-    </div>
-    <div class="part-card">
-      <div class="part-card__number">Part II</div>
-      <div class="part-card__title">The Dimensions of Currency</div>
-      <div class="part-card__desc">Ten dimensions that determine fitness, why zero intrinsic value is a feature not a flaw, and the electronic optimum.</div>
-      <div class="part-card__chapters">Chapters 5–6 &middot; 7 graphics</div>
-    </div>
-    <div class="part-card">
-      <div class="part-card__number">Part III</div>
-      <div class="part-card__title">When Protocols Die</div>
-      <div class="part-card__desc">Winner-take-most dynamics, hyperinflation case studies, the 27-year lifespan, and the dollarisation paradox.</div>
-      <div class="part-card__chapters">Chapters 7–10 &middot; 16 graphics</div>
-    </div>
-    <div class="part-card">
-      <div class="part-card__number">Part IV</div>
-      <div class="part-card__title">The Goldilocks Rate</div>
-      <div class="part-card__desc">How a TV interview became global policy, the mathematics of stability, and why 2% wins.</div>
-      <div class="part-card__chapters">Chapters 11–13 &middot; 11 graphics</div>
-    </div>
-    <div class="part-card">
-      <div class="part-card__number">Part V</div>
-      <div class="part-card__title">Implications and Futures</div>
-      <div class="part-card__desc">The end of monetary experimentation, stablecoin growth, CBDCs, and three scenarios for what comes after.</div>
-      <div class="part-card__chapters">Chapters 14–15 &middot; 5 graphics</div>
+<main id="main">
+<section class="open">
+  <div class="wrap">
+    <h1>Why do central banks want your money to lose value?</h1>
+    <div class="open-grid">
+      <div class="open-text">
+        <p class="lead">Their job is to keep money stable. Yet most of them aim for prices to rise every year, often by 2%. <i>The Goldilocks Rate</i> is a book in progress by Nick Gogerty about where that number came from, who pays for it, and why a little inflation may suit an economy that runs on exchange.</p>
+        <div class="act">
+          <form data-signup hidden method="get">
+            <label for="email-top">Get new chapters by email</label>
+            <input id="email-top" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+            <button class="button" type="submit">Subscribe</button>
+          </form>
+          <div class="links">
+            <a class="button" data-sample hidden href="sample/">Read the sample chapter</a>
+            <a class="button" data-no-sample href="#origin">Read the argument</a>
+          </div>
+        </div>
+      </div>
+      <figure class="open-fig">
+        <p class="figtitle readout" id="power-says" aria-live="polite">After 35 years at 2%, $100 in cash buys what $50 buys today.</p>
+        <svg id="power" role="img" aria-label="Line chart of what 100 dollars in cash still buys over 35 years at inflation rates from minus 2 to 10 percent. At 2 percent it falls to 50 dollars. At 10 percent it falls to 4 dollars."></svg>
+        <div class="dial">
+          <label for="rate">Change the inflation rate</label>
+          <output id="rate-out" for="rate">2% a year</output>
+          <input id="rate" type="range" min="-2" max="10" step="0.5" value="2">
+        </div>
+        <figcaption>This is arithmetic, not a forecast. It assumes cash that earns no interest.</figcaption>
+      </figure>
     </div>
   </div>
-</div>
+</section>
 
-<!-- Interactive Graphics Gallery -->
-<div class="container container--wide graphics-section" id="graphics">
-  <div class="section-label">60 Interactive Graphics</div>
-  <div class="graphics-grid">
-    <a class="graphic-card" href="assets/graphics/01_atomic_transaction.html" target="_blank">
-      <div class="graphic-card__number">Fig 1.1</div>
-      <div class="graphic-card__title">The Atomic Transaction</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/02_transaction_to_flow.html" target="_blank">
-      <div class="graphic-card__number">Fig 1.2</div>
-      <div class="graphic-card__title">Transaction to Flow</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/03_gdp_understates_flow.html" target="_blank">
-      <div class="graphic-card__number">Fig 1.3</div>
-      <div class="graphic-card__title">GDP Understates Flow</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/04_velocity_of_money.html" target="_blank">
-      <div class="graphic-card__number">Fig 1.4</div>
-      <div class="graphic-card__title">Velocity of Money</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/05_four_conditions.html" target="_blank">
-      <div class="graphic-card__number">Fig 2.1</div>
-      <div class="graphic-card__title">Four Conditions</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/06_coerced_flow_spectrum.html" target="_blank">
-      <div class="graphic-card__number">Fig 2.2</div>
-      <div class="graphic-card__title">Coerced Flow Spectrum</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/07_debt_not_barter.html" target="_blank">
-      <div class="graphic-card__number">Fig 2.3</div>
-      <div class="graphic-card__title">Debt, Not Barter</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/08_currency_timeline.html" target="_blank">
-      <div class="graphic-card__number">Fig 2.4</div>
-      <div class="graphic-card__title">Currency Timeline</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/09_cowrie_network.html" target="_blank">
-      <div class="graphic-card__number">Fig 2.5</div>
-      <div class="graphic-card__title">Cowrie Network</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/10_debasement_cycle.html" target="_blank">
-      <div class="graphic-card__number">Fig 3.1</div>
-      <div class="graphic-card__title">Debasement Cycle</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/11_electronic_optimum.html" target="_blank">
-      <div class="graphic-card__number">Fig 3.2</div>
-      <div class="graphic-card__title">Electronic Optimum</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/12_three_states.html" target="_blank">
-      <div class="graphic-card__number">Fig 3.3</div>
-      <div class="graphic-card__title">Three States</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/13_gold_standard_deflation.html" target="_blank">
-      <div class="graphic-card__number">Fig 3.4</div>
-      <div class="graphic-card__title">Gold Standard Deflation</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/14_japan_lost_decades.html" target="_blank">
-      <div class="graphic-card__number">Fig 3.5</div>
-      <div class="graphic-card__title">Japan's Lost Decades</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/15_bitcoin_asset_state.html" target="_blank">
-      <div class="graphic-card__number">Fig 3.6</div>
-      <div class="graphic-card__title">Bitcoin Asset State</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/16_state_transition_map.html" target="_blank">
-      <div class="graphic-card__number">Fig 3.7</div>
-      <div class="graphic-card__title">State Transition Map</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/17_protocol_vs_medium.html" target="_blank">
-      <div class="graphic-card__number">Fig 4.1</div>
-      <div class="graphic-card__title">Protocol vs Medium</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/18_same_medium_diff_protocols.html" target="_blank">
-      <div class="graphic-card__number">Fig 4.2</div>
-      <div class="graphic-card__title">Same Medium, Different Protocols</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/19_british_pound_timeline.html" target="_blank">
-      <div class="graphic-card__number">Fig 4.3</div>
-      <div class="graphic-card__title">British Pound Timeline</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/20_media_scorecard.html" target="_blank">
-      <div class="graphic-card__number">Fig 4.4</div>
-      <div class="graphic-card__title">Media Scorecard</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/21_constraint_chain.html" target="_blank">
-      <div class="graphic-card__number">Fig 4.5</div>
-      <div class="graphic-card__title">Constraint Chain</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/22_ten_dimensions.html" target="_blank">
-      <div class="graphic-card__number">Fig 5.1</div>
-      <div class="graphic-card__title">Ten Dimensions</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/23_full_heatmap.html" target="_blank">
-      <div class="graphic-card__number">Fig 5.2</div>
-      <div class="graphic-card__title">Full Heatmap</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/24_fitness_over_time.html" target="_blank">
-      <div class="graphic-card__number">Fig 5.3</div>
-      <div class="graphic-card__title">Fitness Over Time</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/25_electronic_optimum_radar.html" target="_blank">
-      <div class="graphic-card__number">Fig 5.4</div>
-      <div class="graphic-card__title">Electronic Optimum Radar</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/26_inverse_law.html" target="_blank">
-      <div class="graphic-card__number">Fig 6.1</div>
-      <div class="graphic-card__title">Inverse Law</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/27_greshams_law.html" target="_blank">
-      <div class="graphic-card__number">Fig 6.2</div>
-      <div class="graphic-card__title">Gresham's Law</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/28_dollar_paradox.html" target="_blank">
-      <div class="graphic-card__number">Fig 6.3</div>
-      <div class="graphic-card__title">Dollar Paradox</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/29_winner_take_most.html" target="_blank">
-      <div class="graphic-card__number">Fig 7.1</div>
-      <div class="graphic-card__title">Winner Take Most</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/30_value_per_node.html" target="_blank">
-      <div class="graphic-card__number">Fig 7.2</div>
-      <div class="graphic-card__title">Value Per Node</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/31_network_flywheel.html" target="_blank">
-      <div class="graphic-card__number">Fig 7.3</div>
-      <div class="graphic-card__title">Network Flywheel</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/32_five_step_pattern.html" target="_blank">
-      <div class="graphic-card__number">Fig 7.4</div>
-      <div class="graphic-card__title">Five-Step Pattern</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/33_weimar.html" target="_blank">
-      <div class="graphic-card__number">Fig 8.1</div>
-      <div class="graphic-card__title">Weimar</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/34_zimbabwe.html" target="_blank">
-      <div class="graphic-card__number">Fig 8.2</div>
-      <div class="graphic-card__title">Zimbabwe</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/35_venezuela.html" target="_blank">
-      <div class="graphic-card__number">Fig 8.3</div>
-      <div class="graphic-card__title">Venezuela</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/36_hungary.html" target="_blank">
-      <div class="graphic-card__number">Fig 8.4</div>
-      <div class="graphic-card__title">Hungary</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/37_five_cases_table.html" target="_blank">
-      <div class="graphic-card__number">Fig 8.5</div>
-      <div class="graphic-card__title">Five Cases Table</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/38_lifespan_histogram.html" target="_blank">
-      <div class="graphic-card__number">Fig 9.1</div>
-      <div class="graphic-card__title">Lifespan Histogram</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/39_how_protocols_die.html" target="_blank">
-      <div class="graphic-card__number">Fig 9.2</div>
-      <div class="graphic-card__title">How Protocols Die</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/40_survival_curve.html" target="_blank">
-      <div class="graphic-card__number">Fig 9.3</div>
-      <div class="graphic-card__title">Survival Curve</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/41_survivors.html" target="_blank">
-      <div class="graphic-card__number">Fig 9.4</div>
-      <div class="graphic-card__title">Survivors</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/42_three_paths.html" target="_blank">
-      <div class="graphic-card__number">Fig 10.1</div>
-      <div class="graphic-card__title">Three Paths</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/43_dollarised_world.html" target="_blank">
-      <div class="graphic-card__number">Fig 10.2</div>
-      <div class="graphic-card__title">Dollarised World</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/44_dollarisation_paradox.html" target="_blank">
-      <div class="graphic-card__number">Fig 10.3</div>
-      <div class="graphic-card__title">Dollarisation Paradox</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/45_how_2pct_global.html" target="_blank">
-      <div class="graphic-card__number">Fig 11.1</div>
-      <div class="graphic-card__title">How 2% Went Global</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/46_global_targets.html" target="_blank">
-      <div class="graphic-card__number">Fig 11.2</div>
-      <div class="graphic-card__title">Global Targets</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/47_three_arguments.html" target="_blank">
-      <div class="graphic-card__number">Fig 11.3</div>
-      <div class="graphic-card__title">Three Arguments</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/48_network_equation.html" target="_blank">
-      <div class="graphic-card__number">Fig 12.1</div>
-      <div class="graphic-card__title">Network Equation</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/49_flow_curve.html" target="_blank">
-      <div class="graphic-card__number">Fig 12.2</div>
-      <div class="graphic-card__title">Flow Curve</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/50_agent_simulation.html" target="_blank">
-      <div class="graphic-card__number">Fig 12.3</div>
-      <div class="graphic-card__title">Agent Simulation</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/51_asymmetry.html" target="_blank">
-      <div class="graphic-card__number">Fig 12.4</div>
-      <div class="graphic-card__title">Asymmetry</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/52_deflationary_spiral.html" target="_blank">
-      <div class="graphic-card__number">Fig 13.1</div>
-      <div class="graphic-card__title">Deflationary Spiral</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/53_regimes_vs_growth.html" target="_blank">
-      <div class="graphic-card__number">Fig 13.2</div>
-      <div class="graphic-card__title">Regimes vs Growth</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/54_holding_cost.html" target="_blank">
-      <div class="graphic-card__number">Fig 13.3</div>
-      <div class="graphic-card__title">Holding Cost</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/55_goldilocks_zone.html" target="_blank">
-      <div class="graphic-card__number">Fig 13.4</div>
-      <div class="graphic-card__title">Goldilocks Zone</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/56_grand_timeline.html" target="_blank">
-      <div class="graphic-card__number">Fig 13.5</div>
-      <div class="graphic-card__title">Grand Timeline</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/57_fixed_vs_adaptive.html" target="_blank">
-      <div class="graphic-card__number">Fig 14.1</div>
-      <div class="graphic-card__title">Fixed vs Adaptive</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/58_stablecoin_growth.html" target="_blank">
-      <div class="graphic-card__number">Fig 14.2</div>
-      <div class="graphic-card__title">Stablecoin Growth</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/59_three_scenarios.html" target="_blank">
-      <div class="graphic-card__number">Fig 15.1</div>
-      <div class="graphic-card__title">Three Scenarios</div>
-    </a>
-    <a class="graphic-card" href="assets/graphics/60_cbdc_status.html" target="_blank">
-      <div class="graphic-card__number">Fig 15.2</div>
-      <div class="graphic-card__title">CBDC Status</div>
-    </a>
-  </div>
-</div>
-
-<!-- CC License -->
-<div class="container container--wide" style="margin-top:40px;">
-  <div style="background:#fff;border:1px solid #e2e2de;border-radius:2px;padding:24px 32px;display:flex;align-items:flex-start;gap:24px;">
-    <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener" style="border:none;flex-shrink:0;">
-      <img src="https://licensebuttons.net/l/by-nc/4.0/88x31.png" alt="CC BY-NC 4.0" width="88" height="31">
-    </a>
-    <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.78rem;color:#4a4a5e;line-height:1.6;">
-      <strong style="color:#1a1a2e;display:block;margin-bottom:4px;">Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)</strong>
-      This work &mdash; text, graphics, and interactive visualisations &mdash; is licensed under
-      <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.
-      Free to share, adapt, and build upon for <strong>non-commercial, academic, and educational purposes</strong>
-      with attribution. Derivative works permitted under the same licence.
-      <br><br>
-      <strong>Attribution:</strong> Gogerty, N. (2026). <em>The Goldilocks Rate.</em>
-      <a href="https://nickgogerty.github.io/the-goldilocks-rate/">nickgogerty.github.io/the-goldilocks-rate</a>
+<section class="band" id="origin">
+  <div class="wrap row">
+    <div class="say">
+      <h2>The number began as a remark on television</h2>
+      <p>No model produced the first inflation target. New Zealand’s finance minister gave a rough range in an interview. Officials added an allowance for errors in measuring prices, and the top of the range became 2%.</p>
+      <p>Other central banks later gave their own reasons for choosing the same number.</p>
+    </div>
+    <div class="show">
+      <ol class="years">
+        <li class="first"><b>1988</b><p>On 1 April, finance minister Roger Douglas says he is thinking of price stability as inflation “around 0, or 0 to 1 percent”.</p></li>
+        <li><b>1989</b><p>New Zealand passes a law giving its central bank the job of keeping prices stable.</p></li>
+        <li><b>1990</b><p>The government and governor Don Brash formally agree a target of 0 to 2%.</p></li>
+        <li><b>1991</b><p>Canada adopts an inflation target. Today it aims for 2%, the middle of a 1 to 3% range.</p></li>
+        <li><b>2012</b><p>The US Federal Reserve formally adopts a 2% goal.</p></li>
+        <li><b>2013</b><p>The Bank of Japan sets a 2% target after years of flat or falling prices.</p></li>
+        <li><b>2021</b><p>The European Central Bank adopts a symmetric 2% target. Too low now counts as badly as too high.</p></li>
+      </ol>
+      <p class="source">Sources: <a href="https://www.nber.org/chapters/c11630.pdf">Don Brash’s own account</a>, <a href="https://www.bankofcanada.ca/2025/09/why-we-target-2-inflation/">Bank of Canada</a>, <a href="https://www.federalreserve.gov/newsevents/press/monetary/20120125c.htm">Federal Reserve</a>, <a href="https://www.boj.or.jp/en/mopo/outline/target.htm">Bank of Japan</a>, <a href="https://www.ecb.europa.eu/mopo/strategy/pricestab/html/index.en.html">European Central Bank</a>.</p>
     </div>
   </div>
-</div>
+</section>
 
-<!-- Footer -->
-<footer class="gh-footer">
-  <div class="container">
-    &copy; 2026 Network Economics &middot;
-    <a href="https://github.com/nickgogerty/the-goldilocks-rate">Source on GitHub</a> &middot;
-    <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a> &middot;
-    JEL: E31, E52, D85, G12
+<section class="band" id="targets-section">
+  <div class="wrap row">
+    <div class="say">
+      <h2>Two percent is the most common target, but not the only one</h2>
+    </div>
+    <div class="show prose">
+      <p>Of 46 economies with a published target, 13 aim for 2% and 29 aim for somewhere from 2 to 3%. None aims for zero. Many emerging economies aim higher, at 4 or 5%.</p>
+      <p>So there are two puzzles. Why does none of them choose zero? And why do the numbers differ in the way they do?</p>
+    </div>
+    <figure class="wide">
+      <p class="figtitle">Inflation targets, one dot per economy</p>
+      <svg id="targets" role="img" aria-label="Dot plot of inflation targets in 46 economies. 13 at 2 percent, 5 at 2.5, 11 at 3, 6 at 4, 1 at 4.5 and 9 at 5. Ghana, at 8, is off the scale. The names are in the table below."></svg>
+      <figcaption>Ghana, at 8%, is off the scale. An asterisk marks a target set only as a range, shown at its midpoint. Switzerland, which aims for inflation below 2%, is not in the source table. Source: 2025 targets from <a href="https://www.imf.org/en/publications/wp/issues/2025/04/11/inflation-targeting-and-the-legacy-of-high-inflation-566139">IMF Working Paper 25/79</a>, table A4.1. The euro area and the United States are added from their central banks. South Africa shows its <a href="https://www.gov.za/news/media-statements/treasury-and-south-african-reserve-bank-announce-new-inflation-target-south">new 3% target</a> of November 2025. <a href="data/inflation-targets.csv" download>Download the data</a>.</figcaption>
+      <details><summary>Show the names as a table</summary>
+        <table id="targets-table"><thead><tr><th scope="col">Target</th><th scope="col">Economies</th></tr></thead><tbody></tbody></table>
+      </details>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="argument">
+  <div class="wrap row">
+    <div class="say">
+      <h2>Money is useful because strangers will take it</h2>
+      <p>Suppose you have apples and want bread. Without money you must find someone who has bread, wants apples and is ready to trade now. The number of possible pairs grows much faster than the number of people.</p>
+      <p>One shared money replaces all of those pairs. Each person needs only one link, to the money itself.</p>
+      <p>On this view money is not mainly a thing to keep. It is a network, and it does its work when it moves.</p>
+    </div>
+    <figure class="show">
+      <p class="figtitle">Finding a trading partner, without money and with it</p>
+      <svg id="pairs" role="img" aria-label="Two network diagrams. On the left every person is joined to every other person. On the right each person is joined once to a shared money at the centre. With 12 people there are 66 pairs or 12 links."></svg>
+      <div class="dial">
+        <label for="people">Add people</label>
+        <output id="people-out" for="people">12 people</output>
+        <input id="people" type="range" min="3" max="30" step="1" value="12">
+      </div>
+      <figcaption>A simplified picture. Many small communities ran on credit and favours, not barter.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <ul class="states">
+      <li>
+        <svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="#000" stroke-width="4"><path d="M14 26h44v36H14zM24 26v-6a12 12 0 0 1 24 0v6"/><path d="M36 40v10"/></svg>
+        <h3>Too cold: people hold it</h3>
+        <p>When prices fall, cash gains value by sitting still. Waiting pays, so spending and lending slow down.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="#000" stroke-width="4"><path d="M10 26h50M48 14l12 12-12 12M62 48H12M24 36L12 48l12 12"/></svg>
+        <h3>About right: people use it</h3>
+        <p>When prices rise slowly and predictably, cash is a poor thing to hoard and a safe thing to accept. It keeps moving.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="#000" stroke-width="4"><path d="M34 12H12v48h22M28 36h34M50 24l12 12-12 12"/></svg>
+        <h3>Too hot: people flee it</h3>
+        <p>When prices rise fast, everyone passes cash on as quickly as they can. In the end sellers stop taking it.</p>
+      </li>
+    </ul>
+    <p class="source">The book’s way of sorting money’s behaviour. It is a lens, not a measurement.</p>
+  </div>
+</section>
+
+<section class="band" id="hot">
+  <div class="wrap row">
+    <div class="say">
+      <h2>At 2%, prices take 35 years to double. In Hungary it took 15 hours</h2>
+      <p>These are five of the worst cases on record, each at its peak. On this scale, the bar for 2% inflation would be about 20,000 times as long as Hungary’s.</p>
+      <p>The cost of too much inflation is easy to see. The cost of too little is slower and harder to prove, and the book treats it that way.</p>
+    </div>
+    <figure class="show">
+      <p class="figtitle">Time for prices to double, at the peak</p>
+      <svg id="double" role="img" aria-label="Bar chart of the time prices took to double. Hungary 15 hours, Zimbabwe 25 hours, Yugoslavia 34 hours, Germany 3.7 days, Greece 4.3 days."></svg>
+      <figcaption>Source: <a href="https://www.cato.org/working-paper/world-hyperinflations">Hanke and Krus, World Hyperinflations</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="evidence">
+  <div class="wrap row">
+    <div class="say">
+      <h2>What is known, what the book argues, and what is still open</h2>
+      <p>The standard case for low inflation is well established. The book’s own claim goes further, so it should be held to a higher standard.</p>
+    </div>
+    <div class="show claims">
+      <div>
+        <h3>Known</h3>
+        <ul>
+          <li>Central banks give practical reasons for aiming above zero. It leaves <a href="https://www.ecb.europa.eu/mopo/strategy/pricestab/html/index.en.html">room to cut interest rates</a>, allows for errors in measuring prices, and helps wages adjust when employers will not cut pay.</li>
+          <li>Very high inflation destroys a currency’s usefulness. People switch to other money when they can.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Argued</h3>
+        <ul>
+          <li>The best inflation rate roughly tracks how fast an economy grows, plus a small margin for safety. For an economy growing near 2%, that points to a target of about 2%.</li>
+          <li>If that is right, 2% is not a universal number. It would change when growth changes.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Open</h3>
+        <ul>
+          <li>The growth link is a hypothesis. It has not yet been properly tested, and the data and method will be published here when it has.</li>
+          <li>Some targets do not fit neatly. India aims for 4% while growing faster than that.</li>
+          <li>Inflation takes from people who hold cash. That is a real cost, and it does not fall evenly.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="book">
+  <div class="wrap row">
+    <div class="say">
+      <h2>Inside the book</h2>
+      <p>Written for curious readers who follow the news about inflation, banks and crypto, and do not want a textbook.</p>
+      <p>The manuscript is being revised, so the order may change.</p>
+    </div>
+    <ol class="show parts">
+      <li><b>1</b><div><h3>What money is</h3><p>Why trade needs a shared money, and why a currency is separate from the coins, notes or code that carry it.</p></div></li>
+      <li><b>2</b><div><h3>What makes some money better</h3><p>From cattle and shells to bank ledgers, and why money with no other use tends to win.</p></div></li>
+      <li><b>3</b><div><h3>How currencies die</h3><p>Germany, Hungary, Zimbabwe and Venezuela, and what happens when a country adopts someone else’s money.</p></div></li>
+      <li><b>4</b><div><h3>Why 2%</h3><p>How a remark became a rule, the case for a little inflation, and the strongest objections to it.</p></div></li>
+      <li><b>5</b><div><h3>What comes next</h3><p>Bitcoin, stablecoins, central bank digital money, and what a change in growth would do to the right number.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="author">
+  <div class="wrap row">
+    <div class="say"><h2>Nick Gogerty</h2></div>
+    <div class="show prose">
+      <p>Nick Gogerty writes about value, networks and money. His first book, <a href="https://cup.columbia.edu/book/the-nature-of-value/9780231162449"><i>The Nature of Value</i></a>, was published by Columbia Business School Publishing in 2014.</p>
+      <p>He co-founded SolarCoin, a digital currency that rewards solar power, and has worked as an analyst at Bridgewater Associates. The ideas in this book grew out of his <a href="https://papers.ssrn.com/abstract=3281845">research paper on the value of currency networks</a>.</p>
+      <blockquote class="author-quote">“<i>The Nature of Value</i> is a lucid and thought-provoking book.”
+        <cite>Mark K. Bhasin, CFA, in the <a href="https://rpc.cfainstitute.org/blogs/enterprising-investor/2015/book-review-the-nature-of-value">CFA Institute’s Enterprising Investor</a></cite>
+      </blockquote>
+      <p>More of his work: <a href="https://nickgogerty.github.io/network-economics/">how shocks travel through an economy</a>, and <a href="https://nickgogerty.github.io/network-economics/currency-as-protocol/">India’s 2026 gold tariff</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2>Is 2% the right number, or just the one we got used to?</h2>
+    <p data-no-sample>The next piece to appear here is a sample chapter on that question.</p>
+    <div class="act">
+      <form data-signup hidden method="get">
+        <label for="email-end">Get new chapters by email</label>
+        <input id="email-end" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        <button class="button" type="submit">Subscribe</button>
+      </form>
+      <div class="links">
+        <a class="button" data-sample hidden href="sample/">Read the sample chapter</a>
+        <a class="button" data-no-signup href="https://www.linkedin.com/in/nickgogerty">Follow Nick on LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Nick Gogerty</p>
+    <a href="book.html">Early draft, February 2026</a>
+    <a href="data/inflation-targets.csv">Data</a>
+    <a href="https://github.com/nickgogerty/the-goldilocks-rate">Source</a>
   </div>
 </footer>
-
-<!-- Toast -->
-<div class="graphic-toast" id="graphicToast"></div>
-
-<script>
-(function(){
-  var BASE = 'https://nickgogerty.github.io/the-goldilocks-rate/';
-
-  function showToast(msg) {
-    var t = document.getElementById('graphicToast');
-    t.textContent = msg;
-    t.classList.add('visible');
-    setTimeout(function(){ t.classList.remove('visible'); }, 2200);
-  }
-
-  // Add share actions to every graphic card
-  document.querySelectorAll('.graphic-card').forEach(function(card) {
-    var href = card.getAttribute('href');
-    var fullUrl = BASE + href;
-    var title = card.querySelector('.graphic-card__title').textContent;
-    var figNum = card.querySelector('.graphic-card__number').textContent;
-
-    var actions = document.createElement('div');
-    actions.className = 'graphic-card__actions';
-
-    // Copy link
-    var copyBtn = document.createElement('button');
-    copyBtn.className = 'gc-btn';
-    copyBtn.textContent = 'Copy link';
-    copyBtn.addEventListener('click', function(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      navigator.clipboard.writeText(fullUrl).then(function() {
-        showToast('Link copied — ' + figNum);
-        copyBtn.textContent = 'Copied!';
-        copyBtn.classList.add('copied');
-        setTimeout(function(){ copyBtn.textContent = 'Copy link'; copyBtn.classList.remove('copied'); }, 2000);
-      });
-    });
-    actions.appendChild(copyBtn);
-
-    // Tweet
-    var xBtn = document.createElement('a');
-    xBtn.className = 'gc-btn';
-    xBtn.target = '_blank';
-    xBtn.rel = 'noopener';
-    xBtn.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(figNum + ': ' + title + ' — The Goldilocks Rate by @nickgogerty') + '&url=' + encodeURIComponent(fullUrl);
-    xBtn.textContent = 'Tweet';
-    xBtn.addEventListener('click', function(e){ e.stopPropagation(); });
-    actions.appendChild(xBtn);
-
-    // LinkedIn
-    var liBtn = document.createElement('a');
-    liBtn.className = 'gc-btn';
-    liBtn.target = '_blank';
-    liBtn.rel = 'noopener';
-    liBtn.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(fullUrl);
-    liBtn.textContent = 'Share';
-    liBtn.addEventListener('click', function(e){ e.stopPropagation(); });
-    actions.appendChild(liBtn);
-
-    card.appendChild(actions);
-  });
-})();
-</script>
+<script src="assets/site/config.js"></script>
+<script src="assets/site/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,47 @@
+economy,target_low,target_high,plotted_value,type,note
+Albania,3,3,3,point,
+Armenia,4,4,4,point,band 1.5 points either side
+Australia,2,3,2.5,range,plotted at midpoint
+Brazil,3,3,3,point,band 1.5 points either side
+Canada,2,2,2,point,band 1 point either side
+Chile,3,3,3,point,band 1 point either side
+Colombia,3,3,3,point,band 1 point either side
+Costa Rica,3,3,3,point,band 1 point either side
+Czech Republic,2,2,2,point,band 1 point either side
+Dominican Republic,4,4,4,point,band 1 point either side
+Euro area,2,2,2,point,added from ECB
+Georgia,3,3,3,point,
+Ghana,8,8,8,point,band 2 points either side
+Guatemala,4,4,4,point,band 1 point either side
+Hungary,3,3,3,point,band 1 point either side
+Iceland,2.5,2.5,2.5,point,
+India,4,4,4,point,band 2 points either side
+Indonesia,2.5,2.5,2.5,point,band 1 point either side
+Israel,1,3,2,range,plotted at midpoint
+Jamaica,4,6,5,range,plotted at midpoint
+Japan,2,2,2,point,
+Kazakhstan,4,6,5,range,plotted at midpoint
+Kenya,5,5,5,point,band 2.5 points either side
+Mexico,3,3,3,point,band 1 point either side
+Moldova,5,5,5,point,band 1.5 points either side
+New Zealand,2,2,2,point,band 1 point either side
+Norway,2,2,2,point,
+Paraguay,4,4,4,point,band 2 points either side
+Peru,1,3,2,range,plotted at midpoint
+Philippines,3,3,3,point,band 1 point either side
+Poland,2.5,2.5,2.5,point,band 1 point either side
+Romania,2.5,2.5,2.5,point,band 1 point either side
+Russia,4,4,4,point,
+Serbia,3,3,3,point,band 1.5 points either side
+South Africa,3,3,3,point,changed from 3 to 6 percent in November 2025
+South Korea,2,2,2,point,
+Sri Lanka,5,5,5,point,band 2 points either side
+Sweden,2,2,2,point,
+Thailand,1,3,2,range,plotted at midpoint
+Turkey,5,5,5,point,band 2 points either side
+Uganda,5,5,5,point,core inflation; band 3 points either side
+Ukraine,5,5,5,point,
+United Kingdom,2,2,2,point,
+United States,2,2,2,point,added from Federal Reserve
+Uruguay,3,6,4.5,range,plotted at midpoint
+Uzbekistan,5,5,5,point,
