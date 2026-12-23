@@ -136,7 +136,11 @@ Growth is also a poor stand-in for learning, as I said. When I switch to growth 
 
 There is a simpler explanation for the two clusters. Poorer countries often have a recent history of high inflation, newer institutions and larger swings in food and fuel prices. They may aim higher because that is what they can credibly deliver. In these data, a country's income predicts its target better than its growth does. And central banks copy each other. A shared 2% may show imitation as much as discovery.
 
-A target is also only what a central bank says it wants. It does not tell us what would have been best. A proper test needs outcomes.
+A target is also only what a central bank says it wants. It does not tell us what would have been best. So I looked at outcomes too, using 146 countries over five decades, from the 1970s to the 2010s.
+
+If inflation works best when it matches growth, countries where the two were close should have grown fastest. They did not. Where the gap was under two points, growth averaged 3.8% a year. Where it was two to five points, growth averaged 4.5%. Beyond five points it was 3.2%.[^12] Growth was steadier where the gap was small, but those were mostly places with low inflation, so I cannot say which of the two deserves the credit. This counts against a simple rule that inflation should equal growth. It does not test learning itself, which I cannot yet measure for that many countries.
+
+The strongest objection comes from the third reason for a margin: room to cut. Faster learning should mean faster growth, and faster growth usually brings higher interest rates. A central bank with higher rates has more room, so it needs *less* inflation. One careful study found that when the normal interest rate falls by one point, the best target rises by nearly as much.[^13] On that logic, faster learning lowers the best target. Mine says it raises it. I do not yet know which force is stronger.
 
 ### What would change my mind
 
@@ -156,7 +160,7 @@ This is a real cost, and savers who resent it have understood money perfectly we
 
 So why 2%? The first reason is history. A minister wanted to sound serious, officials allowed for a bad ruler, and a governor liked a rhyme. The second is caution. Zero is too close to the edge when indexes are inaccurate, wages are sticky and debts are fixed. The third, if I am right, is learning. A number in this region lets a world that keeps getting better at making things adjust its prices without a fight.
 
-The first reason is well documented. The second is well argued. The third is a hypothesis with some encouraging evidence and some awkward facts, and testing it is the work of the rest of this book.
+The first reason is well documented. The second is well argued. The third is a hypothesis with some encouraging evidence and some awkward facts.
 
 In the meantime the bar will cost two dollars one day. If your wages have doubled as well, you will hardly notice, and that is the point. Money is doing its job when you can forget about it.
 
@@ -171,3 +175,5 @@ In the meantime the bar will cost two dollars one day. If your wages have double
 [^9]: Irving Fisher, "The debt-deflation theory of great depressions", *Econometrica*, 1933, p. 344.
 [^10]: Claudio Borio, Magdalena Erdem, Andrew Filardo and Boris Hofmann, "The costs of deflations: a historical perspective", *BIS Quarterly Review*, March 2015. On Japan: "Japan's growth and deflation: two lost decades?", in the same issue.
 [^11]: Michael Bruno and William Easterly, "Inflation crises and long-run growth", *Journal of Monetary Economics*, 1998 (summary from the 1995 NBER version). Mohsin Khan and Abdelhak Senhadji, "Threshold effects in the relationship between inflation and growth", *IMF Staff Papers*, 2001.
+[^12]: Author's calculation from World Bank data on consumer prices and real GDP: 560 country-decades, countries with at least one million people. The gap is the distance between average inflation and average growth in each decade.
+[^13]: Philippe Andrade, Jordi Galí, Hervé Le Bihan and Julien Matheron, "The optimal inflation target and the natural rate of interest", *Brookings Papers on Economic Activity*, 2019. Their estimate is 0.9 to 1 point.
