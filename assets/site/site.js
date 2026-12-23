@@ -93,7 +93,7 @@
     [2.5, "Australia*, Iceland, Indonesia, Poland, Romania"],
     [3, "Albania, Armenia, Brazil, Chile, Colombia, Costa Rica, Georgia, Hungary, Mexico, Philippines, Serbia, South Africa"],
     [3.5, "Mauritius, Paraguay"],
-    [4, "Dominican Republic, Guatemala, India, Russia"],
+    [4, "Guatemala, Dominican Republic, India, Russia"],
     [4.5, "Uruguay"],
     [5, "Jamaica*, Kazakhstan, Kenya, Moldova, Mongolia, Sri Lanka, Turkey, Uganda, Ukraine, Uzbekistan"]
   ];
