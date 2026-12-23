@@ -91,10 +91,11 @@
   var TARGETS = [
     [2, "Canada, Czech Republic, Euro area, Israel*, Japan, New Zealand, Norway, Peru*, South Korea, Sweden, Thailand*, United Kingdom, United States"],
     [2.5, "Australia*, Iceland, Indonesia, Poland, Romania"],
-    [3, "Albania, Brazil, Chile, Colombia, Costa Rica, Georgia, Hungary, Mexico, Philippines, Serbia, South Africa"],
-    [4, "Armenia, Dominican Republic, Guatemala, India, Paraguay, Russia"],
-    [4.5, "Uruguay*"],
-    [5, "Jamaica*, Kazakhstan*, Kenya, Moldova, Sri Lanka, Turkey, Uganda, Ukraine, Uzbekistan"]
+    [3, "Albania, Armenia, Brazil, Chile, Colombia, Costa Rica, Georgia, Hungary, Mexico, Philippines, Serbia, South Africa"],
+    [3.5, "Mauritius, Paraguay"],
+    [4, "Dominican Republic, Guatemala, India, Russia"],
+    [4.5, "Uruguay"],
+    [5, "Jamaica*, Kazakhstan, Kenya, Moldova, Mongolia, Sri Lanka, Turkey, Uganda, Ukraine, Uzbekistan"]
   ];
   function drawTargets() {
     var svg = $("#targets"); if (!svg) return;
