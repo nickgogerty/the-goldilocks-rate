@@ -19,7 +19,7 @@ Fonts are Schibsted Grotesk and Source Serif 4, both under the SIL Open Font Lic
 
 ## Claims
 
-The link between the best inflation rate and growth is the author's hypothesis. The February 2026 drafts (`book.html`, `book_v2.html`, `docs/`, the PDFs) contain numbers with no source, including a 27-year currency lifespan, a count of 95 currencies, a growth comparison and simulation results. Do not reuse them.
+Why 2% works, if it does, is an open question on the site. A rebuilt test did not support the draft's formula tying the best inflation rate to growth, so do not present that formula as a finding. The February 2026 drafts (`book.html`, `book_v2.html`, `docs/`, the PDFs) contain numbers with no source, including a 27-year currency lifespan, a count of 95 currencies, a growth comparison and simulation results. Do not reuse them.
 
 ## Older material
 
