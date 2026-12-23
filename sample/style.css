@@ -1,0 +1,39 @@
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-400-italic.woff2);font-weight:400;font-style:italic}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-600-italic.woff2);font-weight:600;font-style:italic}
+@page{size:6in 9in;margin:.75in .7in .8in;@bottom-center{content:counter(page);font:8.5pt Inter,sans-serif;color:#555}}
+@page:first{@bottom-center{content:none}}
+*{box-sizing:border-box}
+body{font:400 18px/1.55 "Source Serif 4",Georgia,serif;color:#141414;background:#fff;max-width:640px;margin:0 auto;padding:56px 20px;font-variant-numeric:oldstyle-nums}
+header{border-top:4px solid #d6180b;padding-top:18px;margin-bottom:40px}
+.book{font:600 13px Inter,Helvetica,sans-serif;margin:0 0 40px}
+h1{font-size:56px;line-height:1;margin:0 0 18px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.sub{font-size:20px;line-height:1.4;margin:0 0 18px;color:#333}
+.author{font:400 14px Inter,Helvetica,sans-serif;margin:0}
+h2{font-size:26px;line-height:1.2;font-weight:600;margin:44px 0 12px;font-variant-numeric:lining-nums}
+h3{font-size:19px;font-weight:600;margin:30px 0 8px;font-variant-numeric:lining-nums}
+p{margin:0 0 14px}
+blockquote{margin:24px 0;padding:0 0 0 18px;border-left:3px solid #d6180b;font-size:20px;line-height:1.45}
+figure{margin:28px 0;break-inside:avoid}
+figure svg{display:block;width:100%;height:auto}
+.ft{font:600 16px/1.35 Inter,Helvetica,sans-serif;margin:0 0 10px;font-variant-numeric:lining-nums}
+figcaption{font:400 12.5px/1.5 Inter,Helvetica,sans-serif;color:#555;margin-top:8px}
+a{color:inherit}
+.footnote-ref{text-decoration:none;color:#d6180b}
+.footnote-ref sup{font:600 .68em Inter,sans-serif;line-height:0}
+.footnotes{font-size:14px;line-height:1.5;margin-top:48px}
+.footnotes hr{display:none}
+.footnotes h2{font-size:22px}
+.footnotes li{margin-bottom:8px}
+.footnotes p{margin:0}
+.footnote-back{display:none}
+li{margin-bottom:8px}
+@media print{
+ body{font-size:10.6pt;line-height:1.47;padding:0;max-width:none;hyphens:auto;text-wrap:pretty;orphans:2;widows:2}
+ header{margin-bottom:26pt}.book{font-size:8pt;margin-bottom:60pt}h1{font-size:42pt}.sub{font-size:13pt}.author{font-size:8.5pt}
+ h2{font-size:15.5pt;margin:22pt 0 6pt;break-after:avoid}h3{font-size:11.5pt;margin:15pt 0 4pt;break-after:avoid}
+ p{margin:0 0 7pt}blockquote{font-size:12pt;margin:12pt 0;break-inside:avoid}
+ figure{margin:14pt 0}.ft{font-size:9.5pt;margin-bottom:6pt}figcaption{font-size:7.6pt;margin-top:4pt}
+ .footnotes{font-size:7.9pt;line-height:1.38;break-before:page;margin-top:0}.footnotes h2{font-size:15.5pt;margin-top:0}.footnotes li{margin-bottom:4pt}li{margin-bottom:4pt}
+}
