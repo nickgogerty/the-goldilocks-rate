@@ -29,7 +29,7 @@ Why 2% works, if it does, is an open question on the site. A rebuilt test did no
 ├── theme/goldilocks-rate/    WordPress custom theme (v3)
 ├── assets/
 │   ├── graphics/             60 interactive HTML visualisations
-│   └── book-cover.png        Generated book cover
+│   └── book-cover.png        Old cover, do not use: it wrongly names a co-author
 ├── deploy/
 │   ├── goldilocks-rate-export.xml   WXR import file for WordPress.com
 │   ├── deploy_to_wpcom.py          API deployment script

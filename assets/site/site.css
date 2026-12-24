@@ -122,6 +122,7 @@ summary { cursor: pointer; padding-block: .5rem; font-weight: 700; }
 table { border-collapse: collapse; width: 100%; max-width: 40rem; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: .4rem 1rem .4rem 0; vertical-align: top; border-bottom: 1px solid var(--mist); }
 
+.cover { display: block; width: min(100%, 15rem); height: auto; margin-top: 2rem; }
 .author-quote { margin: 1.75rem 0 0; padding-left: 1.25rem; border-left: 10px solid var(--yellow); max-width: 34rem; }
 .author-quote cite { display: block; font-style: normal; font-size: 1rem; color: var(--grey); margin-top: .4rem; }
 
