@@ -6,5 +6,5 @@
              Turns on the "Read the sample chapter" links. */
 window.SITE = {
   substack: "https://goldilocksrate.substack.com",
-  sample: ""
+  sample: "sample/"
 };
