@@ -133,7 +133,7 @@ A theory that is never allowed to fail is not worth much. Here is the simplest t
 
 There is a pattern, shown in Figure 6. Each extra point of potential growth goes with about half a point on the target. Other ways of measuring potential growth give 0.3 to 0.4. Every one of them rules out a full point.
 
-Up close the pattern weakens. Among the 13 rich economies there is almost no link. Japan's potential was about 0.9% and America's about 2.3%, yet both aim for 2%. India could grow by more than 7% a year and aims for 4%. The typical emerging economy could grow by about 4% and aims for 3%, which is below its potential, not a little above it.
+Up close the pattern weakens. Among the 13 rich economies there is almost no link. Japan's potential was about 0.9% and America's about 2.3%, yet both aim for 2%. India could grow by more than 7% a year and aims for 4%. The typical emerging economy aims for 3%. Its potential is about 4.2% on the IMF forecasts I use here, and 3.3% to 3.5% on seven other measures. Either way the target sits below potential, not a little above it.
 
 There is also a simpler explanation. Poorer countries often have a recent history of high inflation, newer institutions and larger swings in food and fuel prices. They may aim higher because that is what they can credibly deliver. In these data, a country's income predicts its target better than its potential growth does. And central banks copy each other. A shared 2% may show imitation as much as discovery.
 
