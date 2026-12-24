@@ -5,6 +5,6 @@
    sample    the sample chapter, normally "sample/"
              Turns on the "Read the sample chapter" links. */
 window.SITE = {
-  substack: "",
+  substack: "https://goldilocksrate.substack.com",
   sample: ""
 };
