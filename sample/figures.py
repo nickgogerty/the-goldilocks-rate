@@ -141,6 +141,22 @@ def fig4():
 
 
 def fig5():
+    f = Fig(215, "The rule, an illustration", "The target is flat at a positive floor when potential growth is low, then rises more slowly than growth.")
+    left, right, base, floor, bend = 34, 330, 178, 122, 150
+    f.line(left, base, right, base, INK, 1.2)
+    f.text(left - 6, base + 4, "0", anchor="end")
+    f.line(left, base, left + 160, base - 160, MID, 1.2, "5 4")
+    f.text(left + 134, 34, "matching growth", MID, anchor="end")
+    f.path([(left, floor), (bend, floor), (right, floor - 58)], RED, 2.8)
+    f.text(right + 8, floor - 62, "the target", RED, bold=True)
+    f.text(right + 8, floor - 46, "leans with growth", MID)
+    f.line(bend, floor, right, floor, GRID)
+    f.text(right + 8, floor + 4, "floor, above zero", INK, bold=True)
+    f.text((left + right) / 2, 204, "Potential growth: low to high", MID, anchor="middle")
+    f.save("fig5")
+
+
+def fig6():
     f = Fig(290, "The Goldilocks hill, an illustration", "Trade is highest at a low positive inflation rate and falls away on both sides.")
     x = scale(-4, 14, 30, 460)
     peak = 2.0
@@ -164,10 +180,10 @@ def fig5():
     for p, s in ((-4, "Deflation"), (0, "0"), (2, "Low"), (14, "High inflation")):
         f.text(x(p), 258, s, anchor="start" if p == -4 else "end" if p == 14 else "middle")
     f.text(245, 280, "Height shows useful trade. Drawn by hand to show the idea, not measured.", MID, 11, "middle")
-    f.save("fig5")
+    f.save("fig6")
 
 
-def fig6():
+def fig7():
     rows = [r for r in read("targets_growth.csv") if r["potential_growth"]]
     f = Fig(350, "Inflation target against potential growth", "Targets rise by about half a point for each point of potential growth.")
     x, y = scale(0, 9, 34, 466), scale(1, 8.5, 306, 20)
@@ -197,9 +213,9 @@ def fig6():
     for v in (0, 2, 4, 6, 8):
         f.text(x(v), 324, f"{v}%", anchor="middle")
     f.text(250, 344, "Potential growth, per year", MID, anchor="middle")
-    f.save("fig6")
+    f.save("fig7")
 
 
 if __name__ == "__main__":
-    for draw in (fig1, fig2, fig3, fig4, fig5, fig6):
+    for draw in (fig1, fig2, fig3, fig4, fig5, fig6, fig7):
         draw()

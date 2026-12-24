@@ -15,15 +15,17 @@ CAPTIONS = {
              "Yearly fall in unit cost under Wright’s law when output has long grown at a steady rate, for three learning rates. Red dots: output growth of 2% cuts costs by 0.6%, and growth of 6.5% cuts them by 2%. Source: author’s calculation."),
     "fig4": ("Falling prices make an old debt heavier",
              "Real weight of a fixed yearly payment, with the first payment set to 100. Source: author’s calculation."),
-    "fig5": ("The hill: too little inflation and too much both get in the way of trade",
+    "fig5": ("The rule: lean with growth, but never below the floor",
+             "Illustration of the hypothesis. The slope and the height of the floor are not measured."),
+    "fig6": ("The hill: too little inflation and too much both get in the way of trade",
              "Illustration of the hypothesis. The dashed line shows the same inflation once people expect it to get worse."),
-    "fig6": ("Targets lean with potential growth. They do not match it",
+    "fig7": ("Targets lean with potential growth. They do not match it",
              "45 inflation targets against potential growth, 2010 to 2019. Source: IMF how-to note 2026/004; World Bank Potential Growth Database; author’s calculation."),
 }
 
 
 def main():
-    for draw in (figures.fig1, figures.fig2, figures.fig3, figures.fig4, figures.fig5, figures.fig6):
+    for draw in (figures.fig1, figures.fig2, figures.fig3, figures.fig4, figures.fig5, figures.fig6, figures.fig7):
         draw()
     source = (HERE / "why-two-percent.md").read_text()
     meta, body_md = source.split("---\n", 2)[1:]
