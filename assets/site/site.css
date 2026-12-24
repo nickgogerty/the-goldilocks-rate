@@ -143,6 +143,17 @@ th, td { text-align: left; padding: .4rem 1rem .4rem 0; vertical-align: top; bor
 .read .body p + p { margin-top: 1.15em; }
 .read .body h2 { font-family: var(--sans); font-size: 1.75rem; line-height: 1.15; margin: 2.2em 0 .7em; }
 .read .body figure { margin: 2.5rem 0; }
+.read .by { margin-top: 1.25rem; }
+.read .body h3 { font-family: var(--sans); font-size: 1.3125rem; line-height: 1.25; margin: 1.9em 0 .6em; }
+.read .body figure { font-family: var(--sans); line-height: 1.35; }
+.read .body figure svg { display: block; width: 100%; height: auto; }
+.read .body blockquote { margin: 2rem 0; padding: 1.5rem 1.75rem; background: var(--yellow); font-size: 1.375rem; line-height: 1.45; }
+.read .body ul { margin: 1.15em 0; padding-left: 1.2em; list-style: disc; }
+.read .body li + li { margin-top: .6em; }
+.read .body sup { font: 600 .7em/0 var(--sans); padding-left: .1em; }
+.read .body .footnotes { margin-top: 4rem; font-size: 1rem; line-height: 1.5; }
+.read .body .footnotes hr { display: none; }
+.read .body .footnotes ol { padding-left: 2em; list-style: decimal; }
 
 @media (max-width: 62rem) {
   .open-text, .open-fig, .say, .show { grid-column: 1 / -1; }
@@ -154,6 +165,10 @@ th, td { text-align: left; padding: .4rem 1rem .4rem 0; vertical-align: top; bor
   .readout { min-height: 3em; }
   .top nav a:not(.keep) { display: none; }
   .years li { grid-template-columns: 4rem 1fr; }
+  .read .body figure svg { overflow: visible; }
+  .read .body figure svg text { font-size: 14px; }
+  .read .body { font-size: 1.1875rem; }
+  .read .body blockquote { font-size: 1.25rem; padding: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .act, .dial, .top nav { display: none; } }
