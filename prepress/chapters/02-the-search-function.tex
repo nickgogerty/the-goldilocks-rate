@@ -1,0 +1,119 @@
+\chapter{The Search Function}\label{ch:search}
+\chapterintro{Money exists because finding the right person to trade with is hard, and gets harder as a network grows. Money solves the search. That is where its value comes from, and why people will hold it even while it slowly shrinks.}
+
+\section{The Problem of Finding Each Other}
+
+What stops trades from happening? Very often, the answer is that the two people never find each other.
+
+You have apples and want bread. Somewhere, someone has bread and wants apples. You do not know who, or where, or whether today suits them, or how many apples they think a loaf is worth. Three things have to line up at once.
+
+\textbf{Person.} You need someone who has what you want and wants what you have. In a village of 50, you can ask around. In a country of 340 million, you cannot.
+
+\textbf{Time.} You must both be ready at the same moment. Your apples are ripe now. The baker needs none until next month, and by then yours will have rotted.
+
+\textbf{Value.} You must agree on a rate. If the baker would accept two apples for a loaf and you would pay up to five, there is a deal to be done somewhere in between. If the baker wants six, there is none.
+
+Textbooks call this the double coincidence of wants, meaning that each side must want what the other has. I think it is better described as a \textbf{triple coincidence}, because wanting is not enough. The person, the time and the value must all match. Suppose, purely for illustration, that one person in ten has what you want, one in ten of those is ready today, and one in ten of those will agree on a rate. You would have to approach a thousand people to expect one trade.
+
+\bookfigure{f02_triple}{Barter needs three things to line up at once. Money lets you deal with them one at a time.}{fig:triple}
+
+\section{Why Search Does Not Scale}
+
+In a small group none of this matters much. Everyone knows everyone. The farmer knows that the baker wants grain and the baker remembers who owes what. People manage with favours and informal debts.
+
+Then the group grows. If every person might trade directly with every other, the number of possible pairs is
+\[
+\frac{N(N-1)}{2},
+\]
+where $N$ is the number of people. Double the people and you roughly quadruple the pairs.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Size of network} & \textbf{Possible pairs} & \textbf{Links to one money} & \textbf{Pairs per link} \\
+\midrule
+50 (a village) & 1,225 & 50 & 25 \\
+1,000 (a small town) & 499,500 & 1,000 & 500 \\
+10,000 (a town) & 49,995,000 & 10,000 & 5,000 \\
+340 million (the United States) & $5.8\times10^{16}$ & 340 million & 170 million \\
+\bottomrule
+\end{tabular}
+\caption{The number of possible pairs grows with the square of the network. The number of links to a shared money grows only as fast as the network itself.}
+\end{table}
+
+Nobody searches every pair, of course. People use markets, shops and reputations, and those tools are part of how economies grew. The table is a picture of the difficulty, not a count of real searches. But it shows why the tricks that work in a village stop working in a city. The anthropologist Robin Dunbar put the number of people we can know well at about 150. Beyond that, memory and gossip cannot keep the accounts.
+
+\section{How Money Ends the Search}
+
+Money does not make barter easier. It makes barter unnecessary, by splitting one hard trade into two easy ones.
+
+\textbf{Person.} You no longer need a baker who wants apples. You need anyone who wants apples and has dollars, and then any baker who takes dollars.
+
+\textbf{Time.} Sell the apples today and buy the bread next week. The dollar carries your purchase from one day to the other.
+
+\textbf{Value.} Sell the bag for \$4.50, buy the loaf for \$3.20, and keep \$1.30 in change. Barter has no change.
+
+Look at what this does to the shape of the network. In barter, every person needs a possible link to every other. With money, every person needs one link, to the money. The web of pairs becomes a star.
+
+\bookfigure{f02_links}{Twelve people have 66 possible barter pairs. With one shared money they need 12 links.}{fig:links}
+
+This is why I think ``medium of exchange'' undersells money. \textbf{Money is a search tool.} It turns a problem that gets harder with every new person into one that gets easier.
+
+\section{Where Money Comes From}
+
+Think of every untaken trade as a slope. I value your bread more than you do. That difference is a kind of pressure, and a trade releases it. Physicists would call such a slope a gradient. An economy is full of them, and most go unreleased because the two people never meet.
+
+Now suppose that someone in a market accepts honey for her apples. She does not want honey. She takes it because she expects the next person will. She has solved her own search problem, and she has also made honey a slightly better thing for everyone else to accept. If others notice and copy her, honey becomes money without anyone having decided it should. The economist Carl Menger told a story like this in 1892.
+
+It is a good story, and it is half of the truth. The other half is that people in authority have often picked the winner. A ruler who demands taxes in silver pennies creates a need for silver pennies in every household. Historians and economists still argue about which half matters more. For our purposes they work together. A state can start a currency by asking for it in tax. It can keep the currency going only if people find it useful for everything else, and trust it to stay that way. \cref{ch:hyperinflation} is about states that still demanded their own money in tax while everyone was running away from it.
+
+\section{Money Is Information}
+
+A \$100 note costs about 11 cents to print. You cannot redeem it for gold. If you take it to the Federal Reserve, the most you can expect is another one. Yet it buys \$100 worth of goods almost anywhere.
+
+The other \$99.89 is an expectation. The note is worth \$100 to you because you believe the next person will take it, and they believe the same about the person after them. \textbf{The value of money is information about what other people will accept.}
+
+That one idea explains several puzzles.
+
+\textbf{Why paper can be money.} Its value never came from the paper. It comes from the network of people who take it, and that network is propped up by habit, law, taxes and the issuer's reputation.
+
+\textbf{Why currencies can die quickly.} A mine takes years to run out. A belief can change in an afternoon.
+
+\textbf{Why size helps.} A currency that ten people accept tells you very little about the next stranger. A currency that 340 million people accept tells you almost everything you need to know.
+
+Credit works the same way. A loan is worth what the lender expects the borrower to repay. It is information about the future too, and that makes it powerful and fragile for the same reason. \cref{ch:credit} takes it up.
+
+\section{A Gift to Strangers}
+
+Many economic activities push costs onto bystanders. A steel mill makes steel for its customers and smoke for the neighbours. Economists call this a negative externality.
+
+Money does the reverse. When a shopkeeper starts to accept dollars, she helps herself, and she also helps everyone who already holds dollars, because there is now one more place to spend them. Each new member makes the club better for the old members. Languages work like this. So do telephone networks and the internet.
+
+This gives money a flywheel. More people accept it, so it is more useful, so more people hold it, so more people accept it. The wheel explains why a country usually ends up with one main currency. Legal tender laws help, but the pull is there without them.
+
+The wheel can also run backwards. If people start to doubt a currency, each person who leaves makes it a little less useful to those who stay. A credit crisis or a burst of inflation can set that off.
+
+\section{What the Search Tool Costs}
+
+The tool is not free. Most modern money loses a little value every year. That loss is the price of holding it.
+
+At 2\% inflation, a \$100 note loses about 17 cents of buying power a month. In return its owner can deal with almost anyone, at any time, for any amount. Most people who give it any thought find that a good bargain, at least for the money they expect to spend soon.
+
+It helps to be exact about this cost, because it is easy to get wrong. \textbf{What a holder of cash loses is inflation.} At 2\% inflation, cash loses about 2\% a year. At 4\%, it loses about 4\%. How fast the economy grows makes no difference to what a banknote buys.
+
+Nor should anyone pretend that the cost is imaginary. The dollar has lost about 97\% of its buying power since 1913. Almost nobody held one dollar for all that time. They earned, spent, saved in other things, and were paid higher wages as prices rose. But people who keep their savings in cash, because they are poor or have no bank, do pay. So do people whose pay lags behind prices.
+
+So the question is what we buy with the loss, and how large it needs to be. If money gained value, people would be tempted to hold on to it, and debts would swell. If it lost value fast, people would refuse it. Somewhere between lies a rate that keeps the search tool working at the least cost. Finding out where is the business of Part IV.
+
+\section{The Argument So Far}
+
+\begin{enumerate}
+\item Trading requires the right person, time and value to line up, and that gets harder as a network grows.
+\item Money breaks the hard trade into two easy ones, so that each person needs one link instead of many.
+\item Its value is information: a shared expectation that others will accept it.
+\item Every new user makes it more useful to the rest, which pulls people towards the same money.
+\item Holding it costs whatever inflation is. A small cost can be worth paying, and a large one drives people out.
+\end{enumerate}
+
+\howfirm{The search view of money has a long history. Nobuhiro Kiyotaki and Randall Wright gave it a formal model in 1989. Calling money a search \textit{function} is my shorthand for the same insight. That a small loss is the best price for the tool has not been shown yet. So far it is only a suggestion.}

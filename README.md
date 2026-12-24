@@ -17,9 +17,25 @@ Site: https://nickgogerty.github.io/the-goldilocks-rate/ (served from `index.htm
 
 Fonts are Schibsted Grotesk and Source Serif 4, both under the SIL Open Font License, served from this repository.
 
+## Editing the book
+
+The book is in `prepress/`. This is the only current text; the drafts in `docs/`, `book.html` and `book_v2.html` are out of date.
+
+| To do this | Edit this |
+|---|---|
+| Change the words | `prepress/chapters/*.tex`, one file per chapter |
+| Change the order of chapters | `prepress/body.tex` |
+| Name a number for the floor | `\floornumbertrue` and `\floorvalue` in `prepress/goldilocks_book.tex` |
+| Change a figure | `prepress/figures/make_figures.py`, with its data in `prepress/figures/data/` |
+| Build the PDFs | `prepress/build.sh digital`, or `prepress`, `kdp`, `all` |
+
+Do not run `prepress/md_to_latex.py`. It would overwrite the text with an old draft.
+
+Chapters 14 to 16 share their text with the sample chapter in `sample/`. Change both together.
+
 ## Claims
 
-Why 2% works, if it does, is an open question on the site. A rebuilt test did not support the draft's formula tying the best inflation rate to growth, so do not present that formula as a finding. The February 2026 drafts (`book.html`, `book_v2.html`, `docs/`, the PDFs) contain numbers with no source, including a 27-year currency lifespan, a count of 95 currencies, a growth comparison and simulation results. Do not reuse them.
+Why 2% works, if it does, is an open question on the site. A rebuilt test did not support the draft's formula tying the best inflation rate to growth, so do not present that formula as a finding. The February 2026 drafts (`book.html`, `book_v2.html`, `docs/`, the PDFs in the root folder) contain numbers with no source, including a 27-year currency lifespan, a count of 95 currencies, a growth comparison and simulation results. Do not reuse them.
 
 ## Older material
 

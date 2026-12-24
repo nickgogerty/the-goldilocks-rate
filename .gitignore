@@ -9,3 +9,13 @@ node_modules/
 *.bak.em
 *.bak
 *.broken.bak
+
+# LaTeX build output (the PDFs are kept)
+prepress/*.aux
+prepress/*.idx
+prepress/*.ilg
+prepress/*.ind
+prepress/*.lof
+prepress/*.lot
+prepress/*.toc
+prepress/*.out

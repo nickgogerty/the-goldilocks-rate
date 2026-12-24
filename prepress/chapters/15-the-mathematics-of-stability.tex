@@ -1,0 +1,138 @@
+\chapter{The Shape of the Rule}\label{ch:maths}
+\chapterintro{Trade is easiest when prices neither fall nor race. This chapter draws that idea as a hill, explains why its two sides differ, and sets out the rule in a form that can be used and tested.}
+
+\section{The Hill}
+
+Take the three states from \cref{ch:states} and lay them side by side.
+
+On the left, prices are falling. Cash gains value while it sits in a drawer, debts grow heavier, and people wait. On the right, prices are rising fast. People spend to get rid of money rather than to get something they want, and contracts get shorter because nobody trusts next year's prices. Somewhere between the two, people stop thinking about money and get on with trading. That is the summit, and I call it the Goldilocks rate.
+
+The hill is not symmetrical, and what makes the right side dangerous is expectation. A currency is a shared belief that strangers will accept it tomorrow. While people trust the target, a year of 4\% or 5\% inflation is unpleasant but passes. Once they stop trusting it, they act on the inflation they expect. They raise prices early, demand higher wages and drop the currency sooner, and that brings on the inflation they feared. The slope becomes a cliff.
+
+\bookfigure{s6_hill}{The hill. The left side slopes down towards falling prices and heavier debts. The right side ends in a cliff. Schematic: no one has measured the summit.}{fig:hill}
+
+\section{What a Simulation Can and Cannot Show}
+
+It is possible to build this hill inside a computer. Create a thousand imaginary people, link them in a network, let each decide how much to spend and how much to hold, and vary the inflation rate. Earlier versions of this book reported such a model and said that its peak lay near 2\%.
+
+I had the model rebuilt from its written description, and it taught me something other than what I expected.
+
+\textbf{If people simply spend faster when inflation is higher, there is no peak.} Measured spending keeps rising all the way to 15\% inflation. A computer that counts transactions cannot tell a healthy purchase from a panicked one.
+
+\textbf{If people can also move into other assets, a peak can appear, but its place depends on the settings.} With some, it falls below zero. With others, it lands at 15\%. For a narrow set, it is 2\%.
+
+\textbf{If the model is built around the growth rate, the peak follows the growth rate.} Set growth at 4\% and the peak is at 4\%. Set it at 6\% and it moves to 6\%. The model gives back what was put in.
+
+So the simulation illustrates the idea. It is not evidence for it, and I do not use it as evidence. The case has to rest on reasons and on data.
+
+\section{Why Falling Prices Do More Harm than Rising Ones}
+Suppose the target is a little wrong. Is it better to miss high or to miss low? I think it is better to miss slightly high, and the reason is debt.
+
+Most prices can adjust. A loan cannot. When you borrow, you promise a fixed number of dollars on fixed dates, whatever those dollars turn out to be worth. Credit is a fixed demand on an uncertain future.
+
+\bookfigure{s4_debt}{The same payment, a different weight. The buying power of a fixed monthly payment over a 30-year loan, with the first payment set to 100.}{fig:debt}
+
+Consider a mortgage with the same payment every month for 30 years. With 2\% inflation, the last payment takes a little over half the bite of the first. With prices falling 2\% a year, the last payment weighs 83\% more than the first. The borrower did nothing differently. The ruler grew.
+
+Irving Fisher watched this happen in the Great Depression. Everyone tried to pay down debt at once, their selling pushed prices lower, and the debt that remained grew heavier. ``The more the debtors pay'', he wrote in 1933, ``the more they owe''.\footnote{Irving Fisher, ``The debt-deflation theory of great depressions'', \textit{Econometrica}, 1933, p. 344.}
+
+The evidence is less dramatic than the story. Economists at the Bank for International Settlements studied up to 38 economies from 1870 to 2013 and found only a weak link between falling consumer prices and slow growth. The Depression was the main exception. They found no evidence that high debt made falling consumer prices more costly. Falling \textit{property} prices were another matter. They did much more harm, above all where people had borrowed heavily.\footnote{Claudio Borio, Magdalena Erdem, Andrew Filardo and Boris Hofmann, ``The costs of deflations: a historical perspective'', \textit{BIS Quarterly Review}, March 2015. On Japan: ``Japan's growth and deflation: two lost decades?'', in the same issue.} Japan points the same way. Its consumer prices slipped by about 4\% in total between 1998 and 2012, and yet from 2000 to 2013 its output per working-age person grew faster than America's.
+
+I take from this that mild deflation is a risk rather than a doom. Fisher's spiral happened once on a grand scale, and it has not been shown to be a general rule. But debts are high by historical standards, and a spiral is hard to stop once it starts. That is a case for insurance.
+
+\section{Why the Target Needs a Floor}
+Follow the debt one step further. When prices fall, loans get harder to repay and some borrowers default. Banks lose money, so they may lend less, even to sound customers. Those customers spend less, and prices can fall again. That is a deflationary credit crunch. It can also run the other way, with a credit crunch pushing prices down, so the two are hard to tell apart in the records.
+
+The usual rescue is to cut interest rates, but rates cannot go far below zero. So the time to prepare is before the crunch. In 2002 Ben Bernanke, then a governor of the Federal Reserve, argued for a ``buffer zone'': the Fed should not push inflation all the way down to zero.\footnote{Ben Bernanke, ``Deflation: making sure `it' doesn't happen here'', speech, Federal Reserve Board, 21 November 2002.}
+
+This gives my rule its second half. An economy with little potential growth would lean towards a very low target. The floor stops it from going too low.
+
+\bookfigure{s5_floor}{The rule. The target leans with potential growth, and the floor catches it when growth is low. Schematic, without measured values.}{fig:floor}
+
+How high should the floor be? Above zero, certainly, because the ruler is faulty and shocks arrive without warning. History offers a rough guide. In high-income countries since 1990, prices fell in about one year in seven where inflation averaged 1\% to 1.5\% over a decade. Where it averaged 1.5\% to 2\%, they fell in about one year in 16.\footnote{Author's calculation from World Bank consumer prices, 1990 to 2019, for high-income countries with at least one million people. Each decade counts separately: 18 country-decades in the first group and 21 in the second.}
+
+The models disagree, even with themselves. One team put the best rate below 2\% in 2012, after allowing for the limit on rate cuts. In 2016, after counting how long such episodes last, three of the same authors and a colleague put it between 1.5\% and 3\%.\footnote{Olivier Coibion, Yuriy Gorodnichenko and Johannes Wieland, ``The optimal inflation rate in New Keynesian models'', \textit{Review of Economic Studies}, 2012. Marc Dordal i Carreras, Coibion, Gorodnichenko and Wieland, ``Infrequent but long-lived zero-bound episodes and the optimal rate of inflation'', 2016 draft; their full range is 1.5\% to 4\%.} Those figures are about room to cut rates, not about credit crunches. I would not claim more precision than that.
+\iffloornumber
+
+On this evidence, a floor of about \floorvalue\ is a reasonable place to start.
+\fi
+
+\section{The Rule}
+
+We can now write the rule down.
+
+\begin{keyrule}
+\[
+\pi^{*} = \max\bigl(\,\text{floor},\ \ \varepsilon + \lambda g\,\bigr)
+\]
+\end{keyrule}
+
+In words: work out a small margin plus a share of potential growth, and aim for that, unless it is lower than the floor. If it is, aim for the floor.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}P{2.2cm}P{5.6cm}P{4.4cm}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{What we know about it} \\
+\midrule
+$\pi^{*}$ & The inflation target & What the rule produces \\
+\addlinespace
+$g$ & Potential growth: the pace the economy can keep up without overheating & Estimated by many institutions, always with some error \\
+\addlinespace
+$\lambda$ & How far the target leans with growth. 0 ignores it and 1 matches it & From learning alone, perhaps 0.1 to 0.5 \\
+\addlinespace
+$\varepsilon$ & A margin for faulty indexes and unsteady aim & Positive. Its size is a judgement \\
+\addlinespace
+floor & The lowest target the rule allows & Above zero. Its level is a judgement \\
+\bottomrule
+\end{tabular}
+\caption{The parts of the rule.}\label{tab:rule}
+\end{table}
+
+I give no single number for the whole, because the evidence does not supply one. Anyone who wants to use the rule has to choose the margin and the floor, and say why.
+
+\subsection{How big a margin?}
+
+There is a simple way to think about it. Suppose that missing low is worse than missing high, and that the cost of each kind of miss grows with its square. Let $a$ measure the cost of missing high and $b$ the cost of missing low. If the ordinary size of a miss is $\sigma$, then the best aim is above the ideal point by approximately
+\[
+\frac{b-a}{2b}\,\sigma .
+\]
+If low misses cost twice as much as high ones, and a typical miss is one percentage point, the margin is about a quarter of a point. (Solving it exactly gives 0.28.) Those inputs are assumptions. The formula shows that a sensible margin of this kind is likely to be small. A faulty price index would add to it.
+
+\section{Growth and the Interest Rate}
+
+So far, faster growth has argued for \textit{more} inflation. There is a serious case for the opposite.
+
+Economists use $r^{*}$ for the real interest rate that would keep an economy in balance, neither pushing it nor holding it back. It is set by what people can earn by investing and by how much they want to save. Like $g$, it cannot be seen directly. The two tend to move together, because a fast-growing economy offers better returns and more reasons to borrow.
+
+The strongest objection is that faster growth may call for \textit{less} inflation. There are two routes to that answer. The first is room to cut. Faster growth usually brings higher interest rates, so a central bank has more room and needs less of a cushion. One careful study found that when the normal interest rate falls by one point, the best target rises by nearly as much.\footnote{Philippe Andrade, Jordi Galí, Hervé Le Bihan and Julien Matheron, ``The optimal inflation target and the natural rate of interest'', \textit{Brookings Papers on Economic Activity}, 2019. Their estimate is 0.9 to 1 point.} The second is pay. In a growing economy wages must rise faster than prices, and many wages are slow to move. Lower inflation delivers part of the rise without anyone having to ask. One model with this feature put the best rate at about 2\% \textit{below} zero.\footnote{Robert Amano, Kevin Moran, Stephen Murchison and Andrew Rennison, ``Trend inflation, wage and price rigidities, and productivity growth'', \textit{Journal of Monetary Economics}, 2009. Their benchmark is $-$1.9\%. Volker Hahn and Annika Schürle, ``How does inflation affect different age groups?'', University of Konstanz, 2025, also find that slow-moving wages turn the best rate negative.}
+
+My argument says growth pulls the best rate up. These say it pulls the rate down. I do not yet know which force is stronger. The floor has its own critic in the history above: if falling consumer prices rarely do much harm, and falling property prices often do, then watching property and debt may matter more than raising the target.
+
+The floor settles part of the quarrel. Where potential growth is very low, my leaning term would ask for a very low target, and the room-to-cut argument would ask for a higher one. In that region the floor takes over, and the target stops falling. In fast-growing economies the disagreement remains.
+
+\section{Running the Rule}
+
+A target is no use without a way to hit it. The usual tool is a short-term interest rate. In 1993 John Taylor described how a central bank might set it:
+\[
+i = r^{*} + \pi + 0.5\,(\pi - \pi^{*}) + 0.5\,(y - y^{*}).
+\]
+The policy rate $i$ goes up when inflation $\pi$ is above its target $\pi^{*}$, and when output $y$ is above its potential $y^{*}$. Higher rates make borrowing dearer and slow spending down. The rule I propose fits inside Taylor's. His says how to steer. Mine says where.
+
+\subsection{Expectations do most of the work}
+
+Suppose everyone believes that inflation will be 2\%. Firms set prices with 2\% in mind and workers ask for raises with 2\% in mind, and inflation comes out near 2\% without much effort from the central bank. Economists call these expectations \textit{anchored}. Now suppose that prices jump because of a war or a harvest. If people think the jump will pass, they do not build it into next year's wages, and it does pass. If they conclude that the central bank has given up, they do build it in, and the jump becomes the new normal. The anchor has slipped. Getting it back usually takes high interest rates and a recession, as the United States found in the early 1980s.
+
+This also answers a common worry. In 1976 Robert Lucas warned that people change their behaviour when policy changes, so a pattern that held under the old policy may vanish under the new one. A rule that worked by fooling people would fail his test. This one does not rely on surprise. It works best when everybody knows it.
+
+A target that leans with growth raises a harder question. If it moves, does it still anchor? Only if it moves slowly and for reasons announced in advance. Potential growth changes over decades. I would expect a central bank using this rule to review its target every five or ten years and usually to leave it alone. If it were adjusted every time a forecast changed, it would be worse than a fixed 2\%.
+
+\subsection{Independence}
+
+Politicians face elections. A little extra stimulus now may win votes, and the inflation comes later. That is the argument for giving the job to somebody who does not have to run for office.
+
+The record is encouraging, up to a point. Studies from the early 1990s found that rich countries with more independent central banks had lower inflation and grew no more slowly.\footnote{Alberto Alesina and Lawrence Summers, ``Central bank independence and macroeconomic performance'', \textit{Journal of Money, Credit and Banking}, 1993. Alex Cukierman, Steven Webb and Bilin Neyapti, ``Measuring the independence of central banks and its effect on policy outcomes'', \textit{World Bank Economic Review}, 1992, find that legal independence matters less in developing countries, where practice often departs from the law.} It may be that countries that dislike inflation both choose independent central banks and vote for low inflation. And the law on paper is not enough. Turkey's central bank had legal independence when its governor was dismissed in 2019, and three more followed him out by 2023. Inflation passed 80\% in 2022.
+
+We have a rule, with its reasons and its limits. Does the world behave as though it were true?
+
+\howfirm{The asymmetry of debts is simple arithmetic. How much damage mild falling prices do in practice is disputed, and the evidence is weaker than the logic. The rule is a hypothesis. The form of the margin is textbook mathematics with assumed inputs.}
