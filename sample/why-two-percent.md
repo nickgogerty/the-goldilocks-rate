@@ -76,7 +76,7 @@ So learning gives a reason for some inflation. What sets the pace of learning? P
 
 > **The hypothesis.** The inflation target should lean with the economy's potential growth, and never go below a positive floor.
 
-The floor guards against falling prices and the credit crunch they can cause. I come to it below. Potential growth is the pace an economy can keep up without overheating. It is a better guide than last year's growth, which jumps about with every boom and slump. A target that chased actual growth would call for lower inflation in each recession, just when that does most harm.
+The floor guards against falling prices and the credit crunch they can feed. I come to it below. Potential growth is the pace an economy can keep up without overheating. It is a better guide than last year's growth, which jumps about with every boom and slump. A target that chased actual growth would call for lower inflation in each recession, just when that does most harm.
 
 In shorthand, the target is the larger of two numbers: a floor, and *ε* + *λg*. Here *g* is potential growth, and *λ* says how far the target leans with it. At zero it ignores growth, and at one it matches growth point for point. The margin *ε* allows for a faulty ruler and an unsteady hand. Learning is not *g*. It is my proposed reason why *g* should matter.
 
@@ -110,13 +110,13 @@ Consider a mortgage with the same payment every month for 30 years. With 2% infl
 
 Irving Fisher watched this happen in the Great Depression. Everyone tried to pay down debt at once, their selling pushed prices lower, and the debt that remained grew heavier. "The more the debtors pay", he wrote in 1933, "the more they owe".[^9]
 
-The evidence is less dramatic than the story. Economists at the Bank for International Settlements studied up to 38 economies from 1870 to 2013 and found only a weak link between falling consumer prices and slow growth. The Depression was the main exception. Falling *property* prices did much more harm, above all where people had borrowed heavily.[^10] Japan points the same way. Its consumer prices slipped by about 4% in total between 1998 and 2012, and yet from 2000 to 2013 its output per working-age person grew faster than America's.
+The evidence is less dramatic than the story. Economists at the Bank for International Settlements studied up to 38 economies from 1870 to 2013 and found only a weak link between falling consumer prices and slow growth. The Depression was the main exception. They found no evidence that high debt made falling consumer prices more costly. Falling *property* prices were another matter. They did much more harm, above all where people had borrowed heavily.[^10] Japan points the same way. Its consumer prices slipped by about 4% in total between 1998 and 2012, and yet from 2000 to 2013 its output per working-age person grew faster than America's.
 
-I take from this that mild deflation is a risk rather than a doom. The danger comes when it meets a mountain of debt, and modern economies have built the mountain.
+I take from this that mild deflation is a risk rather than a doom. Fisher's spiral happened once on a grand scale, and it has not been shown to be a general rule. But debts are high by historical standards, and a spiral is hard to stop once it starts. That is a case for insurance.
 
 ### Why the target needs a floor
 
-Follow the debt one step further. When prices fall, loans get harder to repay and some borrowers default. Banks lose money, so they lend less, even to sound customers. Those customers spend less, and prices fall again. That is a deflationary credit crunch.
+Follow the debt one step further. When prices fall, loans get harder to repay and some borrowers default. Banks lose money, so they may lend less, even to sound customers. Those customers spend less, and prices can fall again. That is a deflationary credit crunch. It can also run the other way, with a credit crunch pushing prices down, so the two are hard to tell apart in the records.
 
 The usual rescue is to cut interest rates, but rates cannot go far below zero. So the time to prepare is before the crunch. In 2002 Ben Bernanke, then a governor of the Federal Reserve, argued for a "buffer zone": the Fed should not push inflation all the way down to zero.[^16]
 
@@ -125,7 +125,9 @@ This gives my rule its second half. An economy with little potential growth woul
 ::: {.figure #fig5}
 :::
 
-How high should the floor be? Above zero, certainly, because the ruler is faulty and shocks arrive without warning. Beyond that, the experts disagree, even with themselves. One team put the best rate below 2% in 2012, after allowing for the limit on rate cuts. In 2016, after counting how long such episodes last, three of the same authors and a colleague put it between 1.5% and 3%.[^17] I would not claim more precision than that.
+How high should the floor be? Above zero, certainly, because the ruler is faulty and shocks arrive without warning. History offers a rough guide. In high-income countries since 1990, prices fell in about one year in seven where inflation averaged 1% to 1.5% over a decade. Where it averaged 1.5% to 2%, they fell in about one year in 16.[^18]
+
+The models disagree, even with themselves. One team put the best rate below 2% in 2012, after allowing for the limit on rate cuts. In 2016, after counting how long such episodes last, three of the same authors and a colleague put it between 1.5% and 3%.[^17] Those figures are about room to cut rates, not about credit crunches. I would not claim more precision than that.
 
 ## The shape of the argument
 
@@ -157,7 +159,7 @@ A target is also only what a central bank says it wants. So I looked at outcomes
 
 The strongest objection is that faster growth may call for *less* inflation. There are two routes to that answer. The first is room to cut. Faster growth usually brings higher interest rates, so a central bank has more room and needs less of a cushion. One careful study found that when the normal interest rate falls by one point, the best target rises by nearly as much.[^14] The second is pay. In a growing economy wages must rise faster than prices, and many wages are slow to move. Lower inflation delivers part of the rise without anyone having to ask. One model with this feature put the best rate at about 2% *below* zero.[^15]
 
-My argument says growth pulls the best rate up. These say it pulls the rate down. I do not yet know which force is stronger. The floor has its own critic in the history above: if falling prices rarely do much harm without a debt problem, then watching debt may matter more than raising the target.
+My argument says growth pulls the best rate up. These say it pulls the rate down. I do not yet know which force is stronger. The floor has its own critic in the history above: if falling consumer prices rarely do much harm, and falling property prices often do, then watching property and debt may matter more than raising the target.
 
 ### What would change my mind
 
@@ -199,3 +201,4 @@ In the meantime the bar will cost two dollars one day. If your wages have double
 [^15]: Robert Amano, Kevin Moran, Stephen Murchison and Andrew Rennison, "Trend inflation, wage and price rigidities, and productivity growth", *Journal of Monetary Economics*, 2009. Their benchmark is -1.9%. Volker Hahn and Annika Schürle, "How does inflation affect different age groups?", University of Konstanz, 2025, also find that slow-moving wages turn the best rate negative.
 [^16]: Ben Bernanke, "Deflation: making sure 'it' doesn't happen here", speech, Federal Reserve Board, 21 November 2002.
 [^17]: Olivier Coibion, Yuriy Gorodnichenko and Johannes Wieland, "The optimal inflation rate in New Keynesian models", *Review of Economic Studies*, 2012. Marc Dordal i Carreras, Coibion, Gorodnichenko and Wieland, "Infrequent but long-lived zero-bound episodes and the optimal rate of inflation", 2016 draft; their full range is 1.5% to 4%.
+[^18]: Author's calculation from World Bank consumer prices, 1990 to 2019, for high-income countries with at least one million people. Each decade counts separately: 18 country-decades in the first group and 21 in the second.
