@@ -93,32 +93,31 @@ def fig2():
 
 
 def fig3():
-    f = Fig(280, "How learning turns into falling costs", "Cost decline per year rises with output growth and with the learning rate.")
-    x, y = scale(0, 10, 34, 350), scale(0, 5, 232, 18)
+    f = Fig(280, "How output growth turns into falling costs", "Costs fall faster when output grows faster, but by less than one point per point.")
+    x, y = scale(0, 8, 34, 350), scale(0, 5, 232, 18)
     for v in range(1, 6):
         f.line(34, y(v), 350, y(v), GRID)
         f.text(28, y(v) + 4, f"{v}%" if v == 5 else v, anchor="end")
     f.line(34, y(0), 350, y(0), INK, 1.2)
     f.text(28, y(0) + 4, "0", anchor="end")
-    f.line(34, y(2), 350, y(2), RED, 1.4, "5 4")
+    f.line(x(0), y(0), x(5), y(5), MID, 1.2, "5 4")
+    f.text(x(3.75), y(4.35), "one for one", MID, anchor="end")
 
     def fall(growth, rate):
         return (1 - math.exp(math.log2(1 + growth / 100) * math.log(1 - rate))) * 100
 
     for rate, c in ((0.3, MID), (0.2, INK), (0.1, MID)):
-        f.path([(x(g / 5), y(fall(g / 5, rate))) for g in range(51)], c, 2.6 if rate == 0.2 else 1.6)
-        yy = y(fall(10, rate))
-        f.text(358, yy - 1, f"{rate:.0%} per doubling", c, bold=rate == 0.2)
+        f.path([(x(g / 5), y(fall(g / 5, rate))) for g in range(41)], c, 2.6 if rate == 0.2 else 1.6)
+        yy = y(fall(8, rate))
+        f.text(358, yy + 3, f"{rate:.0%} per doubling", c, bold=rate == 0.2)
         if rate == 0.2:
-            f.text(358, yy + 14, "(like solar panels)", c)
+            f.text(358, yy + 18, "(like solar panels)", c)
     g = (2 ** (math.log(0.98) / math.log(0.8)) - 1) * 100
-    f.dot(x(g), y(2), 5, RED)
-    f.line(x(g), y(2), x(g), y(0), RED, 1.2, "3 3")
-    f.text(x(g) + 6, y(0) - 8, f"{g:.1f}%", RED, bold=True)
-    f.text(40, y(2) - 7, "Costs fall 2% a year", RED, bold=True)
-    for v in (0, 2, 4, 6, 8, 10):
-        f.text(x(v), 250, f"{v}%" if v == 10 else v, anchor="middle")
-    f.text(192, 270, "Growth in total output to date, per year", MID, anchor="middle")
+    for gx in (2, g):
+        f.dot(x(gx), y(fall(gx, 0.2)), 5, RED)
+    for v in (0, 2, 4, 6, 8):
+        f.text(x(v), 250, f"{v}%" if v == 8 else v, anchor="middle")
+    f.text(192, 270, "Steady growth in output, per year", MID, anchor="middle")
     f.save("fig3")
 
 
@@ -169,32 +168,35 @@ def fig5():
 
 
 def fig6():
-    rows = read("targets_growth.csv")
-    f = Fig(350, "Inflation target against economic growth", "Group medians match the hypothesis; individual countries within each group do not.")
-    x, y = scale(-1.5, 8.5, 34, 466), scale(1, 8.5, 306, 20)
+    rows = [r for r in read("targets_growth.csv") if r["potential_growth"]]
+    f = Fig(350, "Inflation target against potential growth", "Targets rise by about half a point for each point of potential growth.")
+    x, y = scale(0, 9, 34, 466), scale(1, 8.5, 306, 20)
     for v in range(2, 9):
         f.line(34, y(v), 466, y(v), GRID)
         f.text(28, y(v) + 4, f"{v}%" if v == 8 else v, anchor="end")
     f.line(34, y(1), 466, y(1), INK, 1.2)
     f.text(28, y(1) + 4, "1", anchor="end")
     f.line(x(1), y(1), x(8.5), y(8.5), MID, 1.2, "5 4")
-    f.text(x(6.55), y(6.3), "target = growth", MID)
+    f.text(x(6.85), y(7.15), "target = potential", MID, anchor="end")
+    points = [(float(r["potential_growth"]), float(r["target"])) for r in rows]
+    mg, mt = (sum(p[i] for p in points) / len(points) for i in (0, 1))
+    slope = sum((g - mg) * (t - mt) for g, t in points) / sum((g - mg) ** 2 for g, _ in points)
+    f.line(x(0), y(mt - slope * mg), x(9), y(mt + slope * (9 - mg)), INK, 1.6)
+    f.text(466, y(mt + slope * (9 - mg)) - 10, "actual pattern", INK, anchor="end", bold=True)
     pos = {}
-    for r in rows:
-        g = ((float(r["gdp2024"]) / float(r["gdp2004"])) ** (1 / 20) - 1) * 100
-        rich = r["group"] == "AE"
-        pos[r["name"]] = (x(g), y(float(r["target"])))
-        f.dot(*pos[r["name"]], 4.2, RED if rich else INK, hollow=not rich)
-    for n, dx, dy, a in (("India", 8, 4, "start"), ("Japan", -8, 4, "end"), ("Jamaica", 0, -9, "middle"), ("Ghana", -8, 4, "end"),
-                         ("Uzbekistan", 0, -9, "middle"), ("Ukraine", 0, -9, "middle"), ("Peru", 8, 4, "start"), ("United States", 0, 18, "middle")):
+    for r, (g, t) in zip(rows, points):
+        pos[r["name"]] = (x(g), y(t))
+        f.dot(*pos[r["name"]], 4.2, RED if r["group"] == "AE" else INK, hollow=r["group"] != "AE")
+    for n, dx, dy, a in (("India", 8, 4, "start"), ("Japan", 0, -9, "middle"), ("Jamaica", 0, -9, "middle"), ("Ghana", -8, 4, "end"),
+                         ("Peru", 8, 4, "start"), ("United States", 0, 18, "middle")):
         f.text(pos[n][0] + dx, pos[n][1] + dy, n, anchor=a)
-    f.dot(x(-1.2), y(7.6) - 4, 4.2, RED)
-    f.text(x(-1.2) + 9, y(7.6), "Rich", RED, bold=True)
-    f.dot(x(-1.2), y(7.1) - 4, 4.2, INK, True)
-    f.text(x(-1.2) + 9, y(7.1), "Emerging", INK, bold=True)
+    f.dot(x(0.35), y(7.6) - 4, 4.2, RED)
+    f.text(x(0.35) + 9, y(7.6), "Rich", RED, bold=True)
+    f.dot(x(0.35), y(7.1) - 4, 4.2, INK, True)
+    f.text(x(0.35) + 9, y(7.1), "Emerging", INK, bold=True)
     for v in (0, 2, 4, 6, 8):
         f.text(x(v), 324, f"{v}%", anchor="middle")
-    f.text(250, 344, "Average growth of the economy, 2004 to 2024", MID, anchor="middle")
+    f.text(250, 344, "Potential growth, per year", MID, anchor="middle")
     f.save("fig6")
 
 

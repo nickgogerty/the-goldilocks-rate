@@ -11,14 +11,14 @@ CAPTIONS = {
              "Consumer price inflation, yearly average, 1970 to 2025. The shaded band is the target: 0% to 2%, then 0% to 3% from 1996 and 1% to 3% from 2002. Source: World Bank; McDermott and Williams (2018)."),
     "fig2": ("Rich countries agree on 2%. The rest of the world does not",
              "Each dot is one inflation target. Ranges are shown at their midpoint. Source: IMF how-to note 2026/004, tables 1 and 2."),
-    "fig3": ("Learning can cut costs by about 2% a year, but only with the right inputs",
-             "Yearly fall in unit cost under Wright’s law, for three learning rates. Source: author’s calculation."),
+    "fig3": ("Faster growth cuts costs sooner, but not one for one",
+             "Yearly fall in unit cost under Wright’s law when output has long grown at a steady rate, for three learning rates. Red dots: output growth of 2% cuts costs by 0.6%, and growth of 6.5% cuts them by 2%. Source: author’s calculation."),
     "fig4": ("Falling prices make an old debt heavier",
              "Real weight of a fixed yearly payment, with the first payment set to 100. Source: author’s calculation."),
     "fig5": ("The hill: too little inflation and too much both get in the way of trade",
              "Illustration of the hypothesis. The dashed line shows the same inflation once people expect it to get worse."),
-    "fig6": ("The groups fit the hypothesis. The countries do not",
-             "48 inflation targets against average yearly growth in real GDP. Source: IMF how-to note 2026/004; World Bank; author’s calculation."),
+    "fig6": ("Targets lean with potential growth. They do not match it",
+             "45 inflation targets against potential growth, 2010 to 2019. Source: IMF how-to note 2026/004; World Bank Potential Growth Database; author’s calculation."),
 }
 
 

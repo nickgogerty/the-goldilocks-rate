@@ -10,7 +10,7 @@ Nobody stole the other half of that dollar. Losing it slowly is the plan. The Fe
 
 That should strike you as odd. If a ruler lost 2% of its length each year, we would replace the ruler. So why do we put up with it in money? And why 2%, rather than zero, or one, or five?
 
-The short answer has three parts. The number began as a slogan. The usual arguments explain why a target should sit a little above zero, but they do not pick out 2%. And there may be a deeper reason why a number in that region works, which has to do with how people learn to make things more cheaply. That last part is my hypothesis. I will show you where it holds up and where it does not.
+The short answer has three parts. The number began as a slogan. The usual arguments explain why a target should sit a little above zero, but they do not pick out 2%. And there may be a deeper reason why a number in that region works, which has to do with how fast an economy can grow, and what people learn along the way. That last part is my hypothesis. I will show you where it holds up and where it does not.
 
 ## The slogan
 
@@ -62,7 +62,7 @@ The research as a whole does not settle on 2% either. A 2026 review gathered 777
 
 Anyone who tells you that economics has proved 2% is overselling it.
 
-## My hypothesis: learning sets the pace
+## My hypothesis: growth sets the pace
 
 Here is the idea I want to put to you. It starts in an aircraft factory.
 
@@ -72,24 +72,30 @@ Now think about what this does to price tags. A product arrives on the shelf, an
 
 The second way is easier. Changing prices is a nuisance, and cutting wages is worse than a nuisance. A little general inflation lets old products get relatively cheaper while their price tags stand still. It does the repricing for us.
 
-> **The hypothesis.** Money works best when prices in general rise at about the pace at which learning makes existing things cheaper, plus a small margin for error.
+So learning gives a reason for some inflation. What sets the pace of learning? Practice does. The faster an economy can grow, the sooner output doubles, and the sooner each doubling makes things cheaper. That brings me to the yardstick.
 
-In the shorthand used in the rest of this book, that is *π\** = *g* + *ε*. The Greek letter *π\** is the best inflation rate, *g* is the pace of learning, and *ε* is the margin for a faulty ruler and an unsteady hand.
+> **The hypothesis.** Money works best when prices in general rise at about the economy's potential growth rate, plus a small margin for error.
 
-I did not get to the core of this first. The economists Klaus Adam and Henning Weber worked out the mechanism formally and then measured it, using millions of the price records behind official inflation figures. They found that most products do get relatively cheaper as they age. The inflation rate that best fits those trends came out at 2.6% for Britain in 2016. A related study put the euro area at about 1.5%, with France and Germany at 1.8% and Italy at 0.8%.[^8]
+Potential growth is the pace an economy can keep up without overheating. It is a better guide than last year's growth, which jumps about with every boom and slump. A target that chased actual growth would call for lower inflation in each recession, just when that does most harm.
+
+In the shorthand used in the rest of this book, the rule is *π\** = *g* + *ε*. The Greek letter *π\** is the best inflation rate, *g* is potential growth, and *ε* is the margin for a faulty ruler and an unsteady hand. Learning is not *g*. It is my proposed reason why *g* should matter.
+
+I did not get to the learning part first. The economists Klaus Adam and Henning Weber worked out the link between ageing products and inflation formally and then measured it, using millions of the price records behind official inflation figures. They found that most products do get relatively cheaper as they age. The inflation rate that best fits those trends came out at 2.6% for Britain in 2016. A related study put the euro area at about 1.5%, with France and Germany at 1.8% and Italy at 0.8%.[^8]
 
 Those numbers were not reverse-engineered from the targets. They came from the price tags. They land close to 2%, but they do not all land on it.
 
-### Does the arithmetic give 2%?
+### How far does growth take us?
 
-It gives something near 2%, if you choose the inputs kindly. The speed of learning depends on two things: how much cost falls with each doubling, and how quickly the doublings come.
-
-Take the solar panel's 20%. If total output to date grows by 6.5% a year, costs fall by 2% a year. If it grows by 3% a year, costs fall by only about 1%. Change the learning rate and the answer changes again. Plausible inputs give anything from under 1% to over 3%. That range contains 2%. It does not single it out.
-
-One more caution. If *everything* became cheaper to make at the same speed, no price would need to move against any other, and this argument for inflation would vanish. What counts is the gap between things we have practised making and things we have not. So *g* is not simply the growth rate of the economy. Growth and learning are related, but they are different measurements.
+Part of the way. If output has been growing steadily, Wright's law turns that growth into a yearly fall in costs. With the solar panel's 20% per doubling, output growth of 2% a year cuts costs by about 0.6% a year. To cut them by 2%, output would have to grow by 6.5%.
 
 ::: {.figure #fig3}
 :::
+
+So an extra point of potential growth earns less than an extra point of inflation. At 20% per doubling it is worth 0.2 to 0.3 points, depending on how you treat the age of products. Across plausible learning rates the range is roughly 0.1 to 0.5. For a full match, costs would have to halve with every doubling, and few things improve that fast.
+
+Learning therefore supports a target that *leans with* potential growth. It does not prove that the two should be equal. That part of the hypothesis is a conjecture: simple, easy to test, and possibly wrong.
+
+One more caution. If *everything* became cheaper to make at the same speed, no price would need to move against any other, and this argument for inflation would vanish. What counts is the gap between things we have practised making and things we have not.
 
 ## Why falling prices do more harm than rising ones
 
@@ -112,43 +118,41 @@ I take from this that mild deflation is a risk rather than a doom. The danger co
 
 Put the pieces together and you get a hill.
 
-::: {.figure #fig5}
-:::
-
 On the left, prices are falling. Cash gains value while it sits in a drawer, debts grow heavier, and people wait. On the right, prices are rising fast. People spend to get rid of money rather than to get something they want, and contracts get shorter because nobody trusts next year's prices. Somewhere between the two, people stop thinking about money and get on with trading. That is the summit, and I call it the Goldilocks rate.
 
 The hill is not symmetrical, and what makes the right side dangerous is expectation. A currency is a shared belief that strangers will accept it tomorrow. While people trust the target, a year of 4% or 5% inflation is unpleasant but passes. Once they stop trusting it, they act on the inflation they expect. They raise prices early, demand higher wages and drop the currency sooner, and that brings on the inflation they feared. The slope becomes a cliff.
+
+::: {.figure #fig5}
+:::
 
 History is clear about the cliff and vague about the summit. One study of inflation crises found that growth falls sharply when inflation passes 40% a year, but found no consistent link between inflation and growth outside those crises. Another put the point where inflation starts to slow growth at 1% to 3% in industrial countries and 11% to 12% in developing ones.[^11] So the evidence against 40% is strong. The evidence for 2% over 3% is thin.
 
 ## Where the hypothesis struggles
 
-A theory that is never allowed to fail is not worth much. Here is the simplest test I could run on this one. If the best target follows a country's pace of improvement, then faster-growing countries should aim higher. I compared each of the 48 targets with that economy's average growth from 2004 to 2024.
+A theory that is never allowed to fail is not worth much. Here is the simplest test I could run on this one. If the best target follows potential growth, and central banks have felt their way towards it, then economies with more potential should aim higher. I compared inflation targets with potential growth for the 45 economies that have both.[^12]
 
-From a distance it looks like a triumph. The typical rich economy grew 2.1% a year and targets 2%. The typical emerging economy grew 3.7% and targets 3.5%.
+There is a pattern, shown in Figure 6. Each extra point of potential growth goes with about half a point on the target. Other ways of measuring potential growth give 0.3 to 0.4. Every one of them rules out a full point.
 
-Up close it falls apart. Within each group, a country's growth tells you very little about its target. India grew by more than 6% a year and aims for 4%. Japan grew by about 0.6% and aims for 2%. Jamaica barely grew and aims for 5%.
+Up close the pattern weakens. Among the 13 rich economies there is almost no link. Japan's potential was about 0.9% and America's about 2.3%, yet both aim for 2%. India could grow by more than 7% a year and aims for 4%. The typical emerging economy could grow by about 4% and aims for 3%, which is below its potential, not a little above it.
+
+There is also a simpler explanation. Poorer countries often have a recent history of high inflation, newer institutions and larger swings in food and fuel prices. They may aim higher because that is what they can credibly deliver. In these data, a country's income predicts its target better than its potential growth does. And central banks copy each other. A shared 2% may show imitation as much as discovery.
+
+A target is also only what a central bank says it wants. So I looked at outcomes in up to 135 countries from 1981 to 2019. If the rule is right, countries should grow fastest when inflation is close to potential growth. They did not. In the widest consumer-price test (133 countries), growth averaged 3.6% a year where the gap was under two points, 4.4% where it was two to five points, and 4.0% beyond that. The test was run 16 ways, and the closest group never came first.[^13]
 
 ::: {.figure #fig6}
 :::
 
-Growth is also a poor stand-in for learning, as I said. When I switch to growth per person, which is arguably closer, the match for rich countries gets worse. They grew by about 1% per person and still aim for 2%.
+The strongest objection is that faster growth may call for *less* inflation. There are two routes to that answer. The first is room to cut. Faster growth usually brings higher interest rates, so a central bank has more room and needs less of a cushion. One careful study found that when the normal interest rate falls by one point, the best target rises by nearly as much.[^14] The second is pay. In a growing economy wages must rise faster than prices, and many wages are slow to move. Lower inflation delivers part of the rise without anyone having to ask. One model with this feature put the best rate at about 2% *below* zero.[^15]
 
-There is a simpler explanation for the two clusters. Poorer countries often have a recent history of high inflation, newer institutions and larger swings in food and fuel prices. They may aim higher because that is what they can credibly deliver. In these data, a country's income predicts its target better than its growth does. And central banks copy each other. A shared 2% may show imitation as much as discovery.
-
-A target is also only what a central bank says it wants. It does not tell us what would have been best. So I looked at outcomes too, using 146 countries over five decades, from the 1970s to the 2010s.
-
-If inflation works best when it matches growth, countries where the two were close should have grown fastest. They did not. Where the gap was under two points, growth averaged 3.8% a year. Where it was two to five points, growth averaged 4.5%. Beyond five points it was 3.2%.[^12] Growth was steadier where the gap was small, but those were mostly places with low inflation, so I cannot say which of the two deserves the credit. This counts against a simple rule that inflation should equal growth. It does not test learning itself, which I cannot yet measure for that many countries.
-
-The strongest objection comes from the third reason for a margin: room to cut. Faster learning should mean faster growth, and faster growth usually brings higher interest rates. A central bank with higher rates has more room, so it needs *less* inflation. One careful study found that when the normal interest rate falls by one point, the best target rises by nearly as much.[^13] On that logic, faster learning lowers the best target. Mine says it raises it. I do not yet know which force is stronger.
+My argument says growth pulls the best rate up. These say it pulls the rate down. I do not yet know which force is stronger.
 
 ### What would change my mind
 
 I would drop the hypothesis, or cut it back hard, if any of these turned out to be true:
 
-- **Learning and the best inflation rate are unrelated.** Countries where existing products get cheaper faster should do better with slightly higher inflation. If price records from many countries show no such link, the central claim fails.
-- **A country does well far from its own rate.** If an economy with slow learning ran 5% inflation for decades, with steady growth and without savers fleeing the currency, the summit is not where I say it is.
-- **A faster pace of learning changes nothing.** If artificial intelligence, or anything else, speeds up learning across the economy, my hypothesis says the best inflation rate should rise. If it does not, I am wrong.
+- **Growth does not speed up learning.** Existing products should get cheaper faster in economies with more potential to grow. If price records from many countries show no such link, the reason for the rule fails.
+- **A country does well far from its own rate.** If an economy with little potential growth ran 5% inflation for decades, with steady growth and without savers fleeing the currency, the summit is not where I say it is.
+- **Faster potential growth changes nothing.** If artificial intelligence, or anything else, lifts potential growth, my hypothesis says the best inflation rate should rise. If it stays put or falls, I am wrong.
 
 ## Who pays for it
 
@@ -158,7 +162,7 @@ This is a real cost, and savers who resent it have understood money perfectly we
 
 ## Back to the chocolate bar
 
-So why 2%? The first reason is history. A minister wanted to sound serious, officials allowed for a bad ruler, and a governor liked a rhyme. The second is caution. Zero is too close to the edge when indexes are inaccurate, wages are sticky and debts are fixed. The third, if I am right, is learning. A number in this region lets a world that keeps getting better at making things adjust its prices without a fight.
+So why 2%? The first reason is history. A minister wanted to sound serious, officials allowed for a bad ruler, and a governor liked a rhyme. The second is caution. Zero is too close to the edge when indexes are inaccurate, wages are sticky and debts are fixed. The third, if I am right, is growth. A little inflation lets an economy that keeps getting better at making things adjust its prices without a fight.
 
 The first reason is well documented. The second is well argued. The third is a hypothesis with some encouraging evidence and some awkward facts.
 
@@ -175,5 +179,7 @@ In the meantime the bar will cost two dollars one day. If your wages have double
 [^9]: Irving Fisher, "The debt-deflation theory of great depressions", *Econometrica*, 1933, p. 344.
 [^10]: Claudio Borio, Magdalena Erdem, Andrew Filardo and Boris Hofmann, "The costs of deflations: a historical perspective", *BIS Quarterly Review*, March 2015. On Japan: "Japan's growth and deflation: two lost decades?", in the same issue.
 [^11]: Michael Bruno and William Easterly, "Inflation crises and long-run growth", *Journal of Monetary Economics*, 1998 (summary from the 1995 NBER version). Mohsin Khan and Abdelhak Senhadji, "Threshold effects in the relationship between inflation and growth", *IMF Staff Papers*, 2001.
-[^12]: Author's calculation from World Bank data on consumer prices and real GDP: 560 country-decades, countries with at least one million people. The gap is the distance between average inflation and average growth in each decade.
-[^13]: Philippe Andrade, Jordi Galí, Hervé Le Bihan and Julien Matheron, "The optimal inflation target and the natural rate of interest", *Brookings Papers on Economic Activity*, 2019. Their estimate is 0.9 to 1 point.
+[^12]: Potential growth is the average five-year-ahead IMF growth forecast for 2010 to 2019, from Sinem Kilic Celik, M. Ayhan Kose, Franziska Ohnsorge and Franz Ulrich Ruch, "Potential growth: a global database", World Bank working paper 10354, 2023. No figures for Russia, Türkiye or Ukraine.
+[^13]: Author's calculation from the same database and World Bank data on prices and real GDP, for countries with at least one million people: eight measures of potential growth and two measures of inflation. The gap is the distance between average inflation and average potential growth in each decade.
+[^14]: Philippe Andrade, Jordi Galí, Hervé Le Bihan and Julien Matheron, "The optimal inflation target and the natural rate of interest", *Brookings Papers on Economic Activity*, 2019. Their estimate is 0.9 to 1 point.
+[^15]: Robert Amano, Kevin Moran, Stephen Murchison and Andrew Rennison, "Trend inflation, wage and price rigidities, and productivity growth", *Journal of Monetary Economics*, 2009. Their benchmark is -1.9%. Volker Hahn and Annika Schürle, "How does inflation affect different age groups?", University of Konstanz, 2025, also find that slow-moving wages turn the best rate negative.
