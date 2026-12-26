@@ -70,9 +70,11 @@
 \RequirePackage{calc}
 \RequirePackage{graphicx}
 \RequirePackage{booktabs}
+\RequirePackage{array}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}  % text column, not justified
 
 % Graphics path (compiling from prepress/)
-\graphicspath{{../assets/graphics-pdf/}}
+\graphicspath{{figures/}}
 
 
 % ─────────────────────────────────────────────────────────────────────────────
@@ -148,14 +150,11 @@
   \fi
 \fi
 
-% Font paths
-\def\tgpath{/Users/nickgogerty/Library/TinyTeX/texmf-dist/fonts/opentype/public/tex-gyre/}
-\def\tgmathpath{/Users/nickgogerty/Library/TinyTeX/texmf-dist/fonts/opentype/public/tex-gyre-math/}
-\def\lmpath{/Users/nickgogerty/Library/TinyTeX/texmf-dist/fonts/opentype/public/lm/}
+% Fonts are found by file name, so any TeX installation with the TeX Gyre and
+% Latin Modern OpenType fonts will build the book.
 
 % Body: TeX Gyre Pagella 12/14.5
 \setmainfont{texgyrepagella-regular.otf}[
-  Path           = \tgpath,
   BoldFont       = texgyrepagella-bold.otf,
   ItalicFont     = texgyrepagella-italic.otf,
   BoldItalicFont = texgyrepagella-bolditalic.otf,
@@ -165,7 +164,6 @@
 
 % Sans: TeX Gyre Heros (Helvetica clone, scaled to match)
 \setsansfont{texgyreheros-regular.otf}[
-  Path           = \tgpath,
   BoldFont       = texgyreheros-bold.otf,
   ItalicFont     = texgyreheros-italic.otf,
   BoldItalicFont = texgyreheros-bolditalic.otf,
@@ -176,7 +174,6 @@
 
 % Condensed sans (for labels)
 \newfontfamily\condensedsans{texgyreheroscn-regular.otf}[
-  Path           = \tgpath,
   BoldFont       = texgyreheroscn-bold.otf,
   ItalicFont     = texgyreheroscn-italic.otf,
   BoldItalicFont = texgyreheroscn-bolditalic.otf,
@@ -187,7 +184,6 @@
 
 % Mono: Latin Modern Mono Light
 \setmonofont{lmmonolt10-regular.otf}[
-  Path           = \lmpath,
   BoldFont       = lmmonolt10-bold.otf,
   Scale          = MatchLowercase,
   Ligatures      = NoCommon,
@@ -195,7 +191,6 @@
 
 % Math: TeX Gyre Pagella Math
 \setmathfont{texgyrepagella-math.otf}[
-  Path = \tgmathpath,
 ]
 
 % Leading: 14.5pt for 12pt body
@@ -208,19 +203,19 @@
 \ifprepress
   % CMYK-safe definitions for print
   \definecolor{econred}{cmyk}{0.00,0.92,0.95,0.11}
-  \definecolor{darknavy}{cmyk}{0.85,0.85,0.00,0.82}
-  \definecolor{goldaccent}{cmyk}{0.00,0.26,0.67,0.29}
-  \definecolor{warmgray}{cmyk}{0.00,0.03,0.06,0.30}
+  \definecolor{darknavy}{cmyk}{0,0,0,0.95}
+  \definecolor{goldaccent}{cmyk}{0.00,0.00,0.00,1.00}
+  \definecolor{warmgray}{cmyk}{0,0,0,0.33}
   \definecolor{lightgray}{cmyk}{0.00,0.00,0.00,0.10}
-  \definecolor{chapgray}{cmyk}{0.00,0.00,0.00,0.45}
+  \definecolor{chapgray}{cmyk}{0,0,0,0.6}
 \else
   % RGB for digital/KDP
   \definecolor{econred}{HTML}{E3120B}
-  \definecolor{darknavy}{HTML}{1A1A2E}
-  \definecolor{goldaccent}{HTML}{B68D40}
-  \definecolor{warmgray}{HTML}{B0A89A}
-  \definecolor{lightgray}{HTML}{E8E6E3}
-  \definecolor{chapgray}{HTML}{888888}
+  \definecolor{darknavy}{HTML}{111111}
+  \definecolor{goldaccent}{HTML}{111111}
+  \definecolor{warmgray}{HTML}{A9A9A9}
+  \definecolor{lightgray}{HTML}{E6E6E6}
+  \definecolor{chapgray}{HTML}{666666}
 \fi
 
 
@@ -240,13 +235,13 @@
     colorlinks=true,
     linkcolor=darknavy,
     citecolor=darknavy,
-    urlcolor=econred,
+    urlcolor=darknavy,
     filecolor=darknavy,
     pdfview=FitH,
     pdfstartview=FitH,
     pdfpagemode=UseOutlines,
     pdfborder={0 0 0},
-    pdftitle={The Goldilocks Rate: Why Currency Networks Converge on 2\% Inflation},
+    pdftitle={The Goldilocks Rate: Why central banks want your money to lose a little value},
     pdfauthor={Nick Gogerty},
     pdfsubject={Monetary economics, network theory, inflation targeting},
     pdfkeywords={inflation, monetary policy, network economics, currency, central banking, 2 percent inflation, Goldilocks Rate},
@@ -271,7 +266,7 @@
     pdfstartview=FitH,
     pdfpagemode=UseNone,
     pdfborder={0 0 0},
-    pdftitle={The Goldilocks Rate: Why Currency Networks Converge on 2\% Inflation},
+    pdftitle={The Goldilocks Rate: Why central banks want your money to lose a little value},
     pdfauthor={Nick Gogerty},
     pdfsubject={Monetary economics, network theory, inflation targeting},
     pdfkeywords={inflation, monetary policy, network economics, currency, central banking, 2 percent inflation, Goldilocks Rate},
@@ -283,9 +278,7 @@
 \RequirePackage{bookmark}
 \bookmarksetup{open, openlevel=1, numbered=true, depth=2}
 
-% Optional accessibility helpers — only loaded if installed (older TeX Live skips).
-\IfFileExists{accsupp.sty}{\RequirePackage{accsupp}}{}
-\IfFileExists{accessibility.sty}{\RequirePackage{accessibility}}{}
+% (accessibility.sty is for pdfTeX only and stops XeLaTeX, so it is not loaded.)
 
 \RequirePackage{url}
 \def\UrlBreaks{\do\/\do-\do.\do=\do\_\do?\do\&\do\~}
@@ -293,8 +286,6 @@
 
 \RequirePackage[capitalise, noabbrev, nameinlink]{cleveref}
 
-\RequirePackage{makeidx}
-\makeindex
 
 
 % ─────────────────────────────────────────────────────────────────────────────
@@ -319,22 +310,19 @@
 \makeatletter
 
 \makechapterstyle{goldilocks}{%
-  \setlength{\beforechapskip}{40pt}%
+  \setlength{\beforechapskip}{10pt}%
   \setlength{\midchapskip}{10pt}%
-  \setlength{\afterchapskip}{30pt}%
-  \renewcommand*{\chapnamefont}{\sffamily\small\scshape\color{chapgray}}%
-  \renewcommand*{\chapnumfont}{\sffamily\fontsize{54}{60}\selectfont\color{goldaccent}}%
-  \renewcommand*{\chaptitlefont}{\LARGE\bfseries\color{darknavy}}%
-  \renewcommand*{\printchaptername}{\chapnamefont CHAPTER}%
-  \renewcommand*{\printchapternum}{\vskip 4pt\chapnumfont\thechapter}%
-  \renewcommand*{\afterchapternum}{%
-    \par\nobreak
-    {\color{goldaccent}\rule{\textwidth}{1pt}}%
-    \par\nobreak\vskip 8pt
-  }%
-  \renewcommand*{\printchaptertitle}[1]{%
-    \chaptitlefont ##1\par\nobreak\vskip\afterchapskip
-  }%
+  \setlength{\afterchapskip}{22pt}%
+  \renewcommand*{\chapnumfont}{\sffamily\bfseries\large\color{darknavy}}%
+  \renewcommand*{\chaptitlefont}{\sffamily\bfseries\fontsize{25}{30}\selectfont\raggedright\color{darknavy}}%
+  \renewcommand*{\printchaptername}{}%
+  \renewcommand*{\chapternamenum}{}%
+  \renewcommand*{\printchapternum}{%
+    {\color{goldaccent}\rule{36pt}{5pt}}\par\nobreak\vskip 12pt\chapnumfont\thechapter}%
+  \renewcommand*{\printchapternonum}{%
+    {\color{goldaccent}\rule{36pt}{5pt}}\par\nobreak\vskip 12pt}%
+  \renewcommand*{\afterchapternum}{\par\nobreak\vskip 6pt}%
+  \renewcommand*{\printchaptertitle}[1]{\chaptitlefont ##1}%
 }
 
 \makeatother
@@ -345,8 +333,10 @@
 % ─────────────────────────────────────────────────────────────────────────────
 %  10. SECTION STYLES
 % ─────────────────────────────────────────────────────────────────────────────
-\setsecheadstyle{\Large\bfseries\sffamily\color{darknavy}}
-\setsubsecheadstyle{\large\bfseries\sffamily\color{darknavy}}
+\setsecnumdepth{chapter}
+\settocdepth{chapter}
+\setsecheadstyle{\large\bfseries\sffamily\raggedright\color{darknavy}}
+\setsubsecheadstyle{\normalsize\bfseries\sffamily\color{darknavy}}
 \setsubsubsecheadstyle{\normalsize\bfseries\sffamily\color{darknavy}}
 
 \makeatletter
@@ -395,22 +385,20 @@
 \newcommand{\partdivider}[3]{%
   % #1 = Roman numeral, #2 = Title, #3 = description
   \cleardoublepage
+  \phantomsection
+  \addcontentsline{toc}{part}{Part #1\quad #2}%
   \thispagestyle{empty}%
-  \vspace*{\stretch{1}}%
-  \begin{center}
-    {\sffamily\small\scshape\color{chapgray} PART}\par
-    \vskip 6pt
-    {\sffamily\fontsize{48}{54}\selectfont\color{goldaccent} #1}\par
-    \vskip 12pt
-    {\color{goldaccent}\rule{0.4\textwidth}{1pt}}\par
-    \vskip 12pt
-    {\LARGE\bfseries\color{darknavy} #2}\par
-  \end{center}
-  \vskip 18pt
-  \begin{quote}
-    \small\itshape\color{darknavy!80} #3
-  \end{quote}
-  \vspace*{\stretch{2}}%
+  \vspace*{0.16\textheight}%
+  \begingroup
+    \raggedright\noindent
+    {\color{goldaccent}\rule{\textwidth}{5pt}}\par
+    \vskip 16pt
+    {\sffamily\bfseries\large\color{darknavy} Part #1}\par
+    \vskip 8pt
+    {\sffamily\bfseries\fontsize{32}{38}\selectfont\color{darknavy} #2}\par
+    \vskip 22pt
+    \color{darknavy}\noindent #3\par
+  \endgroup
   \cleardoublepage
 }
 
@@ -418,39 +406,77 @@
 % ─────────────────────────────────────────────────────────────────────────────
 %  13. CHAPTER INTRO
 % ─────────────────────────────────────────────────────────────────────────────
+\makeatletter
+% The main point of the chapter, stated first.
 \newcommand{\chapterintro}[1]{%
   \begingroup
-  \small\itshape
+  \raggedright\large
   \noindent #1\par
   \endgroup
+  \vskip 6pt
+  {\color{lightgray}\hrule height 0.6pt}%
   \vskip 14pt
-  \noindent\ignorespaces
+  \@afterindentfalse\@afterheading
 }
+\makeatother
+
+% Unnumbered chapter that appears in the contents (the introduction).
+\newcommand{\frontchapter}[1]{%
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{#1}%
+}
+
+% The rule, set off from the text.
+\newenvironment{keyrule}{%
+  \par\addvspace{12pt}\noindent
+  \begin{adjustwidth}{0pt}{0pt}%
+  \color{goldaccent}\hrule height 3pt\vskip 10pt
+  \color{darknavy}\large\bfseries\raggedright\noindent\ignorespaces
+}{%
+  \par\vskip 8pt\color{darknavy}\hrule height 0.6pt
+  \end{adjustwidth}\addvspace{12pt}%
+}
+
+% Closing note: how much weight the chapter's claims will bear.
+\newcommand{\howfirm}[1]{%
+  \par\addvspace{22pt}\noindent
+  \begin{minipage}{\textwidth}\small
+    {\color{lightgray}\hrule height 0.6pt}\vskip 8pt
+    \noindent{\sffamily\bfseries How firm is this?}\quad #1\par
+  \end{minipage}\par
+}
+
+% The number for the floor is not settled. To name one in the text (Chapter 15),
+% change \floornumberfalse to \floornumbertrue and set the value here.
+\newif\iffloornumber \floornumberfalse
+\newcommand{\floorvalue}{1.5\%}
 
 
 % ─────────────────────────────────────────────────────────────────────────────
 %  14. FIGURE COMMAND
 % ─────────────────────────────────────────────────────────────────────────────
-% Simple figure inclusion -- no \IfFileExists (avoids TeX filesystem overhead).
-% Missing figures produce a LaTeX warning and a placeholder box automatically.
+% #1 = file name without extension, #2 = caption, #3 = label
 \newcommand{\bookfigure}[3]{%
-  % #1 = filename (no extension), #2 = caption text already includes "Fig X.Y -- Title"
-  % #3 = label. Use \caption*{} so memoir does not prepend "Figure X.Y:" -- the body
-  % text already contains "Fig X.Y --" so an auto label would duplicate.
   \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{#1}%
-    \refstepcounter{figure}\label{#3}%
-    \caption*{#2}%
-    % Surface in \listoffigures (digital edition only — see frontmatterAll).
-    \addcontentsline{lof}{figure}{\protect\numberline{\thefigure}#2}%
+    \caption{#2}\label{#3}%
   \end{figure}%
 }
 
-% Caption style
-\captionnamefont{\small\sffamily\bfseries\color{darknavy}}
-\captiontitlefont{\small}
+\setfloatadjustment{table}{\sffamily\addfontfeatures{Numbers={Lining,Tabular}}}
+\captionnamefont{\footnotesize\sffamily\bfseries\color{darknavy}}
+\captiontitlefont{\footnotesize\sffamily}
+\captionstyle{\raggedright}
 \captiondelim{\quad}
+\setlength{\abovecaptionskip}{8pt}
+\setlength{\belowcaptionskip}{4pt}
+% Let figures sit near their text instead of drifting to the end of a chapter.
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
 
 % Table caption used standalone (outside float) in body.tex
 \providecommand{\tablecaption}[1]{%
@@ -463,65 +489,54 @@
 % ─────────────────────────────────────────────────────────────────────────────
 %  15. FRONT MATTER PAGES
 % ─────────────────────────────────────────────────────────────────────────────
+\newcommand{\bookstatus}{Revised draft for review, December 2026}
 \newcommand{\frontmatterAll}[1]{%
   \frontmatter
   \pagestyle{empty}%
   %
-  % -- Half-title --
+% -- Half-title --
   \cleardoublepage
-  \vspace*{\stretch{1}}%
-  \begin{center}
-    {\LARGE\bfseries\color{darknavy} The Goldilocks Rate}%
-  \end{center}
-  \vspace*{\stretch{2}}%
+  \vspace*{0.16\textheight}%
+  {\noindent\sffamily\bfseries\LARGE\color{darknavy} The Goldilocks Rate\par}%
   \cleardoublepage
   %
   % -- Full title page --
-  \vspace*{\stretch{1}}%
-  \begin{center}
-    {\sffamily\small\scshape\color{chapgray} WHY CURRENCY NETWORKS CONVERGE ON 2\% INFLATION}\par
+  \vspace*{0.16\textheight}%
+  {\raggedright\noindent
+    {\color{goldaccent}\rule{\textwidth}{5pt}}\par
     \vskip 20pt
-    {\fontsize{30}{36}\selectfont\bfseries\color{darknavy} The Goldilocks Rate}\par
-    \vskip 12pt
-    {\color{goldaccent}\rule{0.35\textwidth}{1.2pt}}\par
+    {\sffamily\bfseries\fontsize{40}{44}\linespread{1}\selectfont\color{darknavy} The\\Goldilocks\\Rate\par}
     \vskip 20pt
-    {\Large\itshape Nick Gogerty}\par
-  \end{center}
-  \vspace*{\stretch{2}}%
-  \cleardoublepage
+    {\sffamily\Large\color{darknavy} Why central banks want your money to lose a little value\par}
+    \vskip 40pt
+    {\sffamily\bfseries\Large\color{darknavy} Nick Gogerty\par}
+  }%
+  \clearpage
   %
   % -- Copyright page --
+  \vspace*{\stretch{1}}%
   \begingroup
-  \small
+  \small\raggedright
   \noindent\textcopyright\ 2026 Nick Gogerty. All rights reserved.\par
   \vskip 6pt
   \noindent No part of this publication may be reproduced, stored in a retrieval
   system, or transmitted in any form without the prior written permission of the author.\par
   \vskip 12pt
-  \noindent\textit{First edition, 2026}\par
+  \noindent\bookstatus\par
   \vskip 6pt
   \noindent Typeset in TeX Gyre Pagella with XeLaTeX.\par
   \endgroup
   \cleardoublepage
   %
   % -- Dedication --
-  \vspace*{\stretch{1}}%
-  \begin{center}
-    {\itshape #1}%
-  \end{center}
-  \vspace*{\stretch{2}}%
+  \vspace*{0.16\textheight}%
+  {\noindent\itshape #1\par}%
   \cleardoublepage
   %
   % -- Table of Contents --
   \pagestyle{goldilocks}%
   \tableofcontents*%
   \cleardoublepage
-  %
-  % -- List of Figures (digital edition only — print/KDP omits) --
-  \ifdigital
-    \listoffigures
-    \cleardoublepage
-  \fi
   %
   % -- Switch to main matter --
   \mainmatter
@@ -595,16 +610,12 @@
   \begin{center}
     {\sffamily\small\scshape\color{chapgray} COLOPHON}\par
     \vskip 12pt
-    {\color{goldaccent}\rule{0.25\textwidth}{0.6pt}}\par
-    \vskip 12pt
     \small
     This book was typeset using XeLaTeX and the memoir document class.\par
     The body text is set in TeX Gyre Pagella at 12\,pt on a 14.5\,pt baseline.\par
     Headings use TeX Gyre Heros. Mathematics use TeX Gyre Pagella Math.\par
     \vskip 8pt
     Figures were produced as vector PDF graphics.\par
-    \vskip 8pt
-    \textit{Printed and bound in the United States of America.}\par
   \end{center}
   \vspace*{\stretch{2}}%
 }
@@ -613,8 +624,12 @@
 % ─────────────────────────────────────────────────────────────────────────────
 %  17. TOC FORMATTING
 % ─────────────────────────────────────────────────────────────────────────────
-\renewcommand{\cftchapterfont}{\bfseries\color{darknavy}}
-\renewcommand{\cftchapterpagefont}{\bfseries\color{darknavy}}
+\renewcommand{\cftpartfont}{\sffamily\bfseries\color{darknavy}}
+\renewcommand{\cftpartpagefont}{\sffamily\bfseries\color{darknavy}}
+\setlength{\cftbeforepartskip}{9pt}
+\setlength{\cftbeforechapterskip}{0pt}
+\renewcommand{\cftchapterfont}{\color{darknavy}}
+\renewcommand{\cftchapterpagefont}{\color{darknavy}}
 \renewcommand{\cftsectionfont}{\color{darknavy}}
 \renewcommand{\cftsectionpagefont}{\color{darknavy}}
 

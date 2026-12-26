@@ -1,0 +1,146 @@
+iso3,name,fuel,std,mean
+AGO,Angola,95.95,7.74,4.17
+ALB,Albania,8.4,8.03,2.89
+ARE,United Arab Emirates,52.51,4.39,4.68
+ARG,Argentina,9.87,5.66,2.65
+ARM,Armenia,4.12,11.11,3.49
+AUS,Australia,23.8,1.17,3.04
+AUT,Austria,2.22,1.5,1.99
+AZE,Azerbaijan,85.97,12.92,4.16
+BDI,Burundi,0.47,3.98,1.75
+BEL,Belgium,7.84,1.36,1.85
+BEN,Benin,0.3,1.8,4.69
+BFA,Burkina Faso,2.82,2.59,5.48
+BGD,Bangladesh,0.87,1.1,5.62
+BGR,Bulgaria,10.52,5.5,1.13
+BIH,Bosnia and Herzegovina,9.37,12.3,6.51
+BLR,Belarus,26.81,6.49,2.63
+BOL,Bolivia,31.08,1.46,4.04
+BRA,Brazil,5.68,2.86,2.2
+BWA,Botswana,0.3,4.85,4.16
+CAF,Central African Republic,0.17,8.0,1.27
+CAN,Canada,17.73,1.78,2.24
+CHE,Switzerland,1.14,1.75,1.69
+CHL,Chile,1.15,2.79,4.6
+CHN,China,2.47,2.52,9.36
+CIV,Cote d'Ivoire,19.56,4.38,3.28
+CMR,Cameroon,41.55,3.48,2.85
+COD,"Congo, Dem. Rep.",0.79,6.85,1.29
+COG,"Congo, Rep.",69.68,5.09,2.29
+COL,Colombia,43.29,2.24,3.49
+CRI,Costa Rica,0.41,2.02,4.33
+CUB,Cuba,1.95,5.82,1.9
+CZE,Czechia,3.25,3.68,2.05
+DEU,Germany,1.73,2.03,1.7
+DNK,Denmark,5.79,1.8,1.74
+DOM,Dominican Republic,4.19,3.46,4.97
+DZA,Algeria,97.19,2.02,2.73
+ECU,Ecuador,45.16,2.73,3.29
+EGY,"Egypt, Arab Rep.",34.96,1.59,4.42
+ESP,Spain,4.36,2.2,2.11
+EST,Estonia,8.06,7.42,2.45
+ETH,Ethiopia,0.19,5.9,6.85
+FIN,Finland,5.39,3.31,1.71
+FRA,France,3.09,1.33,1.68
+GAB,Gabon,75.06,3.66,2.37
+GBR,United Kingdom,8.62,1.85,2.12
+GEO,Georgia,5.95,12.82,0.75
+GHA,Ghana,11.95,2.42,5.47
+GIN,Guinea,0.27,2.45,4.76
+GMB,"Gambia, The",0.04,3.57,3.16
+GNB,Guinea-Bissau,0.41,6.03,3.44
+GRC,Greece,17.74,3.89,0.98
+GTM,Guatemala,4.77,1.08,3.68
+HKG,"Hong Kong SAR, China",0.93,3.2,3.57
+HND,Honduras,1.26,8.42,9.2
+HRV,Croatia,10.88,6.15,0.96
+HTI,Haiti,0.28,4.11,1.22
+HUN,Hungary,2.61,3.84,1.64
+IDN,Indonesia,27.25,3.69,4.94
+IND,India,9.21,1.92,6.23
+IRL,Ireland,0.66,5.44,5.65
+IRN,"Iran, Islamic Rep.",74.04,4.41,3.28
+IRQ,Iraq,98.54,22.47,8.85
+ISR,Israel,0.69,2.22,4.44
+ITA,Italy,2.8,1.78,0.8
+JAM,Jamaica,9.88,2.44,1.4
+JOR,Jordan,0.37,2.94,4.43
+JPN,Japan,1.07,2.0,1.08
+KAZ,Kazakhstan,59.99,6.83,3.01
+KEN,Kenya,7.69,2.19,3.62
+KGZ,Kyrgyz Republic,8.56,7.44,1.83
+KHM,Cambodia,0.0,8.19,6.25
+KOR,"Korea, Rep.",5.42,3.46,5.27
+KWT,Kuwait,93.3,19.22,4.74
+LAO,Lao PDR,8.1,1.15,6.81
+LBN,Lebanon,0.86,10.18,6.56
+LBR,Liberia,0.4,26.58,2.84
+LBY,Libya,94.61,20.97,2.77
+LKA,Sri Lanka,0.78,2.25,5.21
+LSO,Lesotho,0.06,2.64,3.17
+LTU,Lithuania,18.62,7.98,1.95
+LVA,Latvia,4.42,9.19,1.74
+MAR,Morocco,3.17,3.61,3.87
+MDA,Moldova,0.37,10.0,-0.11
+MDG,Madagascar,3.32,4.12,2.58
+MEX,Mexico,12.6,3.03,2.42
+MKD,North Macedonia,3.76,3.66,1.57
+MLI,Mali,0.43,4.27,4.2
+MMR,Myanmar,28.89,3.5,8.54
+MNG,Mongolia,14.29,5.82,4.51
+MOZ,Mozambique,19.91,4.19,6.49
+MRT,Mauritania,11.38,4.54,3.21
+MUS,Mauritius,0.31,1.5,4.45
+MWI,Malawi,0.13,5.07,4.28
+MYS,Malaysia,13.3,3.59,5.8
+NAM,Namibia,1.0,2.99,3.69
+NER,Niger,9.04,3.35,3.88
+NGA,Nigeria,93.33,3.99,4.55
+NIC,Nicaragua,0.85,2.93,3.13
+NLD,Netherlands,9.05,1.81,2.18
+NOR,Norway,58.64,1.46,2.45
+NPL,Nepal,0.01,1.91,4.64
+NZL,New Zealand,2.97,1.83,2.83
+OMN,Oman,80.63,3.01,3.57
+PAK,Pakistan,2.36,1.78,4.21
+PAN,Panama,2.04,3.11,6.21
+PER,Peru,7.7,3.46,4.25
+PHL,Philippines,1.88,2.23,4.59
+PNG,Papua New Guinea,20.82,5.48,4.15
+POL,Poland,5.11,2.72,3.86
+PRT,Portugal,4.61,2.32,1.57
+PRY,Paraguay,25.45,3.08,3.26
+PSE,West Bank and Gaza,0.48,7.84,4.96
+ROU,Romania,7.23,5.38,2.32
+RUS,Russian Federation,56.55,6.32,0.87
+RWA,Rwanda,0.16,12.66,5.73
+SAU,Saudi Arabia,87.63,3.27,3.75
+SDN,Sudan,49.99,5.82,3.09
+SEN,Senegal,18.04,2.09,3.6
+SGP,Singapore,12.43,3.84,5.85
+SLE,Sierra Leone,0.05,8.03,2.66
+SLV,El Salvador,2.67,1.74,2.57
+SVK,Slovak Republic,4.89,4.94,2.85
+SVN,Slovenia,3.17,3.87,2.19
+SWE,Sweden,4.76,2.31,2.08
+SWZ,Eswatini,0.92,3.6,3.82
+SYR,Syrian Arab Republic,58.23,9.01,1.55
+TGO,Togo,2.39,5.72,3.17
+THA,Thailand,3.32,3.8,4.38
+TJK,Tajikistan,6.68,10.51,2.03
+TKM,Turkmenistan,70.05,10.06,5.77
+TTO,Trinidad and Tobago,58.49,5.0,4.01
+TUN,Tunisia,11.22,2.24,3.78
+TUR,Turkiye,2.82,4.51,4.65
+TZA,Tanzania,0.88,1.76,5.62
+UGA,Uganda,2.34,2.2,6.45
+UKR,Ukraine,5.55,8.64,-1.36
+URY,Uruguay,1.62,3.86,2.95
+USA,United States,5.27,1.52,2.51
+UZB,Uzbekistan,19.23,5.79,5.04
+VEN,"Venezuela, RB",83.67,9.94,-0.54
+VNM,Viet Nam,14.38,1.22,6.88
+YEM,"Yemen, Rep.",79.67,7.53,1.86
+ZAF,South Africa,9.79,2.0,2.24
+ZMB,Zambia,1.35,3.85,4.34
+ZWE,Zimbabwe,2.53,8.8,1.31

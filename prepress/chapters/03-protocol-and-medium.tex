@@ -1,0 +1,82 @@
+\chapter{Protocol and Medium}\label{ch:protocol}
+\chapterintro{Every currency has two layers: a set of rules, and a thing that carries them. The rules work only while someone will send and someone will receive. Inflation belongs to the rules, and confusing the two layers is behind a good deal of bad advice about money.}
+
+\section{The Florin That Stayed at Home}
+
+Francesco Datini was a merchant from Prato, near Florence, who died in 1410. He threw nothing away. His house still holds about 150,000 letters, along with thousands of bills of exchange.
+
+A bill of exchange let a merchant pay a debt in another city without sending any coin. He wrote an instruction on paper. It traveled in a courier's bag. An agent at the other end paid out in local money at an agreed rate. The florins never moved, and yet they had done their work.
+
+The bill separates two things that a gold coin keeps together. One is the florin as a \textit{unit}: a name, a value, an understanding between merchants. The other is the \textit{stuff} that carries it, which could be gold, or ink.
+
+Call the first the \textbf{protocol} and the second the \textbf{medium}. A protocol is a set of shared rules, as in computing. For a currency, the rules say what the unit is called, who may issue it, how the supply may change, what the law says about it, and what people expect it to be worth. The medium is whatever carries the unit: metal, paper, a bank's ledger, a blockchain.
+
+``Dollar'' is a protocol. A dollar bill is one of its media. A bank balance is another.
+
+\bookfigure{f05_protocol}{Rules and carriers are separate choices. Read down a column to see one medium carrying several currencies. Read across a row to see one currency riding on several media.}{fig:protocol}
+
+\section{A Sender and a Receiver}
+
+Every protocol, from a handshake to an email, needs two parties. Someone sends and someone receives. If either one stops, nothing gets through.
+
+A payment is the same. The buyer sends the unit. The seller receives it. For the trade to happen, the buyer must be willing to let go and the seller must be willing to take hold.
+
+\bookfigure{n04_sender}{A currency needs a willing sender and a willing receiver. Hoarding breaks the first link. Runaway inflation breaks the second.}{fig:sender}
+
+That gives two ways for a currency to fail. If people expect the unit to be worth much more tomorrow, senders stop sending. They hoard. If they expect it to be worth much less, receivers stop receiving. They refuse. In both cases the goods stay on the shelf, and the value that the trade would have created is lost. \cref{ch:states} builds on this. A healthy currency is one that people are willing both to spend and to accept.
+
+It also explains what you own when you own a dollar. You own a \textbf{ticket to the network}. The ticket lets you deal with everyone else who follows the protocol. More tickets let you do more dealing. A ticket to a large and busy network is worth having. A ticket to an empty one is a souvenir.
+
+\section{One Protocol, Many Media}
+
+The pound began as a pound's weight of silver pennies, in the eighth century. Since then it has been silver, gold, paper and electronic entries. The name and the thread of trust have outlived every material.
+
+The dollar rides on several media at this moment. There are about \$2.4 trillion in notes, many of them abroad, about \$20 trillion in bank deposits, and some \$3 trillion in reserves that banks hold at the Federal Reserve.\footnote{Rounded Federal Reserve figures: notes for late 2025, deposits and reserves for December 2026.} There are also close to \$300 billion in \textit{stablecoins}, tokens on a blockchain whose issuers promise to redeem them for dollars.
+
+These are not all equally safe. A note is a claim on the central bank. A deposit is a claim on a commercial bank, usually insured up to a limit. A stablecoin is a claim on a private company. They trade one for one because people trust each promise, and when the trust slips, the price slips too. In March 2023 a major stablecoin, USDC, briefly traded below 90 cents after part of its reserves was caught in a failing bank.
+
+\section{One Medium, Many Protocols}
+
+It works the other way as well. The same blockchain technology carries currencies with very different rules.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}P{2.3cm}P{5.3cm}P{4.4cm}@{}}
+\toprule
+\textbf{Protocol} & \textbf{Rule for supply} & \textbf{How people mostly use it} \\
+\midrule
+Bitcoin & Capped at 21 million & Held as an investment \\
+Ether & No cap; new coins issued, some destroyed with use & Investment, and fees on its network \\
+USDC, USDT & Issued and redeemed to stay at one dollar & Trading, payments, holding dollars abroad \\
+\bottomrule
+\end{tabular}
+\caption{Same kind of carrier, different rules, different behavior.}
+\end{table}
+
+Bitcoin and USDC share a technology. One swings by half its value within a year. The other is dull, and people pay each other with it because it is dull. The carrier does not explain the difference. The rules do.
+
+\section{A Protocol That Cannot Grow}
+
+One old rule deserves special attention: fix the supply to a metal. Under a gold standard, money can grow only as fast as miners find gold or other countries send it. The rule has a real virtue, which is that politicians find it hard to cheat.
+
+It has a cost as well. If a growing economy needs more tickets and the mint cannot print them, each ticket becomes worth more, and people have a reason to sit on theirs. In the early 1930s countries on gold had to defend their reserves in the middle of a slump, which meant high interest rates and falling prices just when they needed the opposite. Those that left gold early tended to recover first.\footnote{Barry Eichengreen and Jeffrey Sachs, ``Exchange rates and economic recovery in the 1930s,'' \textit{Journal of Economic History}, 1985.} The last thread was cut in the 1970s. No large modern economy lets its citizens turn its currency into gold at a fixed price. A few newcomers, such as Zimbabwe's ZiG, claim gold backing, and \cref{ch:hyperinflation} tells how that has gone.
+
+\section{Why This Matters for Inflation}
+
+\textbf{Inflation is a property of the protocol.} A dollar loses 2\% a year whether it is on paper, in a bank or on a chain. No improvement in the carrier will change that. Zimbabwe's dollar was electronic as well as printed, and it died in both forms.
+
+The point cuts two ways.
+
+It cuts against anyone who thinks a better medium will fix a badly run currency. A central bank that issues a digital currency has built a faster pipe. What flows through it is the same money, with the same rules and the same temptations.
+
+It also cuts against anyone who thinks the medium is the problem. Fiat money is not doomed because it is paper. It lasts or fails according to how it is run.
+
+\section{The Question the Carriers Left Open}
+
+The next chapter follows the march of the carriers from cattle to computers. Each new one fixed the worst fault of the one before. Metal could be divided. Paper was light. A single issuer made forgery harder. Ledgers made payment instant.
+
+Through all of it the rules faced one constant question: how fast should the unit lose value, if at all? Lydian kings faced it when they mixed the metal. So did the Song officials who ran the note presses. Central bankers face it at every meeting.
+
+With the two layers pulled apart, it becomes easier to see something that surprises most people. The list of things that could serve as money is almost endless.
+
+\howfirm{The split between unit and carrier is old. Economists have long separated the unit of account from the means of payment. ``Protocol'' and ``medium'' are this book's names for the two, chosen because they make the modern cases easier to see.}
