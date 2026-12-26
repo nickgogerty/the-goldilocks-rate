@@ -1,9 +1,11 @@
 \chapter{The Search Function}\label{ch:search}
-\chapterintro{Money exists because finding the right person to trade with is hard, and gets harder as a network grows. Money solves the search. That is where its value comes from, and why people will hold it even while it slowly shrinks.}
+\chapterintro{Money exists because finding the right person to trade with is hard, and gets harder as a network grows. Money makes the search cheap. It charges a small fee for the service, most people pay it without noticing, and they choose whichever money works best for them.}
 
 \section{The Problem of Finding Each Other}
 
-What stops trades from happening? Very often, the answer is that the two people never find each other.
+Start with a word that will run through the whole book. A \textbf{network} is a set of actors and the links between them. In an economy the actors are people, firms and governments. The links are the trades they make and could make. Goods, services and money travel along them.
+
+What stops trades from happening? Very often, the answer is that two people in the network never find each other.
 
 You have apples and want bread. Somewhere, someone has bread and wants apples. You do not know who, or where, or whether today suits them, or how many apples they think a loaf is worth. Three things have to line up at once.
 
@@ -13,13 +15,13 @@ You have apples and want bread. Somewhere, someone has bread and wants apples. Y
 
 \textbf{Value.} You must agree on a rate. If the baker would accept two apples for a loaf and you would pay up to five, there is a deal to be done somewhere in between. If the baker wants six, there is none.
 
-Textbooks call this the double coincidence of wants, meaning that each side must want what the other has. I think it is better described as a \textbf{triple coincidence}, because wanting is not enough. The person, the time and the value must all match. Suppose, purely for illustration, that one person in ten has what you want, one in ten of those is ready today, and one in ten of those will agree on a rate. You would have to approach a thousand people to expect one trade.
+Textbooks call this the double coincidence of wants, meaning that each side must want what the other has. It is better described as a \textbf{triple coincidence}, because wanting is not enough. The person, the time and the value must all match. Suppose, purely for illustration, that one person in ten has what you want, one in ten of those is ready today, and one in ten of those will agree on a rate. You would have to approach a thousand people to expect one trade.
 
 \bookfigure{f02_triple}{Barter needs three things to line up at once. Money lets you deal with them one at a time.}{fig:triple}
 
-\section{Why Search Does Not Scale}
+\section{Why Searching the Network Does Not Scale}
 
-In a small group none of this matters much. Everyone knows everyone. The farmer knows that the baker wants grain and the baker remembers who owes what. People manage with favours and informal debts.
+In a small group none of this matters much. Everyone knows everyone. The farmer knows that the baker wants grain and the baker remembers who owes what. People manage with favors and informal debts.
 
 Then the group grows. If every person might trade directly with every other, the number of possible pairs is
 \[
@@ -44,9 +46,9 @@ where $N$ is the number of people. Double the people and you roughly quadruple t
 
 Nobody searches every pair, of course. People use markets, shops and reputations, and those tools are part of how economies grew. The table is a picture of the difficulty, not a count of real searches. But it shows why the tricks that work in a village stop working in a city. The anthropologist Robin Dunbar put the number of people we can know well at about 150. Beyond that, memory and gossip cannot keep the accounts.
 
-\section{How Money Ends the Search}
+\section{How Money Collapses the Cost of Search}
 
-Money does not make barter easier. It makes barter unnecessary, by splitting one hard trade into two easy ones.
+Money does not end the search. You still have to find the baker. What it does is collapse the cost, by splitting one hard trade into two easy ones.
 
 \textbf{Person.} You no longer need a baker who wants apples. You need anyone who wants apples and has dollars, and then any baker who takes dollars.
 
@@ -58,15 +60,27 @@ Look at what this does to the shape of the network. In barter, every person need
 
 \bookfigure{f02_links}{Twelve people have 66 possible barter pairs. With one shared money they need 12 links.}{fig:links}
 
-This is why I think ``medium of exchange'' undersells money. \textbf{Money is a search tool.} It turns a problem that gets harder with every new person into one that gets easier.
+This is why ``medium of exchange'' undersells money. \textbf{Money is a search tool.} It turns a problem that gets harder with every new person into one that gets easier.
 
 \section{Where Money Comes From}
 
-Think of every untaken trade as a slope. I value your bread more than you do. That difference is a kind of pressure, and a trade releases it. Physicists would call such a slope a gradient. An economy is full of them, and most go unreleased because the two people never meet.
+Think of every untaken trade as a slope. Alice values Bob's bread more than Bob does. That difference is a kind of pressure, and a trade releases it. Physicists would call such a slope a gradient. An economy is full of them, and most go unreleased because the two people never meet.
 
-Now suppose that someone in a market accepts honey for her apples. She does not want honey. She takes it because she expects the next person will. She has solved her own search problem, and she has also made honey a slightly better thing for everyone else to accept. If others notice and copy her, honey becomes money without anyone having decided it should. The economist Carl Menger told a story like this in 1892.
+A \textbf{medium} is whatever people pass from hand to hand to make a trade happen. History is full of them: shells, salt, cattle, metal coins. Now suppose that someone in a market accepts honey for her apples. She does not want honey. She takes it because she expects the next person will. She has solved her own search problem, and she has also made honey a slightly better thing for everyone else to accept. If others notice and copy her, honey becomes money without anyone having decided it should. The economist Carl Menger told a story like this in 1892.
 
 It is a good story, and it is half of the truth. The other half is that people in authority have often picked the winner. A ruler who demands taxes in silver pennies creates a need for silver pennies in every household. Historians and economists still argue about which half matters more. For our purposes they work together. A state can start a currency by asking for it in tax. It can keep the currency going only if people find it useful for everything else, and trust it to stay that way. \cref{ch:hyperinflation} is about states that still demanded their own money in tax while everyone was running away from it.
+
+\section{Networks, Protocols and Forcing Functions}
+
+Two people can only trade messages if they agree on a language. Two computers can only connect if they follow the same rules, which engineers call a \textbf{protocol}. Money is the same. A currency is a set of rules that strangers in a network agree to follow: what the unit is, who issues it, and that it will be accepted. \cref{ch:protocol} takes the idea apart. For now, two features matter.
+
+\textbf{Protocols tend to be winner takes most.} There were once many ways to connect computers. Almost everyone now uses one. Nobody proved that it was perfect. It was good enough, and each new user made it a better choice for the next. Currencies follow the same rule. Within a country, one usually takes nearly everything. Across the world, a few take most.
+
+\textbf{Some users have no choice, and they anchor the rest.} A \textit{forcing function} is an obligation that can be met in only one way. Taxes are the oldest. If the state wants dollars in April, you will need dollars by April. Rent, mortgages, car loans and utility bills work the same way. They are known in advance, they come around every month, and they take a large share of most people's income. In the United States taxes alone come to about a quarter of GDP, and housing is the largest item in the household budget.
+
+\bookfigure{n03_forcing}{Obligations pull a whole network toward one protocol. Each fixed payment must be made in the same unit, so everyone needs some of it, so everyone accepts it.}{fig:forcing}
+
+Put the two together and you can see why a currency is so hard to dislodge. Everyone who owes in dollars needs dollars. Everyone who sells to those people is happy to take dollars. The obligations hold the network in place, and the network makes the obligations easy to meet.
 
 \section{Money Is Information}
 
@@ -74,9 +88,11 @@ A \$100 note costs about 11 cents to print. You cannot redeem it for gold. If yo
 
 The other \$99.89 is an expectation. The note is worth \$100 to you because you believe the next person will take it, and they believe the same about the person after them. \textbf{The value of money is information about what other people will accept.}
 
+Take that one step further. What is a ten-dollar bill worth \textit{to you}? It depends on how large a network you expect to accept it, and on how useful that network is to someone in your shoes. A subway token is worth something to a commuter and nothing to a farmer. Each holder makes a private estimate of the reach of the protocol. Add up those estimates across everyone who holds the currency, and you have its value.
+
 That one idea explains several puzzles.
 
-\textbf{Why paper can be money.} Its value never came from the paper. It comes from the network of people who take it, and that network is propped up by habit, law, taxes and the issuer's reputation.
+\textbf{Why paper can be money.} Paper is only the medium, the thing that carries the promise. Shells and metal were media too. The value never came from the medium. It comes from the network of people who follow the protocol, and that network is propped up by habit, law, taxes and the issuer's reputation.
 
 \textbf{Why currencies can die quickly.} A mine takes years to run out. A belief can change in an afternoon.
 
@@ -86,13 +102,15 @@ Credit works the same way. A loan is worth what the lender expects the borrower 
 
 \section{A Gift to Strangers}
 
-Many economic activities push costs onto bystanders. A steel mill makes steel for its customers and smoke for the neighbours. Economists call this a negative externality.
+Many economic activities push costs onto bystanders. A steel mill makes steel for its customers and smoke for the neighbors. Economists call this a negative externality.
 
 Money does the reverse. When a shopkeeper starts to accept dollars, she helps herself, and she also helps everyone who already holds dollars, because there is now one more place to spend them. Each new member makes the club better for the old members. Languages work like this. So do telephone networks and the internet.
 
-This gives money a flywheel. More people accept it, so it is more useful, so more people hold it, so more people accept it. The wheel explains why a country usually ends up with one main currency. Legal tender laws help, but the pull is there without them.
+This gift can be measured, at least roughly. Studies of currency networks, described in \cref{ch:zero}, find that the total value of a currency rises closely with the size of the network that uses it. The same tools have been turned on gold and on cryptocurrencies.
 
-The wheel can also run backwards. If people start to doubt a currency, each person who leaves makes it a little less useful to those who stay. A credit crisis or a burst of inflation can set that off.
+The gift gives money a flywheel. More people accept it, so it is more useful, so more people hold it, so more people accept it. The wheel explains why a country usually ends up with one main currency. Legal tender laws help, but the pull is there without them.
+
+The wheel can also run backward. If people start to doubt a currency, each person who leaves makes it a little less useful to those who stay. A credit crisis or a burst of inflation can set that off.
 
 \section{What the Search Tool Costs}
 
@@ -106,14 +124,20 @@ Nor should anyone pretend that the cost is imaginary. The dollar has lost about 
 
 So the question is what we buy with the loss, and how large it needs to be. If money gained value, people would be tempted to hold on to it, and debts would swell. If it lost value fast, people would refuse it. Somewhere between lies a rate that keeps the search tool working at the least cost. Finding out where is the business of Part IV.
 
+\subsection{How big is the fee in practice?}
+
+Small, for most people, because holding cash is mostly a choice and most people choose to hold little. In 2025 the average American adult had about \$69 in pocket, purse or wallet. Fewer than half kept any more at home or elsewhere.\footnote{Federal Reserve Financial Services, \textit{2026 Diary of Consumer Payment Choice}, for 2025.} At 2\% inflation, \$69 costs its owner about \$1.40 a year. That is less than a cup of coffee, for a whole year's membership of the largest trading network on Earth.
+
+For the country as a whole the sum is also small. About \$2.4 trillion of dollar notes are in circulation, and roughly half are held abroad. At 2\% inflation, the half at home loses some \$24 billion of buying power a year. That is about 0.07\% of GDP, or seven cents on every hundred dollars the economy produces. \cref{ch:pays} does the sum in full, and asks who is left holding the bill.
+
 \section{The Argument So Far}
 
 \begin{enumerate}
 \item Trading requires the right person, time and value to line up, and that gets harder as a network grows.
-\item Money breaks the hard trade into two easy ones, so that each person needs one link instead of many.
-\item Its value is information: a shared expectation that others will accept it.
-\item Every new user makes it more useful to the rest, which pulls people towards the same money.
+\item Money collapses the cost of the search by breaking one hard trade into two easy ones, so that each person needs one link instead of many.
+\item Its value is information: what each holder expects about the size and usefulness of the network that will accept it.
+\item Every new user makes it more useful to the rest, which pulls people toward the same money. Taxes, rents and debts add to the pull. Winner takes most.
 \item Holding it costs whatever inflation is. A small cost can be worth paying, and a large one drives people out.
 \end{enumerate}
 
-\howfirm{The search view of money has a long history. Nobuhiro Kiyotaki and Randall Wright gave it a formal model in 1989. Calling money a search \textit{function} is my shorthand for the same insight. That a small loss is the best price for the tool has not been shown yet. So far it is only a suggestion.}
+\howfirm{The search view of money has a long history. Nobuhiro Kiyotaki and Randall Wright gave it a formal model in 1989. Calling money a search \textit{function} is a shorthand for the same insight. That a small loss is the best price for the tool has not been shown yet. So far it is only a suggestion.}

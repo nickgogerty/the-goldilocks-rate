@@ -31,7 +31,11 @@ The book is in `prepress/`. This is the only current text; the drafts in `docs/`
 
 Do not run `prepress/md_to_latex.py`. It would overwrite the text with an old draft.
 
-Chapters 14 to 16 share their text with the sample chapter in `sample/`. Change both together.
+The second edition (December 2026) has 23 chapters and 64 figures. Every figure is drawn in black, white and gray, so the interior can be printed without color.
+
+Chapters 16 to 18 grew out of the sample chapter in `sample/`. The sample still carries the first-edition wording.
+
+Figure data come from the World Bank, FRED, the BIS, the IMF and the sources named in each caption. The files in `prepress/figures/data/` are the calculated results that the charts draw.
 
 ## Claims
 
