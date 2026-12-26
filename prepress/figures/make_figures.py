@@ -1213,6 +1213,31 @@ def n36_credit_per_person():
     return f
 
 
+def n37_network_size():
+    d = read("network_size.csv")
+    n, y, v = np.log(np.array([[float(r["people"]), float(r["gdp_pp"]), float(r["money_usd"])] for r in d])).T
+    X = np.column_stack([np.ones(len(n)), n, y]); b = np.linalg.lstsq(X, v, rcond=None)[0]
+    z = v - n - b[2] * y; z = np.exp(z - np.median(z)); n = np.exp(n)
+    f, a = chart(3.1, left=0.09, right=0.97, bottom=0.15, top=0.93)
+    g = np.array([5e4, 2e9]); mid = np.exp(np.median(np.log(n)))
+    a.plot(g, (g / mid), color=INK, lw=1.2, ls=DASH)
+    a.plot(g, np.exp((b[1] - 1) * np.log(g / mid)), color=GREY, lw=1.4)
+    a.plot(n, z, "o", ms=4.6, color=MID, mec="white", mew=0.6)
+    show = {"China": ("China", -8, 5, "right"), "India": ("India", 0, -12, "center"), "United States": ("United States", 4, -13, "left"), "Japan": ("Japan", 0, 7, "center"),
+            "Switzerland": ("Switzerland", 0, 7, "center"), "Iceland": ("Iceland", 0, -12, "center"), "Nigeria": ("Nigeria", 0, -12, "center"), "Aruba": ("Aruba", 6, -10, "center")}
+    for r, px, py in zip(d, n, z):
+        if r["country"] in show:
+            s, dx, dy, ha = show[r["country"]]; dot(a, px, py, INK, 5.6)
+            a.annotate(s, (px, py), xytext=(dx, dy), textcoords="offset points", ha=ha, fontsize=8, zorder=5, bbox=dict(fc="white", ec="none", pad=0.4))
+    a.set_xscale("log"); a.set_yscale("log"); a.set(xlim=(5e4, 2.2e9), ylim=(0.1, 30))
+    a.set_yticks([0.1, 0.3, 1, 3, 10, 30], ["0.1", "0.3", "1", "3", "10", "30"])
+    a.set_xticks([1e5, 1e6, 1e7, 1e8, 1e9], ["100,000", "1 million", "10 million", "100 million", "1 billion"]); a.minorticks_off()
+    a.set_xlabel("People in the network")
+    a.text(mid * 9, 13, "Metcalfe's law", ha="right", va="center", fontweight="bold")
+    a.text(0, 1.02, "Money per person, allowing for income (typical = 1)", transform=a.transAxes, color=GREY, va="bottom")
+    return f
+
+
 FIGURES = {n: fn for n, fn in list(globals().items())
            if callable(fn) and len(n) > 3 and n[0] in "fsn" and n[1].isdigit()}
 

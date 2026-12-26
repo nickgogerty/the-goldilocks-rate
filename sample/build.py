@@ -12,7 +12,7 @@ CAPTIONS = {
     "fig2": ("Rich countries agree on 2%. The rest of the world does not",
              "Each dot is one inflation target. Ranges are shown at their midpoint. Source: IMF how-to note 2026/004, tables 1 and 2."),
     "fig3": ("Faster growth cuts costs sooner, but not one for one",
-             "Yearly fall in unit cost under Wright’s law when output has long grown at a steady rate, for three learning rates. Red dots: output growth of 2% cuts costs by 0.6%, and growth of 6.5% cuts them by 2%. Source: author’s calculation."),
+             "Yearly fall in unit cost under Wright’s law when output has long grown at a steady rate, for three learning rates. Dots: output growth of 2% cuts costs by 0.6%, and growth of 6.5% cuts them by 2%. Source: author’s calculation."),
     "fig4": ("Falling prices make an old debt heavier",
              "Real weight of a fixed yearly payment, with the first payment set to 100. Source: author’s calculation."),
     "fig5": ("The rule: lean with growth, but never below the floor",
@@ -39,7 +39,7 @@ def main():
     body, hits = re.subn(r'(<(?:section|div|aside)[^>]*footnotes[^>]*>)\s*(?:<hr\s*/?>)?', r"\1<h2>Sources and notes</h2>", body)
     assert hits == 1
     html = f"""<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{info['title']} | The Goldilocks Rate</title><meta name="description" content="{info['subtitle']}">
 <link rel="stylesheet" href="style.css"></head><body>
 <header><p class="book">The Goldilocks Rate: sample chapter</p><h1>{info['title']}</h1>
