@@ -1182,6 +1182,37 @@ def n35_chocolate():
     return f
 
 
+def n36_credit_per_person():
+    d = read("credit_per_person.csv")
+    f, ax = panels(2, 2.9, left=0.1, bottom=0.17)
+    show = {"United States": ("US", 6, -9, "left"), "Euro area": ("Euro area", -9, 5, "right"), "Japan": ("Japan", 6, -8, "left"),
+            "China": ("China", -6, 4, "right"), "Brazil": ("Brazil", -7, 1, "right"), "India": ("India", 0, 7, "center"),
+            "Argentina": ("Argentina", 6, -8, "left"), "Mexico": ("Mexico", 7, -5, "left"), "Switzerland": ("Switzerland", -4, 7, "right")}
+    for a, key, t in [(ax[0], "credit_pp", "Private debt per person"), (ax[1], "service_pp", "Debt payments per person, a year")]:
+        r = [q for q in d if q[key]]
+        x = np.array([float(q["gdp_pp"]) for q in r]); y = np.array([float(q[key]) for q in r])
+        s, k = np.polyfit(np.log(x), np.log(y), 1); g = np.array([2300, 120000.0])
+        a.plot(g, np.exp(k) * g ** s, color=GREY, lw=1)
+        a.plot(x, y, "o", ms=4.5, color=MID, mec="white", mew=0.6)
+        for q, px, py in zip(r, x, y):
+            if q["country"] in show:
+                n, dx, dy, ha = show[q["country"]]
+                if n == "China" and key == "service_pp":
+                    dx, dy, ha = 6, -9, "left"
+                if n == "Switzerland" and key == "service_pp":
+                    dy = 13
+                dot(a, px, py, INK, 5.5)
+                a.annotate(n, (px, py), xytext=(dx, dy), textcoords="offset points", ha=ha, fontsize=7.8, zorder=5,
+                           bbox=dict(fc="white", ec="none", pad=0.4))
+        a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(1800, 170000)
+        a.set_xticks([3000, 10000, 30000, 100000], ["\\$3,000", "\\$10,000", "\\$30,000", "\\$100,000"], fontsize=7.6); a.set_xlabel("GDP per person")
+        title(a, t)
+    ax[0].set_ylim(1200, 500000); ax[0].set_yticks([3000, 10000, 30000, 100000, 300000], ["\\$3k", "\\$10k", "\\$30k", "\\$100k", "\\$300k"])
+    ax[1].set_ylim(150, 50000); ax[1].set_yticks([300, 1000, 3000, 10000, 30000], ["\\$300", "\\$1k", "\\$3k", "\\$10k", "\\$30k"])
+    for a in ax: a.minorticks_off()
+    return f
+
+
 FIGURES = {n: fn for n, fn in list(globals().items())
            if callable(fn) and len(n) > 3 and n[0] in "fsn" and n[1].isdigit()}
 

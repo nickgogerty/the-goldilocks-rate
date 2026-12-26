@@ -97,6 +97,39 @@ The total owed is the number that makes headlines. It is not the one that hurts.
 
 The two can move apart. At the end of 2007 American households were spending 15.8\% of their after-tax income on debt payments. In the middle of 2026 the figure was 11.1\%, although interest rates on new loans were higher, because families owed less relative to their income and many had locked in low rates.\footnote{Federal Reserve, household debt service ratio, payments on mortgages and consumer credit as a share of disposable personal income.} A large debt at a low fixed rate can be easier to carry than a small one at a high rate that resets. So when this book speaks of the weight of debt, it means the payments compared with the income that has to cover them.
 
+\subsection{Credit per node}
+
+\cref{ch:zero} asked how much a currency is worth for each person in its network. That count looked only at money already in hand. A currency also carries promises, and they can be counted the same way. Take each currency's private debt, and the payments due on it each year, and divide by the people who live with it.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Dollars per person} & \textbf{Output} & \textbf{Money} & \textbf{Private debt} & \textbf{Payments a year} \\
+\midrule
+United States & 86,200 & 85,100 & 124,900 & 12,400 \\
+United Kingdom & 53,600 & 75,700 & 73,300 & 7,300 \\
+Euro area & 46,600 & 48,600 & 72,400 & 7,000 \\
+Japan & 33,800 & 86,800 & 58,500 & 5,100 \\
+Mexico & 14,000 & 6,500 & 5,500 & 800 \\
+China & 13,300 & 30,300 & 26,300 & 2,400 \\
+Brazil & 10,300 & 12,000 & 9,600 & 2,700 \\
+Indonesia & 4,900 & 2,100 & 2,500 & 300 \\
+\bottomrule
+\end{tabular}
+\caption{What each node of a currency network holds and owes, end of 2024. Money is cash and bank deposits. Debt is that of households and nonfinancial businesses. Sources: BIS, World Bank, European Central Bank; author's calculations.}\label{tab:pernode}
+\end{table}
+
+Across 32 currencies, a pattern stands out. Richer networks hold more of everything per person, but not in equal measure. Where income is 1\% higher, cash is roughly 0.8\% higher, as \cref{ch:convergence} showed. Money in the broad sense, with bank deposits, is about 1.2\% higher. Private debt is about 1.4\% higher.\footnote{Debt: 32 currencies, slope 1.37, standard error 0.10. Broad money: 26 currencies, 1.22, standard error 0.14. Debt payments: 25 currencies, 1.24, standard error 0.09. The order is the same when the comparison is limited to currencies that have every figure. Payments are the BIS debt service ratio applied to GDP per person, which treats GDP as if it were private income, so the dollar amounts are rough. The euro area ratio is an average of eight members.} The further a currency reaches into the future, the faster it grows with income.
+
+\bookfigure{n36_credit_per_person}{Richer networks carry more promises per person. Private debt for 32 currencies and yearly payments for 25, end of 2024. Each step on a scale multiplies. The lines show the average pattern. Sources: BIS, World Bank; author's calculations.}{fig:pernode}
+
+So a rich network is not mainly one with more cash in its pockets. It is one whose members can make each other bigger promises. By this measure, much of what a currency protocol does for each node lies in its credit. The two columns should not be added together, though. Most bank money came into being as somebody's loan, so they are largely two sides of the same promises.
+
+The last column carries a warning. Brazil's private debt is 93\% of a year's output, and America's is 145\%. Yet Brazilian borrowers spend about 26\% of their income on payments, and American ones about 14\%. High interest rates and short loans make a small debt heavy. A trusted unit lets people owe more and feel it less. That is worth a good deal to the quality of a life.
+
+These are averages over people, not over users. They miss the dollars that circulate outside America, and Hong Kong's or Switzerland's debts belong partly to firms that do business elsewhere. They do not show which comes first, wealth or credit. Most likely each feeds the other, until the promises outgrow the income.
+
 \section{How a Currency Grows Up}
 
 You can tell the age of a protocol by how far ahead people are willing to promise in it.
@@ -135,4 +168,4 @@ None of this is a small corner of the economy. Counting only households and busi
 
 Trust in money lets credit grow. Credit lets an economy build its future early. But a pile of fixed promises makes that economy brittle. The next chapter is about what happens when the promises cannot be kept.
 
-\howfirm{How banks create money is well established. The debt figures are measured, though definitions vary and other sources will differ by some points. The bond arithmetic is exact for the cases given, which assume that the extra inflation lasts for the whole life of the loan. That credit makes falling prices more dangerous is widely believed, and the evidence for it is weaker than the logic. \cref{ch:maths} looks at it.}
+\howfirm{How banks create money is well established. The debt figures are measured, though definitions vary and other sources will differ by some points. The figures per person are the author's own calculation for this book, and nobody else has checked them. The bond arithmetic is exact for the cases given, which assume that the extra inflation lasts for the whole life of the loan. That credit makes falling prices more dangerous is widely believed, and the evidence for it is weaker than the logic. \cref{ch:maths} looks at it.}

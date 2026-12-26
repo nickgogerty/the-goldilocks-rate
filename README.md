@@ -31,7 +31,7 @@ The book is in `prepress/`. This is the only current text; the drafts in `docs/`
 
 Do not run `prepress/md_to_latex.py`. It would overwrite the text with an old draft.
 
-The second edition (December 2026) has 23 chapters and 64 figures. Every figure is drawn in black, white and gray, so the interior can be printed without color.
+The second edition (December 2026) has 23 chapters and 65 figures. Every figure is drawn in black, white and gray, so the interior can be printed without color.
 
 Chapters 16 to 18 grew out of the sample chapter in `sample/`. The sample still carries the first-edition wording.
 
