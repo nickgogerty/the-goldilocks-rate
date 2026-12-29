@@ -29,11 +29,17 @@ The rest fall mostly into three groups.
 
 \section{Infant Mortality}
 
-The risk is not spread evenly over a currency's life. It is highest in the first ten years, and then it falls.
+The risk is not spread evenly over a currency's life. It is highest in the first ten years, and then it falls. \cref{fig:mortality} sets some of the young dead beside a few of the old survivors.
+
+\bookfigure{x07_mortality}{Currencies that died of inflation mostly died young. Thirteen well-known currencies by age at death, or in 2026 for the living. White: still in use. Gray: merged into the euro. Black: ended by inflation, sometimes with military defeat. The examples are chosen to illustrate and are not a sample. The median is from Aldasoro and others (2026).}{fig:mortality}
 
 That is what the network view would lead you to expect. A new currency has few habits, contracts or savings tied to it, and no record to point to. Every year that it works gives people another reason to assume that it will work next year. Trust is a stock that builds slowly. We have seen how quickly it can be spent.
 
 There is a second reason for the falling risk, and it is credit. A mature currency gets \textbf{locked in} by the promises written in it. Someone who signs a 30-year mortgage in dollars has just promised to need dollars every month for 30 years. So has everyone with a car loan, a student loan or a tax bill to come. Each contract pulls demand forward from the future and pins it to the unit. A young currency has only today's shoppers. An old one has decades of buyers already signed up.
+
+You can watch a currency grow up by watching how far ahead its lenders will look. At first nobody lends for more than a few weeks. After some steady years, loans of a year appear, then of five, and at last of thirty. The line that joins the interest rates on loans of each length is the \textbf{yield curve}, and it gets longer as trust does. Contracts and courts let it grow. What holds it back is risk aversion: a lender who cannot guess what the unit will buy in ten years asks for so much extra that no borrower will pay it, and that part of the curve never comes into being.
+
+\bookfigure{x11_curve}{A currency's credit market grows from the short end out. Interest rates by length of loan at four stages of trust. Schematic.}{fig:curvegrowth}
 
 \section{Version Numbers}
 
@@ -43,7 +49,9 @@ It is useful to think of them the way we think of software. The name stays on th
 
 \bookfigure{n11_versions}{One name, many versions. Main changes to the rules of the dollar since 1792.}{fig:versions}
 
-Such changes reshape the network. The dollar of 1913 came with an option: anyone could swap it for gold. In 1933 that feature was removed for citizens, and in 1971 for foreign governments too. The name on the note was the same the next morning. The promise behind it was not.
+Such changes reshape the network. The dollar of 1913 came with a call option embedded in it: anyone could swap it for gold at a fixed price. In 1933 that feature was removed for citizens, and in 1971 for foreign governments too. The name on the note was the same the next morning. The promise behind it was not.
+
+For a few weeks in the fall of 1933 the new terms were set over breakfast. President Roosevelt, still in bed, met his advisers each morning to pick that day's price for gold. On one of those mornings Henry Morgenthau, soon to be Treasury secretary, suggested a rise of 19 to 22 cents. Roosevelt chose 21, and joked that it was a lucky number, because it was three times seven. Morgenthau wrote in his diary that if anybody ever knew how they really set the gold price, they would be frightened.\footnote{Told from Morgenthau's diary in Arthur M. Schlesinger Jr., \textit{The Coming of the New Deal}, 1958, p. 241. The aim was a gradual rise, so the exact daily figure mattered little.} A protocol is only as steady as the hand on it.
 
 A new version need not touch the money itself. A law can do it. It helps to ask which of three things has changed.
 
@@ -65,13 +73,21 @@ A new version need not touch the money itself. A law can do it. It helps to ask 
 
 After each release, some users find the ticket more useful and some find it less so, and the network grows or shrinks to match. In software, a small update keeps old files working and a major one may not. Money is similar. Decimal coins were a small update, because every old pound was still a pound. Ending the gold option was a major one. Anyone who had held dollars for the gold was holding something else.
 
+\subsection{Forcing people to stay}
+
+Some releases are written to stop people from leaving. In 1933 Americans were not only refused gold for their dollars. They were ordered to hand in most of the gold they had, and could not freely own bullion again until the end of 1974. A government that wants its currency used to service its debts can make the exits illegal: no gold, no foreign accounts, no more than so much taken out per year. It is a forcing function by law, and failing regimes reach for it often.
+
+Behind it lies an old mercantilist mistake, which is to treat a currency as treasure that must be kept at home. A currency is a network. Every foreigner who holds it is a new member. India is a long-running example of the mistake. For decades it has limited what its people may take abroad and what foreigners may do with rupees, and it has taxed the gold that Indians buy instead. In May 2026 it raised the duty on imported gold from 6\% to 15\%, the steepest increase on record, to protect its reserves.\footnote{World Gold Council, ``India gold market update: import tightening,'' May 2026.}
+
+What does it cost? Nobody has measured it well. One study of many countries found that opening the capital account went with growth about 1.5 points a year faster, and opening the stock market with about 1 point.\footnote{Geert Bekaert, Campbell Harvey and Christian Lundblad, ``Financial openness and productivity,'' \textit{World Development}, 2011. Other studies find smaller effects or none.} India has already opened a good part of the way. If the barriers that remain cost it only 0.1 to 0.5 points of growth a year, that is \$4 billion to \$19 billion in the first year. After ten years, output would be 1\% to 5\% lower than it could have been, or roughly \$40 billion to \$190 billion a year at today's size.\footnote{Author's illustration, using GDP of \$3.76 trillion in 2024 (World Bank). The 0.1 to 0.5 points are an assumption, between 7\% and a third of the published estimate.} That is a rough guess, and it is a large price for keeping a network small. In sports it would be called an own goal.
+
 Seen this way, the line between a death and an update is thinner than it looks. A currency that swaps its name and keeps its users has been updated. One that keeps its name and loses its users is dying, whatever the notes say.
 
 What endured was not the rules in every detail, but the public's belief that the unit would carry on.
 
 \section{What Survivors Share}
 
-The long-lived currencies belong to states that can collect taxes, settle disputes in court and hand over power without a war. For the most part they have had low inflation. They have also had luck.
+The long-lived currencies belong to states with reasonable fiscal policies. They can collect taxes, borrow in public without panic, settle disputes in court and hand over power without a war. For the most part they have had low inflation. They have also had luck.
 
 It is tempting to turn this around and say that currencies survive \textit{because} they keep inflation near some ideal rate. A search for evidence of that has not turned it up. The records show that extreme inflation kills. They do not show that 4\% is deadlier than 2\%. A well-run state produces both low inflation and a long-lived currency, and the two are hard to pull apart.
 
