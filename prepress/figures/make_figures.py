@@ -1168,11 +1168,44 @@ def n34_china():
 
 def n35_chocolate():
     f, a = canvas(1.05)
-    for i, (n, v, c) in enumerate([("1913", 14.2, INK), ("2026", 2.8, INK)]):
+    for i, (n, v, c) in enumerate([("1913", 14.2, INK), ("2026", 2.9, INK)]):
         y = 0.8 - i * 0.42; bold(a, 0.05, y, n, va="center", fontsize=11)
         for k in range(int(np.ceil(v))):
             w = min(1, v - k); hbar(a, 0.65 + k * 0.265, y, 0.235 * w, 0.27, c)
         bold(a, 0.72 + v * 0.265, y, f"{v:.0f} minutes", va="center")
+    return f
+
+
+def x18_progress():
+    d = read("progress.csv"); f, ax = plt.subplots(2, 2, figsize=(WIDTH, 4.0)); f.subplots_adjust(left=0.08, right=0.93, bottom=0.07, top=0.92, hspace=0.42, wspace=0.42)
+    def line(a, s, p, y0=1913, **k):
+        x, y = np.array([(int(r["year"]), float(r["value"])) for r in d if r["series"] == s and r["place"] == p and int(r["year"]) >= y0]).T; a.plot(x, y, **k); return y
+    spec = [("dollar", "What a dollar buys", (0, 105), [0, 50, 100], ["0", "50", "100"]), ("life", "Life expectancy", (0, 88), [0, 40, 80], ["0", "40", "80"]),
+            ("child", "Children who die before five", (0, 42), [0, 20, 40], ["0", "20", "40%"]), ("literacy", "Adults who can read, world", (0, 105), [0, 50, 100], ["0", "50", "100%"])]
+    for a, (s, t, yl, yt, yn) in zip(ax.flat, spec):
+        a.grid(axis="y"); a.set(xlim=(1913, 2026), ylim=yl); a.set_yticks(yt, yn); a.set_xticks([1920, 1970, 2020], ["1920", "1970", "2020"]); a.text(0, 1.07, t, transform=a.transAxes, fontweight="bold")
+    a = ax.flat[0]; line(a, "dollar", "USA", color=INK, lw=1.8); a.text(2026, 9, "3 cents", ha="right", fontweight="bold", fontsize=8)
+    a = ax.flat[1]; line(a, "life", "USA", color=INK, lw=1.6); line(a, "life", "WLD", color=GREY, lw=1.4, ls=DASH, marker="o", ms=0); a.text(1921, 71, "United States", fontsize=8); a.text(1962, 40, "world", color=GREY, fontsize=8)
+    a = ax.flat[2]; line(a, "child", "WLD", color=GREY, lw=1.4, ls=DASH); line(a, "child", "USA", color=INK, lw=1.6); a.text(1958, 24, "world", color=GREY, fontsize=8); a.text(1925, 2, "US", fontsize=8, ha="right")
+    line(ax.flat[3], "literacy", "WLD", color=GREY, lw=1.6)
+    return f
+
+
+def x19_ai():
+    d = [("Chips, output per dollar", 1.36, 1.49, 1.66, "1.5"), ("Methods, less computing needed", 1.8, 2.8, 5.3, "2.8"), None,
+         ("Same ability, price (MIT team)", 5, None, 10, "5 to 10"), ("Same ability, price (Stanford)", None, 19, None, "about 19"), ("Same ability, price (Epoch AI)", 9, 40, 900, "9 to 900"), None,
+         ("Useful output (this author)", 10, None, 40, "10 to 40")]
+    f, a = plt.subplots(figsize=(WIDTH, 2.75)); f.subplots_adjust(left=0.4, right=0.88, bottom=0.17, top=0.97); a.grid(axis="x"); n = len(d); yt = []
+    for i, r in enumerate(d):
+        if not r:
+            a.axhline(n - i, color=LIGHT, lw=0.8); continue
+        s, lo, mid, hi, t = r; y = n - i; yt.append((y, s)); last = s.startswith("Useful")
+        if lo:
+            a.barh(y, hi - lo, left=lo, height=0.46, color=INK if last else SOFT, lw=0)
+        if mid:
+            dot(a, mid, y, INK, 6)
+        a.text((hi or mid) * 1.18, y, t, va="center", fontweight="bold" if last else "normal", fontsize=8, bbox=dict(fc="white", ec="none", pad=0.5))
+    a.set_xscale("log"); a.set(xlim=(1, 1500), ylim=(0.4, n + 0.6)); a.set_xticks([1, 10, 100, 1000], ["1", "10", "100", "1,000"]); a.minorticks_off(); a.set_yticks([y for y, _ in yt], [s for _, s in yt], fontsize=8); a.set_xlabel("Times better or cheaper each year (each step is ten times the last)")
     return f
 
 
@@ -1503,6 +1536,7 @@ AXES = {
     "n34_china": ["Share of GDP", "Growth per year"], "n36_credit_per_person": ["Dollars per person", "Dollars per person, a year"], "n37_network_size": ["Money per person (typical = 1)"],
     "x01_goldilocks": ["Hoarding", "Flight", "Long loans", "Trade"], "x02_rule": ["Inflation target"], "x03_targets_now": ["Economy"], "x04_grid_one": "Inflation, per year", "x05_grid_two": "Inflation, per year", "x06_target_counts": ["Share of economies"],
     "x07_mortality": ["Currency"], "x08_convexity": ["Value of the loan (as signed = 100)"], "x09_duration": ["Loss in the loan’s value"], "x10_credit_volatility": ["Private credit, share of GDP"], "x11_curve": ["Interest rate"],
+    "x18_progress": ["Cents (1913 = 100)", "Years", "Share of births", "Share of adults"], "x19_ai": ["Measure"],
     "x15_credit_life": ["Years", "Per 1,000 births"], "x16_failures": ["Highest year = 100", "Years"], "x17_governance": ["Years", "Score out of 10"],
 }
 # Drawn charts: label, bottom and top of the scale, and where bars start (inches).
