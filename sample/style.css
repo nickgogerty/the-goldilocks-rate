@@ -6,7 +6,7 @@
 @page:first{@bottom-center{content:none}}
 *{box-sizing:border-box}
 body{font:400 18px/1.55 "Source Serif 4",Georgia,serif;color:#141414;background:#fff;max-width:640px;margin:0 auto;padding:56px 20px;font-variant-numeric:oldstyle-nums}
-header{border-top:4px solid #d6180b;padding-top:18px;margin-bottom:40px}
+header{border-top:4px solid #141414;padding-top:18px;margin-bottom:40px}
 .book{font:600 13px Inter,Helvetica,sans-serif;margin:0 0 40px}
 h1{font-size:56px;line-height:1;margin:0 0 18px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:lining-nums}
 .sub{font-size:20px;line-height:1.4;margin:0 0 18px;color:#333}
@@ -14,13 +14,13 @@ h1{font-size:56px;line-height:1;margin:0 0 18px;font-weight:600;letter-spacing:-
 h2{font-size:26px;line-height:1.2;font-weight:600;margin:44px 0 12px;font-variant-numeric:lining-nums}
 h3{font-size:19px;font-weight:600;margin:30px 0 8px;font-variant-numeric:lining-nums}
 p{margin:0 0 14px}
-blockquote{margin:24px 0;padding:0 0 0 18px;border-left:3px solid #d6180b;font-size:20px;line-height:1.45}
+blockquote{margin:24px 0;padding:0 0 0 18px;border-left:3px solid #141414;font-size:20px;line-height:1.45}
 figure{margin:28px 0;break-inside:avoid}
 figure svg{display:block;width:100%;height:auto}
 .ft{font:600 16px/1.35 Inter,Helvetica,sans-serif;margin:0 0 10px;font-variant-numeric:lining-nums}
 figcaption{font:400 12.5px/1.5 Inter,Helvetica,sans-serif;color:#555;margin-top:8px}
 a{color:inherit}
-.footnote-ref{text-decoration:none;color:#d6180b}
+.footnote-ref{text-decoration:none;color:#141414}
 .footnote-ref sup{font:600 .68em Inter,sans-serif;line-height:0}
 .footnotes{font-size:14px;line-height:1.5;margin-top:48px}
 .footnotes hr{display:none}

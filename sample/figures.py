@@ -1,10 +1,10 @@
-"""Draws the six chapter figures as SVG from the files in data/. Standard library only."""
+"""Draws the seven chapter figures as black, white and gray SVG from the files in data/. Standard library only."""
 import csv
 import math
 from pathlib import Path
 
 HERE = Path(__file__).parent
-INK, RED, BLUE, MID, GRID, BAND = "#141414", "#d6180b", "#1f4e79", "#555555", "#dcdcdc", "#f3d9d6"
+INK, MID, GRID, BAND, SOFT = "#141414", "#555555", "#dcdcdc", "#e6e6e6", "#8c8c8c"
 W = 480
 
 
@@ -61,11 +61,11 @@ def fig1():
     f.path([(x(int(r["year"])), y(float(r["inflation"]))) for r in read("nz_cpi.csv")], INK, 2.2)
     for v in (1970, 1980, 1990, 2000, 2010, 2020):
         f.text(x(v), 256, v, anchor="middle")
-    f.line(x(1988), y(6.38), x(1988), y(16.6), RED, 1.2)
-    f.dot(x(1988), y(6.38), 4, RED)
-    f.text(x(1988) + 7, y(16.6) + 4, "April 1988", RED, bold=True)
-    f.text(x(1988) + 7, y(16.6) + 19, "Douglas says “0 to 1”", RED)
-    f.text(x(2003), y(6.4), "Target band", RED, bold=True)
+    f.line(x(1988), y(6.38), x(1988), y(16.6), INK, 1.2)
+    f.dot(x(1988), y(6.38), 4, INK)
+    f.text(x(1988) + 7, y(16.6) + 4, "April 1988", INK, bold=True)
+    f.text(x(1988) + 7, y(16.6) + 19, "Douglas says “0 to 1”", INK)
+    f.text(x(2003), y(6.4), "Target band", INK, bold=True)
     f.save("fig1")
 
 
@@ -74,7 +74,7 @@ def fig2():
     f = Fig(250, "Inflation targets of 48 economies", "Rich economies cluster at 2%; emerging economies spread from 2% to 8%.")
     x = scale(2, 8, 40, 456)
     step = 12.5
-    for group, base, label, c in (("AE", 102, "13 rich economies", RED), ("EM", 212, "35 emerging economies", INK)):
+    for group, base, label, c in (("AE", 102, "13 rich economies", INK), ("EM", 212, "35 emerging economies", SOFT)):
         counts = {}
         for r in rows:
             if r["group"] == group:
@@ -88,7 +88,7 @@ def fig2():
     f.text(x(8), 190, "Ghana", MID, anchor="middle")
     for v in range(2, 9):
         f.text(x(v), 230, f"{v}%", anchor="middle")
-    f.text(248, 247, "Centre of the inflation target", MID, anchor="middle")
+    f.text(248, 247, "Center of the inflation target", MID, anchor="middle")
     f.save("fig2")
 
 
@@ -114,7 +114,7 @@ def fig3():
             f.text(358, yy + 18, "(like solar panels)", c)
     g = (2 ** (math.log(0.98) / math.log(0.8)) - 1) * 100
     for gx in (2, g):
-        f.dot(x(gx), y(fall(gx, 0.2)), 5, RED)
+        f.dot(x(gx), y(fall(gx, 0.2)), 5, INK)
     for v in (0, 2, 4, 6, 8):
         f.text(x(v), 250, f"{v}%" if v == 8 else v, anchor="middle")
     f.text(192, 270, "Steady growth in output, per year", MID, anchor="middle")
@@ -129,7 +129,7 @@ def fig4():
         f.text(28, y(v) + 4, v, anchor="end")
     f.line(34, y(0), 340, y(0), INK, 1.2)
     f.text(28, y(0) + 4, "0", anchor="end")
-    for p, c, w, a, b in ((-2, RED, 2.8, "183", "prices fall 2% a year"), (0, MID, 1.6, "100", "prices flat"),
+    for p, c, w, a, b in ((-2, INK, 2.8, "183", "prices fall 2% a year"), (0, MID, 1.6, "100", "prices flat"),
                           (2, INK, 2.8, "55", "prices rise 2%"), (4, MID, 1.6, "31", "prices rise 4%")):
         f.path([(x(t), y(100 * (1 + p / 100) ** -t)) for t in range(31)], c, w)
         yy = y(100 * (1 + p / 100) ** -30)
@@ -147,8 +147,8 @@ def fig5():
     f.text(left - 6, base + 4, "0", anchor="end")
     f.line(left, base, left + 160, base - 160, MID, 1.2, "5 4")
     f.text(left + 134, 34, "matching growth", MID, anchor="end")
-    f.path([(left, floor), (bend, floor), (right, floor - 58)], RED, 2.8)
-    f.text(right + 8, floor - 62, "the target", RED, bold=True)
+    f.path([(left, floor), (bend, floor), (right, floor - 58)], INK, 2.8)
+    f.text(right + 8, floor - 62, "the target", INK, bold=True)
     f.text(right + 8, floor - 46, "leans with growth", MID)
     f.line(bend, floor, right, floor, GRID)
     f.text(right + 8, floor + 4, "floor, above zero", INK, bold=True)
@@ -168,15 +168,15 @@ def fig6():
 
     f.rect(x(1), 44, x(3) - x(1), 196, BAND)
     f.path([(x(p / 10), hill(p / 10, 1.35)) for p in range(-40, 141)], INK, 2.8)
-    f.path([(x(p / 10), 60 + 1.9 * (p / 10 - peak) ** 1.35 + (1.55 * (p / 10 - 5) ** 2.1)) for p in range(50, 140) if 60 + 1.9 * (p / 10 - peak) ** 1.35 + 1.55 * (p / 10 - 5) ** 2.1 < 236], RED, 2.4, "6 4")
+    f.path([(x(p / 10), 60 + 1.9 * (p / 10 - peak) ** 1.35 + (1.55 * (p / 10 - 5) ** 2.1)) for p in range(50, 140) if 60 + 1.9 * (p / 10 - peak) ** 1.35 + 1.55 * (p / 10 - 5) ** 2.1 < 236], INK, 2.4, "6 4")
     f.line(30, 240, 460, 240, INK, 1.2)
-    f.text(x(2), 34, "Goldilocks rate", RED, 12.5, "middle", True)
+    f.text(x(2), 34, "Goldilocks rate", INK, 12.5, "middle", True)
     f.text(x(-3.6), 60, "Falling prices", INK, 12, bold=True)
     f.text(x(-3.6), 75, "people wait", MID)
     f.text(x(-3.6), 90, "debts grow", MID)
     f.text(460, 72, "People still trust the target", INK, 11.5, "end", True)
-    f.text(x(7.6), 178, "Trust in the", RED, 11.5, "end", True)
-    f.text(x(7.6), 193, "target has gone", RED, 11.5, "end", True)
+    f.text(x(7.6), 178, "Trust in the", INK, 11.5, "end", True)
+    f.text(x(7.6), 193, "target has gone", INK, 11.5, "end", True)
     for p, s in ((-4, "Deflation"), (0, "0"), (2, "Low"), (14, "High inflation")):
         f.text(x(p), 258, s, anchor="start" if p == -4 else "end" if p == 14 else "middle")
     f.text(245, 280, "Height shows useful trade. Drawn by hand to show the idea, not measured.", MID, 11, "middle")
@@ -202,12 +202,12 @@ def fig7():
     pos = {}
     for r, (g, t) in zip(rows, points):
         pos[r["name"]] = (x(g), y(t))
-        f.dot(*pos[r["name"]], 4.2, RED if r["group"] == "AE" else INK, hollow=r["group"] != "AE")
+        f.dot(*pos[r["name"]], 4.2, INK, hollow=r["group"] != "AE")
     for n, dx, dy, a in (("India", 8, 4, "start"), ("Japan", 0, -9, "middle"), ("Jamaica", 0, -9, "middle"), ("Ghana", -8, 4, "end"),
                          ("Peru", 8, 4, "start"), ("United States", 0, 18, "middle")):
         f.text(pos[n][0] + dx, pos[n][1] + dy, n, anchor=a)
-    f.dot(x(0.35), y(7.6) - 4, 4.2, RED)
-    f.text(x(0.35) + 9, y(7.6), "Rich", RED, bold=True)
+    f.dot(x(0.35), y(7.6) - 4, 4.2, INK)
+    f.text(x(0.35) + 9, y(7.6), "Rich", INK, bold=True)
     f.dot(x(0.35), y(7.1) - 4, 4.2, INK, True)
     f.text(x(0.35) + 9, y(7.1), "Emerging", INK, bold=True)
     for v in (0, 2, 4, 6, 8):
